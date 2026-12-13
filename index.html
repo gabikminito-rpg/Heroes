@@ -1786,7 +1786,7 @@ const SCRT={up:'Mejorar',sq:'Escuadrón',rec:'Reclutar',modes:'Modos',menu:'Men�
 const scrHead=document.createElement('div');scrHead.id='scrHead';
 scrHead.innerHTML='<button class="btn gm" id="scrBack" aria-label="Regresar"></button><div id="scrTitle"></div><div id="scrCur"><div><span class="ico"></span><b id="scGold">0</b></div><div><span class="ico gm"></span><b id="scGems">0</b></div></div>';
 sheet.insertBefore(scrHead,$('#panel'));
-$('#scrBack').onclick=()=>{if(tab.startsWith('m_')){setTab('menu');$('#panel').scrollTop=0}else closeSheet()};
+$('#scrBack').onclick=()=>{if(tab.startsWith('m_')&&!tutLock('menu')){setTab('menu');$('#panel').scrollTop=0}else closeSheet()};
 let lastScr='';
 function scCur(){$('#scGold').textContent=fmt(s.gold);$('#scGems').textContent=fmt(s.gems)}
 /* ---------- inventario: iconos dibujados por código y texto flotante ---------- */
@@ -2108,18 +2108,18 @@ const TUT=[
  {t:'Toca Reclutar x10. Tu primera tirada trae al menos un SSR.',at:'#panel [data-act="pull"][data-n="10"]',w:()=>s.tf&&!G},
  {t:'Las repetidas se vuelven copias y hacen más fuerte al héroe. Ahora abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq'},
  {t:'Aquí subes de nivel a tus héroes con oro. Toca un retrato para abrir su ficha y toca Subir.',at:'#panel [data-act="hero"]',w:()=>(s.st.ups||0)>tutV,v:()=>s.st.ups||0},
- {t:'¡Más fuerte! Con Poner y Quitar armas tu equipo de 4. Cierra la ventana para seguir peleando.',at:'#shut',w:()=>!sheetOpen()},
+ {t:'¡Más fuerte! Con Poner y Quitar armas tu equipo de 4. Cierra la ventana para seguir peleando.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=3},
  {t:'Con Auto, tu escuadrón va solo contra el jefe al terminar las oleadas. Toca Auto.',at:'#tAuto',w:()=>s.auto},
  {t:'Velocidad x2 hace la pelea más rápida. Úsala cuando quieras.',at:'#tSpd'},
  {h:1,w:()=>s.stage>=5},
  {t:'¡Se abrieron las Misiones! Las diarias, semanales y de historia te dan gemas y tickets. Ábrelas.',at:'nav [data-tab="m_quest"]',w:()=>sheetOpen()&&navK(tab)==='m_quest'},
  {t:'Cuando una misión está lista, toca Reclamar. El cofre de 100 de actividad diaria trae un ticket.'},
- {t:'Cierra y sigamos.',at:'#shut',w:()=>!sheetOpen()},
+ {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=7},
  {t:'¡Se abrieron los Modos! Mazmorras de oro, núcleos y gemas con 2 llaves al día, y la torre. Ábrelos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes'},
  {t:'Entra cuando quieras. La torre te da un ticket cada 5 pisos. Ahora vamos por el jefe del capítulo, en la etapa 1-10.'},
- {t:'Cierra y sigamos.',at:'#shut',w:()=>!sheetOpen()},
+ {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>(s.stage>=10&&s.kills>=NEED)||s.stage>=11},
  {t:'Este es el jefe del capítulo y es más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,w:()=>mode==='boss'||s.stage>=11},
  {h:1,w:()=>s.stage>=11},
@@ -2139,10 +2139,10 @@ function tutTick(){if(!tutEl)return;
   if(st.h&&!busy&&mode==='farm'&&!fighting){show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}
   if(!show){tutEl.className='';return}
   let el=at?document.querySelector(at):null;if(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)el=null}
-  if(at&&!el&&!st.h)at=null;
+  const miss=!!(at&&!el);if(miss&&!st.h)at=null;
   if(txt!==tutTxt){tutTxt=txt;tutN=0;tutWait=0}
   tutN=Math.min(txt.length,tutN+3);tutEl.querySelector('.ttx p').textContent=txt.slice(0,tutN);
-  if(st.w&&el&&el.disabled)tutWait++;else if(st.w&&at&&!el)tutWait++;
+  if(st.w&&el&&el.disabled)tutWait++;else if(st.w&&miss)tutWait++;
   tutNext=!st.h&&(!st.w||tutWait>50);
   const tnx=tutEl.querySelector('.tnx');tnx.style.visibility=tutNext&&tutN>=txt.length?'visible':'hidden';
   const ring=tutEl.querySelector('.tring'),bx=tutEl.querySelector('.tbx');
