@@ -1476,8 +1476,10 @@ let foes=[],shots=[],fx=[],nums=[],slEnd=[];
 /* tajos animados: 20 cuadros de vuelo + 10 de final por héroe */
 const SLX={};for(const[k,d]of Object.entries({"lubu":{"src":"a/f0aa05ad02.webp","cw":463,"ch":259,"ax":367.1,"fn":20,"en":10,"cols":8},"pip":{"src":"a/85b6131578.webp","cw":516,"ch":331,"ax":427.8,"fn":20,"en":10,"cols":8},"rider":{"src":"a/c949ae0991.webp","cw":351,"ch":189,"ax":345.9,"fn":20,"en":10,"cols":8},"susanoa":{"src":"a/48d2ac9034.webp","cw":350,"ch":197,"ax":349.6,"fn":20,"en":10,"cols":8},"hielo":{"src":"a/4ef97107f3.webp","cw":415,"ch":121,"ax":382.7,"fn":25,"en":10,"cols":8},"rayo":{"src":"a/ef0e2b241c.webp","cw":277,"ch":118,"ax":246.6,"fn":25,"en":10,"cols":8},"agua":{"src":"a/99e74531b6.webp","cw":526,"ch":236,"ax":483.9,"fn":21,"en":10,"cols":8},"oscuro":{"src":"a/918de7bf67.webp","cw":429,"ch":144,"ax":379.0,"fn":25,"en":10,"cols":8},"luz":{"src":"a/7ca264d173.webp","cw":526,"ch":331,"ax":472.0,"fn":25,"en":10,"cols":8},"estrellas":{"src":"a/66a686be2e.webp","cw":369,"ch":143,"ax":339.5,"fn":25,"en":10,"cols":8},"petalos":{"src":"a/e93a26f8af.webp","cw":523,"ch":260,"ax":458.2,"fn":25,"en":10,"cols":8},"hojas":{"src":"a/5cb983065f.webp","cw":486,"ch":197,"ax":476.6,"fn":25,"en":10,"cols":8},"laser":{"src":"a/2a0f97710e.webp","cw":487,"ch":223,"ax":454.5,"fn":25,"en":10,"cols":8}})){const im=new Image();im.src=d.src;SLX[k]=Object.assign({im},d)}
 const PFX={"mika":"estrellas","cipria":"petalos","adama":"hojas","rin":"laser","yuzu":"hielo","tama":"rayo","thordis":"rayo","sora":"oscuro","kagura":"agua","mary":"luz","atena":"luz","zenobia":"luz","apolonia":"luz"};
-const slF=(id,p)=>{const d=SLX[id];return d?Math.min(d.fn-1,Math.floor((p||0)*d.fn)):0},slE=(id,t)=>{const d=SLX[id];return d?d.fn+Math.min(d.en-1,Math.floor(t/.4*d.en)):0};
-function slDraw(id,f){const d=SLX[id];if(!d||!d.im.complete||!d.im.naturalWidth)return false;const sc=.5;ctx.drawImage(d.im,(f%d.cols)*d.cw,Math.floor(f/d.cols)*d.ch,d.cw,d.ch,4-d.ax*sc,-d.ch*sc/2,d.cw*sc,d.ch*sc);return true}
+const slF=(id,p)=>{const d=SLX[id];return d?Math.min(d.fn-1,Math.floor((p||0)*d.fn)):0},slE=(id,t)=>{const d=SLX[id];return d?(t<HOLD?d.fn-1:d.fn+Math.min(d.en-1,Math.floor((t-HOLD)/(ENDT-HOLD)*d.en))):0};
+function slDraw(id,f,kx,ky,ox){const d=SLX[id];if(!d||!d.im.complete||!d.im.naturalWidth)return false;const sc=.5,X=sc*(kx||1),Y=sc*(ky||kx||1);ctx.drawImage(d.im,(f%d.cols)*d.cw,Math.floor(f/d.cols)*d.ch,d.cw,d.ch,4+(ox||0)-d.ax*X,-d.ch*Y/2,d.cw*X,d.ch*Y);return true}
+/* en vuelo: delgado y chico, crece poco; al pegar: grande, se sostiene y se desintegra */
+const slKx=p=>.42+.2*p,slKy=p=>.24+.2*p,HOLD=.14,ENDT=.5;
 const cds={},atkT={};
 const frontX=()=>W*.42;
 const SK=.34;
@@ -1586,15 +1588,15 @@ function update(dt){fxTick(dt);bnTick(dt);barTick(dt);if(hstop>0){hstop-=dt;retu
     if(e.dead){b.done=1;continue}const dx=e.x-b.x,dy=e.y-b.y,L=Math.hypot(dx,dy),v=700*dt;b.a=Math.atan2(dy,dx);b.age=(b.age||0)+dt;if(b.d0)b.p=Math.max(0,Math.min(1,1-L/b.d0));
     if(L<v+e.r*.5){hitC=b.col;hit(e,b.d,b.c);b.done=1;if(SLX[b.sl])slEnd.push({x:b.x,y:b.y,a:b.a||0,sl:b.sl,t:0,c:b.c})}else{b.x+=dx/L*v;b.y+=dy/L*v}}
   shots=shots.filter(b=>!b.done);foes=foes.filter(e=>!e.dead);
-  for(const z of slEnd)z.t+=dt;slEnd=slEnd.filter(z=>z.t<.4);
+  for(const z of slEnd)z.t+=dt;slEnd=slEnd.filter(z=>z.t<ENDT);
   for(const f of fx)f.t-=dt;fx=fx.filter(f=>f.t>0);
   for(const n of nums){n.t-=dt;n.y-=30*dt}nums=nums.filter(n=>n.t>0);
 }
 
 function pj(b){const k=b.k,col=b.col,z=b.c?1.35:1;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a||0);ctx.scale(z,z);ctx.lineCap='round';
-  if(k!=='slash'&&b.sl&&SLX[b.sl]&&slDraw(b.sl,slF(b.sl,b.p))){ctx.restore();return}
+  if(k!=='slash'&&b.sl&&SLX[b.sl]&&slDraw(b.sl,slF(b.sl,b.p),slKx(b.p),slKy(b.p))){ctx.restore();return}
   if(k==='arrow'){ctx.strokeStyle='#ffe9a8';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(4,0);ctx.stroke();ctx.fillStyle='#fff7d6';ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(3,-4);ctx.lineTo(3,4);ctx.fill();ctx.fillStyle='#ffb347';ctx.fillRect(-17,-3,4,2);ctx.fillRect(-17,1,4,2)}
-  else if(k==='slash'){if(!slDraw(b.sl,slF(b.sl,b.p))){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(-8,0,14,-1,1);ctx.stroke();ctx.strokeStyle='#aebcff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(-13,0,14,-.9,.9);ctx.stroke()}}
+  else if(k==='slash'){if(!slDraw(b.sl,slF(b.sl,b.p),slKx(b.p),slKy(b.p))){ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(-8,0,14,-1,1);ctx.stroke();ctx.strokeStyle='#aebcff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(-13,0,14,-.9,.9);ctx.stroke()}}
   else if(k==='wave'){ctx.fillStyle='#ff9fb8';ctx.beginPath();ctx.ellipse(0,0,11,5,0,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
   else if(k==='star'){ctx.rotate((b.age||0)*14);ctx.fillStyle='#ffd23f';ctx.beginPath();for(let q=0;q<8;q++){const rr=q%2?3:7,aa=q/8*Math.PI*2;ctx.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}ctx.closePath();ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()}
   else if(k==='orb'){for(let q=3;q>=1;q--){ctx.globalAlpha=.18*(4-q);ctx.fillStyle=col;ctx.beginPath();ctx.arc(-q*5,0,5-q*.6,0,7);ctx.fill()}ctx.globalAlpha=1;ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,5.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,2.3,0,7);ctx.fill()}
@@ -1671,7 +1673,7 @@ function draw(){
   s.team.forEach((id,i)=>{cpAura(i);htAura(i)});s.team.forEach((id,i)=>hero(i));s.team.forEach((id,i)=>htDraw(i));
   for(const e of foes)foe(e);
   for(const b of shots){if(b.w>0)continue;pj(b)}
-  for(const z of slEnd){ctx.save();ctx.translate(z.x,z.y);ctx.rotate(z.a);const q=z.c?1.35:1;ctx.scale(q,q);slDraw(z.sl,slE(z.sl,z.t));ctx.restore()}
+  for(const z of slEnd){ctx.save();ctx.translate(z.x,z.y);ctx.rotate(z.a);const q=z.c?1.35:1;ctx.scale(q,q);const dd=SLX[z.sl];slDraw(z.sl,slE(z.sl,z.t),1,1,dd?dd.cw*.5*.1:0);ctx.restore()}
   cineDraw();ultFx();cineFlash();
   for(const f of fx){const a=Math.min(1,f.t*3);ctx.globalAlpha=a;
     if(f.k==='pop'){ctx.strokeStyle=f.c;ctx.lineWidth=3;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.6-f.t*2),0,7);ctx.stroke()}
