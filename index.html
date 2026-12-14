@@ -1053,6 +1053,41 @@ header{pointer-events:none}
 #evRail button i{font-style:normal;font-size:22px;line-height:1.1}
 #evRail button.on{background:linear-gradient(#ffe48f,#e6ae35);color:#3a2408;text-shadow:0 1px 0 #fff8;box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #fff6,0 0 12px #ffd66899}
 #panel.evr{padding-left:76px!important}
+
+#scrHead{grid-template-columns:52px 1fr auto 44px!important}
+#scrHome{width:42px;height:40px;padding:0;min-width:0;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+/* Reclutar estilo gacha: pestañas a la izquierda, estandarte grande, botones azules */
+.rcw{display:flex;gap:8px;align-items:flex-start}
+.rrail{position:sticky;top:0;flex:none;display:flex;flex-direction:column;gap:7px;width:68px;z-index:2}
+.rtb{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 6px;font:800 11.5px/1.05 Fredoka,sans-serif;color:#fff3d2;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a;border:3px solid #17110a;border-radius:14px;background:linear-gradient(#4a3820,#241808);box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #8a6a30;cursor:pointer}
+.rtb i{font-style:normal;font-size:22px;line-height:1.15}
+.rtb.on{background:linear-gradient(#ffe48f,#e6ae35);color:#3a2408;text-shadow:0 1px 0 #fff8;box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #fff6,0 0 12px #ffd66899}
+.rtb.rt-l.on{background:linear-gradient(#ffb3d1,#ff5a8a);color:#fff;text-shadow:-1px -1px 0 #6a0a2a,1px -1px 0 #6a0a2a,-1px 1px 0 #6a0a2a,1px 1px 0 #6a0a2a}
+.rmain{flex:1;min-width:0}
+.bnr.rft{margin:0 0 8px}
+.bnr.rft canvas{height:300px}
+.rtag{position:absolute;top:8px;left:8px;padding:3px 10px;border:2px solid #17110a;border-radius:9px;font:400 13px "Lilita One",Fredoka,sans-serif;letter-spacing:.5px;color:#fff;background:linear-gradient(#ffd75a,#e0961a);box-shadow:0 2px 0 #17110a}
+.bnr.lim .rtag{background:linear-gradient(#ff8ab5,#e0407a)}
+.rinfo{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;text-align:right;max-width:62%}
+.rst{font-size:16px;line-height:1;letter-spacing:1px;color:#ffc233;text-shadow:-1px -1px 0 #4a2a00,1px -1px 0 #4a2a00,-1px 1px 0 #4a2a00,1px 1px 0 #4a2a00}
+.rinfo b{font:400 19px/1.1 "Lilita One",Fredoka,sans-serif;color:#ff9ac0;text-shadow:-2px 0 0 #17110a,2px 0 0 #17110a,0 -2px 0 #17110a,0 2px 0 #17110a}
+.bnr:not(.lim) .rinfo b{color:#ffd23f}
+.rinfo small{font:700 10.5px/1.2 Fredoka,sans-serif;color:#fbe6a8;text-shadow:0 1px 0 #000,0 0 3px #000}
+.rln{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 7px;font:700 12px/1.2 Fredoka,sans-serif}
+.rln span{padding:3px 9px;border-radius:999px;background:#fff6e0;color:#3a2408;border:2px solid #17110a}
+.rln span b{color:#2a6cf0}
+.rln .rgu{background:linear-gradient(#5fb4ff,#2a6cf0);color:#fff;text-shadow:0 1px 0 #0a2a6a}
+.rpt{display:flex;align-items:center;gap:6px;margin:0 0 8px}
+.rpt .btn{min-width:0!important;padding:0 8px!important}
+.rpc{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:4px 8px;border-radius:10px;background:#0008;border:2px solid #b98013}
+.rpc small{font:700 11.5px Fredoka,sans-serif;color:#fbe6a8}
+.rpc small b{color:#ffd23f}
+.rpc .pb{height:7px;border-radius:4px;background:#0009;overflow:hidden;border:1.5px solid #17110a}
+.rpc .pb i{display:block;height:100%;background:linear-gradient(90deg,#5fb4ff,#ffd23f)}
+.rbt .btn{border:3px solid #17110a!important;border-image:none!important;border-radius:14px!important;background:linear-gradient(#7cc4ff,#2a6cf0 70%,#1f55c8)!important;color:#fff!important;text-shadow:0 1px 0 #0a2a6a,-1px 0 0 #0a2a6a,1px 0 0 #0a2a6a!important;box-shadow:0 4px 0 #17110a,inset 0 2px 0 #fff8!important;min-height:58px!important}
+.rbt .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #17110a,inset 0 2px 0 #fff8!important}
+.rbt .btn:disabled{filter:grayscale(.7);opacity:.7}
+.rgh{font:400 16px "Lilita One",Fredoka,sans-serif;color:#ffd668;text-shadow:0 1px 0 #000,0 0 4px #000;margin:2px 2px 6px}
 </style>
 </head>
 <body>
@@ -1643,6 +1678,7 @@ function screen(t){const back=n=>'';
 function extAct(a,b){const d=b.dataset;
   if(a==='recv'){if(tab!=='rec')setTab('rec');recV=d.v||'';setTab('rec');$('#panel').scrollTop=0;return 'keep'}
   if(a==='phist'){phist();return 'keep'}
+  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note">LIMITED 2%: Mary y Rider (50/50). 1 Limited seguro cada 50 reclutas (contador ${s.pityL||0}/50, vuelve a 0 al salir). Usa tickets dorados; si no tienes, gemas. El resto sale igual que en la normal.</p>`:`<p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%.</p><p class="note">LR: Atena, Lubu y Kagura. UR: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa. SSR: Sora y Rin. UR seguro cada 100 (${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
   if(a==='snd'){s.snd=s.snd?0:1;toast(s.snd?'Sonido encendido':'Sonido apagado');return 1}
   if(a==='go'){setTab(d.t);$('#panel').scrollTop=0;return 'keep'}
   if(a==='dq'){const q=DQ.find(x=>x.k===d.k);if(qOk(q)&&!s.dqc.includes(q.k)){s.dqc.push(q.k);s.gems+=20;s.fair.tk+=5;addXP(20);if(dPts()>=100)s.wq.dfull++;toast(`+20 gemas · +${q.p} actividad`)}return 1}
@@ -2175,7 +2211,7 @@ function loop(now){let dt=Math.min(.1,(now-prev)/1000);prev=now;dt*=s.spd;
 const SCRT={up:'Mejorar',sq:'Escuadrón',rec:'Reclutar',modes:'Modos',menu:'Menú',m_quest:'Misiones',m_ach:'Logros',m_inv:'Inventario',m_lab:'Laboratorio',m_col:'Colección',m_pass:'Pase',m_guide:'Guía del novato',m_story:'Misiones',m_week:'Misiones',m_fair:'Feria nocturna',m_shop:'Tienda',m_cal:'Calendario',m_map:'Mapa'};
 const scrHead=document.createElement('div');scrHead.id='scrHead';
 scrHead.innerHTML='<button class="btn gm" id="scrBack" aria-label="Regresar"></button><div id="scrTitle"></div><div id="scrCur"><div><span class="ico"></span><b id="scGold">0</b></div><div><span class="ico gm"></span><b id="scGems">0</b></div></div>';
-sheet.insertBefore(scrHead,$('#panel'));
+sheet.insertBefore(scrHead,$('#panel'));{const hb=document.createElement('button');hb.id='scrHome';hb.className='btn gm';hb.setAttribute('aria-label','Volver al cuarto');hb.textContent='🏠';hb.onclick=()=>closeSheet();scrHead.appendChild(hb)}
 $('#scrBack').onclick=()=>{if(tab.startsWith('m_')&&!tutLock('menu')){setTab('menu');$('#panel').scrollTop=0}else closeSheet()};
 let lastScr='';
 function scCur(){$('#scGold').textContent=fmt(s.gold);$('#scGems').textContent=fmt(s.gems)}
@@ -2257,18 +2293,16 @@ const LAY={
    return `<div class="cd hcd ${inT?'on':''}">${inT?'<i class="eqt">EQUIPO</i>':''}<div class="hh"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}${cpCan(r.id)?'<i class="cpk">COPIA</i>':''}${eqBetter(r.id,'w')||eqBetter(r.id,'a')?'<i class="eqdt"></i>':''}</button><div class="hn" data-act="hero" data-id="${r.id}"><b>${r.n}</b><small class="r-${r.r}">${r.r} ${cpTx(o)}</small><span>Nv ${o.l}/${lvCap(r.id)}</span><span class="dm">Daño ${fmt(stDmg(r.id))}</span></div></div>
    <div class="btns"><button class="btn tmb ${inT?'pk':'ghost'}" data-act="team" data-id="${r.id}" aria-label="${inT?'Quitar del equipo':'Poner en el equipo'}" title="${inT?'Quitar del equipo':'Poner en el equipo'}">${inT?'Quitar':'Poner'}</button></div></div>`}).join('')}</div>`+
   (no.length?`<h3>Sin reclutar</h3><div class="pg">${no.map(r=>`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small class="r-${r.r}">${r.r}${r.soon?' · pronto':''}</small></div>`).join('')}</div>`:'')},
- rec:()=>{const left=5-s.adGems,v=s.tut.d?recV:'n',bk=s.tut.d?`<button class="btn ghost sm rbk" data-act="recv" data-v="">‹ Invocación</button>`:'';
-  if(v==='n')return bk+tixBar()+`<div class="bnr"><canvas id="bnrcv" data-bn="n"></canvas><div class="bt">Invocación normal</div><div class="bs">LR 0.5%: Atena, Lubu y Kagura · UR 1%: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa · SSR 5%: Sora y Rin · En x10, al menos un SR · UR seguro cada 100</div></div>
-  <div class="pullbar">${pbtn(0,1)}${pbtn(0,10)}</div>${pityH()}
-  <p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%. Las repetidas llegan como copia (pieza con su cara) para subir sus copias.</p>`;
-  if(v==='l'){const n=s.pityL||0;return bk+tixBar()+`<div class="bnr lim"><canvas id="bnrcv" data-bn="l"></canvas><div class="bt">Invocación limitada</div><div class="bs">LIMITED 2%: Mary y Rider (50/50) · 1 Limited seguro cada 50 · Usa tickets dorados · El resto sale igual que en la normal</div></div>
-  <div class="pullbar">${pbtn(1,1)}${pbtn(1,10)}</div><div class="pity lim"><span>Limited seguro en <b>${50-n}</b></span><div class="pb"><i style="width:${n*2}%"></i></div></div>
-  <p class="note">Contador ${n}/50. Al salir Mary o Rider el contador vuelve a 0.</p>`}
-  return tixBar()+`<h3>Elige una invocación</h3><div class="flys">
-  <button class="fly n" data-act="recv" data-v="n" aria-label="Invocación normal"><canvas data-bn="n" data-mini="1"></canvas><span class="ft"><small>Invocación</small><b>Normal</b></span><span class="fs">UR seguro cada 100<br>${tkIco('n')} ${fmt(s.tix.n)} tickets</span></button>
-  <button class="fly l" data-act="recv" data-v="l" aria-label="Invocación limitada"><canvas data-bn="l" data-mini="1"></canvas><span class="ft"><small>Invocación</small><b>Limitada</b></span><span class="fs">Mary y Rider · 1 cada 50<br>${tkIco('p')} ${fmt(s.tix.p)} dorados</span></button></div>
-  <div class="cg c3">${card('Gemas gratis','',`+50 · quedan ${left}`,`<button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button>`)}${card('Caja x1','','Arma o accesorio',`<button class="btn gm" data-act="gbox" data-n="1" data-cost="60" data-cur="gm">${cst(60,'gm')}</button>`)}${card('Caja x10','','Al menos un Épico',`<button class="btn gm" data-act="gbox" data-n="10" data-cost="550" data-cur="gm">${cst(550,'gm')}</button>`)}</div>
-  <p class="note">Caja: Común 50% · Raro 32% · Épico 13% · Legendario 4% · Mítico 1%</p>`},
+ rec:()=>{const left=5-s.adGems;let v=s.tut.d?(recV||'n'):'n';if(!['n','l','g'].includes(v))v='n';
+  const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','⭐'],['n','Normal','🎀'],['g','Cajas','🎁']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i>${ic}</i>${t}</button>`).join('')}</div>`;
+  let main;
+  if(v==='g')main=`<div class="rgh">Cajas de equipo</div><div class="cg c3">${card('Gemas gratis','',`+50 · quedan ${left}`,`<button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button>`)}${card('Caja x1','','Arma o accesorio',`<button class="btn gm" data-act="gbox" data-n="1" data-cost="60" data-cur="gm">${cst(60,'gm')}</button>`)}${card('Caja x10','','Al menos un Épico',`<button class="btn gm" data-act="gbox" data-n="10" data-cost="550" data-cur="gm">${cst(550,'gm')}</button>`)}</div><p class="note">Caja: Común 50% · Raro 32% · Épico 13% · Legendario 4% · Mítico 1%</p>`;
+  else{const L=v==='l',k=L?'p':'n',cost=L?150:100,can=s.tix[k]+Math.floor(s.gems/cost),n=L?(s.pityL||0):(s.pityN||0),G=L?50:100;
+   main=`<div class="bnr rft${L?' lim':''}"><canvas id="bnrcv" data-bn="${v}"></canvas><div class="rtag">${L?'PICK UP':'INVOCACIÓN NORMAL'}</div><div class="rinfo"><div class="rst">${L?'★★★★★':'★★★★'}</div><b>${L?'Mary y Rider':'Todo el escuadrón'}</b><small>${L?'Limited 2% · usa tickets dorados':'LR 0.5% · UR 1% · SSR 5%'}</small></div></div>
+   <div class="rln"><span>Puedes reclutar <b>${fmt(can)}</b> veces con lo que tienes</span><span class="rgu">SR o mejor seguro en 10</span></div>
+   <div class="rpt"><button class="btn ghost sm" data-act="rinfo" data-v="${v}">Info</button><div class="rpc"><small>${L?'Limited':'UR'} seguro en <b>${G-n}</b></small><div class="pb"><i style="width:${Math.round(n/G*100)}%"></i></div></div><button class="btn ghost sm" data-act="phist">Historial</button></div>
+   <div class="pullbar rbt">${pbtn(L?1:0,1)}${pbtn(L?1:0,10)}</div>`}
+  return tixBar()+`<div class="rcw">${rail}<div class="rmain">${main}</div></div>`},
  modes:()=>{if(!STV.list)return stvHtml();const dc=droneCost(),en=(act,lock)=>`<button class="btn" data-act="${act}" data-cost="0" data-farm="1" data-lock="${lock?1:0}">Entrar</button>`;
   return sumb('Mazmorras: 2 llaves de cada una por día')+`<div class="seg"><button class="tg" data-act="stback">← Ver la calle</button></div><div class="cg">`+
   card('Mazmorra de oro','Llaves '+s.dkeys.gold,'Oro según tu daño y 30 gemas',en('dun',s.dkeys.gold<1))+
