@@ -983,6 +983,33 @@ header{pointer-events:none}
 .gqc{margin-bottom:10px}
 .gqh{margin-bottom:12px}
 .gqd{margin-top:34px}
+.hcd .eqdt{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #17110a}
+.heqw{margin-top:6px}
+.heqh{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;font:800 11px/1.2 Fredoka,sans-serif;letter-spacing:2px;color:#ffd668;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a}
+.heqh .eqset{position:static;transform:none;letter-spacing:.4px;text-shadow:none}
+.heq .hb2{position:relative;overflow:hidden;flex:1;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:112px;padding:6px 3px 5px;text-align:center;border:2.5px solid var(--rc);border-radius:11px;background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--rc) 38%,#2c2240) 0,#1a1428 72%);font:600 11px/1.15 Fredoka,sans-serif}
+.hb2 .hbi{position:relative;width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 45%,transparent),transparent 70%)}
+.hb2 .hbi canvas{width:40px;height:40px}
+.hb2 .hbi .lv{position:absolute;right:0;bottom:0;font:700 11px/1 Fredoka,sans-serif;font-style:normal;color:#fff;width:auto;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a}
+.hb2 .hbt{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%;overflow:visible}
+.hb2 .hbt small{font:800 9px/1.2 Fredoka,sans-serif;letter-spacing:1px;color:#d8c9a0}
+.hb2 .hbt b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--rc);text-shadow:0 1px 0 #000}
+.hb2 .hbt em{font:400 14px/1.15 "Lilita One",Fredoka,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 0 #000}
+.hb2 .hbt em.e0{font:600 10.5px/1.2 Fredoka,sans-serif;color:#ffffffaa}
+.hb2 .hbt u{text-decoration:none;font-size:10px;line-height:1.15;color:#bfe9ff}
+.hb2.r2,.hb2.r3,.hb2.r4{box-shadow:0 0 10px var(--rc),0 2px 0 var(--k)}
+.hb2.r2::before,.hb2.r3::before,.hb2.r4::before{content:"";position:absolute;top:-50%;left:-60%;width:38%;height:200%;background:linear-gradient(90deg,transparent,#ffffff50,transparent);transform:rotate(20deg);animation:hbsh 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes hbsh{0%{left:-60%}60%,100%{left:130%}}
+.hb2.emp{border-style:dashed;background:linear-gradient(#2c2240,#1a1428)}
+.hb2.emp .pl{font-style:normal;font-size:30px;width:auto;color:#ffffff88;animation:hbpl 1.4s ease-in-out infinite}
+@keyframes hbpl{50%{transform:scale(1.15);color:#fff}}
+.hb2.tpul{animation:hbtp 1s ease-in-out infinite}
+@keyframes hbtp{50%{box-shadow:0 0 0 4px #ffd23f,0 0 16px #ffd23f}}
+.hb2 .hdot{position:absolute;top:4px;right:4px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #17110a;z-index:1}
+.eph{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;margin-top:4px;padding:2px 4px;border-bottom:2px solid #ffd66855;font:700 13px/1.2 Fredoka,sans-serif;color:#ffd668}
+.eph:first-child{margin-top:0}
+.eph small{flex:1;font-size:11px;color:#bfe9ff;font-weight:600}
+.eph i{font-style:normal;font-size:11px;color:#d8c9a0}
 </style>
 </head>
 <body>
@@ -1214,8 +1241,8 @@ const eqBetter=(id,sl)=>{if(!s.team.includes(id))return false;const cur=eqIt(id,
 const eqDot=()=>s.team.some(id=>eqBetter(id,'w')||eqBetter(id,'a'));
 const eqSlots=id=>`<div class="eqs">${['w','a'].map(sl=>{const it=eqIt(id,sl);return `<button class="eqsl${it?' r'+it.r:''}${eqBetter(id,sl)?' dot':''}" data-act="eqpick" data-id="${id}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#6b6290'}" aria-label="${slTxt(sl)}">${it?`<canvas data-ico="${it.nm}"></canvas>`:'<i>+</i>'}<span>${it?'+'+itEff(it)+'%':slTxt(sl)}</span></button>`}).join('')}${setOn(id)?'<i class="eqset">SET</i>':''}</div>`;
 function eqGain(id){const sv=s.eq[id];if(!sv)return{p:0,h:0};const p1=pwr(),h1=maxHp();delete s.eq[id];const p0=pwr(),h0=maxHp();s.eq[id]=sv;return{p:Math.max(0,p1-p0),h:Math.max(0,Math.round(h1-h0))}}
-function eqInfo(id){const w=eqIt(id,'w'),a=eqIt(id,'a');if(!w&&!a)return `<div class="hln eqln"><b>Equipo</b> Sin equipo. Toca Arma o Accesorio para ponerle algo.</div>`;
-  const g=eqGain(id),so=setOn(id),L=[w,a].filter(Boolean).map(it=>`<span class="eq1"><i style="background:${RAR[it.r].c}"></i>${it.nm}: ${pkTxt(it)}</span>`).join('');
+function eqInfo(id){const w=eqIt(id,'w'),a=eqIt(id,'a');if(!w&&!a)return `<div class="hln eqln"><b>Equipo</b> Sin equipo. Toca una ranura de arriba para ponerle algo.</div>`;
+  const g=eqGain(id),so=setOn(id),L='';
   let st='';if(so)st=`<span class="eq1 eqs2">Set ${so.z.n} activo: ${PK[so.z.k].n} +${so.v}%</span>`;else{const it=w||a,z=setOf(it.nm);if(z)st=`<span class="eq1">Set ${z.n}: ponle ${it.sl==='w'?z.a:z.w} para ${PK[z.k].n} +${z.v}% o más</span>`}
   return `<div class="hln eqln"><b>Equipo</b> ${g.p?`+${fmt(g.p)} poder`:''}${g.p&&g.h?' · ':''}${g.h?`+${fmt(g.h)} vida`:''}${L}${st}</div>`}
 const EQIC={};const eqIcoC=nm=>{if(EQIC[nm])return EQIC[nm];if(typeof document==='undefined'||typeof document.createElement!=='function')return null;const c=document.createElement('canvas');try{drawIco(c,nm)}catch(e){return null}return EQIC[nm]=c};
@@ -1240,16 +1267,20 @@ function chestDraw(){for(const c of chests){const t=c.t,d=Math.min(1,t/.35),bo=t
 function eqFx(id,it,dp,dh,set0){const i=s.team.indexOf(id);if(i>=0){const f=feet(i);fx.push({k:'ring',x:f.x,y:f.y-24,r:6,t:.6,c:RAR[it.r].c});for(let q=0;q<14;q++){const a=Math.random()*6.283,v=50+Math.random()*90;sparks.push({x:f.x,y:f.y-24,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:.4+Math.random()*.3,c:q%3?RAR[it.r].c:'#fff',r:1.5+Math.random()*2})}}
   const so=setOn(id),tx=[dp>0?`+${fmt(dp)} poder`:'',dh>0?`+${fmt(dh)} vida`:''].filter(Boolean).join(' · ');
   toast(so&&!set0?`¡Set ${so.z.n} activo! ${PK[so.z.k].n} +${so.v}%`:`${it.nm} puesto${tx?' · '+tx:''}`)}
+const tutEqSl=sl=>{const st=!s.tut.d&&TUT[s.tut.s];return !!st&&st.w===(sl==='w'?tutGW:tutGA)};
+const tutEqHint=()=>tutEqSl('w')?'<p class="note eqh">Pip: toca Arma y elige la Guitarra eléctrica.</p>':tutEqSl('a')?'<p class="note eqh">Pip: toca Accesorio y elige los Audífonos.</p>':'';
 function tutEqGift(){const w={u:s.uid++,sl:'w',r:1,l:0,nm:'Guitarra eléctrica'},a={u:s.uid++,sl:'a',r:1,l:0,nm:'Audífonos'};s.inv.push(w,a);s.tut.gw=w.u;s.tut.ga=a.u;s.eqNews=1}
 const tutGW=()=>!s.inv.some(i=>i.u===s.tut.gw)||!!ownerOf(s.tut.gw);
 const tutGA=()=>!s.inv.some(i=>i.u===s.tut.ga)||!!ownerOf(s.tut.ga);
-function eqNews(){showModal(`<h2>Novedades del equipo</h2><p class="note">Pip te cuenta qué cambió:</p><div class="hln"><b>Ranuras a la vista.</b> En Escuadrón cada chica muestra su Arma y su Accesorio. Tócalas para cambiarlos.</div><div class="hln"><b>Efecto propio.</b> Cada pieza trae algo extra, como crítico, oro o daño a jefes. Más rareza, más efecto.</div><div class="hln"><b>Sets.</b> Arma y accesorio que hacen pareja dan un bono extra. Ejemplo: Guitarra eléctrica + Audífonos = Set Rockera.</div><div class="hln"><b>Brillo en batalla.</b> Tus chicas brillan con el color de su mejor pieza, y el botín cae en un cofre de su color.</div><div class="hln"><b>Punto rojo.</b> Te avisa cuando tienes algo mejor para ponerle a alguien.</div>`,[['¡Va!','close']])}
+function eqNews(){showModal(`<h2>Novedades del equipo</h2><p class="note">Pip te cuenta qué cambió:</p><div class="hln"><b>Ranuras a la vista.</b> Toca el retrato de una chica en Escuadrón: en su ficha están su Arma y su Accesorio.</div><div class="hln"><b>Efecto propio.</b> Cada pieza trae algo extra, como crítico, oro o daño a jefes. Más rareza, más efecto.</div><div class="hln"><b>Sets.</b> Arma y accesorio que hacen pareja dan un bono extra. Ejemplo: Guitarra eléctrica + Audífonos = Set Rockera.</div><div class="hln"><b>Brillo en batalla.</b> Tus chicas brillan con el color de su mejor pieza, y el botín cae en un cofre de su color.</div><div class="hln"><b>Punto rojo.</b> Te avisa cuando tienes algo mejor para ponerle a alguien.</div>`,[['¡Va!','close']])}
 
 const eqChips=id=>`<div class="chips">${['w','a'].map(sl=>{const it=eqIt(id,sl);return `<button class="chip" data-act="eqpick" data-id="${id}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#4a4570'}">${slTxt(sl)}: ${it?'+'+itEff(it)+'%':'vacío'}</button>`}).join('')}</div>`;
 function eqPick(id,sl,after){const cur=eqIt(id,sl),cp=cur?itEff(cur):0,acts={};if(after)acts.close=after;
   const list=s.inv.filter(i=>i.sl===sl&&(!ownerOf(i.u)||ownerOf(i.u)===id)).sort((a,b)=>(cur&&b.u===cur.u)-(cur&&a.u===cur.u)||itPow(b)-itPow(a)||b.r-a.r);
-  const html=list.map(it=>{acts['e'+it.u]=()=>{const p0=pwr(),h0=maxHp(),z0=!!setOn(id);for(const k in s.eq)if(s.eq[k][sl]===it.u)delete s.eq[k][sl];(s.eq[id]=s.eq[id]||{})[sl]=it.u;save();setTab(tab);after&&after();if(!on)eqFx(id,it,pwr()-p0,Math.round(maxHp()-h0),z0)};const dif=itEff(it)-cp,on=cur&&cur.u===it.u,oth=eqIt(id,sl==='w'?'a':'w'),z=setOf(it.nm),mk=!!(z&&oth&&(sl==='w'?z.a===oth.nm:z.w===oth.nm));
-    return `<button class="ept r${it.r}${on?' on':''}" data-m="e${it.u}" style="--rc:${RAR[it.r].c}" title="${it.nm} · ${RAR[it.r].n}"><span class="epi"><canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}</span><b>${it.nm}</b><small>${RAR[it.r].n}</small><span class="epv">+${itEff(it)}%</span><span class="epk">${pkTxt(it,1)}</span>${mk?'<i class="stag">SET</i>':''}${on?'<i class="ptag">PUESTO</i>':dif>0?`<i class="pd up">▲${dif}</i>`:dif<0?`<i class="pd dn">▼${-dif}</i>`:''}</button>`}).join('');
+  const tile=it=>{acts['e'+it.u]=()=>{const p0=pwr(),h0=maxHp(),z0=!!setOn(id);for(const k in s.eq)if(s.eq[k][sl]===it.u)delete s.eq[k][sl];(s.eq[id]=s.eq[id]||{})[sl]=it.u;save();setTab(tab);after&&after();if(!on)eqFx(id,it,pwr()-p0,Math.round(maxHp()-h0),z0)};const dif=itEff(it)-cp,on=cur&&cur.u===it.u,oth=eqIt(id,sl==='w'?'a':'w'),z=setOf(it.nm),mk=!!(z&&oth&&(sl==='w'?z.a===oth.nm:z.w===oth.nm));
+    return `<button class="ept r${it.r}${on?' on':''}" data-m="e${it.u}" style="--rc:${RAR[it.r].c}" title="${it.nm} · ${RAR[it.r].n}"><span class="epi"><canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}</span><b>${it.nm}</b><small>${RAR[it.r].n}</small><span class="epv">+${itEff(it)}%</span><span class="epk">${pkTxt(it,1)}</span>${mk?'<i class="stag">SET</i>':''}${on?'<i class="ptag">PUESTO</i>':dif>0?`<i class="pd up">▲${dif}</i>`:dif<0?`<i class="pd dn">▼${-dif}</i>`:''}</button>`};
+  const ord=sl==='w'?WN:AN,grp=[...new Set(list.map(i=>i.nm))].sort((a,b)=>(cur&&b===cur.nm)-(cur&&a===cur.nm)||ord.indexOf(a)-ord.indexOf(b));
+  const html=grp.map(nm=>{const L=list.filter(i=>i.nm===nm),k=ITPK[nm],z=setOf(nm);return `<div class="eph"><b>${nm}</b><small>${k?PK[k].n:''}${z?' · Set '+z.n:''}</small><i>${L.length}</i></div>`+L.map(tile).join('')}).join('');
   if(cur)acts.un=()=>{delete s.eq[id][sl];save();setTab(tab);after&&after()};
   const oz=(()=>{const o=eqIt(id,sl==='w'?'a':'w'),z=o&&setOf(o.nm);return z?`<p class="note eqh">Con ${o.nm} hace set: ${sl==='w'?z.w:z.a} (Set ${z.n}, ${PK[z.k].n}).</p>`:''})();
   showModal(`<h2>${slTxt(sl)} de ${RD[id].n}</h2><p class="note">${sl==='w'?'Sube el ataque de esta chica.':'Sube la vida de todo el escuadrón.'} Cada pieza trae además un efecto propio. Toca una para ponérsela.</p>${oz}${html?`<div class="epg">${html}</div>`:'<p class="note">No tienes de este tipo. Sale de enemigos, jefes, la torre y la caja de equipo.</p>'}`,cur?[['Cerrar','close'],['Quitar','un']]:[['Cerrar','close']],acts);
@@ -1670,11 +1701,11 @@ function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;
     if(bt)bt.textContent=o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lvCost(id))} oro`};
   const inT=s.team.includes(id);
   acts.team=()=>{const i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<4)s.team.push(id);else toast('El equipo ya tiene 4');buildSkills();save();setTab(tab);heroCard(id)};
-  const eqI=sl=>{const it=eqIt(id,sl);return `<button class="heb${eqBetter(id,sl)?' dot':''}" data-m="eq${sl}" style="--rc:${it?RAR[it.r].c:'#4a4570'}">${it?`<canvas data-ico="${it.nm}"></canvas>`:'<i>+</i>'}<span>${slTxt(sl)}<br>${it?'+'+itEff(it)+'%':'vacío'}</span></button>`};
+  const eqI=sl=>{const it=eqIt(id,sl);return `<button class="heb hb2${it?' r'+it.r:' emp'}${tutEqSl(sl)?' tpul':''}" data-m="eq${sl}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#8a80b0'}">${eqBetter(id,sl)?'<i class="hdot"></i>':''}<span class="hbi">${it?`<canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}`:'<i class="pl">+</i>'}</span><span class="hbt"><small>${slTxt(sl).toUpperCase()}</small>${it?`<b>${it.nm}</b><em>+${itEff(it)}% ${sl==='w'?'ataque':'vida'}</em><u>${pkTxt(it,1)}</u>`:'<b>Vacío</b><em class="e0">Toca para equipar</em>'}</span></button>`};
   showModal(`<div class="hc2"${r.r==='UR'?' data-bg="UR"':r.r==='LR'||r.r==='LIM'?' data-bg="'+r.id+'"':''}><div class="hcard"><canvas id="hcv" style="width:1px;height:1px"></canvas><div class="seg"><button class="tg on" data-hv="0">Reposo</button><button class="tg" data-hv="1">Ataque</button>${a.S?'<button class="tg" data-hv="2">Habilidad</button>':''}</div></div>
     <div class="hinf"><h2>${r.n} <small class="r-${r.r}">${r.r} ${cpTx(o)}</small></h2><p class="note" id="hcNv">${r.role} · Nv ${o.l}/${lvCap(id)}${inT?' · En el equipo':''}</p>
     <div class="hst2"><div>Daño<b id="hcDm">${fmt(stDmg(id))}</b></div><div>Por ataque<b>${Math.round(r.rate/cpSpd(id)*100)/100}s</b></div><div>Crítico<b>${Math.round((critCh()+.01*o.c+pkSum('crit',id))*100)}%</b></div></div>
-    <div class="heq">${eqI('w')}${eqI('a')}</div></div></div>${eqInfo(id)}${cpChip(id)}
+    <div class="heqw"><div class="heqh">EQUIPO${setOn(id)?` <i class="eqset">SET ${setOn(id).z.n}</i>`:''}</div>${tutEqHint()}<div class="heq">${eqI('w')}${eqI('a')}</div></div></div></div>${eqInfo(id)}${cpChip(id)}
     <div class="hln"><b>Básico:</b> lanza ${PJN[r.pj]||'un disparo'} al enemigo más cercano.</div>
     <div class="hln"><b>${r.sk}</b> <small>${Math.round(cd*10)/10} s</small>: ${SKD[r.type]||''}</div>${EYS[id]?`<div class="hln"><b>${EYS[id].b}</b> <small>${ECD} s</small>: Pose especial a pantalla completa y un golpe enorme a todos los enemigos (10× de daño). Se usa con su botón aparte.</div>`:''}${HTN[id]?`<button class="chip ttl" data-m="tit" style="--tc:${htOf(id)?htOf(id).c:'#cfe3ff'}">${htOf(id)?htPlate(id,htOf(id).k):'<b>Sin título</b>'}<small>Títulos ${htCnt(id)}/5 · ver</small></button>`:''}`,
     [['Cerrar','close'],[inT?'Quitar':'Al equipo','team'],[o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lc)} oro`,'lvl']],acts);
@@ -2178,7 +2209,7 @@ const LAY={
   sumb(`En equipo <b>${s.team.length}/4</b> · Toca el retrato para ver su ficha y equipo`)+
   `<div class="cg">${own.map(r=>{const o=s.own[r.id],inT=s.team.includes(r.id),c=lvCost(r.id);
    const top=o.l>=lvCap(r.id);
-   return `<div class="cd hcd ${inT?'on':''}">${inT?'<i class="eqt">EQUIPO</i>':''}<div class="hh"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}${cpCan(r.id)?'<i class="cpk">COPIA</i>':''}</button><div class="hn" data-act="hero" data-id="${r.id}"><b>${r.n}</b><small class="r-${r.r}">${r.r} ${cpTx(o)}</small><span>Nv ${o.l}/${lvCap(r.id)}</span><span class="dm">Daño ${fmt(stDmg(r.id))}</span></div></div>${eqSlots(r.id)}
+   return `<div class="cd hcd ${inT?'on':''}">${inT?'<i class="eqt">EQUIPO</i>':''}<div class="hh"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}${cpCan(r.id)?'<i class="cpk">COPIA</i>':''}${eqBetter(r.id,'w')||eqBetter(r.id,'a')?'<i class="eqdt"></i>':''}</button><div class="hn" data-act="hero" data-id="${r.id}"><b>${r.n}</b><small class="r-${r.r}">${r.r} ${cpTx(o)}</small><span>Nv ${o.l}/${lvCap(r.id)}</span><span class="dm">Daño ${fmt(stDmg(r.id))}</span></div></div>
    <div class="btns"><button class="btn tmb ${inT?'pk':'ghost'}" data-act="team" data-id="${r.id}" aria-label="${inT?'Quitar del equipo':'Poner en el equipo'}" title="${inT?'Quitar del equipo':'Poner en el equipo'}">${inT?'Quitar':'Poner'}</button></div></div>`}).join('')}</div>`+
   (no.length?`<h3>Sin reclutar</h3><div class="pg">${no.map(r=>`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small class="r-${r.r}">${r.r}${r.soon?' · pronto':''}</small></div>`).join('')}</div>`:'')},
  rec:()=>{const left=5-s.adGems,v=s.tut.d?recV:'n',bk=s.tut.d?`<button class="btn ghost sm rbk" data-act="recv" data-v="">‹ Invocación</button>`:'';
@@ -2507,8 +2538,8 @@ const TUT=[
  {h:1,w:()=>s.stage>=4},
  {t:'¡Te encontré equipo! Una Guitarra eléctrica y unos Audífonos. Las armas suben el ataque de su chica y los accesorios la vida de todo el escuadrón.',do:tutEqGift},
  {t:'Abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq'},
- {t:'Debajo de cada chica están sus ranuras de equipo. Toca la de Arma y elige la guitarra.',at:'#panel .eqsl[data-sl="w"]',w:tutGW},
- {t:'Ahora ponle los Audífonos a la misma chica. Juntos forman el Set Rockera y dan oro extra.',at:()=>{const o=ownerOf(s.tut.gw);return o?`#panel .eqsl[data-sl="a"][data-id="${o}"]`:'#panel .eqsl[data-sl="a"]'},w:tutGA},
+ {t:'Toca el retrato de una chica para abrir su ficha. Ahí están sus ranuras de equipo: ponle la guitarra en Arma.',at:'#panel .hcd [data-act="hero"]',w:tutGW},
+ {t:'Ahora abre otra vez su ficha y ponle los Audífonos en Accesorio. Juntos forman el Set Rockera y dan oro extra.',at:()=>{const o=ownerOf(s.tut.gw);return o?`#panel .hcd .pbtn[data-id="${o}"]`:'#panel .hcd [data-act="hero"]'},w:tutGA},
  {t:'¡Mira cómo brilla! Cada pieza trae un efecto propio, como más crítico o más oro. El punto rojo te avisa cuando tienes algo mejor para ponerle.'},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=5},
