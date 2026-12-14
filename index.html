@@ -1146,6 +1146,23 @@ header{pointer-events:none}
 #fmap.show{display:flex}
 #fmap i{width:22px;height:22px;background:var(--i-map) center/contain no-repeat}
 #fmap.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #17110a}
+
+/* Menú como engrane chico arriba a la derecha del cuarto */
+#app.lob nav button[data-tab=menu]{top:10px!important;right:8px;width:46px!important;height:46px!important;padding:0!important;font-size:0!important;color:transparent!important;border-radius:14px!important}
+#app.lob nav button[data-tab=menu]::before{background:var(--i-gear) center/contain no-repeat!important;width:28px!important;height:28px!important}
+.lbb[data-go=m_cal]{top:calc(22% + 80px)!important}
+.lbb[data-go=m_shop]{top:calc(22% + 160px)!important}
+.lbb.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #17110a}
+.setl{display:flex;flex-direction:column;gap:8px}
+/* Eventos como ventana: héroe grande con movimiento suave */
+#sheet.evpop #panel{margin:4px 6px 10px 4px;border:3px solid #17110a;border-radius:18px;background:linear-gradient(#2a1636f0,#1b0f07f0);box-shadow:inset 0 0 0 2px #f2c14e,0 0 0 2px #17110a,0 0 24px #ffd66844}
+#sheet.evpop #evRail{left:12px}
+.evh{position:relative;flex:none;border:3px solid #17110a;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--ec),0 4px 0 #17110a;background:#120a18}
+.evh canvas{display:block;width:100%;height:180px}
+.evt{position:absolute;right:8px;top:10px;bottom:10px;width:52%;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;gap:2px}
+.evt small{padding:2px 9px;border:2px solid #17110a;border-radius:8px;font:400 12px "Lilita One",Fredoka,sans-serif;color:#17110a;background:var(--ec)}
+.evt b{font:400 22px/1.05 "Lilita One",Fredoka,sans-serif;color:#fff3d2;text-shadow:-2px 0 0 #17110a,2px 0 0 #17110a,0 -2px 0 #17110a,0 2px 0 #17110a,0 0 10px var(--ec)}
+.evt span{font:700 11.5px/1.2 Fredoka,sans-serif;color:#fbe6a8;text-shadow:0 1px 0 #000,0 0 3px #000}
 </style>
 </head>
 <body>
@@ -2268,11 +2285,11 @@ let prev=performance.now(),hudT=99,hudL=performance.now();
 function loop(now){let dt=Math.min(.1,(now-prev)/1000);prev=now;dt*=s.spd;
   if(!modal.classList.contains('show')||mode!=='farm')update(dt);if(!sheetOpen()&&!LOB.on)draw();lmfTick();hudT+=now-hudL;hudL=now;if(hudT>=66){hudT=0;hud()}uiTick();requestAnimationFrame(loop)}
 /* ===== pantallas completas estilo gacha ===== */
-const SCRT={up:'Mejorar',sq:'Escuadrón',rec:'Reclutar',modes:'Modos',menu:'Menú',m_quest:'Misiones',m_ach:'Logros',m_inv:'Inventario',m_lab:'Laboratorio',m_col:'Colección',m_pass:'Pase',m_guide:'Guía del novato',m_story:'Misiones',m_week:'Misiones',m_fair:'Feria nocturna',m_shop:'Tienda',m_cal:'Calendario',m_map:'Mapa'};
+const SCRT={up:'Mejorar',sq:'Escuadrón',rec:'Reclutar',modes:'Modos',menu:'Ajustes',m_quest:'Misiones',m_ach:'Logros',m_inv:'Inventario',m_lab:'Laboratorio',m_col:'Colección',m_pass:'Pase',m_guide:'Guía del novato',m_story:'Misiones',m_week:'Misiones',m_fair:'Feria nocturna',m_shop:'Tienda',m_cal:'Calendario',m_map:'Mapa'};
 const scrHead=document.createElement('div');scrHead.id='scrHead';
 scrHead.innerHTML='<button class="btn gm" id="scrBack" aria-label="Regresar"></button><div id="scrTitle"></div><div id="scrCur"><div><span class="ico"></span><b id="scGold">0</b></div><div><span class="ico gm"></span><b id="scGems">0</b></div></div>';
 sheet.insertBefore(scrHead,$('#panel'));{const hb=document.createElement('button');hb.id='scrHome';hb.className='btn gm';hb.setAttribute('aria-label','Volver al cuarto');hb.textContent='🏠';hb.onclick=()=>closeSheet();scrHead.appendChild(hb)}
-$('#scrBack').onclick=()=>{if(tab==='m_map'&&mapFromFight){mapFromFight=0;closeSheet();return}if(tab.startsWith('m_')&&!tutLock('menu')){setTab('menu');$('#panel').scrollTop=0}else closeSheet()};
+$('#scrBack').onclick=()=>{mapFromFight=0;closeSheet()};
 let lastScr='',mapFromFight=0;
 {const fm=$('#fmap');if(fm)fm.onclick=()=>{if(!s.tut.d)return;mapFromFight=1;sheet.classList.add('open');setTab('m_map');$('#panel').scrollTop=0}}
 function scCur(){$('#scGold').textContent=fmt(s.gold);$('#scGems').textContent=fmt(s.gems)}
@@ -2372,8 +2389,7 @@ const LAY={
   card('Dron de apoyo','Nv '+s.drone,s.drone?`${fmt(droneDps())} daño/s`:'Dispara solo sobre el escuadrón',`<button class="btn" data-act="drone" data-cost="${dc}">${s.drone?'Mejorar':'Comprar'} ${cst(dc)}</button>`)+
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`+
   `<div class="foot"><button class="btn ghost sm" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button> <button class="btn ghost sm" data-act="reset">Borrar progreso</button></div>`},
- menu:()=>{const T=[['m_guide','Guía novato',nvDot(),`${nvPct()}%`],['m_fair','Feria',fairDot(),`${fmt(s.fair.tk)} boletos`],['m_quest','Misiones',qDot()||wDot()||aDot()||chDot(),`${qDone()}/6 hoy`],['m_pass','Pase',passClaimable()>0,`Nv ${passLv()}/30`],['m_cal','Calendario',calCan(),calCan()?`Día ${calDone()+1}`:'Mañana']];
-  return sumb(`Título <b>${curTit().n}</b> · <span class="ico co"></span> ${fmt(s.cores)} · <span class="ico sc"></span> ${fmt(s.scrap)}`)+`<div class="tiles t4">${T.map(([k,n,d,sub])=>`<button class="tile ${d?'dot':''}" data-act="go" data-t="${k}">${n}<small>${sub}</small></button>`).join('')}</div><div class="foot"><button class="btn ghost sm" data-act="albopen">🧪 Laboratorio de ataques</button></div>`},
+ menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button><button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
  m_quest:()=>{const ord=q=>{const v=s.dq[q.k]>=q.g,c=s.dqc.includes(q.k);return c?2:v?0:1};const nc=DQ.filter(q=>qOk(q)&&!s.dqc.includes(q.k)).length;
   return qTabs()+'<div class="gqsp"></div>'+gqHead('📜','Misiones diarias','Se reinician cada día · completa para ganar actividad')+qBar('Actividad diaria',`${dPts()}/100`,dPts(),DCH,s.dqb,'dqbox')+[...DQ].sort((a,b)=>ord(a)-ord(b)).map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
    return gqCard(q.k,q.n,v,q.g,[['<span class="ico gm"></span>','20'],['⭐','+'+q.p]],v>=q.g&&!c,c,'dq')}).join('')+`<div class="gqaw"><canvas class="gqm" data-r="btn" data-h="kiko" data-fy="6" data-cl="${s.dqc.length+s.dqb.length}" data-can="${nc?1:0}"></canvas><button class="gqall" data-act="dqclaim" ${nc?'':'disabled'}>Reclamar todo${nc?' ('+nc+')':''}</button></div>`},
@@ -2641,12 +2657,26 @@ function lobUI(dt){const app=$('#app'),on=mode==='farm'&&!fighting&&!bootOn&&!ho
   if(on)lobDraw(dt||.016);
   const hm=mode==='farm'&&fighting&&!bootOn&&!sheetOpen()&&!hold&&(s.tut.d||s.stage>=2);if(app.classList.contains('hm')!==hm)app.classList.toggle('hm',hm);
   if(on){const L=tutLock('menu');document.querySelectorAll('#lobby .lbb').forEach(b=>{if(b.classList.contains('lk')!==L)b.classList.toggle('lk',L)})}
-  evRail()}
+  if(on&&!(++evDotN%20)){const eb=document.querySelector('#lobby .lbb[data-go="m_cal"]');if(eb){const d=!tutLock('menu')&&!!(nvDot()||calCan()||fairDot()||passClaimable()>0);if(eb.classList.contains('dot')!==d)eb.classList.toggle('dot',d)}}
+  evRail();evhTick(dt)}
+let evDotN=0;
 function goHome(){if(mode!=='farm'||!fighting)return;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}foes=[];shots=[];slEnd=[];hp=maxHp();spawnT=.2;fighting=false}
 {const hb=$('#home');if(hb)hb.onclick=goHome}
-{const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(tutLock('menu')){toast(tutLockMsg('menu'));return}sheet.classList.add('open');setTab(b.dataset.go);$('#panel').scrollTop=0})}
-const EVT=[['m_cal','cal','7 días'],['m_fair','coin','Feria'],['m_pass','ticket','Pase']];
-const RAILS=[EVT.map(e=>[e[0],e[1],e[2],()=>0]),
+{const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(tutLock('menu')){toast(tutLockMsg('menu'));return}sheet.classList.add('open');setTab(b.dataset.go==='m_cal'&&nvPct()<100?'m_guide':b.dataset.go);$('#panel').scrollTop=0})}
+const EVT=[['m_guide','star','Novato'],['m_cal','cal','7 días'],['m_fair','coin','Feria'],['m_pass','ticket','Pase']];
+const EVH={m_guide:['sora','#5fd4ff','PARA NOVATOS','Guía del novato','7 días de misiones con premios'],m_cal:['rin','#ff4d5e','CADA DÍA','Regalos de 7 días','Entra cada día y reclama'],m_fair:['mary','#7ff3ff','EVENTO','Feria nocturna','Gira la rueda y gana premios'],m_pass:['atena','#ffd86b','TEMPORADA','Pase de temporada','30 niveles de recompensas']};
+const evHero=k=>{const e=EVH[k];if(!e)return '';return `<div class="evh" style="--ec:${e[1]}"><canvas class="evhc" data-ev="${k}"></canvas><div class="evt"><small>${e[2]}</small><b>${e[3]}</b><span>${e[4]}</span></div></div>`};
+for(const k of Object.keys(EVH)){const f=LAY[k];if(f)LAY[k]=()=>evHero(k)+f()}
+let evhT=0;
+function evhTick(dt){if(!sheetOpen()||!EVH[tab])return;evhT+=dt||.016;const c=document.querySelector('#panel canvas.evhc');if(!c||!c.getContext)return;evhDraw(c,tab,evhT)}
+function evhDraw(c,k,t){const e=EVH[k],r=c.getBoundingClientRect(),w=r.width||300,h=r.height||170;if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const gx=Math.max(-1,Math.min(1,(LOB.gx||0)/8)),px=Math.sin(t*.45)*.6+gx,py=Math.cos(t*.37)*.4;
+  const bg=g.createRadialGradient(w*.3-px*4,h*.6,8,w*.35,h*.5,w*.8);bg.addColorStop(0,e[1]);bg.addColorStop(.35,'#3a1f4a');bg.addColorStop(1,'#120a18');g.fillStyle=bg;g.fillRect(0,0,w,h);
+  g.save();g.globalCompositeOperation='lighter';for(let q=0;q<8;q++){const a=t*.25+q/8*Math.PI*2;g.globalAlpha=.08;g.fillStyle=e[1];g.beginPath();g.moveTo(w*.3-px*5,h*.62);g.lineTo(w*.3-px*5+Math.cos(a)*w,h*.62+Math.sin(a)*w);g.lineTo(w*.3-px*5+Math.cos(a+.2)*w,h*.62+Math.sin(a+.2)*w);g.fill()}g.restore();
+  g.save();g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(w*.3+px*3,h*.95,w*.17,7,0,0,Math.PI*2);g.fill();g.restore();
+  if(ART[e[0]])drawIdle(g,e[0],w*.3+px*6,h*.96+py*2,w*.56,h*.92,t);
+  for(let q=0;q<16;q++){const x=(q*61.7+t*12*(q%3+1)+px*10)%w,y=h-((t*18*(1+q%4)+q*29)%h);g.globalAlpha=.4+.4*Math.sin(t*3+q);g.fillStyle=q%2?e[1]:'#fff3c0';g.fillRect(x,y,2,2)}g.globalAlpha=1}
+const RAILS=[EVT.map(e=>[e[0],e[1],e[2],()=>e[0]==='m_guide'?nvDot():e[0]==='m_cal'?calCan():e[0]==='m_fair'?fairDot():passClaimable()>0,null,e[0]==='m_guide'?()=>nvPct()<100||tab==='m_guide':null]),
  [['m_quest','scroll','Diarias',()=>qDot()],['m_week','cal','Semana',()=>wDot()],['m_ach','trophy','Logros',()=>aDot()],['m_story','book','Historia',()=>chDot(),'sep']],
  [['sq','shield','Héroes',()=>0],['m_inv','bag','Equipo',()=>0],['m_col','book','Colección',()=>0],['m_lab','flask','Lab',()=>0]],
  [['m_shop:gem','gem','Gemas',()=>0],['m_shop:off','chest','Ofertas',()=>0]]];
@@ -2656,9 +2686,9 @@ const rOn=k=>{const[t,sb]=rKey(k);return t===tab&&(!sb||subT[RSUB[t]]===sb)};
 function evRail(){const p=$('#panel');let G=sheetOpen()?RAILS.find(g=>g.some(e=>rKey(e[0])[0]===tab)):null;if(G&&G[0][0]==='sq'&&!s.tut.d)G=null;const on=!!G;
   if(on&&!evEl&&document.createElement){evEl=document.createElement('div');evEl.id='evRail';sheet.appendChild(evEl);
     if(evEl.addEventListener)evEl.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(!b||rOn(b.dataset.ev))return;const[t,sb]=rKey(b.dataset.ev);if(tutLock(t))return;if(sb)subT[RSUB[t]]=sb;setTab(t);evSig='';$('#panel').scrollTop=0})}
-  if(p.classList.contains('evr')!==on)p.classList.toggle('evr',on);
+  if(p.classList.contains('evr')!==on)p.classList.toggle('evr',on);{const ep=on&&!!EVH[tab];if(sheet.classList.contains('evpop')!==ep)sheet.classList.toggle('evpop',ep)}
   if(evEl){if(evEl.classList.contains('show')!==on)evEl.classList.toggle('show',on);if(on){const h=($('#scrHead').offsetHeight||50)+6;if(evEl._h!==h){evEl._h=h;evEl.style.top=h+'px'}
-    const sig=G.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=G.map(e=>`<button data-ev="${e[0]}" class="${rOn(e[0])?'on':''}${e[3]()?' dot':''}${e[4]?' '+e[4]:''}"><i class="ri" style="--g:var(--i-${e[1]})"></i>${e[2]}</button>`).join('')}}}}
+    const GV=G.filter(e=>!e[5]||e[5]());const sig=GV.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=GV.map(e=>`<button data-ev="${e[0]}" class="${rOn(e[0])?'on':''}${e[3]()?' dot':''}${e[4]?' '+e[4]:''}"><i class="ri" style="--g:var(--i-${e[1]})"></i>${e[2]}</button>`).join('')}}}}
 function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const W2=c.clientWidth||0,H2=c.clientHeight||0;if(!W2||!H2)return;const dp=Math.min(3,window.devicePixelRatio||1);
   if(c.width!==Math.round(W2*dp)||c.height!==Math.round(H2*dp)){c.width=Math.round(W2*dp);c.height=Math.round(H2*dp)}
   const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.imageSmoothingEnabled=true;if('imageSmoothingQuality'in g)g.imageSmoothingQuality='high';
