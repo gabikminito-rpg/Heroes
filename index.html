@@ -1643,7 +1643,7 @@ let TEST=true;
    base: vida y ataque en la etapa 1 y cuánto crecen por etapa (1.2 = +20%)
    hp/atk de cada tipo multiplican la base · cap = máximo de daño por golpe en % de la vida del escuadrón */
 const ENE={
- base:{hp:12,hpG:1.2,atk:3,atkG:1.15},
+ base:{hp:28,hpG:1.225,atk:3,atkG:1.15},
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
  elite:{hp:6,atk:2,spd:26,cap:.10,gold:4},
  boss:{hp:20,atk:3,spd:22,cap:.18,t:30},
@@ -1704,7 +1704,7 @@ function bnDraw(){if(!bn)return;const t=bn.t,inn=Math.min(1,t/.18),out=t>bn.d-.3
   ctx.translate(W/2,y);ctx.scale(sc,sc);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='400 26px "Lilita One",sans-serif';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#17110a';ctx.strokeText(bn.txt,0,bn.sub?-5:0);ctx.fillStyle=bn.col;ctx.fillText(bn.txt,0,bn.sub?-5:0);
   if(bn.sub){ctx.font='700 11px "Fredoka",sans-serif';ctx.fillStyle='#fbe6a8';ctx.fillText(bn.sub,0,14)}ctx.restore()}
 const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M;return e.atk/(1+e.atk/c)};
-const goldKill=()=>.8*1.2**(s.stage-1)*goldMult();
+const goldKill=()=>.48*1.2**(s.stage-1)*goldMult();
 const stDmg=id=>{const r=RD[id],o=s.own[id];return r.atk*1.15**(o.l-1)*(1+.08*o.c)*atkMult()*(1+wpnB(id)+pkSum('atk',id))};
 const lvCost=id=>40*1.2**(s.own[id].l-1)*(RD[id].r==='LIM'?4:RD[id].r==='LR'?3:RD[id].r==='UR'?2:RD[id].r==='SSR'?1.5:RD[id].r==='SR'?1.2:1);
 const droneDps=()=>s.drone?3*1.25**s.drone*atkMult()*(1+.2*s.lab.dp):0;
@@ -1732,8 +1732,8 @@ const slTxt=sl=>sl==='w'?'Arma':'Accesorio';
 function gainItem(it){if(s.inv.length>=60){s.scrap+=scrapVal(it);return null}s.inv.push(it);return it}
 const ownerOf=u=>{for(const id in s.eq)for(const sl in s.eq[id])if(s.eq[id][sl]===u)return id;return null};
 const eqIt=(id,sl)=>{const u=s.eq[id]&&s.eq[id][sl];return u?s.inv.find(i=>i.u===u)||null:null};
-const wpnB=id=>{const it=eqIt(id,'w');return it?itPow(it)/100:0};
-const accHp=()=>s.team.reduce((a,id)=>{const it=eqIt(id,'a');return a+(it?itPow(it)/200:0)},0)+pkSum('hp');
+const wpnB=id=>{const it=eqIt(id,'w');return it?itPow(it)/250:0};
+const accHp=()=>s.team.reduce((a,id)=>{const it=eqIt(id,'a');return a+(it?itPow(it)/300:0)},0)+pkSum('hp');
 /* v29: efecto propio por pieza, sets de dos piezas, equipo visible */
 const PK={crit:{n:'Crítico',v:[1,2,3,5,8]},cdmg:{n:'Daño crítico',v:[10,20,35,60,100]},cd:{n:'Habilidad más rápida',v:[3,5,8,12,18]},atk:{n:'Ataque extra',v:[4,8,15,30,60]},boss:{n:'Daño a jefes',v:[4,8,14,24,40]},gold:{n:'Oro',v:[4,8,14,24,40]},hp:{n:'Vida extra',v:[3,6,10,18,30]},reg:{n:'Curación',v:[.2,.4,.6,1,1.5]}};
 const PKH={crit:1,cdmg:1,cd:1,atk:1};
@@ -2100,7 +2100,7 @@ function grant(o){const t=[];
 const rewTxt=o=>{const x=[];if(o.hero||o.gm||o.goldK||o.co||o.sc||o.it!=null)x.push(rewTx0(o));if(o.tn)x.push(o.tn+' ticket'+(o.tn>1?'s':''));if(o.tp)x.push(o.tp+' ticket'+(o.tp>1?'s':'')+' dorado'+(o.tp>1?'s':''));return x.join(' + ')};
 const rewTx0=o=>o.hero?'Héroe '+(ROSTER.find(r=>r.id===o.hero)||{}).n:o.gm?o.gm+' gemas':o.goldK?'Oro x'+o.goldK:o.co?o.co+' núcleos':o.sc?o.sc+' piezas':'Equipo '+RAR[o.it].n+'+';
 /* mazmorras extra y torre */
-function hordeSpawn(){const h=enemyHp()*.6;foes.push({x:W+20,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*.5,spd:55+Math.random()*25,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
+function hordeSpawn(){const h=enemyHp()*.6*12/28/(1.225/1.2)**(s.stage-1);foes.push({x:W+20,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*.5,spd:55+Math.random()*25,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
 function startTower(){if(mode!=='farm')return;trn();bstReset();const f=s.tower,e=f*ENE.tower.step+2,h=ENE.base.hp*ENE.base.hpG**e*ENE.tower.hp;mode='tower';hold={txt:'Torre · Piso '+f};timer=BOSS_T;foes=[];shots=[];hp=maxHp();
   foes.push({x:W+30,y:H*.6,hp:h,max:h,atk:ENE.base.atk*ENE.base.atkG**e*ENE.tower.atk,spd:22,slow:0,at:1.5,r:30,boss:true,lbl:'PISO '+f,ph:0});setTab(tab);banner('PISO '+f,'#c9a8ff','Torre de pesadilla')}
 function extEnd(win){
@@ -3506,7 +3506,7 @@ function resStars(r){return r>=.66?3:r>=.33?2:1}
 function resWin(title,st,rw,btns,acts,note){obtQ=[];SFX.play('reward');for(let i=0;i<st;i++)setTimeout(()=>SFX.play('star'),350+i*230);
   showModal(`<div class="rsw"><div class="rsst">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="--d:${.3+i*.23}s">★</i>`).join('')}</div><h2>${title}</h2>${note?`<p class="note">${note}</p>`:''}<div class="obg">${rw}</div></div>`,btns,acts)}
 const DKM={dun:'gold',vcore:'cores',horde:'gems'};
-const dlv=k=>(s.dl&&s.dl[k])||1,dunHp=l=>enemyHp()*22*1.45**(l-1),dunRew=(k,l)=>k==='gold'?goldKill()*20*1.25**(l-1):Math.round(8+2*(l-1));
+const dlv=k=>(s.dl&&s.dl[k])||1,dunHp=l=>enemyHp()*(22*12/28/(1.225/1.2)**(s.stage-1))*1.45**(l-1),dunRew=(k,l)=>k==='gold'?goldKill()*20*1.25**(l-1):Math.round(8+2*(l-1));
 let dunLv=1,dunWin=null;
 function dunEnd(k,win){const fr=win?1:Math.max(0,Math.min(1,1-(dunFoe?dunFoe.hp/dunFoe.max:1))),l=dunLv,v=dunRew(k,l)*fr,top=win&&l>=dlv(k);if(!s.dl)s.dl={gold:1,cores:1};if(top)s.dl[k]=l+1;const st=win?(l>=5?3:l>=3?2:1):1,note=(win?'¡Monstruo derrotado! ':'Se acabó el tiempo. ')+'Nivel '+l+(top?' · ¡Desbloqueas el nivel '+(l+1)+'!':'')+(win?'':' · Daño: '+Math.round(fr*100)+'% de su vida');
   if(k==='gold'){s.gold+=v;s.gems+=win?30:Math.round(30*fr);resWin(win?'Mazmorra superada':'Mazmorra terminada',st,obC(obI(''),'+'+fmt(v)+' oro')+obC(obI('gm'),'+'+(win?30:Math.round(30*fr))+' gemas'),resAgain('dun',win),{again:()=>startDungeon('gold')},note)}
