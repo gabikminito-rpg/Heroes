@@ -1572,12 +1572,17 @@ function update(dt){fxTick(dt);bnTick(dt);barTick(dt);if(hstop>0){hstop-=dt;retu
     if(S.m===2){S.t+=dt;if(!S.f&&S.t>=a.skFireT){S.f=1;if(S.cb){S.cb();S.cb=null}}if(S.t>=a.skDur){if(S.cb){S.cb();S.cb=null}S.m=0;S.it=0;S.f=0}}
     else if(!S.m){S.it+=dt;if(nearest()){S.m=1;S.t=0;S.f=0}}
     else{S.t+=dt*cpSpd(id);
-      if(!S.f&&S.t>=a.fireT){S.f=1;const t=nearest();if(t){const mz=muz(i),[d,c]=dmgRoll(id,a.dur/RD[id].rate);shots.push({x:mz.x,y:mz.y,e:t,d,c,col:RD[id].c,w:0,k:RD[id].pj,sl:PFX[id]||id,d0:Math.hypot(t.x-mz.x,t.y-mz.y)||1})}}
+      if(!S.f&&S.t>=a.fireT){S.f=1;const t=nearest();if(t){const mz=muz(i),[d,c]=dmgRoll(id,a.dur/RD[id].rate);shots.push({x:mz.x,y:mz.y,e:t,d,c,col:RD[id].c,w:0,k:RD[id].pj,sl:PFX[id]||id,d0:Math.hypot(t.x-mz.x,t.y-mz.y)||1,T:SLX[PFX[id]||id]?.45:0,tx:t.x,ty:t.y})}}
       if(S.t>=a.dur){S.t-=a.dur;S.f=0;if(!nearest()){S.m=0;S.it=0}}}
     if(s.auto&&cds[id]<=0&&nearest()){const ok=smartOk(id,dt);if(ok)cast(i)}else if(cds[id]>0)idleT[id]=0});
   if(s.auto&&!eyeA)for(let i=0;i<s.team.length;i++){const id=s.team[i];if(EYS[id]&&(ecd[id]||0)<=0){const a=alive().filter(e=>e.x<W+5);if(a.some(e=>e.boss)||a.length>=4){eyeCast(i);if(eyeA)break}}}
   if(s.drone){droneT-=dt;const t=nearest();if(t&&droneT<=0){droneT=.5/(1+.05*s.lab.dr);const c=Math.random()<critCh();shots.push({x:70,y:H*.24,e:t,d:droneDps()*.5*(c?2:1),c,col:'#6fd3ff',w:0})}}
-  for(const b of shots){if(b.w>0){b.w-=dt;continue}const e=b.e;if(e.dead){b.done=1;continue}const dx=e.x-b.x,dy=e.y-b.y,L=Math.hypot(dx,dy),v=700*dt;b.a=Math.atan2(dy,dx);b.age=(b.age||0)+dt;if(b.d0)b.p=Math.max(0,Math.min(1,1-L/b.d0));
+  for(const b of shots){if(b.w>0){b.w-=dt;continue}const e=b.e;
+    if(b.T){/* efecto animado: dura siempre lo mismo y llega justo al terminar */
+      if(!e.dead){b.tx=e.x;b.ty=e.y}b.age=(b.age||0)+dt;const dx=b.tx-b.x,dy=b.ty-b.y,L=Math.hypot(dx,dy)||.001;b.a=Math.atan2(dy,dx);b.p=Math.min(1,b.age/b.T);
+      const rem=b.T-b.age;if(rem<=dt*.5){b.x=b.tx;b.y=b.ty;if(!e.dead){hitC=b.col;hit(e,b.d,b.c)}b.done=1;slEnd.push({x:b.x,y:b.y,a:b.a,sl:b.sl,t:0,c:b.c});continue}
+      const v=L/Math.max(rem,dt)*dt;b.x+=dx/L*Math.min(v,L);b.y+=dy/L*Math.min(v,L);continue}
+    if(e.dead){b.done=1;continue}const dx=e.x-b.x,dy=e.y-b.y,L=Math.hypot(dx,dy),v=700*dt;b.a=Math.atan2(dy,dx);b.age=(b.age||0)+dt;if(b.d0)b.p=Math.max(0,Math.min(1,1-L/b.d0));
     if(L<v+e.r*.5){hitC=b.col;hit(e,b.d,b.c);b.done=1;if(SLX[b.sl])slEnd.push({x:b.x,y:b.y,a:b.a||0,sl:b.sl,t:0,c:b.c})}else{b.x+=dx/L*v;b.y+=dy/L*v}}
   shots=shots.filter(b=>!b.done);foes=foes.filter(e=>!e.dead);
   for(const z of slEnd)z.t+=dt;slEnd=slEnd.filter(z=>z.t<.4);
