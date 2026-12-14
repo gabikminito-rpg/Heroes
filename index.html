@@ -1011,7 +1011,8 @@ if(!s.lvRef){let rf=0;for(const st of STATS){const lv=(s.lv&&s.lv[st.k])||0;for(
   for(const id in s.own){const o=s.own[id],r=ROSTER.find(q=>q.id===id),cap=40+2*o.c;if(r)while(o.l>cap){o.l--;rf+=20*1.18**(o.l-1)*(r.r==='LIM'?4:r.r==='LR'?3:r.r==='UR'?2:r.r==='SSR'?1.5:r.r==='SR'?1.2:1)}}
   s.lv={atk:0,hp:0,crit:0,gold:0};s.lvRef=1;rf=Math.floor(rf);if(rf>0){s.gold+=rf;setTimeout(()=>toast('Quitamos Mejorar: te devolvimos '+fmt(rf)+' de oro'),2500)}}
 s.team=(s.team||[]).filter(id=>ART[id]&&s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'];s.gems=Math.max(s.gems||0,99999);
-const save=()=>{s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+const ALB={on:false,go:0,rep:0,y:1,d:1,id:null,bak:null,tmp:[]};
+const save=()=>{if(ALB.on)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 
 const fmt=n=>{n=Math.floor(n);if(n<1000)return String(n);const u=['K','M','B','T','aa','ab','ac'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return (n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u[i]};
 const atkMult=()=>(1+colBonus()+tBon('atk'));
@@ -1570,12 +1571,12 @@ function update(dt){fxTick(dt);bnTick(dt);barTick(dt);if(hstop>0){hstop-=dt;retu
   if(hp<=0){if(mode!=='farm'){endMode(false);return}foes=[];shots=[];hp=maxHp();spawnT=1.5;banner('RETIRADA','#fbe6a8','Mejora tu escuadrón y vuelve a intentar')}
   s.team.forEach((id,i)=>{cds[id]=Math.max(0,(cds[id]||0)-dt);ecd[id]=Math.max(0,(ecd[id]||0)-dt);const S=hs(id),a=ART[id];
     if(S.m===2){S.t+=dt;if(!S.f&&S.t>=a.skFireT){S.f=1;if(S.cb){S.cb();S.cb=null}}if(S.t>=a.skDur){if(S.cb){S.cb();S.cb=null}S.m=0;S.it=0;S.f=0}}
-    else if(!S.m){S.it+=dt;if(nearest()){S.m=1;S.t=0;S.f=0}}
+    else if(!S.m){S.it+=dt;if(nearest()&&(!ALB.on||ALB.go||ALB.rep)){S.m=1;S.t=0;S.f=0;ALB.go=0}}
     else{S.t+=dt*cpSpd(id);
       if(!S.f&&S.t>=a.fireT){S.f=1;const t=nearest();if(t){const mz=muz(i),[d,c]=dmgRoll(id,a.dur/RD[id].rate);shots.push({x:mz.x,y:mz.y,e:t,d,c,col:RD[id].c,w:0,k:RD[id].pj,sl:PFX[id]||id,d0:Math.hypot(t.x-mz.x,t.y-mz.y)||1,T:SLX[PFX[id]||id]?.45:0,tx:t.x,ty:t.y})}}
-      if(S.t>=a.dur){S.t-=a.dur;S.f=0;if(!nearest()){S.m=0;S.it=0}}}
-    if(s.auto&&cds[id]<=0&&nearest()){const ok=smartOk(id,dt);if(ok)cast(i)}else if(cds[id]>0)idleT[id]=0});
-  if(s.auto&&!eyeA)for(let i=0;i<s.team.length;i++){const id=s.team[i];if(EYS[id]&&(ecd[id]||0)<=0){const a=alive().filter(e=>e.x<W+5);if(a.some(e=>e.boss)||a.length>=4){eyeCast(i);if(eyeA)break}}}
+      if(S.t>=a.dur){S.t-=a.dur;S.f=0;if(!nearest()||ALB.on&&!ALB.rep){S.m=0;S.it=0}}}
+    if(!ALB.on&&s.auto&&cds[id]<=0&&nearest()){const ok=smartOk(id,dt);if(ok)cast(i)}else if(cds[id]>0)idleT[id]=0});
+  if(!ALB.on&&s.auto&&!eyeA)for(let i=0;i<s.team.length;i++){const id=s.team[i];if(EYS[id]&&(ecd[id]||0)<=0){const a=alive().filter(e=>e.x<W+5);if(a.some(e=>e.boss)||a.length>=4){eyeCast(i);if(eyeA)break}}}
   if(s.drone){droneT-=dt;const t=nearest();if(t&&droneT<=0){droneT=.5/(1+.05*s.lab.dr);const c=Math.random()<critCh();shots.push({x:70,y:H*.24,e:t,d:droneDps()*.5*(c?2:1),c,col:'#6fd3ff',w:0})}}
   for(const b of shots){if(b.w>0){b.w-=dt;continue}const e=b.e;
     if(b.T){/* efecto animado: dura siempre lo mismo y llega justo al terminar */
@@ -1768,6 +1769,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   if(a==='adgems'){showAd(()=>{s.gems+=50;s.adGems++;setTab(tab)});return}
   if(a==='dun'){startDungeon();closeSheet();return}
   if(a==='drone'){const c=droneCost();if(s.gold>=c){s.gold-=c;s.drone++}}
+  if(a==='albopen'){albOpen();return}
   if(a==='reset'){showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','close'],['Borrar','doreset']]);return}
   save();setTab(tab)});
 
@@ -1790,6 +1792,48 @@ function offline(){const secs=Math.min((8+s.lab.off)*3600,(Date.now()-s.last)/10
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else offline()});
 setInterval(save,3000);
+
+
+/* ===== laboratorio de ataques ===== */
+{const css=document.createElement('style');css.textContent=`#field.alb #top,#field.alb #timer,#field.alb #bot,#field.alb #fight,#field.alb #bbar{visibility:hidden!important}
+#skills.alb,#tog.alb{visibility:hidden!important}
+#alb{position:absolute;left:0;right:0;bottom:0;z-index:9;display:none;background:#17110af2;border-top:3px solid #f4dfa6;padding:6px 8px calc(6px + env(safe-area-inset-bottom));font:400 14px "Lilita One","Fredoka",sans-serif;color:#fff3d2}
+#alb.on{display:block}
+#alb .lh{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch}
+#alb .lh button{flex:0 0 auto;width:48px;height:48px;padding:0;border:3px solid #5a4a2a;border-radius:12px;background:#2a2012;overflow:hidden}
+#alb .lh button.on{border-color:#ffd23f;box-shadow:0 0 0 2px #ffd23f66}
+#alb .lh img{width:100%;height:100%;object-fit:cover;display:block}
+#alb .lr{display:flex;gap:5px;align-items:center;margin-top:5px}
+#alb .lr b{flex:0 0 auto;font-weight:400;min-width:54px;color:#f4dfa6;font-size:13px}
+#alb .lr button{flex:1;min-height:38px;border:2px solid #17110a;border-radius:10px;background:#f0dba4;color:#17110a;font:inherit;box-shadow:0 3px 0 #17110a}
+#alb .lr button.on{background:#7fd35a}
+#alb .lr button.go{background:#ff6a4d;color:#fff;min-height:46px;font-size:18px;flex:2}
+#alb .lr button.ex{background:#cfc6b0;flex:.8}
+#alb .li{font-size:12px;color:#d9c89a;margin:0 2px 2px;min-height:15px}`;document.head.appendChild(css)}
+const albEl=document.createElement('div');albEl.id='alb';$('#app').appendChild(albEl);
+const albY=()=>[H*.38,H*.6,H*.8][ALB.y],albX=()=>[W*.46,W*.7,W*.92][ALB.d];
+function albDummy(){let e=foes[0];if(!e){e={x:0,y:0,hp:1e12,max:1e12,atk:0,spd:0,slow:0,at:99,r:13,boss:false,ph:0,lab:1};foes=[e]}e.x=albX();e.y=albY();e.hp=e.max=1e12;e.dead=false;return e}
+function albPick(id){const S=hs(id);S.m=0;S.t=0;S.f=0;S.it=0;S.hurt=0;ALB.id=id;ALB.go=0;if(!s.own[id]){s.own[id]={l:1,c:0,p:0};ALB.tmp.push(id)}s.team=[id];warmHero(id);buildSkills();shots=[];slEnd=[];fx=[];nums.length=0;albDummy();albUI()}
+function albUI(){const ids=ROSTER.filter(r=>ART[r.id]);const r=RD[ALB.id],k=PFX[r.id]||r.id,an=!!SLX[k];
+  albEl.innerHTML=`<div class="lh">${ids.map(q=>`<button data-h="${q.id}" class="${q.id===ALB.id?'on':''}" aria-label="${q.n}"><img src="${ART[q.id].P}" alt=""></button>`).join('')}</div>
+<div class="li">${r.n} · efecto: ${an?k+' (animado)':'código ('+r.pj+')'}</div>
+<div class="lr"><b>Enemigo</b>${['Arriba','Medio','Abajo'].map((n,i)=>`<button data-y="${i}" class="${ALB.y===i?'on':''}">${n}</button>`).join('')}</div>
+<div class="lr"><b>Distancia</b>${['Cerca','Media','Lejos'].map((n,i)=>`<button data-d="${i}" class="${ALB.d===i?'on':''}">${n}</button>`).join('')}</div>
+<div class="lr"><button class="go" data-go="1">¡DISPARAR!</button><button data-rep="1" class="${ALB.rep?'on':''}">Repetir</button><button class="ex" data-ex="1">Salir</button></div>`;
+  const hb=albEl.querySelector('.lh button.on');if(hb&&!ALB.sc){ALB.sc=1;hb.scrollIntoView({inline:'center',block:'nearest'})}}
+albEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.h){ALB.sc=1;const sc=albEl.querySelector('.lh').scrollLeft;albPick(b.dataset.h);albEl.querySelector('.lh').scrollLeft=sc;return}
+  if(b.dataset.y!==undefined){ALB.y=+b.dataset.y;albDummy();albUI();return}
+  if(b.dataset.d!==undefined){ALB.d=+b.dataset.d;albDummy();albUI();return}
+  if(b.dataset.rep){ALB.rep=ALB.rep?0:1;if(!ALB.rep)ALB.go=0;albUI();return}
+  if(b.dataset.go){ALB.go=1;return}
+  if(b.dataset.ex){albClose()}});
+function albOpen(){if(ALB.on)return;try{closeSheet()}catch(e){}
+  ALB.bak={team:s.team.slice(),auto:s.auto};ALB.on=true;ALB.tmp=[];ALB.go=0;ALB.rep=0;ALB.sc=0;mode='lab';timer=1e9;fighting=true;foes=[];shots=[];slEnd=[];fx=[];
+  $('#field').classList.add('alb');skillsEl.classList.add('alb');$('#tog').classList.add('alb');albEl.classList.add('on');
+  albPick(ALB.id&&RD[ALB.id]&&ART[ALB.id]?ALB.id:s.team[0]||ROSTER.find(r=>ART[r.id]).id)}
+function albClose(){if(!ALB.on)return;for(const id of ALB.tmp)delete s.own[id];ALB.tmp=[];s.team=ALB.bak.team;ALB.on=false;mode='farm';timer=0;fighting=false;foes=[];shots=[];slEnd=[];fx=[];hp=maxHp();spawnT=2;
+  $('#field').classList.remove('alb');skillsEl.classList.remove('alb');$('#tog').classList.remove('alb');albEl.classList.remove('on');buildSkills();save();setTab(tab)}
 
 let prev=performance.now(),hudT=99,hudL=performance.now();
 function loop(now){let dt=Math.min(.1,(now-prev)/1000);prev=now;dt*=s.spd;
@@ -1902,7 +1946,7 @@ const LAY={
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`+
   `<div class="foot"><button class="btn ghost sm" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button> <button class="btn ghost sm" data-act="reset">Borrar progreso</button></div>`},
  menu:()=>{const T=[['m_guide','Guía novato',nvDot(),`${nvPct()}%`],['m_fair','Feria',fairDot(),`${fmt(s.fair.tk)} boletos`],['m_quest','Misiones',qDot()||wDot()||aDot()||chDot(),`${qDone()}/6 hoy`],['m_inv','Inventario',0,`${s.inv.length}/60`],['m_pass','Pase',passClaimable()>0,`Nv ${passLv()}/30`],['m_cal','Calendario',calCan(),calCan()?`Día ${calDone()+1}`:'Mañana'],['m_lab','Laboratorio',0,`${fmt(s.cores)} núcleos`],['m_col','Colección',0,`+${Math.round(colBonus()*100)}%`],['m_shop','Tienda',0,''],['m_map','Mapa',mapCan(),regName(regIdx())]];
-  return sumb(`Título <b>${curTit().n}</b> · <span class="ico co"></span> ${fmt(s.cores)} · <span class="ico sc"></span> ${fmt(s.scrap)}`)+`<div class="tiles t4">${T.map(([k,n,d,sub])=>`<button class="tile ${d?'dot':''}" data-act="go" data-t="${k}">${n}<small>${sub}</small></button>`).join('')}</div>`},
+  return sumb(`Título <b>${curTit().n}</b> · <span class="ico co"></span> ${fmt(s.cores)} · <span class="ico sc"></span> ${fmt(s.scrap)}`)+`<div class="tiles t4">${T.map(([k,n,d,sub])=>`<button class="tile ${d?'dot':''}" data-act="go" data-t="${k}">${n}<small>${sub}</small></button>`).join('')}</div><div class="foot"><button class="btn ghost sm" data-act="albopen">🧪 Laboratorio de ataques</button></div>`},
  m_quest:()=>{const ord=q=>{const v=s.dq[q.k]>=q.g,c=s.dqc.includes(q.k);return c?2:v?0:1};
   return qTabs()+qBar('Actividad diaria',`${dPts()}/100 · se reinicia cada día`,dPts(),DCH,s.dqb,'dqbox')+[...DQ].sort((a,b)=>ord(a)-ord(b)).map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
    return `<div class="row rw ${c?'off':''}"><div class="t"><b>${q.n}</b><div class="pbar"><i style="width:${v/q.g*100}%"></i></div><span>${v}/${q.g} · 20 gemas · +${q.p} actividad</span></div><button class="btn gm" data-act="dq" data-k="${q.k}" ${v>=q.g&&!c?'':'disabled'}>${c?'Listo':'Reclamar'}</button></div>`}).join('')},
