@@ -2327,7 +2327,7 @@ function wvNext(){if(wv.st!==s.stage||wv.w>=wv.n){wv.w=0;wv.st=s.stage}wv.n=wvN(
 function wvClear(){wv.live=false;spawnT=1.6;const g=goldKill()*(2+wv.w);s.gold+=g;addStat('gold',g);
   if(wv.w>=wv.n){const first=s.kills<NEED;s.kills=NEED;if(first)banner('¡OLEADAS SUPERADAS!','#ffd23f',s.auto&&!s.bossFail?'Llega el jefe':'Toca Jefe cuando quieras');spawnT=2.2}}
 function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';timer=s.stage===20?90:ENE.boss.t;foes=[];shots=[];hp=maxHp();
-  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:30,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===20){const b=foes[0];b.kb=true;b.ks='walk';b.kt=0;b.ph3=0;b.cn=8;b.hp=b.max=b.hp*3;b.lbl='REY GOBLIN'}if(s.stage===10){const b=foes[0];b.gj=true;b.gs='walk';b.gt=0;b.hp=b.max=b.hp*6;b.r=42;b.lbl='JEFA GOBLIN';b.sc=7;timer=60;if(!s.gjIntro)introStart(b)}banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
+  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===20){const b=foes[0];b.kb=true;b.r=45;b.ks='walk';b.kt=0;b.ph3=0;b.cn=8;b.hp=b.max=b.hp*3;b.lbl='REY GOBLIN'}if(s.stage===10){const b=foes[0];b.gj=true;b.gs='walk';b.gt=0;b.hp=b.max=b.hp*6;b.r=42;b.lbl='JEFA GOBLIN';b.sc=7;timer=60;if(!s.gjIntro)introStart(b)}banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
 function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mode!=='farm'||(!paid&&s.dkeys[k]<1)){if(paid){s.dkeys[k]++;save()}return}trn();bstReset();mode=k==='gold'?'dun':k==='cores'?'vcore':'horde';hold={k:paid?null:k,paid:paid?k:null,txt:k==='gold'?'Mazmorra de oro':k==='cores'?'Bóveda de núcleos':'Horda de gemas'};timer=DUN_T;dunDmg=0;hordeG=0;foes=[];shots=[];hp=maxHp();spawnT=0;
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
   toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas: aguanta y derrota a todos')}
@@ -2438,7 +2438,7 @@ function hero(i){const id=s.team[i],f=feet(i),a=ART[id],S=hs(id),im=S.m===2?a.im
     const dx=Math.round((f.x+kx-a.ax*SK)*dpr)/dpr,dy=Math.round((f.y-a.ay*SK)*dpr)/dpr;
     if(hu&&Math.floor(hu*14)%2)ctx.globalAlpha=.35;
     ctx.drawImage(im,fr*a.fw,0,a.fw,a.fh,dx,dy,a.fw*SK,a.fh*SK);ctx.globalAlpha=1}}
-const GBM={"baby":{"fw":232,"fh":159,"ax":150.5,"fy":158.7,"n":30,"cols":6,"imp":13,"dh":52},"king":{"fw":203,"fh":172,"ax":124.0,"fy":158.2,"n":30,"cols":6,"imp":15,"dh":52},"dark":{"fw":283,"fh":203,"ax":185.0,"fy":192.8,"n":30,"cols":6,"imp":11,"dh":52},"knight":{"fw":285,"fh":183,"ax":182.3,"fy":182.7,"n":30,"cols":6,"imp":12,"dh":52},"witch":{"fw":183,"fh":158,"ax":123.1,"fy":156.5,"n":30,"cols":6,"imp":15,"dh":52},"robot":{"fw":249,"fh":157,"ax":190.5,"fy":156.6,"n":30,"cols":6,"imp":14,"dh":52},"brute":{"fw":261,"fh":212,"ax":165.8,"fy":180.0,"n":30,"cols":6,"imp":13,"dh":52},"thief":{"fw":193,"fh":157,"ax":129.7,"fy":156.6,"n":30,"cols":6,"imp":12,"dh":52}};
+const GBM={"baby":{"fw":232,"fh":159,"ax":150.5,"fy":158.7,"n":30,"cols":6,"imp":13,"dh":52},"king":{"fw":203,"fh":172,"ax":124.0,"fy":158.2,"n":30,"cols":6,"imp":15,"dh":78},"dark":{"fw":283,"fh":203,"ax":185.0,"fy":192.8,"n":30,"cols":6,"imp":11,"dh":52},"knight":{"fw":285,"fh":183,"ax":182.3,"fy":182.7,"n":30,"cols":6,"imp":12,"dh":52},"witch":{"fw":183,"fh":158,"ax":123.1,"fy":156.5,"n":30,"cols":6,"imp":15,"dh":52},"robot":{"fw":249,"fh":157,"ax":190.5,"fy":156.6,"n":30,"cols":6,"imp":14,"dh":52},"brute":{"fw":261,"fh":212,"ax":165.8,"fy":180.0,"n":30,"cols":6,"imp":13,"dh":52},"thief":{"fw":193,"fh":157,"ax":129.7,"fy":156.6,"n":30,"cols":6,"imp":12,"dh":52}};
 const GBP=['baby','thief','brute','robot','witch','dark'],GBSF=3,GB={};
 for(const k in GBM){const o=GB[k]={ok:false,m:GBM[k]},im=new Image();im.onload=()=>{o.im=im;o.ok=true};im.src='a/gb_'+k+'.webp'}
 const GBWM={"baby":{"fw":129,"fh":161,"ax":65.0,"fy":157.3,"n":30,"cols":6,"dh":52},"dark":{"fw":108,"fh":158,"ax":54.0,"fy":156.6,"n":30,"cols":6,"dh":52},"knight":{"fw":114,"fh":162,"ax":56.2,"fy":159.7,"n":30,"cols":6,"dh":52},"witch":{"fw":103,"fh":159,"ax":51.6,"fy":156.5,"n":30,"cols":6,"dh":52},"brute":{"fw":109,"fh":161,"ax":58.0,"fy":156.6,"n":30,"cols":6,"dh":52},"thief":{"fw":111,"fh":162,"ax":54.9,"fy":161.1,"n":30,"cols":6,"dh":52},"king":{"fw":99,"fh":162,"ax":52.7,"fy":160.5,"n":30,"cols":6,"dh":52},"robot":{"fw":118,"fh":160,"ax":59.8,"fy":157.9,"n":30,"cols":6,"dh":52}};
@@ -2512,15 +2512,15 @@ function kbFrame(e){const st=e.ks;
   if(st==='atk'){const q=GKM.atk.imp/30,ph=((q*KBL+KBL-Math.max(0,e.at))/KBL)%1;return['atk',Math.floor(ph*30)%30]}
   return[st,Math.min(29,Math.floor(e.kt/KBD[st]*30))]}
 function kbDraw(e){const[c,f]=kbFrame(e),o=GK[c],r=e.r;if(!o||!o.ok){ctx.fillStyle='#8a7a5a';ctx.beginPath();ctx.arc(e.x,e.y,r,0,7);ctx.fill();return}
-  const m=o.m,hh=26,x=e.x,y=e.y+(e.ks==='walk'?Math.sin(T*4):0),dw=m.fw/GBSF,dh=m.fh/GBSF,px=x-m.ax/GBSF,py=y+hh-m.fy/GBSF,sm=ctx.imageSmoothingEnabled;
-  ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y+hh-2,18,6,0,0,7);ctx.fill();
+  const z=1.5,m=o.m,hh=26*z,x=e.x,y=e.y+(e.ks==='walk'?Math.sin(T*4):0),dw=m.fw/GBSF*z,dh=m.fh/GBSF*z,px=x-m.ax/GBSF*z,py=y+hh-m.fy/GBSF*z,sm=ctx.imageSmoothingEnabled;
+  ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y+hh-2,27,9,0,0,7);ctx.fill();
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.drawImage(o.im,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,px,py,dw,dh);
   if(e.rage>1)gbTint(o,f,px,py,dw,dh,'#ff2a2a',.12+.06*Math.sin(T*6));
   if(e.slow>0)gbTint(o,f,px,py,dw,dh,'#8fd8ff',.45);
   if(e.fl>0)gbTint(o,f,px,py,dw,dh,'#ffffff',Math.min(1,e.fl*5));
   ctx.imageSmoothingEnabled=sm;
-  const bw=40,by=y-hh-12;ctx.fillStyle='#0008';ctx.fillRect(x-bw/2,by,bw,5);ctx.fillStyle=e.vul?'#ffd23f':'#ff5a6e';ctx.fillRect(x-bw/2,by,bw*Math.max(0,e.hp/e.max),5);
+  const bw=60,by=y-hh-12;ctx.fillStyle='#0008';ctx.fillRect(x-bw/2,by,bw,5);ctx.fillStyle=e.vul?'#ffd23f':'#ff5a6e';ctx.fillRect(x-bw/2,by,bw*Math.max(0,e.hp/e.max),5);
   ctx.fillStyle='#fff';ctx.font='800 12px "Fredoka",sans-serif';ctx.textAlign='center';ctx.fillText(e.lbl||'JEFE',x,y+hh+14)}
 const VSM={"chest":{"fw":244,"fh":237,"ax":115.3,"fy":235.7,"n":30,"cols":6,"a0":4,"a1":17,"dh":68},"safe":{"fw":375,"fh":269,"ax":209.1,"fy":237.3,"n":30,"cols":6,"a0":12,"a1":20,"dh":68}};
 const VS={};for(const w in VSM)for(const n of['idle','hit']){const o=VS[w+n]={ok:false,m:VSM[w]},im=new Image();im.onload=()=>{o.im=im;o.ok=true};im.src='a/vs_'+w+'_'+n+'.webp'}
@@ -2540,7 +2540,7 @@ function foe(e){if(e.gj){gjDraw(e);return}if(e.vault&&e.vk){vsDraw(e);return}if(
   const x=e.x,y=e.y+(near||wk?0:Math.sin(T*4+e.ph)*(e.boss?1:2));
   if(!o.ok){ctx.fillStyle='#8a7a5a';ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();return}
   let f=0;if(wk)f=Math.floor(T*20+e.ph*30)%m.n;else if(near){const L=gbL(e),ph=((gbQ(e)+L-Math.max(0,e.at))/L)%1;f=Math.floor(ph*m.n)%m.n}
-  const dw=m.fw/GBSF,dh=m.fh/GBSF,px=x-m.ax/GBSF,py=y+hh-m.fy/GBSF,sm=ctx.imageSmoothingEnabled;
+  const z=m.dh/52,dw=m.fw/GBSF*z,dh=m.fh/GBSF*z,px=x-m.ax/GBSF*z,py=y+hh-m.fy/GBSF*z,sm=ctx.imageSmoothingEnabled;
   ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y+hh-2,m.dh*(e.boss?.34:.3),(e.boss?7:4),0,0,7);ctx.fill();
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.drawImage(o.im,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,px,py,dw,dh);
