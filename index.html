@@ -2304,7 +2304,7 @@ const PFX={"mika":"estrellas","cipria":"petalos","adama":"puno_b","rin":"laser",
 const slF=(id,p)=>{const d=SLX[id];return d?Math.min(d.fn-1,Math.floor((p||0)*d.fn)):0},slE=(id,t)=>{const d=SLX[id];return d?(t<HOLD?d.fn-1:d.fn+Math.min(d.en-1,Math.floor((t-HOLD)/(ENDT-HOLD)*d.en))):0};
 function slDraw(id,f,kx,ky,ox){const d=SLX[id];if(!d||!d.im.complete||!d.im.naturalWidth)return false;const sc=.5*(SZ[id]||1),X=sc*(kx||1),Y=sc*(ky||kx||1);ctx.drawImage(d.im,(f%d.cols)*d.cw,Math.floor(f/d.cols)*d.ch,d.cw,d.ch,4+(ox||0)-d.ax*X,-d.ch*Y/2,d.cw*X,d.ch*Y);return true}
 /* en vuelo: delgado y chico, crece poco; al pegar: grande, se sostiene y se desintegra */
-const SZ={petalos:1.2,susanoa:1.25,mary3:2.1};
+const SZ={petalos:1.2,susanoa:1.25,mary3:.75};
 const slKx=p=>.42+.2*p,slKy=p=>.24+.2*p,HOLD=.14,ENDT=.5;
 const cds={},atkT={};
 const frontX=()=>W*.42;
