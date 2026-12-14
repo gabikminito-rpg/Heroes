@@ -1100,6 +1100,52 @@ header{pointer-events:none}
 #sheet .tiles .tile small{color:#fbe6a8!important;text-shadow:0 1px 0 #000!important}
 #sheet .sumb{background:#1b0f07cc;box-shadow:inset 0 0 0 2px #b98013,0 2px 0 #17110a}
 #sheet h3{color:#ffd668;text-shadow:0 1px 0 #000,0 0 4px #000}
+
+/* Historia aparte en la columna de Misiones */
+#evRail button.sep{margin-top:16px;background:linear-gradient(#9a5ad0,#4a1f6e);box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #d8a8ff}
+#evRail button.sep.on{background:linear-gradient(#ffe48f,#e6ae35);box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #fff6,0 0 12px #ffd66899}
+#evRail button.sep::before{content:'';position:absolute;left:8px;right:8px;top:-10px;height:2px;border-radius:2px;background:#ffd66880}
+/* Historia: camino de cofres */
+.chst{display:flex;flex-direction:column;gap:8px}
+.chroad{display:flex;align-items:center;padding:10px 8px 8px;border:3px solid #17110a;border-radius:14px;background:linear-gradient(#3a2414,#1c1208);box-shadow:inset 0 0 0 2px #8a6a30,0 3px 0 #17110a}
+.chl{flex:1;height:4px;min-width:4px;border-radius:2px;background:repeating-linear-gradient(90deg,#ffffff33 0 5px,transparent 5px 9px)}
+.chl.ok{background:#f2c14e}
+.chn{position:relative;flex:none;display:flex;flex-direction:column;align-items:center}
+.chn .chi{width:30px;height:30px;background:var(--i-chest) center/contain no-repeat;filter:grayscale(1) brightness(.55)}
+.chn.ok .chi{filter:none;opacity:.75}
+.chn.now .chi{width:40px;height:40px;filter:drop-shadow(0 0 6px #ffd668);animation:chb 1.2s ease-in-out infinite}
+.chn b{font:400 12px "Lilita One",Fredoka,sans-serif;color:#fbe6a8;text-shadow:0 1px 0 #000}
+.chn.ok b{color:#7fe07a}.chn.now b{color:#ffd23f}
+@keyframes chb{50%{transform:translateY(-3px)}}
+.chbn{display:flex;flex-direction:column;align-items:center;padding:7px 10px 8px;background:var(--o-rib3) center/100% 100% no-repeat;color:#1b140a}
+.chbn small{font:700 12px Fredoka,sans-serif;color:#6a4a1a}
+.chbn b{font:400 20px "Lilita One",Fredoka,sans-serif}
+.chbn span{font:600 12px Fredoka,sans-serif}
+.chts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cht{display:flex;flex-direction:column;gap:3px;padding:7px 8px;border:2px solid #17110a;border-radius:11px;background:linear-gradient(#fffefa,#f2e3b8);box-shadow:0 2px 0 #17110a;color:var(--tx)}
+.cht b{font:700 12.5px/1.15 Fredoka,sans-serif;min-height:29px}
+.cht small{font:600 11px Fredoka,sans-serif;color:var(--mt)}
+.cht.can{background:linear-gradient(#fff6d0,#f2d27a);box-shadow:0 2px 0 #17110a,0 0 10px #ffd66899}
+.cht.got{opacity:.55}
+.cht .pbar{height:7px}
+.chbox{display:flex;align-items:center;gap:8px;padding:8px 10px;border:3px solid #17110a;border-radius:14px;background:linear-gradient(#5a2a8a,#2a0f4a);box-shadow:inset 0 0 0 2px #b98be0,0 3px 0 #17110a;color:#fff3d2}
+.chbox .chbi{flex:none;width:52px;height:52px;background:var(--i-chest) center/contain no-repeat;filter:grayscale(.6) brightness(.8)}
+.chbox.can .chbi{filter:drop-shadow(0 0 8px #ffd668);animation:chb 1s ease-in-out infinite}
+.chbox .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.chbox small{font:700 11.5px Fredoka,sans-serif;color:#e0c8ff}
+.chbox b{font:700 13px/1.2 Fredoka,sans-serif}
+/* Modos: la calle sin barra de arriba, Casa y Regresar sin marco */
+#sheet.stvh #scrHead{position:absolute!important;left:0;right:0;top:0;z-index:6;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none}
+#sheet.stvh #scrTitle,#sheet.stvh #scrCur{visibility:hidden}
+#sheet.stvh #scrBack,#sheet.stvh #scrHome{pointer-events:auto;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 1px #000) drop-shadow(0 0 2px #000)}
+#sheet.stvh #scrBack::before{width:30px;height:30px}
+#sheet.stvh #scrHome{font-size:26px}
+#sheet.stvh .stk{top:52px}
+/* Mapa junto a ¡BATALLA! */
+#fmap{display:none;pointer-events:auto;position:relative;align-items:center;gap:5px;padding:6px 14px;border:3px solid #17110a;border-radius:12px;font:400 16px "Lilita One",Fredoka,sans-serif;color:#ffd668;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a;background:linear-gradient(#4a3820,#241808);box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #8a6a30}
+#fmap.show{display:flex}
+#fmap i{width:22px;height:22px;background:var(--i-map) center/contain no-repeat}
+#fmap.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px #17110a}
 </style>
 </head>
 <body>
@@ -1117,7 +1163,7 @@ header{pointer-events:none}
     <div id="top"><div id="pw"><span class="ico sw"></span><span id="pwv">0</span><small>poder</small><b id="pwg"></b></div><span id="ptxt">0/15</span><div class="bar" id="prog"><i></i></div><button id="boss" disabled>Jefe</button></div>
     <div id="timer"></div>
     <div id="bbar"><div class="bbt"><span id="bbn"></span><span id="bbt"></span></div><div class="bbb"><i id="bbl"></i><i id="bbf"></i><span id="bbh"></span></div></div>
-    <div id="fight"><small id="fsub"></small><small id="frec"></small><button id="fgo">¡BATALLA!</button></div>
+    <div id="fight"><small id="fsub"></small><small id="frec"></small><button id="fgo">¡BATALLA!</button><button id="fmap" aria-label="Mapa de regiones"><i></i>Mapa</button></div>
     <div id="bot"><div id="hptxt">Escuadrón</div><div class="bar" id="hp"><i></i></div></div>
   </div>
   <div id="skills"></div>
@@ -1492,11 +1538,13 @@ function gqCard(k,name,v,g,rew,can,done,act){const go=GQG[k];
 const gqHead=(ic,t,sub)=>`<div class="gqh"><span class="gqe">${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
 let calSel=-1;
 const qTabs=()=>gtabs([['m_quest','Diarias',qDot()],['m_week','Semanales',wDot()],['m_story','Historia',chDot()],['m_ach','Logros',aDot()]]).replace('class="stabs"','class="stabs rt"');
-function storyHtml(){if(s.ch.i>=CH.length)return qTabs()+`<div class="sumb">Terminaste los ${CH.length} capítulos. ¡Eres Leyenda!</div>`;
-  const C=CH[s.ch.i],all=s.ch.c.length>=4;
-  return qTabs()+`<div class="chh"><small>Capítulo ${s.ch.i+1} de ${CH.length}</small><b>${C.n}</b><div class="chp">${CH.map((_,k)=>`<i class="${k<s.ch.i?'ok':k===s.ch.i?'now':''}"></i>`).join('')}</div></div>`+
-  C.t.map((q,j)=>{const got=s.ch.c.includes(j),ok=tkOk(q);return `<div class="row rw ${got?'off':''}"><div class="t"><b>${tkTxt(q)}</b><div class="pbar"><i style="width:${tkV(q)/q[1]*100}%"></i></div><span>${tkVal(q)} · 20 gemas</span></div><button class="btn gm" data-act="cht" data-j="${j}" ${ok&&!got?'':'disabled'}>${got?'Listo':'Reclamar'}</button></div>`}).join('')+
-  `<div class="row rw chr"><div class="t"><b>Premio del capítulo</b><span>${rTxt(C.r)}</span></div><button class="btn pk" data-act="chend" ${all?'':'disabled'}>${all?'Abrir':`${s.ch.c.length}/4`}</button></div>`}
+function storyHtml(){const fin=s.ch.i>=CH.length,ci=Math.min(s.ch.i,CH.length);
+  const road=`<div class="chroad">${CH.map((c,k)=>{const st=k<s.ch.i?'ok':k===s.ch.i?'now':'lk';return `${k?`<i class="chl ${k<=s.ch.i?'ok':''}"></i>`:''}<div class="chn ${st}"><span class="chi"></span><b>${st==='ok'?'✓':k+1}</b></div>`}).join('')}</div>`;
+  if(fin)return qTabs()+`<div class="chst">${road}<div class="chbn"><small>Historia</small><b>¡Eres Leyenda!</b><span>Terminaste los ${CH.length} capítulos.</span></div></div>`;
+  const C=CH[ci],n=s.ch.c.length,all=n>=4;
+  return qTabs()+`<div class="chst">${road}<div class="chbn"><small>Capítulo ${ci+1} de ${CH.length}</small><b>${C.n}</b></div>
+  <div class="chts">${C.t.map((q,j)=>{const got=s.ch.c.includes(j),ok=tkOk(q),pc=Math.min(100,tkV(q)/q[1]*100);return `<div class="cht ${got?'got':ok?'can':''}"><b>${tkTxt(q)}</b><div class="pbar"><i style="width:${pc}%"></i></div><small>${tkVal(q)} · 20 gemas</small><button class="btn gm sm" data-act="cht" data-j="${j}" ${ok&&!got?'':'disabled'}>${got?'Listo':'Reclamar'}</button></div>`}).join('')}</div>
+  <div class="chbox ${all?'can':''}"><span class="chbi"></span><div class="t"><small>Cofre del capítulo · ${n}/4</small><b>${rTxt(C.r)}</b></div><button class="btn pk" data-act="chend" ${all?'':'disabled'}>${all?'Abrir':'Bloqueado'}</button></div></div>`}
 /* feria nocturna: boletos, rueda de la fortuna y premios */
 const WH=[{gm:50,w:24,c:'#3a1f6e'},{goldK:50,w:20,c:'#6e1f4a'},{co:5,w:16,c:'#1f3f6e'},{sc:20,w:14,c:'#5a2a1a'},{tk:30,w:10,c:'#1f5a4a'},{gm:150,w:8,c:'#6e1f4a'},{it:1,w:6,c:'#3a1f6e'},{gm:500,w:2,c:'#7a5a10'}];
 const WLB=o=>o.gm?o.gm+'':o.goldK?'x'+o.goldK:o.co?o.co+'':o.sc?o.sc+'':o.tk?o.tk+'':'Raro';
@@ -1617,7 +1665,7 @@ const regIdx=()=>Math.floor((s.stage-1)/10);
 const region=()=>{if(mode==='tower')return{c1:'#9a4a3a',c2:'#e08a6a',gr:'#6a3a30',b:'#4a2424'};const r=REG[regIdx()%7];return{c1:r[1],c2:r[2],gr:r[3],b:r[4]}};
 const mapCan=()=>s.reg<regIdx();
 const OFF=[{k:'inicio',n:'Paquete de inicio',d:'1000 gemas y un equipo legendario. Una vez.',p:'$2.99'},{k:'nucleos',n:'Bolsa de núcleos',d:'60 núcleos para el laboratorio.',p:'$0.99'},{k:'pase',n:'Pase premium',d:'Desbloquea la fila premium del pase.',p:'$4.99'}];
-const GSHOP=[{k:'keys',n:'Llaves extra',d:'+1 llave en cada mazmorra (hoy)',c:150},{k:'co',n:'20 núcleos',d:'Para el laboratorio',c:200},{k:'gold',n:'Bolsa de oro',d:'El oro de 300 enemigos de tu etapa',c:100},{k:'box',n:'Caja de equipo',d:'Un equipo al azar',c:60},{k:'sc',n:'50 piezas',d:'Para mejorar equipo',c:80}];
+const GSHOP=[{k:'keys',n:'Llaves extra',d:'+1 llave en cada mazmorra (hoy)',c:150},{k:'co',n:'20 núcleos',d:'Para el laboratorio',c:200},{k:'gold',n:'Bolsa de oro',d:'El oro de 300 enemigos de tu etapa',c:100},{k:'sc',n:'50 piezas',d:'Para mejorar equipo',c:80}];
 const LAB=[{k:'dp',n:'Cañón del dron',d:'+20% daño del dron por nivel'},{k:'dr',n:'Motor del dron',d:'Dispara 5% más rápido por nivel'},{k:'boss',n:'Análisis de jefes',d:'+10% daño a jefes por nivel'},{k:'cd',n:'Recarga rápida',d:'-3% recarga de habilidades por nivel',max:20},{k:'gd',n:'Detector de oro',d:'+5% oro por nivel'},{k:'off',n:'Batería de reserva',d:'+1 h de ganancias sin conexión',max:16}];
 const labC=k=>Math.ceil(5*1.35**s.lab[k]);
 function grant(o){const t=[];
@@ -1656,7 +1704,7 @@ function modesHtml(){const row=(n,d,act,lock)=>`<div class="row"><div class="t">
 /* pantallas del menú */
 function screen(t){const back=n=>'';
   const cur=`<span class="ico co"></span> ${fmt(s.cores)} núcleos · <span class="ico sc"></span> ${fmt(s.scrap)} piezas`;
-  if(t==='menu'){const T=[['m_quest','Misiones',qDot(),`${qDone()}/6 hoy`],['m_ach','Logros',aDot(),''],['m_inv','Inventario',0,`${s.inv.length}/60`],['m_lab','Laboratorio',0,`${fmt(s.cores)} núcleos`],['m_col','Colección',0,`+${Math.round(colBonus()*100)}% ataque`],['m_pass','Pase',passClaimable()>0,`Nv ${passLv()}/30`],['m_shop','Tienda',0,''],['m_cal','Calendario',calCan(),calCan()?`Día ${calDone()+1} de 7`:'Vuelve mañana'],['m_map','Mapa',mapCan(),regName(regIdx())]];
+  if(t==='menu'){const T=[['m_quest','Misiones',qDot(),`${qDone()}/6 hoy`],['m_ach','Logros',aDot(),''],['m_lab','Laboratorio',0,`${fmt(s.cores)} núcleos`],['m_col','Colección',0,`+${Math.round(colBonus()*100)}% ataque`],['m_pass','Pase',passClaimable()>0,`Nv ${passLv()}/30`],['m_shop','Tienda',0,''],['m_cal','Calendario',calCan(),calCan()?`Día ${calDone()+1} de 7`:'Vuelve mañana'],['m_map','Mapa',mapCan(),regName(regIdx())]];
     return `<div class="row"><div class="t"><b>Título: ${curTit().n}</b><span>${cur}</span></div></div><div class="tiles">${T.map(([k,n,d,sub])=>`<button class="tile ${d?'dot':''}" data-act="go" data-t="${k}">${n}<small>${sub}</small></button>`).join('')}</div>`}
   if(t==='m_quest'){const all=s.dqc.length>=DQ.length;return back('Misiones diarias')+DQ.map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
       return `<div class="row"><div class="t"><b>${q.n}</b><span>${v}/${q.g} · 30 gemas y 20 de pase</span><div class="pbar"><i style="width:${v/q.g*100}%"></i></div></div><button class="btn gm" data-act="dq" data-k="${q.k}" ${v>=q.g&&!c?'':'disabled'}>${c?'Listo':'Reclamar'}</button></div>`}).join('')+
@@ -2084,7 +2132,7 @@ const statVal=k=>k==='atk'?'x'+atkMult().toFixed(2):k==='hp'?fmt(maxHp()):k==='c
 
 let tab='sq';
 var recV='';
-function setTab(t){if(t!==tab){recV='';if(GQT[t])GQTT[t]=GQT[t][Math.floor(Math.random()*GQT[t].length)]}tab=t;$('#panel').classList.toggle('stm',t==='modes'&&!STV.list);sheet.dataset.bg=navK(t);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',sheetOpen()&&b.dataset.tab===navK(t)));const p=$('#panel');if(LAY[t]){p.innerHTML=LAY[t]();p.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico));if(t==='sq'&&s.tut.d&&!s.eqNews){s.eqNews=1;save();setTimeout(eqNews,300)}hud();scrDecor();if(t==='modes'&&!STV.list)stvInit();gqKick();return}
+function setTab(t){if(t!==tab){recV='';if(GQT[t])GQTT[t]=GQT[t][Math.floor(Math.random()*GQT[t].length)]}tab=t;$('#panel').classList.toggle('stm',t==='modes'&&!STV.list);sheet.classList.toggle('stvh',t==='modes'&&!STV.list);sheet.dataset.bg=navK(t);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',sheetOpen()&&b.dataset.tab===navK(t)));const p=$('#panel');if(LAY[t]){p.innerHTML=LAY[t]();p.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico));if(t==='sq'&&s.tut.d&&!s.eqNews){s.eqNews=1;save();setTimeout(eqNews,300)}hud();scrDecor();if(t==='modes'&&!STV.list)stvInit();gqKick();return}
   if(t==='up'){p.innerHTML=`<div class="seg">${[1,10,'max'].map(v=>`<button class="tg ${s.buy===v?'on':''}" data-act="buy" data-v="${v}">${v==='max'?'Máx':'x'+v}</button>`).join('')}</div>`+
     STATS.map(st=>{const lv=s.lv[st.k],full=st.max&&lv>=st.max,n=buyCount(st),c=multiCost(st,lv,n);
       return `<div class="row"><div class="t"><b>${st.n} <small>Nv ${lv}</small></b><span>Actual: ${statVal(st.k)}</span></div><button class="btn" data-act="stat" data-k="${st.k}" data-cost="${c}" data-lock="${full?1:0}">${full?'Máximo':`+${n}<br><span class="ico" style="width:10px;height:10px"></span> ${fmt(c)}`}</button></div>`}).join('')+
@@ -2224,8 +2272,9 @@ const SCRT={up:'Mejorar',sq:'Escuadrón',rec:'Reclutar',modes:'Modos',menu:'Men�
 const scrHead=document.createElement('div');scrHead.id='scrHead';
 scrHead.innerHTML='<button class="btn gm" id="scrBack" aria-label="Regresar"></button><div id="scrTitle"></div><div id="scrCur"><div><span class="ico"></span><b id="scGold">0</b></div><div><span class="ico gm"></span><b id="scGems">0</b></div></div>';
 sheet.insertBefore(scrHead,$('#panel'));{const hb=document.createElement('button');hb.id='scrHome';hb.className='btn gm';hb.setAttribute('aria-label','Volver al cuarto');hb.textContent='🏠';hb.onclick=()=>closeSheet();scrHead.appendChild(hb)}
-$('#scrBack').onclick=()=>{if(tab.startsWith('m_')&&!tutLock('menu')){setTab('menu');$('#panel').scrollTop=0}else closeSheet()};
-let lastScr='';
+$('#scrBack').onclick=()=>{if(tab==='m_map'&&mapFromFight){mapFromFight=0;closeSheet();return}if(tab.startsWith('m_')&&!tutLock('menu')){setTab('menu');$('#panel').scrollTop=0}else closeSheet()};
+let lastScr='',mapFromFight=0;
+{const fm=$('#fmap');if(fm)fm.onclick=()=>{if(!s.tut.d)return;mapFromFight=1;sheet.classList.add('open');setTab('m_map');$('#panel').scrollTop=0}}
 function scCur(){$('#scGold').textContent=fmt(s.gold);$('#scGems').textContent=fmt(s.gems)}
 /* ---------- inventario: iconos dibujados por código y texto flotante ---------- */
 const IDESC={'Espada de práctica':'Hoja de madera con filo de verdad. Ideal para empezar a repartir golpes.','Arco de goma':'Dispara flechas que rebotan. Nadie sabe por qué funciona tan bien.','Martillo de bolsillo':'Cabe en el bolsillo y pega como uno grande.','Cetro de neón':'Brilla en la oscuridad y espanta a lo que acecha en ella.','Guitarra eléctrica':'Cada acorde suelta chispas. Los aliens odian el rock.','Vaso cósmico':'Bebida estelar con popote. Da energía para seguir peleando.',
@@ -2305,11 +2354,10 @@ const LAY={
    return `<div class="cd hcd ${inT?'on':''}">${inT?'<i class="eqt">EQUIPO</i>':''}<div class="hh"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}${cpCan(r.id)?'<i class="cpk">COPIA</i>':''}${eqBetter(r.id,'w')||eqBetter(r.id,'a')?'<i class="eqdt"></i>':''}</button><div class="hn" data-act="hero" data-id="${r.id}"><b>${r.n}</b><small class="r-${r.r}">${r.r} ${cpTx(o)}</small><span>Nv ${o.l}/${lvCap(r.id)}</span><span class="dm">Daño ${fmt(stDmg(r.id))}</span></div></div>
    <div class="btns"><button class="btn tmb ${inT?'pk':'ghost'}" data-act="team" data-id="${r.id}" aria-label="${inT?'Quitar del equipo':'Poner en el equipo'}" title="${inT?'Quitar del equipo':'Poner en el equipo'}">${inT?'Quitar':'Poner'}</button></div></div>`}).join('')}</div>`+
   (no.length?`<h3>Sin reclutar</h3><div class="pg">${no.map(r=>`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small class="r-${r.r}">${r.r}${r.soon?' · pronto':''}</small></div>`).join('')}</div>`:'')},
- rec:()=>{const left=5-s.adGems;let v=s.tut.d?(recV||'n'):'n';if(!['n','l','g'].includes(v))v='n';
-  const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','star'],['n','Normal','ticket'],['g','Cajas','chest']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i class="ri" style="--g:var(--i-${ic})"></i>${t}</button>`).join('')}</div>`;
+ rec:()=>{const left=5-s.adGems;let v=s.tut.d?(recV||'n'):'n';if(!['n','l'].includes(v))v='n';
+  const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','star'],['n','Normal','ticket']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i class="ri" style="--g:var(--i-${ic})"></i>${t}</button>`).join('')}</div>`;
   let main;
-  if(v==='g')main=`<div class="rgh">Cajas de equipo</div><div class="cg c3">${card('Gemas gratis','',`+50 · quedan ${left}`,`<button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button>`)}${card('Caja x1','','Arma o accesorio',`<button class="btn gm" data-act="gbox" data-n="1" data-cost="60" data-cur="gm">${cst(60,'gm')}</button>`)}${card('Caja x10','','Al menos un Épico',`<button class="btn gm" data-act="gbox" data-n="10" data-cost="550" data-cur="gm">${cst(550,'gm')}</button>`)}</div><p class="note">Caja: Común 50% · Raro 32% · Épico 13% · Legendario 4% · Mítico 1%</p>`;
-  else{const L=v==='l',k=L?'p':'n',cost=L?150:100,can=s.tix[k]+Math.floor(s.gems/cost),n=L?(s.pityL||0):(s.pityN||0),G=L?50:100;
+  {const L=v==='l',k=L?'p':'n',cost=L?150:100,can=s.tix[k]+Math.floor(s.gems/cost),n=L?(s.pityL||0):(s.pityN||0),G=L?50:100;
    main=`<div class="bnr rft${L?' lim':''}"><canvas id="bnrcv" data-bn="${v}"></canvas><div class="rtag">${L?'PICK UP':'INVOCACIÓN NORMAL'}</div><div class="rinfo"><div class="rst">${L?'★★★★★':'★★★★'}</div><b>${L?'Mary y Rider':'Todo el escuadrón'}</b><small>${L?'Limited 2% · usa tickets dorados':'LR 0.5% · UR 1% · SSR 5%'}</small></div></div>
    <div class="rln"><span>Puedes reclutar <b>${fmt(can)}</b> veces con lo que tienes</span><span class="rgu">SR o mejor seguro en 10</span></div>
    <div class="rpt"><button class="btn ghost sm" data-act="rinfo" data-v="${v}">Info</button><div class="rpc"><small>${L?'Limited':'UR'} seguro en <b>${G-n}</b></small><div class="pb"><i style="width:${Math.round(n/G*100)}%"></i></div></div><button class="btn ghost sm" data-act="phist">Historial</button></div>
@@ -2324,7 +2372,7 @@ const LAY={
   card('Dron de apoyo','Nv '+s.drone,s.drone?`${fmt(droneDps())} daño/s`:'Dispara solo sobre el escuadrón',`<button class="btn" data-act="drone" data-cost="${dc}">${s.drone?'Mejorar':'Comprar'} ${cst(dc)}</button>`)+
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`+
   `<div class="foot"><button class="btn ghost sm" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button> <button class="btn ghost sm" data-act="reset">Borrar progreso</button></div>`},
- menu:()=>{const T=[['m_guide','Guía novato',nvDot(),`${nvPct()}%`],['m_fair','Feria',fairDot(),`${fmt(s.fair.tk)} boletos`],['m_quest','Misiones',qDot()||wDot()||aDot()||chDot(),`${qDone()}/6 hoy`],['m_inv','Inventario',0,`${s.inv.length}/60`],['m_pass','Pase',passClaimable()>0,`Nv ${passLv()}/30`],['m_cal','Calendario',calCan(),calCan()?`Día ${calDone()+1}`:'Mañana'],['m_lab','Laboratorio',0,`${fmt(s.cores)} núcleos`],['m_col','Colección',0,`+${Math.round(colBonus()*100)}%`],['m_shop','Tienda',0,''],['m_map','Mapa',mapCan(),regName(regIdx())]];
+ menu:()=>{const T=[['m_guide','Guía novato',nvDot(),`${nvPct()}%`],['m_fair','Feria',fairDot(),`${fmt(s.fair.tk)} boletos`],['m_quest','Misiones',qDot()||wDot()||aDot()||chDot(),`${qDone()}/6 hoy`],['m_pass','Pase',passClaimable()>0,`Nv ${passLv()}/30`],['m_cal','Calendario',calCan(),calCan()?`Día ${calDone()+1}`:'Mañana']];
   return sumb(`Título <b>${curTit().n}</b> · <span class="ico co"></span> ${fmt(s.cores)} · <span class="ico sc"></span> ${fmt(s.scrap)}`)+`<div class="tiles t4">${T.map(([k,n,d,sub])=>`<button class="tile ${d?'dot':''}" data-act="go" data-t="${k}">${n}<small>${sub}</small></button>`).join('')}</div><div class="foot"><button class="btn ghost sm" data-act="albopen">🧪 Laboratorio de ataques</button></div>`},
  m_quest:()=>{const ord=q=>{const v=s.dq[q.k]>=q.g,c=s.dqc.includes(q.k);return c?2:v?0:1};const nc=DQ.filter(q=>qOk(q)&&!s.dqc.includes(q.k)).length;
   return qTabs()+'<div class="gqsp"></div>'+gqHead('📜','Misiones diarias','Se reinician cada día · completa para ganar actividad')+qBar('Actividad diaria',`${dPts()}/100`,dPts(),DCH,s.dqb,'dqbox')+[...DQ].sort((a,b)=>ord(a)-ord(b)).map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
@@ -2349,7 +2397,7 @@ const LAY={
  m_story:()=>storyHtml(),
  m_fair:()=>fairHtml(),
  m_shop:()=>stabs('shop',[['gem','Con gemas'],['off','Ofertas']]).replace('class="stabs"','class="stabs rt"')+(subT.shop==='gem'?
-  `<div class="cg">${GSHOP.map(g=>card(g.n,'',g.d,`<button class="btn gm" data-act="gshop" data-k="${g.k}" data-cost="${g.c}" data-cur="gm">${cst(g.c,'gm')}</button>`)).join('')}</div>`
+  `<div class="cg">${(()=>{const left=5-s.adGems;return card('Gemas gratis','',`+50 · quedan ${left}`,`<button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button>`)})()}${GSHOP.map(g=>card(g.n,'',g.d,`<button class="btn gm" data-act="gshop" data-k="${g.k}" data-cost="${g.c}" data-cur="gm">${cst(g.c,'gm')}</button>`)).join('')}</div>`
   :`<p class="note">Precios de ejemplo. En este prototipo nada se cobra.</p><div class="cg">${OFF.map(o=>{const done=o.k==='inicio'&&s.shop.inicio||o.k==='pase'&&s.pass.prem;return card(o.n,'',o.d,`<button class="btn pk" data-act="offer" data-k="${o.k}" ${done?'disabled':''}>${done?'Comprado':o.p}</button>`)}).join('')}</div>`),
  m_cal:()=>{const d=calDone(),can=calCan(),cur=can?s.att.n%7:Math.max(0,d-1);if(calSel<0||calSel>6)calSel=cur;const i=calSel,got=i<d,now=can&&i===d,lk=i>d||(!can&&i>=d&&!got);
   const items=gqItems(CAL[i]);
@@ -2580,7 +2628,7 @@ function uiTick(){const now=performance.now(),dt=Math.min(.1,(now-uiPrev)/1000);
 /* lobby: el escuadrón espera hasta que tocas ¡Batalla! */
 const fwrap=$('#fight'),fgo=$('#fgo');
 fgo.onclick=()=>{if(hold){const h=hold;hold=null;if(h.k)s.dkeys[h.k]=Math.max(0,s.dkeys[h.k]-1);save();fwrap.classList.remove('show');return}fighting=true;spawnT=.2;fwrap.classList.remove('show')};
-function lobbyTick(){if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'){fr._h='h';fr.innerHTML=hold.k?'Gasta 1 llave al empezar':''}return}const on=mode==='farm'&&!fighting&&!bootOn;if(fwrap.classList.contains('show')!==on)fwrap.classList.toggle('show',on);
+function lobbyTick(){{const fm=$('#fmap');if(fm){const v=!!s.tut.d&&!hold;if(fm.classList.contains('show')!==v)fm.classList.toggle('show',v);const d=v&&mapCan();if(fm.classList.contains('dot')!==d)fm.classList.toggle('dot',d)}}if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'){fr._h='h';fr.innerHTML=hold.k?'Gasta 1 llave al empezar':''}return}const on=mode==='farm'&&!fighting&&!bootOn;if(fwrap.classList.contains('show')!==on)fwrap.classList.toggle('show',on);
   if(on){const tx=`${stLabel()} · ${s.kills>=NEED?'jefe listo':wvN()+' oleadas y jefe'}`;const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),Rp=recPow(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b> · Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
 
 /* lobby: cuarto con Kiko (reposo / reaccion al tocarla), parallax suave e iconos alrededor */
@@ -2599,7 +2647,7 @@ function goHome(){if(mode!=='farm'||!fighting)return;if(wv.live){wv.live=false;w
 {const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(tutLock('menu')){toast(tutLockMsg('menu'));return}sheet.classList.add('open');setTab(b.dataset.go);$('#panel').scrollTop=0})}
 const EVT=[['m_cal','cal','7 días'],['m_fair','coin','Feria'],['m_pass','ticket','Pase']];
 const RAILS=[EVT.map(e=>[e[0],e[1],e[2],()=>0]),
- [['m_quest','scroll','Diarias',()=>qDot()],['m_week','cal','Semana',()=>wDot()],['m_story','book','Historia',()=>chDot()],['m_ach','trophy','Logros',()=>aDot()]],
+ [['m_quest','scroll','Diarias',()=>qDot()],['m_week','cal','Semana',()=>wDot()],['m_ach','trophy','Logros',()=>aDot()],['m_story','book','Historia',()=>chDot(),'sep']],
  [['sq','shield','Héroes',()=>0],['m_inv','bag','Equipo',()=>0],['m_col','book','Colección',()=>0],['m_lab','flask','Lab',()=>0]],
  [['m_shop:gem','gem','Gemas',()=>0],['m_shop:off','chest','Ofertas',()=>0]]];
 const RSUB={m_shop:'shop'};let evEl=null,evSig='';
@@ -2610,7 +2658,7 @@ function evRail(){const p=$('#panel');let G=sheetOpen()?RAILS.find(g=>g.some(e=>
     if(evEl.addEventListener)evEl.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(!b||rOn(b.dataset.ev))return;const[t,sb]=rKey(b.dataset.ev);if(tutLock(t))return;if(sb)subT[RSUB[t]]=sb;setTab(t);evSig='';$('#panel').scrollTop=0})}
   if(p.classList.contains('evr')!==on)p.classList.toggle('evr',on);
   if(evEl){if(evEl.classList.contains('show')!==on)evEl.classList.toggle('show',on);if(on){const h=($('#scrHead').offsetHeight||50)+6;if(evEl._h!==h){evEl._h=h;evEl.style.top=h+'px'}
-    const sig=G.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=G.map(e=>`<button data-ev="${e[0]}" class="${rOn(e[0])?'on':''}${e[3]()?' dot':''}"><i class="ri" style="--g:var(--i-${e[1]})"></i>${e[2]}</button>`).join('')}}}}
+    const sig=G.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=G.map(e=>`<button data-ev="${e[0]}" class="${rOn(e[0])?'on':''}${e[3]()?' dot':''}${e[4]?' '+e[4]:''}"><i class="ri" style="--g:var(--i-${e[1]})"></i>${e[2]}</button>`).join('')}}}}
 function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const W2=c.clientWidth||0,H2=c.clientHeight||0;if(!W2||!H2)return;const dp=Math.min(3,window.devicePixelRatio||1);
   if(c.width!==Math.round(W2*dp)||c.height!==Math.round(H2*dp)){c.width=Math.round(W2*dp);c.height=Math.round(H2*dp)}
   const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.imageSmoothingEnabled=true;if('imageSmoothingQuality'in g)g.imageSmoothingQuality='high';
