@@ -1088,6 +1088,18 @@ header{pointer-events:none}
 .rbt .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #17110a,inset 0 2px 0 #fff8!important}
 .rbt .btn:disabled{filter:grayscale(.7);opacity:.7}
 .rgh{font:400 16px "Lilita One",Fredoka,sans-serif;color:#ffd668;text-shadow:0 1px 0 #000,0 0 4px #000;margin:2px 2px 6px}
+
+/* columna de pestañas en todas las pantallas */
+#evRail button{position:relative}
+#evRail button.dot::after{content:'';position:absolute;top:3px;right:4px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px #17110a}
+#evRail .ri,.rtb .ri{display:block;width:28px;height:28px;background:var(--g) center/contain no-repeat;margin:0 0 1px}
+#panel.evr .stabs.rt{display:none}
+/* Menú: mosaicos oscuros con dorado como los botones del cuarto */
+#sheet .tiles .tile{border-image-source:var(--bt-black)!important;border-image-slice:30 44 51 44 fill!important;border-width:5.7px 8.4px 9.7px 8.4px!important;border-image-width:5.7px 8.4px 9.7px 8.4px!important;color:#ffd668!important;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a!important}
+#sheet .tiles .tile:active{border-image-source:var(--bt-black-p)!important;border-image-slice:51 44 30 44 fill!important;border-width:9.7px 8.4px 5.7px 8.4px!important;border-image-width:9.7px 8.4px 5.7px 8.4px!important}
+#sheet .tiles .tile small{color:#fbe6a8!important;text-shadow:0 1px 0 #000!important}
+#sheet .sumb{background:#1b0f07cc;box-shadow:inset 0 0 0 2px #b98013,0 2px 0 #17110a}
+#sheet h3{color:#ffd668;text-shadow:0 1px 0 #000,0 0 4px #000}
 </style>
 </head>
 <body>
@@ -1479,7 +1491,7 @@ function gqCard(k,name,v,g,rew,can,done,act){const go=GQG[k];
   return `<div class="gqc${can?' can':''}${done?' dn':''}"><div class="gqi">${GQI[k]||'⭐'}</div><div class="gqt"><b>${name}</b><div class="gqp"><i style="width:${Math.min(100,v/g*100)}%"></i><em>${fmt(v)}/${fmt(g)}</em></div><div class="gqr">${gqCh(rew)}</div></div>${btn}</div>`}
 const gqHead=(ic,t,sub)=>`<div class="gqh"><span class="gqe">${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>`;
 let calSel=-1;
-const qTabs=()=>gtabs([['m_quest','Diarias',qDot()],['m_week','Semanales',wDot()],['m_story','Historia',chDot()],['m_ach','Logros',aDot()]]);
+const qTabs=()=>gtabs([['m_quest','Diarias',qDot()],['m_week','Semanales',wDot()],['m_story','Historia',chDot()],['m_ach','Logros',aDot()]]).replace('class="stabs"','class="stabs rt"');
 function storyHtml(){if(s.ch.i>=CH.length)return qTabs()+`<div class="sumb">Terminaste los ${CH.length} capítulos. ¡Eres Leyenda!</div>`;
   const C=CH[s.ch.i],all=s.ch.c.length>=4;
   return qTabs()+`<div class="chh"><small>Capítulo ${s.ch.i+1} de ${CH.length}</small><b>${C.n}</b><div class="chp">${CH.map((_,k)=>`<i class="${k<s.ch.i?'ok':k===s.ch.i?'now':''}"></i>`).join('')}</div></div>`+
@@ -2294,7 +2306,7 @@ const LAY={
    <div class="btns"><button class="btn tmb ${inT?'pk':'ghost'}" data-act="team" data-id="${r.id}" aria-label="${inT?'Quitar del equipo':'Poner en el equipo'}" title="${inT?'Quitar del equipo':'Poner en el equipo'}">${inT?'Quitar':'Poner'}</button></div></div>`}).join('')}</div>`+
   (no.length?`<h3>Sin reclutar</h3><div class="pg">${no.map(r=>`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small class="r-${r.r}">${r.r}${r.soon?' · pronto':''}</small></div>`).join('')}</div>`:'')},
  rec:()=>{const left=5-s.adGems;let v=s.tut.d?(recV||'n'):'n';if(!['n','l','g'].includes(v))v='n';
-  const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','⭐'],['n','Normal','🎀'],['g','Cajas','🎁']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i>${ic}</i>${t}</button>`).join('')}</div>`;
+  const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','star'],['n','Normal','ticket'],['g','Cajas','chest']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i class="ri" style="--g:var(--i-${ic})"></i>${t}</button>`).join('')}</div>`;
   let main;
   if(v==='g')main=`<div class="rgh">Cajas de equipo</div><div class="cg c3">${card('Gemas gratis','',`+50 · quedan ${left}`,`<button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button>`)}${card('Caja x1','','Arma o accesorio',`<button class="btn gm" data-act="gbox" data-n="1" data-cost="60" data-cur="gm">${cst(60,'gm')}</button>`)}${card('Caja x10','','Al menos un Épico',`<button class="btn gm" data-act="gbox" data-n="10" data-cost="550" data-cur="gm">${cst(550,'gm')}</button>`)}</div><p class="note">Caja: Común 50% · Raro 32% · Épico 13% · Legendario 4% · Mítico 1%</p>`;
   else{const L=v==='l',k=L?'p':'n',cost=L?150:100,can=s.tix[k]+Math.floor(s.gems/cost),n=L?(s.pityL||0):(s.pityN||0),G=L?50:100;
@@ -2336,7 +2348,7 @@ const LAY={
  m_guide:()=>guideHtml(),
  m_story:()=>storyHtml(),
  m_fair:()=>fairHtml(),
- m_shop:()=>stabs('shop',[['gem','Con gemas'],['off','Ofertas']])+(subT.shop==='gem'?
+ m_shop:()=>stabs('shop',[['gem','Con gemas'],['off','Ofertas']]).replace('class="stabs"','class="stabs rt"')+(subT.shop==='gem'?
   `<div class="cg">${GSHOP.map(g=>card(g.n,'',g.d,`<button class="btn gm" data-act="gshop" data-k="${g.k}" data-cost="${g.c}" data-cur="gm">${cst(g.c,'gm')}</button>`)).join('')}</div>`
   :`<p class="note">Precios de ejemplo. En este prototipo nada se cobra.</p><div class="cg">${OFF.map(o=>{const done=o.k==='inicio'&&s.shop.inicio||o.k==='pase'&&s.pass.prem;return card(o.n,'',o.d,`<button class="btn pk" data-act="offer" data-k="${o.k}" ${done?'disabled':''}>${done?'Comprado':o.p}</button>`)}).join('')}</div>`),
  m_cal:()=>{const d=calDone(),can=calCan(),cur=can?s.att.n%7:Math.max(0,d-1);if(calSel<0||calSel>6)calSel=cur;const i=calSel,got=i<d,now=can&&i===d,lk=i>d||(!can&&i>=d&&!got);
@@ -2585,12 +2597,20 @@ function lobUI(dt){const app=$('#app'),on=mode==='farm'&&!fighting&&!bootOn&&!ho
 function goHome(){if(mode!=='farm'||!fighting)return;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}foes=[];shots=[];slEnd=[];hp=maxHp();spawnT=.2;fighting=false}
 {const hb=$('#home');if(hb)hb.onclick=goHome}
 {const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(tutLock('menu')){toast(tutLockMsg('menu'));return}sheet.classList.add('open');setTab(b.dataset.go);$('#panel').scrollTop=0})}
-const EVT=[['m_cal','🗓️','7 días'],['m_fair','🎡','Feria'],['m_pass','🎟️','Pase']];let evEl=null;
-function evRail(){const on=sheetOpen()&&EVT.some(e=>e[0]===tab);const p=$('#panel');
-  if(on&&!evEl&&document.createElement){evEl=document.createElement('div');evEl.id='evRail';evEl.innerHTML=EVT.map(e=>`<button data-ev="${e[0]}"><i>${e[1]}</i>${e[2]}</button>`).join('');sheet.appendChild(evEl);
-    if(evEl.addEventListener)evEl.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(!b||b.dataset.ev===tab)return;setTab(b.dataset.ev);$('#panel').scrollTop=0})}
+const EVT=[['m_cal','cal','7 días'],['m_fair','coin','Feria'],['m_pass','ticket','Pase']];
+const RAILS=[EVT.map(e=>[e[0],e[1],e[2],()=>0]),
+ [['m_quest','scroll','Diarias',()=>qDot()],['m_week','cal','Semana',()=>wDot()],['m_story','book','Historia',()=>chDot()],['m_ach','trophy','Logros',()=>aDot()]],
+ [['sq','shield','Héroes',()=>0],['m_inv','bag','Equipo',()=>0],['m_col','book','Colección',()=>0],['m_lab','flask','Lab',()=>0]],
+ [['m_shop:gem','gem','Gemas',()=>0],['m_shop:off','chest','Ofertas',()=>0]]];
+const RSUB={m_shop:'shop'};let evEl=null,evSig='';
+const rKey=k=>k.indexOf(':')>0?k.split(':'):[k,null];
+const rOn=k=>{const[t,sb]=rKey(k);return t===tab&&(!sb||subT[RSUB[t]]===sb)};
+function evRail(){const p=$('#panel');let G=sheetOpen()?RAILS.find(g=>g.some(e=>rKey(e[0])[0]===tab)):null;if(G&&G[0][0]==='sq'&&!s.tut.d)G=null;const on=!!G;
+  if(on&&!evEl&&document.createElement){evEl=document.createElement('div');evEl.id='evRail';sheet.appendChild(evEl);
+    if(evEl.addEventListener)evEl.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(!b||rOn(b.dataset.ev))return;const[t,sb]=rKey(b.dataset.ev);if(tutLock(t))return;if(sb)subT[RSUB[t]]=sb;setTab(t);evSig='';$('#panel').scrollTop=0})}
   if(p.classList.contains('evr')!==on)p.classList.toggle('evr',on);
-  if(evEl){if(evEl.classList.contains('show')!==on)evEl.classList.toggle('show',on);if(on){const h=($('#scrHead').offsetHeight||50)+6;if(evEl._h!==h){evEl._h=h;evEl.style.top=h+'px'}evEl.querySelectorAll('[data-ev]').forEach(b=>b.classList.toggle('on',b.dataset.ev===tab))}}}
+  if(evEl){if(evEl.classList.contains('show')!==on)evEl.classList.toggle('show',on);if(on){const h=($('#scrHead').offsetHeight||50)+6;if(evEl._h!==h){evEl._h=h;evEl.style.top=h+'px'}
+    const sig=G.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=G.map(e=>`<button data-ev="${e[0]}" class="${rOn(e[0])?'on':''}${e[3]()?' dot':''}"><i class="ri" style="--g:var(--i-${e[1]})"></i>${e[2]}</button>`).join('')}}}}
 function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const W2=c.clientWidth||0,H2=c.clientHeight||0;if(!W2||!H2)return;const dp=Math.min(3,window.devicePixelRatio||1);
   if(c.width!==Math.round(W2*dp)||c.height!==Math.round(H2*dp)){c.width=Math.round(W2*dp);c.height=Math.round(H2*dp)}
   const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.imageSmoothingEnabled=true;if('imageSmoothingQuality'in g)g.imageSmoothingQuality='high';
