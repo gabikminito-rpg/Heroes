@@ -1027,6 +1027,32 @@ header{pointer-events:none}
 #app.lob nav button[data-tab=modes]{right:8px;top:22%}
 #app.lob nav button[data-tab=menu]{right:8px;top:calc(22% + 80px)}
 @keyframes lbin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+
+/* sin barra de abajo: solo se usan sus botones como iconos del cuarto */
+#app:not(.lob) nav{display:none!important}
+#sheet{bottom:0!important}
+#skills{bottom:8px!important}
+#bot{bottom:90px!important}
+#tog{bottom:85px!important}
+#home{position:absolute;left:8px;bottom:116px;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;padding:0;font:800 11px/1 Fredoka,sans-serif;color:#fff3d2;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a;border:3px solid #17110a;border-radius:16px;background:radial-gradient(circle at 50% 35%,#5a4426,#241808 80%);box-shadow:0 4px 0 #17110a,inset 0 0 0 2px #f2c14e}
+#home i{font-style:normal;font-size:22px;line-height:1.1}
+#home:active{transform:translateY(3px);box-shadow:0 1px 0 #17110a,inset 0 0 0 2px #f2c14e}
+#app.hm #home{display:flex}
+#lobby .lbb{position:absolute;right:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:66px;height:66px;padding:5px 2px 4px;gap:2px;font:800 11.5px/1.05 Fredoka,sans-serif;color:#fff3d2;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a;border:3px solid #17110a;border-radius:18px;background:radial-gradient(circle at 50% 35%,#5a4426,#241808 80%);box-shadow:0 4px 0 #17110a,inset 0 0 0 2px #f2c14e,0 0 14px #ffd66855;animation:lbin .35s ease-out both;z-index:2}
+#lobby .lbb::before{content:"";width:34px;height:34px;background:var(--ic) center/contain no-repeat;filter:drop-shadow(0 0 .7px #17110a) drop-shadow(0 1px 0 #17110a66)}
+#lobby .lbb:active{transform:translateY(3px);box-shadow:0 1px 0 #17110a,inset 0 0 0 2px #f2c14e}
+#lobby .lbb[data-go=m_cal]{top:calc(22% + 160px)}
+#lobby .lbb[data-go=m_shop]{top:calc(22% + 240px)}
+#lobby .lbb.lk{filter:grayscale(1);opacity:.55}
+/* pantallas con el mismo cuarto de fondo */
+#app #sheet,#app #sheet[data-bg]{background:linear-gradient(#1b0f07c4,#1b0f07a6 35%,#1b0f07cc),url(a/lobby_fondo.webp) center/cover no-repeat,#1b0f07!important}
+/* eventos con pestañas a la izquierda */
+#evRail{position:absolute;left:6px;top:56px;z-index:4;display:none;flex-direction:column;gap:6px;width:64px}
+#evRail.show{display:flex}
+#evRail button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;font:800 11px/1.05 Fredoka,sans-serif;color:#fff3d2;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a;border:3px solid #17110a;border-radius:14px;background:linear-gradient(#4a3820,#241808);box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #8a6a30}
+#evRail button i{font-style:normal;font-size:22px;line-height:1.1}
+#evRail button.on{background:linear-gradient(#ffe48f,#e6ae35);color:#3a2408;text-shadow:0 1px 0 #fff8;box-shadow:0 3px 0 #17110a,inset 0 0 0 2px #fff6,0 0 12px #ffd66899}
+#panel.evr{padding-left:76px!important}
 </style>
 </head>
 <body>
@@ -1039,7 +1065,8 @@ header{pointer-events:none}
   </header>
   <div id="field">
     <canvas id="cv"></canvas>
-    <div id="lobby"><canvas id="lbcv"></canvas></div>
+    <div id="lobby"><canvas id="lbcv"></canvas><button class="lbb" data-go="m_cal" style="--ic:var(--i-trophy)">Eventos</button><button class="lbb" data-go="m_shop" style="--ic:var(--i-bag)">Tienda</button></div>
+    <button id="home" aria-label="Volver al cuarto"><i>🏠</i>Casa</button>
     <div id="top"><div id="pw"><span class="ico sw"></span><span id="pwv">0</span><small>poder</small><b id="pwg"></b></div><span id="ptxt">0/15</span><div class="bar" id="prog"><i></i></div><button id="boss" disabled>Jefe</button></div>
     <div id="timer"></div>
     <div id="bbar"><div class="bbt"><span id="bbn"></span><span id="bbt"></span></div><div class="bbb"><i id="bbl"></i><i id="bbf"></i><span id="bbh"></span></div></div>
@@ -2511,13 +2538,25 @@ function lobbyTick(){if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwra
   if(on){const tx=`${stLabel()} · ${s.kills>=NEED?'jefe listo':wvN()+' oleadas y jefe'}`;const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),Rp=recPow(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b> · Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
 
 /* lobby: cuarto con Kiko (reposo / reaccion al tocarla), parallax suave e iconos alrededor */
-const LBA={bg:'a/lobby_fondo.webp',fr:'a/lobby_frente.webp',idle:'a/kiko_idle.webp',tap:'a/kiko_tap.webp'},LBK={w:360,h:498,cols:6,n:36,fps:12},LBI={};
+const LBA={bg:'a/lobby_fondo.webp',fr:'a/lobby_frente.webp',idle:'a/kiko_idle2.webp',tap:'a/kiko_tap2.webp'},LBK={w:360,h:498,cols:6,n:36,fps:12},LBI={};
 function lbImg(k){if(!LBI[k]){const i=new Image();i.src=LBA[k];LBI[k]=i}return LBI[k]}
 const lbOk=i=>i&&i.complete&&i.naturalWidth>0;
 if(typeof addEventListener==='function')addEventListener('deviceorientation',e=>{if(e&&e.gamma!=null&&e.beta!=null){LOB.gx=Math.max(-1,Math.min(1,e.gamma/25));LOB.gy=Math.max(-1,Math.min(1,(e.beta-50)/25));LOB.gt=performance.now()}});
 function lobUI(dt){const app=$('#app'),on=mode==='farm'&&!fighting&&!bootOn&&!hold&&!sheetOpen()&&!(typeof ALB!=='undefined'&&ALB.on);
   if(on!==LOB.on){LOB.on=on;app.classList.toggle('lob',on);if(!on&&LOB.tap>=0)LOB.tap=-1}
-  if(on)lobDraw(dt||.016)}
+  if(on)lobDraw(dt||.016);
+  const hm=mode==='farm'&&fighting&&!bootOn&&!sheetOpen()&&!hold&&(s.tut.d||s.stage>=2);if(app.classList.contains('hm')!==hm)app.classList.toggle('hm',hm);
+  if(on){const L=tutLock('menu');document.querySelectorAll('#lobby .lbb').forEach(b=>{if(b.classList.contains('lk')!==L)b.classList.toggle('lk',L)})}
+  evRail()}
+function goHome(){if(mode!=='farm'||!fighting)return;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}foes=[];shots=[];slEnd=[];hp=maxHp();spawnT=.2;fighting=false}
+{const hb=$('#home');if(hb)hb.onclick=goHome}
+{const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(tutLock('menu')){toast(tutLockMsg('menu'));return}sheet.classList.add('open');setTab(b.dataset.go);$('#panel').scrollTop=0})}
+const EVT=[['m_cal','🗓️','7 días'],['m_fair','🎡','Feria'],['m_pass','🎟️','Pase']];let evEl=null;
+function evRail(){const on=sheetOpen()&&EVT.some(e=>e[0]===tab);const p=$('#panel');
+  if(on&&!evEl&&document.createElement){evEl=document.createElement('div');evEl.id='evRail';evEl.innerHTML=EVT.map(e=>`<button data-ev="${e[0]}"><i>${e[1]}</i>${e[2]}</button>`).join('');sheet.appendChild(evEl);
+    if(evEl.addEventListener)evEl.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(!b||b.dataset.ev===tab)return;setTab(b.dataset.ev);$('#panel').scrollTop=0})}
+  if(p.classList.contains('evr')!==on)p.classList.toggle('evr',on);
+  if(evEl){if(evEl.classList.contains('show')!==on)evEl.classList.toggle('show',on);if(on){const h=($('#scrHead').offsetHeight||50)+6;if(evEl._h!==h){evEl._h=h;evEl.style.top=h+'px'}evEl.querySelectorAll('[data-ev]').forEach(b=>b.classList.toggle('on',b.dataset.ev===tab))}}}
 function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const W2=c.clientWidth||0,H2=c.clientHeight||0;if(!W2||!H2)return;const dp=Math.min(3,window.devicePixelRatio||1);
   if(c.width!==Math.round(W2*dp)||c.height!==Math.round(H2*dp)){c.width=Math.round(W2*dp);c.height=Math.round(H2*dp)}
   const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.imageSmoothingEnabled=true;if('imageSmoothingQuality'in g)g.imageSmoothingQuality='high';
@@ -2532,7 +2571,8 @@ function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const W2=c.c
   g.save();g.globalAlpha=.28;g.fillStyle='#3a2410';g.beginPath();g.ellipse(fx,fy-2*ks,kw*.3,kh*.035+3,0,0,Math.PI*2);g.fill();g.restore();
   if(lbOk(sh))g.drawImage(sh,(fi%LBK.cols)*LBK.w,Math.floor(fi/LBK.cols)*LBK.h,LBK.w,LBK.h,fx-kw/2,fy-kh,kw,kh);
   LOB.r={x:fx-kw*.32,y:fy-kh*.92,w:kw*.64,h:kh*.92};
-  lay(fr,10)}
+  lay(fr,10);
+  {const lx=ox+712*sc-LOB.sx*10,ly=oy+935*sc-LOB.sy*6,R=150*sc,fl=.85+.08*Math.sin(LOB.t*2.1)+.05*Math.sin(LOB.t*5.3);g.save();g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(lx,ly,2,lx,ly,R);rg.addColorStop(0,'rgba(255,214,130,'+(.42*fl).toFixed(3)+')');rg.addColorStop(.35,'rgba(255,190,90,'+(.18*fl).toFixed(3)+')');rg.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=rg;g.fillRect(lx-R,ly-R,R*2,R*2);g.restore()}}
 function lobTap(x,y){const r=LOB.r;if(!LOB.on||!r)return false;if(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h)return false;if(LOB.tap<0){LOB.tap=0;try{SFX.play('btn')}catch(e){}}return true}
 {const c=$('#lbcv');if(c&&c.addEventListener)c.addEventListener('click',e=>{const b=c.getBoundingClientRect();lobTap(e.clientX-b.left,e.clientY-b.top)})}
 /* pantalla de carga */
@@ -2610,6 +2650,7 @@ function tutTick(){if(!tutEl)return;
   if(st.w&&st.w()){tutGo();return}
   const busy=modal.classList.contains('show')||(G&&gEl.classList.contains('show'));
   let show=!busy&&!st.h,tip=!!st.tip,txt=st.t,at=typeof st.at==='function'?st.at():st.at;
+  if(typeof at==='string'&&at.startsWith('nav ')&&!LOB.on){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al cuarto.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al cuarto.'}}
   if(st.h&&!busy&&mode==='farm'&&!fighting){show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}
   if(!show){tutEl.className='';return}
   let el=at?document.querySelector(at):null;if(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)el=null}
