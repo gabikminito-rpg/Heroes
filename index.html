@@ -1848,9 +1848,9 @@ function albClose(){if(!ALB.on)return;for(const id of ALB.tmp)delete s.own[id];A
 
 
 /* marco animado de los Limited */
-const LMFM={"mary": {"w": 360, "h": 496, "bx0": 52, "bx1": 308, "by0": 46, "by1": 478}, "rider": {"w": 360, "h": 562, "bx0": 19, "bx1": 342, "by0": 8, "by1": 554}};const lmf=document.createElement('div');lmf.id='lmf';$('#modal').appendChild(lmf);let lmfK='';
+const LMFM={"mary": {"w": 712, "h": 1019, "bx0": 108, "bx1": 612, "by0": 141, "by1": 988}, "rider": {"w": 683, "h": 1104, "bx0": 23, "bx1": 659, "by0": 23, "by1": 1091}};const lmf=document.createElement('div');lmf.id='lmf';$('#modal').appendChild(lmf);let lmfK='';
 function lmfTick(){const k=mbox.dataset.bg,m=LMFM[k];if(!(modal.classList.contains('show')&&m)){if(lmfK){lmf.style.display='none';lmfK=''}return}
-  const R=mbox.getBoundingClientRect(),e=5,sx=(R.width+2*e)/(m.bx1-m.bx0),sy=(R.height+2*e)/(m.by1-m.by0),c=`display:block;position:fixed;pointer-events:none;z-index:10;background:url(a/lim_${k}_f.webp) 0 0/100% 100% no-repeat;left:${(R.left-e-m.bx0*sx).toFixed(1)}px;top:${(R.top-e-m.by0*sy).toFixed(1)}px;width:${(m.w*sx).toFixed(1)}px;height:${(m.h*sy).toFixed(1)}px`;
+  const R=mbox.getBoundingClientRect(),e=5,sx=(R.width+2*e)/(m.bx1-m.bx0),sy=(R.height+2*e)/(m.by1-m.by0),c=`display:block;position:fixed;pointer-events:none;z-index:10;background:url(a/lim_${k}_g.webp) 0 0/100% 100% no-repeat;left:${(R.left-e-m.bx0*sx).toFixed(1)}px;top:${(R.top-e-m.by0*sy).toFixed(1)}px;width:${(m.w*sx).toFixed(1)}px;height:${(m.h*sy).toFixed(1)}px`;
   if(c!==lmfK){lmfK=c;lmf.style.cssText=c}}
 
 let prev=performance.now(),hudT=99,hudL=performance.now();
