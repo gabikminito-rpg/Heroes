@@ -1690,6 +1690,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #scrTitle.arc{position:relative;min-width:200px;height:56px;padding:0 0 18px;background:linear-gradient(#e8433a,#a8202a) 0 100%/100% 18px no-repeat,linear-gradient(#2a1a5a,#17102a);border:3px solid #17110a;border-radius:10px 10px 4px 4px;box-shadow:0 3px 0 #17110a;color:#6ab8ff;text-shadow:0 0 10px #6ab8ff;text-transform:uppercase;font-size:19px}
 #scrTitle.arc::before{content:"";position:absolute;left:22px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#ffd23f;border:2px solid #17110a}
 #scrTitle.arc::after{content:"";position:absolute;left:50%;margin-left:-30px;bottom:5px;width:60px;height:7px;background:#17110a;border-radius:4px}
+#boot:not(.ready) #btgo{display:none!important}
 </style>
 </head>
 <body>
@@ -3723,7 +3724,26 @@ function lobPick(){const own=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]),cur=lobHid
   showModal(`<h2>¿Quién te espera en el cuarto?</h2><div class="lhg">${own.map(r=>`<button class="lhb${r.id===cur?' on':''}" data-m="lh_${r.id}" style="--rc:${RCOL[r.r]||'#cfe3ff'}">${face(r)}<b>${r.n}</b></button>`).join('')}</div>`,[['Cerrar','close']],acts)}
 {const c=$('#lbcv');if(c&&c.addEventListener)c.addEventListener('click',e=>{const b=c.getBoundingClientRect();lobTap(e.clientX-b.left,e.clientY-b.top)})}
 /* pantalla de carga */
-(function(){const B=document.getElementById('boot');if(!B||!B.classList){bootOn=false;return}B.classList.add('ready');
+/* precarga: lo que ves primero se baja y se deja listo (descomprimido) antes de "Toca para empezar"; lo demás se baja después, poco a poco */
+const PREL=new Set();
+function preFirst(){const L=[],add=x=>{if(!x)return;const im=typeof x==='string'?(()=>{const i=new Image();i.src=x;return i})():x;if(im&&im.src&&!PREL.has(im.src)){PREL.add(im.src);L.push(im)}};
+  try{for(const k in LBA)add(lbImg(k));const hid=lobHid();lbPre(hid);const H=LBH[hid];if(H)['bg','idle','tap','mid','fg'].forEach(k=>H[k]&&add(lbSrc(H[k])))}catch(e){}
+  try{for(const id of s.team){if(!id||!ART[id])continue;warmHero(id);const a=ART[id];add(a.imI);add(a.imA);if(a.S)add(a.imS);if(a.P)add(a.P);const u=ULT[id];if(u){add(u.imA);add(u.imB);if(u.G)add(u.imG)}}}catch(e){}
+  try{if(typeof MU!=='undefined'){add(MU.A);add(MU.B)}if(typeof RU!=='undefined')add(RU.A)}catch(e){}
+  try{const BX=BGX[regIdx()%7];add(BX.s);add(BX.g);add(BGX[6].s);add(BGX[6].g)}catch(e){}
+  try{for(const k in GBM)add('a/gb_'+k+'.webp');for(const k in GBWM)add('a/gw_'+k+'.webp');for(const k in GJM)add('a/gj_'+k+'.webp')}catch(e){}
+  return L}
+function preRest(){try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
+  const html=document.documentElement.innerHTML+[...document.scripts].map(x=>x.textContent).join('');const Q=[...new Set(html.match(/a\/[\w.\-]+\.(?:webp|png|jpg|gif)/g)||[])].filter(u=>!PREL.has(new URL(u,location.href).href));
+  let i=0;const next=()=>{if(i>=Q.length)return;const u=Q[i++];const go=()=>{try{fetch(u,{priority:'low'}).catch(()=>{}).finally(()=>setTimeout(next,120))}catch(e){setTimeout(next,120)}};
+    if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2000});else setTimeout(go,60)};next()}
+(function(){const B=document.getElementById('boot');if(!B||!B.classList){bootOn=false;return}
+  {const L=preFirst(),bar=B.querySelector('.bt-bar i'),tx=document.getElementById('bttx'),n=L.length||1;let done=0,fin=false;
+    if(bar){bar.style.animation='none'}
+    const tick=()=>{done++;const f=Math.min(1,done/n);if(bar)bar.style.transform='scaleX('+(.04+.96*f).toFixed(3)+')';if(tx)tx.textContent='Cargando a tu escuadrón… '+Math.round(f*100)+'%'};
+    const end=()=>{if(fin)return;fin=true;B.classList.add('ready');setTimeout(preRest,1500)};
+    Promise.all(L.map(im=>(im.decode?im.decode():new Promise(r=>{if(im.complete)r();else{im.onload=r;im.onerror=r}})).catch(()=>{}).then(tick))).then(end);
+    setTimeout(end,25000)}
   const c=document.getElementById('btcv'),g=c.getContext('2d'),rk={LIM:6,LR:5,UR:4,SSR:3,SR:2,R:1};
   const pick=Object.keys(s.own).filter(id=>ART[id]&&RD[id]).sort((a,b)=>rk[RD[b].r]-rk[RD[a].r]).slice(0,3);
   const ord=[1,2,0].filter(i=>i<pick.length),t0=performance.now();
