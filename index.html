@@ -884,14 +884,15 @@ header{pointer-events:none}
 .stg button{border:2px solid #ffd84a;border-radius:14px;background:#2b2150;color:#fff;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 13px Fredoka,sans-serif;width:98px}
 .stg canvas{width:84px;height:auto;image-rendering:pixelated}
 
-.stmap{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#f0dcab 0,#e6cd94 60%,#c9a468 100%);overflow:hidden}
-.stmap svg{position:absolute;inset:0;width:100%;height:100%}
-.stn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;color:#3a2410;font:700 11px Fredoka,sans-serif;text-align:center;text-shadow:0 1px 0 #f6e8c4}
-.stn img{height:58px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #5a3a1a88)}
-.stn small{font:600 10px Fredoka,sans-serif;color:#6b4423}
-.stn.lk{opacity:.55;filter:grayscale(.7)}
-.sttk{position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffd84a;background:#2b2150;overflow:hidden;box-shadow:0 3px 0 #0006;transition:left .7s ease-in-out,top .7s ease-in-out;z-index:2;pointer-events:none}
-.sttk canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.stmap{position:absolute;inset:0;padding:92px 8px 8px;display:grid;gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1.15fr .85fr .8fr;grid-template-areas:"t m" "t b" "h h" "s p";background:linear-gradient(#2a1f4a,#17102a);overflow:hidden}
+.stn{position:relative;overflow:hidden;text-align:left;border:3px solid #17110a;border-radius:18px;padding:8px 10px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset 0 0 0 2px #fff4,0 3px 0 #0006;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:0}
+.stn b{display:block;font:400 16px/1.1 "Lilita One",Fredoka,sans-serif;text-shadow:0 2px 0 #0008}
+.stn small{display:block;margin-top:2px;font:700 11px Fredoka,sans-serif;text-shadow:0 1px 0 #0008}
+.stn img{position:absolute;right:6px;bottom:6px;height:88px;width:auto;max-width:78%;image-rendering:pixelated;filter:drop-shadow(0 2px 0 #0006)}
+.stn[data-n=torre] b{font-size:20px}.stn[data-n=torre] img{height:210px;max-width:none}
+.stn[data-n=horda] img{height:104px}
+.stn:active{transform:translateY(2px)}
+.stn.lk{filter:grayscale(.7) brightness(.8)}
 .stk.m{left:50%;transform:translateX(-50%)}
 
 /* v28: elegir arma/accesorio en cuadrícula */
@@ -3202,14 +3203,10 @@ const LAY={
 };
 
 /* ---------- calle de gatitos (Modos) ---------- */
-const STMP={torre:[24,17],mazmorra:[74,25],boveda:[28,43],horda:[72,60],tienda:[26,76],mapa:[72,90]};
-function stmHtml(){const o=Object.keys(STMP),pt=o.map(k=>STMP[k]);let d='M'+pt[0].join(' ');for(let i=1;i<pt.length;i++){const a=pt[i-1],b=pt[i],my=(a[1]+b[1])/2;d+=` C${a[0]} ${my} ${b[0]} ${my} ${b[0]} ${b[1]}`}
-  return `<div class="stmap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#8a4b2a" stroke-width="1.1" stroke-dasharray="9 7" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:3px"/></svg>${o.map(k=>{const b=STB[k],sub=b.sub?b.sub():'',lk=b.k&&s.dkeys[b.k]<1;return `<button class="stn${lk?' lk':''}" data-n="${k}" style="left:${STMP[k][0]}%;top:${STMP[k][1]}%"><img src="a/ic_${k}.png" alt=""><span>${b.n}</span>${sub?`<small>${lk?'Sin llaves':sub}</small>`:''}</button>`}).join('')}<div class="sttk" id="sttk"><canvas></canvas></div></div>`}
-function stmInit(){const m=$('.stmap');if(!m)return;m.parentElement.style.height=Math.max(300,$('#panel').clientHeight)+'px';const tk=$('#sttk'),cv=tk.querySelector('canvas'),id=s.stCat;
-  const at=n=>{tk.style.left=STMP[n][0]+'%';tk.style.top=(STMP[n][1]-9)+'%'};
-  tk.style.transition='none';at(STV.mapAt);void tk.offsetWidth;tk.style.transition='';
-  if(id){const I=stvImgs(),im=I[id],mt=STC[id];cv.width=40;cv.height=40;const dr=()=>{const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,40,40);const sx=mt.fw*.42,sw=mt.fw*.58,sh=mt.fh*.62;g.drawImage(im,sx,mt.fh,sw,sh,0,0,40,40*sh/sw)};if(im.complete&&im.naturalWidth)dr();else im.addEventListener('load',dr,{once:true})}
-  m.querySelectorAll('.stn').forEach(b=>b.onclick=()=>{if(!s.stCat)return;const n=b.dataset.n;if(STV.mapAt===n){stvOpen(n);return}STV.mapAt=n;at(n);setTimeout(()=>{if(STV.mapAt===n&&$('#sttk')===tk)stvOpen(n)},760)})}
+const STBC={torre:['#8aa0c8','t'],mazmorra:['#e8b030','m'],boveda:['#5ab8e8','b'],horda:['#b078e8','h'],tienda:['#e86a5a','s'],mapa:['#6ab86a','p']};
+function stmHtml(){return `<div class="stmap">${Object.keys(STBC).map(k=>{const b=STB[k],c=STBC[k],sub=b.sub?b.sub():'',lk=b.k&&s.dkeys[b.k]<1;return `<button class="stn${lk?' lk':''}" data-n="${k}" style="grid-area:${c[1]};--c:${c[0]}"><b>${b.n}</b><small>${lk?'Sin llaves':(sub||'Entrar')}</small><img src="a/ic_${k}.png" alt=""></button>`}).join('')}</div>`}
+function stmInit(){const m=$('.stmap');if(!m)return;m.parentElement.style.height=Math.max(300,$('#panel').clientHeight)+'px';
+  m.querySelectorAll('.stn').forEach(b=>b.onclick=()=>{if(!s.stCat)return;stvOpen(b.dataset.n)})}
 const STR={torre:'Un jefe por piso en 30 s. 15 gemas y 3 núcleos. Cada 5 pisos, equipo épico o mejor.',mazmorra:'30 s contra la bóveda. Oro según tu daño y 30 gemas.',boveda:'30 s contra la bóveda. Núcleos para el laboratorio.',horda:'Aguanta 30 s. 2 gemas por enemigo (máx 150).'};
 function stvClose(){document.querySelectorAll('.stc,.stbg').forEach(e=>e.remove())}
 function stvOpen(n){const d=STB[n],v=$('.stv');if(!d||!v)return;stvClose();
