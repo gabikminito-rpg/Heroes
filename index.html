@@ -1691,6 +1691,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #scrTitle.arc::before{content:"";position:absolute;left:22px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#ffd23f;border:2px solid #17110a}
 #scrTitle.arc::after{content:"";position:absolute;left:50%;margin-left:-30px;bottom:5px;width:60px;height:7px;background:#17110a;border-radius:4px}
 #boot:not(.ready) #btgo{display:none!important}
+#lreye .bd{display:none}
 </style>
 </head>
 <body>
@@ -1831,7 +1832,7 @@ function eyeCast(i){const id=s.team[i];if(!id||!EYS[id]||(ecd[id]||0)>0||eyeA||c
   if(!alive().some(e=>e.x<W+5))return;ecd[id]=ECD*Math.max(.4,1-.03*s.lab.cd);eyeA={id,i,t:0,hit:false,shown:false};if(id==='mary')muStart();else if(id==='rider')ruStart();else eyeShow(id)}
 function eyeShow(id){eyeEnd(true);const o=document.createElement('div');o.id='lreye';o.innerHTML='<div class="bd"></div>';
   $('#field').appendChild(o);eyeCam(E_I(id),true);requestAnimationFrame(()=>o.classList.add('on'));
-  setTimeout(()=>{if(!eyeA||eyeA.id!==id)return;const d=EYS[id],A=ART[id],i=eyeA.i,f=feet(i),K=EK,Wf=d.W||720,Hf=d.H||1280,r=A.fh*SK*.8*K/(d.ch||830),fy=d.fy||{atena:998,lubu:998,kagura:1029}[id]||1000,
+  setTimeout(()=>{if(!eyeA||eyeA.id!==id)return;if(ULT[id]){eyeA.shown=true;return}const d=EYS[id],A=ART[id],i=eyeA.i,f=feet(i),K=EK,Wf=d.W||720,Hf=d.H||1280,r=A.fh*SK*.8*K/(d.ch||830),fy=d.fy||{atena:998,lubu:998,kagura:1029}[id]||1000,
     im=new Image();im.id='lrpose';im.alt='';im.style.cssText='position:absolute;pointer-events:none;width:'+(Wf*r)+'px;height:'+(Hf*r)+'px;left:'+(W/2-Wf/2*r)+'px;top:'+(FH*.42+22*K-fy*r)+'px';
     im.src=d.src;o.appendChild(im);eyeA.shown=true},520)}
 const EK=3;
@@ -1846,7 +1847,7 @@ function ultRun(i,id,fn){if(!ULT[id]||ultOf(id)){fn();return}if(cineFrozen()){pe
 function cineStep(dt){for(const f of fx)f.t-=dt;fx=fx.filter(f=>f.t>0);for(const n of nums){n.t-=dt;n.y-=30*dt}nums=nums.filter(n=>n.t>0);shots=shots.filter(b=>!b.done);foes=foes.filter(e=>!e.dead)}
 function cineDraw(){if(cdim>.01){ctx.fillStyle='rgba(14,8,2,'+(cdim*.62)+')';ctx.fillRect(-2000,-2000,6000,6000);for(const u of ults)hero(u.i)}}
 function cineFlash(){if(cflash>.01){ctx.fillStyle='rgba(255,255,255,'+cflash+')';ctx.fillRect(-2000,-2000,6000,6000)}}
-function ultTick(dt){cdim+=((cineFrozen()&&!(eyeA&&eyeA.mu)?1:0)-cdim)*Math.min(1,dt*10);cflash=Math.max(0,cflash-dt*3);shk=Math.max(0,shk-dt*2);for(const e of foes){if(e.fl>0)e.fl-=dt;if(e.kx>0)e.kx=Math.max(0,e.kx-dt*55)}eyeTick(dt);ruTick(dt);
+function ultTick(dt){cdim+=((cineFrozen()&&!eyeA?1:0)-cdim)*Math.min(1,dt*10);cflash=Math.max(0,cflash-dt*3);shk=Math.max(0,shk-dt*2);for(const e of foes){if(e.fl>0)e.fl-=dt;if(e.kx>0)e.kx=Math.max(0,e.kx-dt*55)}eyeTick(dt);ruTick(dt);
   for(let k=late.length-1;k>=0;k--){const L=late[k];L.t-=dt;if(L.t<=0){late.splice(k,1);const e=L.e;if(e.dead)continue;hitBy=L.by;hit(e,L.d,L.c);{const nn=nums[nums.length-1];if(nn){nn.big=L.bg||2;nn.c=L.col}}if(T-lastHs>1.2){lastHs=T;cflash=.32}e.fl=.22;if(L.kb&&!e.boss)e.x+=L.kb;fx.push({k:'imp',x:e.x,y:e.y,t:.45,c:L.col,s:Math.random()*6});shk=Math.max(shk,.7)}}
   for(let k=ults.length-1;k>=0;k--){const u=ults[k],d=ULT[u.id];u.t+=dt;if(!u.hit&&u.t>=d.hit){u.hit=true;u.fn()}if(u.t>=d.dur){if(!u.hit){u.hit=true;u.fn()}ults.splice(k,1)}}if(pend.length&&!cineFrozen()){const q=pend.shift();ultRun(q[0],q[1],q[2])}}
 function ultFrame(u,cols){const d=ULT[u.id],f=Math.min(d.n-1,Math.floor(u.t*d.fps));return[f%cols,Math.floor(f/cols)]}
@@ -2752,7 +2753,9 @@ function pj(b){const k=b.k,col=b.col,z=b.c?1.35:1;ctx.save();ctx.translate(b.x,b
 function hero(i){const id=s.team[i],f=feet(i),a=ART[id],S=hs(id),im=S.m===2?a.imS:S.m?a.imA:a.imI;
   ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(f.x,f.y-1,17,5,0,0,7);ctx.fill();
   {const U=ultOf(id);if(U&&ultChar(U,f))return}
+  if(eyeA&&eyeA.i===i&&!eyeA.mu&&!eyeA.hit&&ULT[id]&&ultChar({id,t:eyeA.t},f))return;
   if(eyeA&&eyeA.i===i&&eyeA.shown&&!eyeA.mu&&!eyeA.hit)return;
+  if(eyeA&&eyeA.i===i&&eyeA.mu===1&&eyeA.t<3.25)return;
   if(im.complete&&im.naturalWidth){const fr=S.m===2?Math.min(a.ns-1,Math.floor(S.t*a.fpsS)):S.m?Math.min(a.na-1,Math.floor(S.t*a.fpsA)):Math.floor(S.it*a.fpsI)%a.ni;
     const hu=S.hurt>0?S.hurt/.35:0,kx=hu?-Math.sin(hu*Math.PI)*4:0;
     const dx=Math.round((f.x+kx-a.ax*SK)*dpr)/dpr,dy=Math.round((f.y-a.ay*SK)*dpr)/dpr;
