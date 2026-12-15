@@ -1622,6 +1622,28 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 .setb:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px #b98013}
 .setb.dg{background:linear-gradient(#8a2a2a,#4a1414)}
 .setp .note{margin:0;font-size:11px}
+
+/* tienda en filas */
+.shtb{margin:0 0 8px!important}
+.shl{display:flex;flex-direction:column;gap:7px}
+.shn{margin:0 0 2px;text-align:center;font:600 11px Fredoka,sans-serif;color:#d9c7a0}
+.shr{position:relative;display:flex;align-items:center;gap:10px;padding:7px 8px;border:2px solid #17110a;border-radius:14px;background:linear-gradient(#fffefa,#f2e3b8);box-shadow:0 2px 0 #17110a;color:#3a2414}
+.shr.feat{background:linear-gradient(#5a3a8a,#2a1450);box-shadow:0 2px 0 #17110a,inset 0 0 0 2px #c9a8ff}
+.shr.hl{box-shadow:0 2px 0 #17110a,inset 0 0 0 2px #6fe8ff}
+.shr.dn{opacity:.55;filter:grayscale(.5)}
+.shib{flex:none;width:48px;height:48px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#6a4a2a,#2a180c);border:2px solid #17110a;box-shadow:inset 0 0 0 1.5px #b98013;display:grid;place-items:center}
+.shib i{width:34px;height:34px;background:center/contain no-repeat;image-rendering:pixelated}
+.shx{flex:1;min-width:0}
+.shx b{display:block;font:400 16px/1.1 "Lilita One",sans-serif;color:#3a2414;text-shadow:none}
+.shx small{display:block;font:600 11.5px/1.15 Fredoka,sans-serif;color:#7a5a30}
+.shr.feat .shx b{color:#fff3d2}.shr.feat .shx small{color:#d9c8ff}
+.pips{display:flex;gap:3px;margin-top:4px}.pips u{width:14px;height:6px;border-radius:3px;background:#ff8ae6;border:1px solid #17110a}.pips u.o{background:#0006}
+.sht2{position:absolute;right:-4px;top:-9px;padding:1px 8px;border-radius:7px;background:linear-gradient(#ff4f8b,#d4204f);color:#fff;font:400 12px "Lilita One",sans-serif;border:2px solid #17110a;transform:rotate(4deg);z-index:1}
+.shr.dn .sht2{background:#7a7a7a}
+.shbt{flex:none;min-width:72px;padding:6px 8px!important;border:2px solid #17110a!important;border-radius:10px!important;border-image:none!important;background:linear-gradient(#ffe27a,#f2a72c)!important;color:#2a1a00!important;font:400 15px "Lilita One",sans-serif!important;display:flex;gap:4px;align-items:center;justify-content:center;box-shadow:0 2px 0 #17110a!important;cursor:pointer;min-height:0!important;text-shadow:none!important}
+.shbt.fr{background:linear-gradient(#8ef0a8,#2fc46a)!important}
+.shbt:active{transform:translateY(2px);box-shadow:none!important}
+.shbt:disabled{background:#bdb59f!important;color:#6b634e!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -2095,6 +2117,21 @@ function chGrid(op,c){const W=18,H=17,G=Array.from({length:H},()=>Array(W).fill(
   return O}
 (function(){try{const mk=op=>{const G=chGrid(op),c=document.createElement('canvas');c.width=18;c.height=17;const g=c.getContext('2d');for(let y=0;y<17;y++)for(let x=0;x<18;x++)if(G[y][x]){g.fillStyle=G[y][x];g.fillRect(x,y,1,1)}return 'url('+c.toDataURL()+')'};const r=document.documentElement.style;r.setProperty('--i-chest',mk(0));r.setProperty('--i-chest-o',mk(1))}catch(e){}})();
 GQI.stage='🗺️';GQI.tower='🗼';
+function shGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
+const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<16&&y>=0&&y<16)G[y][x]=c},
+L=(x0,y0,x1,y1,c,w=1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;for(let a=0;a<w;a++)for(let b=0;b<w;b++)P(x+a,y+b,c)}},
+D=(cx,cy,r,c)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)if((x-cx)**2+(y-cy)**2<=r*r)G[y][x]=c},
+R=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)P(x+i,y+j,c)},
+Pg=(pts,c)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y+.5)!==(yj>y+.5)&&x+.5<(xj-xi)*(y+.5-yi)/(yj-yi)+xi)ins=!ins}if(ins)G[y][x]=c}};
+if(k==='gem'){Pg([[2,6],[5,2],[11,2],[14,6],[8,14.5]],'#ff5fa8');Pg([[2,6],[6,6],[8,14.5]],'#d93a86');Pg([[10,6],[14,6],[8,14.5]],'#e84a96');Pg([[5,2],[11,2],[10,6],[6,6]],'#ff9fcf');P(6,3,'#fff');P(5,4,'#fff')}
+if(k==='key'){D(5,5,3.8,'#ffd23f');D(5,5,1.5,null);L(7,7,13,13,'#ffd23f',2);R(12,10,2,2,'#e8b020');R(10,13,3,2,'#e8b020');P(3,3,'#fff6b0')}
+if(k==='pot'){D(8,10,5.2,'#d6ecff');for(let y=9;y<16;y++)for(let x=0;x<16;x++)if((x-8)**2+(y-10)**2<=4.2*4.2)G[y][x]='#ffb03a';R(6,3,4,5,'#d6ecff');R(6,1,4,2,'#b07a3c');P(4,10,'#fff3c0');P(5,9,'#fff3c0');R(7,5,2,3,'#ffb03a')}
+if(k==='coins'){R(2,10,12,4,'#e8a820');R(2,10,12,2,'#ffd23f');R(3,6,10,4,'#e8a820');R(3,6,10,2,'#ffe27a');R(4,2,8,4,'#e8a820');R(4,2,8,2,'#fff0a0');P(7,12,'#fff6c0');P(7,8,'#fff6c0')}
+if(k==='gear'){D(8,8,5.6,'#d9a24a');R(7,0,2,3,'#d9a24a');R(7,13,2,3,'#d9a24a');R(0,7,3,2,'#d9a24a');R(13,7,3,2,'#d9a24a');L(2,2,3,3,'#d9a24a',2);L(12,2,13,3,'#d9a24a',2);L(2,12,3,13,'#d9a24a',2);L(12,12,13,13,'#d9a24a',2);D(8,8,2.6,null);P(5,5,'#ffe0a0');P(6,4,'#ffe0a0');P(4,6,'#ffe0a0')}
+if(k==='gift'){R(2,7,12,8,'#ff6aa8');R(1,5,14,3,'#ff8ac0');R(7,5,2,10,'#ffe27a');D(5,3.5,2.3,'#ffe27a');D(10.5,3.5,2.3,'#ffe27a');R(7,4,2,2,'#e8b020');R(2,13,12,2,'#d94a88')}
+if(k==='crown'){Pg([[2,12],[1,5],[5,8],[8,3],[11,8],[15,5],[14,12]],'#ffd23f');R(2,12,12,2,'#e8b020');R(2,12,12,1,'#ffe27a');P(8,9,'#ff5a7a');P(4,10,'#6fe8ff');P(12,10,'#6fe8ff');P(8,4,'#fff6b0')}
+const O=G.map(r=>r.slice());for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(!G[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G[y+dy]&&G[y+dy][x+dx]))O[y][x]='#17110a';return O}
+(function(){try{const r=document.documentElement.style;for(const k of ['gem','key','pot','coins','gear','gift','crown']){const A=shGrid(k),c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let y=0;y<16;y++)for(let i=0;i<16;i++)if(A[y][i]){x.fillStyle=A[y][i];x.fillRect(i*4,y*4,4,4)}r.setProperty('--s-'+k,'url('+c.toDataURL()+')')}}catch(e){}})();
 function lbGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
 const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<16&&y>=0&&y<16)G[y][x]=c},
 L=(x0,y0,x1,y1,c,w=1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;for(let a=0;a<w;a++)for(let b=0;b<w;b++)P(x+a,y+b,c)}},
@@ -2257,11 +2294,13 @@ const GSHOP=[{k:'keys',n:'Llaves extra',d:'+1 llave en cada mazmorra (hoy)',c:15
 const GSI={keys:['a/sh_key.webp','#ffd23f'],co:['a/sh_pot.webp','#ffb03a'],gold:['a/sh_coins.webp','#ffd23f'],sc:['a/sh_gear.webp','#c9a8ff']};
 const icv=ic=>ic.indexOf('/')>=0?`url(${ic})`:`var(--i-${ic})`;
 const shTile=(ic,c,n,d,btn,tag)=>`<div class="shi" style="--c:${c}">${tag?`<span class="sht">${tag}</span>`:''}<div class="shic"><i style="--g:${icv(ic)}"></i></div><b>${n}</b><small>${d}</small>${btn}</div>`;
+const SHI={keys:'key',co:'pot',gold:'coins',sc:'gear'};
+const shIc=k=>`<div class="shib"><i style="background-image:var(--s-${k})"></i></div>`;
 function shopGemHtml(){const left=5-s.adGems;
-  return `<div class="shg">${shTile('a/sh_gem.webp','#ff8ae6','Gemas gratis','+50 gemas · quedan '+left+' hoy',`<button class="btn shb" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button>`,'GRATIS')}${GSHOP.map(g=>{const k=GSI[g.k]||['chest','#ffd23f'];return shTile(k[0],k[1],g.n,g.d,`<button class="btn gm shb" data-act="gshop" data-k="${g.k}" data-cost="${g.c}" data-cur="gm">${cst(g.c,'gm')}</button>`)}).join('')}</div>`}
-const OFI={inicio:['a/sh_gift.webp','#ff8ae6','MEJOR VALOR'],nucleos:['a/sh_pot.webp','#6fe8ff',''],pase:['ticket','#ffd23f','-70%']};
-function shopOffHtml(){return `<p class="note">Precios de ejemplo. En este prototipo nada se cobra.</p><div class="sho">${OFF.map(o=>{const done=o.k==='inicio'&&s.shop.inicio||o.k==='pase'&&s.pass.prem,f=OFI[o.k]||['chest','#ffd23f',''],ph=o.k==='pase'&&ART[PASS_HERO];
-  return `<div class="sof${done?' done':''}" style="--c:${f[1]}">${f[2]&&!done?`<span class="sht">${f[2]}</span>`:''}<div class="sofi${ph?' hh':''}">${ph?`<img src="${ART[PASS_HERO].P}" alt="">`:''}<i style="--g:${icv(f[0])}"></i></div><div class="soft"><b>${o.n}</b><small>${o.d}</small></div><button class="btn pk shb" data-act="offer" data-k="${o.k}" ${done?'disabled':''}>${done?'Comprado':o.p}</button></div>`}).join('')}</div>`}
+  return `<div class="shl"><div class="shr feat"><span class="sht2">GRATIS</span>${shIc('gem')}<div class="shx"><b>Gemas gratis</b><small>+50 gemas por anuncio</small><div class="pips">${[0,1,2,3,4].map(i=>`<u class="${i<left?'':'o'}"></u>`).join('')}</div></div><button class="shbt fr" data-act="adgems" ${left>0?'':'disabled'}>Ver</button></div>${GSHOP.map(g=>`<div class="shr">${shIc(SHI[g.k]||'gem')}<div class="shx"><b>${g.n}</b><small>${g.d}</small></div><button class="shbt" data-act="gshop" data-k="${g.k}" data-cost="${g.c}" data-cur="gm">${cst(g.c,'gm')}</button></div>`).join('')}</div>`}
+const OFI={inicio:['gift','#ff8ae6','MEJOR VALOR'],nucleos:['pot','#6fe8ff',''],pase:['crown','#ffd23f','-70%']};
+function shopOffHtml(){return `<p class="shn">Precios de ejemplo · en este prototipo nada se cobra</p><div class="shl">${OFF.map(o=>{const done=o.k==='inicio'&&s.shop.inicio||o.k==='pase'&&s.pass.prem,f=OFI[o.k];
+  return `<div class="shr${done?' dn':''}${o.k==='nucleos'&&!done?' hl':''}" style="--c:${f[1]}">${f[2]&&!done?`<span class="sht2">${f[2]}</span>`:''}${shIc(f[0])}<div class="shx"><b>${o.n}</b><small>${o.d}</small></div><button class="shbt" data-act="offer" data-k="${o.k}" ${done?'disabled':''}>${done?'✓ Listo':o.p}</button></div>`}).join('')}</div>`}
 const LAB=[{k:'dp',n:'Cañón del dron',d:'+20% daño del dron por nivel'},{k:'dr',n:'Motor del dron',d:'Dispara 5% más rápido por nivel'},{k:'boss',n:'Análisis de jefes',d:'+10% daño a jefes por nivel'},{k:'cd',n:'Recarga rápida',d:'-3% recarga de habilidades por nivel',max:20},{k:'gd',n:'Detector de oro',d:'+5% oro por nivel'},{k:'off',n:'Batería de reserva',d:'+1 h de ganancias sin conexión',max:16}];
 const labC=k=>Math.ceil(5*1.35**s.lab[k]);
 const LABF={dp:{c:'#ff7a45',v:l=>'+'+l*20+'% daño'},dr:{c:'#6fd3ff',v:l=>'+'+l*5+'% rapidez'},boss:{c:'#ff4f6e',v:l=>'+'+l*10+'% a jefes'},cd:{c:'#c9a8ff',v:l=>'-'+l*3+'% recarga'},gd:{c:'#ffd23f',v:l=>'+'+l*5+'% oro'},off:{c:'#7dff9a',v:l=>(8+l)+' h fuera'}};
@@ -3154,7 +3193,7 @@ const LAY={
  m_guide:()=>guideHtml(),
  m_story:()=>storyHtml(),
  m_fair:()=>fairHtml(),
- m_shop:()=>stabs('shop',[['gem','Con gemas'],['off','Ofertas']]).replace('class="stabs"','class="stabs rt"')+(subT.shop==='gem'?shopGemHtml():shopOffHtml()),
+ m_shop:()=>stabs('shop',[['gem','Gemas'],['off','Ofertas']]).replace('class="stabs"','class="stabs shtb"')+(subT.shop==='gem'?shopGemHtml():shopOffHtml()),
  m_cal:()=>{const d=calDone(),can=calCan();
   const cd=k=>{const g=k<d,n=can&&k===d,big=k===6;return `<div class="c7${g?' got':''}${n?' now':''}${big?' big':''}"><div class="c7h">${big?'Gran premio · ':''}Día ${k+1}</div><div class="c7i">${calIt(CAL[k])}</div>${g?'<div class="c7s"><span>✓</span></div>':''}${n?'<button class="c7b" data-act="cal">¡Reclamar!</button>':''}</div>`};
   return '<div class="gqsp"></div>'+gqHead('🎁','Evento de 7 días','Entra cada día y reclama tu premio')+`<div class="c7p"><i style="width:${Math.round(d/7*100)}%"></i><span>${d}/7 días</span></div><div class="c7g">${[0,1,2,3,4,5].map(cd).join('')}</div>${cd(6)}<p class="note">${can?'¡Hoy tienes un premio listo!':'Ya reclamaste hoy. Vuelve mañana.'} Al llegar al día 7 empieza otra vuelta.</p>`},
@@ -3553,8 +3592,7 @@ function evhDraw(c,k,t){const e=EVH[k],r=c.getBoundingClientRect(),w=r.width||30
   for(let q=0;q<16;q++){const x=(q*61.7+t*12*(q%3+1)+px*10)%w,y=h-((t*18*(1+q%4)+q*29)%h);g.globalAlpha=.4+.4*Math.sin(t*3+q);g.fillStyle=q%2?e[1]:'#fff3c0';g.fillRect(x,y,2,2)}g.globalAlpha=1}
 const RAILS=[EVT.map(e=>[e[0],e[1],e[2],()=>e[0]==='m_guide'?nvDot():e[0]==='m_cal'?calCan():e[0]==='m_fair'?fairDot():passClaimable()>0,null,e[0]==='m_guide'?()=>nvPct()<100||tab==='m_guide':null]),
  [['m_quest','scroll','Diarias',()=>qDot()],['m_week','cal','Semana',()=>wDot()],['m_ach','trophy','Logros',()=>aDot()],['m_story','book','Historia',()=>chDot(),'sep']],
- [['sq','shield','Héroes',()=>0],['m_inv','bag','Equipo',()=>0],['m_col','book','Colección',()=>0],['m_lab','flask','Lab',()=>0]],
- [['m_shop:gem','gem','Gemas',()=>0],['m_shop:off','chest','Ofertas',()=>0]]];
+ [['sq','shield','Héroes',()=>0],['m_inv','bag','Equipo',()=>0],['m_col','book','Colección',()=>0],['m_lab','flask','Lab',()=>0]]];
 const RSUB={m_shop:'shop'};let evEl=null,evSig='';
 const rKey=k=>k.indexOf(':')>0?k.split(':'):[k,null];
 const rOn=k=>{const[t,sb]=rKey(k);return t===tab&&(!sb||subT[RSUB[t]]===sb)};
