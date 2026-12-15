@@ -2750,13 +2750,12 @@ function pj(b){const k=b.k,col=b.col,z=b.c?1.35:1;ctx.save();ctx.translate(b.x,b
   else if(k==='cup'){ctx.rotate((b.age||0)*12-(b.a||0));ctx.globalAlpha=.35;ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,9,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#b98558';ctx.fillRect(-4,-4,8,9);ctx.fillStyle='#f4efe6';ctx.fillRect(-5,-6,10,3);ctx.fillStyle='#6b4a2e';ctx.fillRect(-4,0,8,2)}
   else{ctx.fillStyle=col;ctx.beginPath();ctx.arc(0,0,b.c?4:3,0,7);ctx.fill()}
   ctx.restore()}
-function hero(i){const id=s.team[i],f=feet(i),a=ART[id],S=hs(id),im=S.m===2?a.imS:S.m?a.imA:a.imI;
+function hero(i){const id=s.team[i],f=feet(i),a=ART[id],S=hs(id),EI=!!(eyeA&&eyeA.i===i&&eyeA.mu),im=EI?a.imI:S.m===2?a.imS:S.m?a.imA:a.imI;
   ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(f.x,f.y-1,17,5,0,0,7);ctx.fill();
   {const U=ultOf(id);if(U&&ultChar(U,f))return}
   if(eyeA&&eyeA.i===i&&!eyeA.mu&&!eyeA.hit&&ULT[id]&&ultChar({id,t:eyeA.t},f))return;
   if(eyeA&&eyeA.i===i&&eyeA.shown&&!eyeA.mu&&!eyeA.hit)return;
-  if(eyeA&&eyeA.i===i&&eyeA.mu===1&&eyeA.t<3.25)return;
-  if(im.complete&&im.naturalWidth){const fr=S.m===2?Math.min(a.ns-1,Math.floor(S.t*a.fpsS)):S.m?Math.min(a.na-1,Math.floor(S.t*a.fpsA)):Math.floor(S.it*a.fpsI)%a.ni;
+  if(im.complete&&im.naturalWidth){const fr=EI?Math.floor(S.it*a.fpsI)%a.ni:S.m===2?Math.min(a.ns-1,Math.floor(S.t*a.fpsS)):S.m?Math.min(a.na-1,Math.floor(S.t*a.fpsA)):Math.floor(S.it*a.fpsI)%a.ni;
     const hu=S.hurt>0?S.hurt/.35:0,kx=hu?-Math.sin(hu*Math.PI)*4:0;
     const dx=Math.round((f.x+kx-a.ax*SK)*dpr)/dpr,dy=Math.round((f.y-a.ay*SK)*dpr)/dpr;
     if(hu&&Math.floor(hu*14)%2)ctx.globalAlpha=.35;
