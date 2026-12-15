@@ -1665,6 +1665,11 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #scrTitle.sky{position:relative;background:radial-gradient(circle at 12% 30%,#fff 1.2px,#0000 2.2px),radial-gradient(circle at 24% 78%,#fff 1px,#0000 2px),radial-gradient(circle at 66% 82%,#fff 1px,#0000 2px),radial-gradient(circle at 8% 80%,#fff8 1px,#0000 2px),linear-gradient(#1b2a6a,#4a3a9a);min-width:200px;height:52px;padding:0 30px 2px 0;border:3px solid #17110a;border-radius:10px;box-shadow:0 3px 0 #17110a;color:#fff6c0;text-shadow:0 2px 0 #17110a;font-size:20px}
 #scrTitle.sky::before{content:"★";position:absolute;right:12px;top:4px;font:16px/1 Arial;color:#ffd23f;text-shadow:0 0 8px #ffd23f}
 #scrTitle.sky::after{content:"";position:absolute;right:26px;top:12px;width:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,#0000,#ffd23f);transform:rotate(-25deg);transform-origin:right center}
+
+/* encabezado gafete (Eventos) */
+#scrTitle.gaf{position:relative;background:linear-gradient(#fff,#dfe6f0);min-width:190px;height:54px;padding:16px 0 0;border:3px solid #17110a;border-radius:10px;box-shadow:0 3px 0 #17110a;color:#2a3a66;text-shadow:none;font-size:19px;margin-top:12px}
+#scrTitle.gaf::before{content:"EVENTO";position:absolute;left:0;right:0;top:0;height:15px;background:#3a5ac8;border-radius:6px 6px 0 0;color:#fff;font:900 9px/15px Arial,sans-serif;letter-spacing:2px;text-align:center}
+#scrTitle.gaf::after{content:"";position:absolute;left:50%;margin-left:-32px;top:-12px;width:64px;height:12px;background:#e8433a;clip-path:polygon(0 0,14% 0,50% 70%,86% 0,100% 0,56% 100%,44% 100%)}
 </style>
 </head>
 <body>
@@ -3318,7 +3323,7 @@ function stvDraw(t){const el=STV.el,dpr=Math.min(window.devicePixelRatio||1,3),c
     ctx.fillStyle='#fff';ctx.font='700 11px Fredoka,sans-serif';ctx.fillText(d.n,cx,y0+(sub?10:10));if(sub){ctx.fillStyle=lock?'#c9c4e0':'#ffe9a0';ctx.font='600 10px Fredoka,sans-serif';ctx.fillText(lock?'Sin llaves':sub,cx,y0+22)}
     ctx.globalAlpha=1;STV.lab.push({x0,y0,x1:x0+w,y1:y0+h,b})}}
 const CURK={sq:'g',up:'g',modes:'g',rec:'m',m_shop:'m',m_fair:'m'};
-function scrDecor(){{const cu=$('#scrCur');if(cu&&cu.dataset)cu.dataset.k=CURK[tab]||'-'}$('#scrTitle').textContent=GQTT[tab]||SCRT[tab]||'';$('#scrTitle').classList.toggle('awn',tab==='m_shop');$('#scrTitle').classList.toggle('sky',tab==='rec');$('#scrTitle').classList.toggle('std',tab==='sq');$('#scrTitle').classList.toggle('nbk',tab==='m_quest'||tab==='m_story'||tab==='m_week');scCur();if(tab==='m_inv')invPaint();else invPin=0;if(tab==='m_pass')passPaint();
+function scrDecor(){{const cu=$('#scrCur');if(cu&&cu.dataset)cu.dataset.k=CURK[tab]||'-'}$('#scrTitle').textContent=GQTT[tab]||SCRT[tab]||'';$('#scrTitle').classList.toggle('awn',tab==='m_shop');$('#scrTitle').classList.toggle('gaf',tab==='m_guide'||tab==='m_cal'||tab==='m_fair'||tab==='m_pass');$('#scrTitle').classList.toggle('sky',tab==='rec');$('#scrTitle').classList.toggle('std',tab==='sq');$('#scrTitle').classList.toggle('nbk',tab==='m_quest'||tab==='m_story'||tab==='m_week');scCur();if(tab==='m_inv')invPaint();else invPin=0;if(tab==='m_pass')passPaint();
   if(lastScr!==tab){lastScr=tab;const ch=$('#panel').children;for(let i=0;i<ch.length;i++){ch[i].classList.add('ani');ch[i].style.animationDelay=Math.min(i,10)*35+'ms'}}}
 /* arte: recorte del idle sin agrandar nunca (escala máx 1) */
 const ibx={};
