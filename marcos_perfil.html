@@ -1,0 +1,81 @@
+<html><head><meta charset="utf-8"><title>Marcos de perfil (ideas, no se cargan en el juego)</title><style>
+@font-face{font-family:Fredoka;font-weight:300 500;src:url(a/84a3167d81.woff2)}
+@font-face{font-family:Fredoka;font-weight:600 900;src:url(a/8adf2df55f.woff2)}
+@font-face{font-family:"Lilita One";src:url(a/3b71f6c24c.woff2)}
+body{margin:0;background:url(a/97ac1ce6b0.webp) #000;background:linear-gradient(#c9a878,#e8d3ab);font-family:Fredoka;width:760px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding:16px}
+.c{position:relative;height:124px;background:#e9d6b2 ;border-radius:12px;padding:8px 10px;box-sizing:border-box;overflow:hidden}
+.c>i{position:absolute;right:8px;bottom:5px;font:700 11px Fredoka;color:#7a5a2a;font-style:normal}
+.n{position:absolute;left:10px;top:6px;font:700 11px Fredoka;color:#7a5a2a}
+.f{position:absolute;left:12px;top:26px;display:flex;align-items:center}
+.av{background:url(a/97ac1ce6b0.webp) center/cover;flex:none}
+.t b{display:block;font:400 19px/1 "Lilita One";color:#fff3d2}
+.t small{font:700 12px Fredoka}
+.ol{text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a}
+/* 1 placa de madera con clavos */
+.f1{background:linear-gradient(#8a5a2a,#5a3818);border:3px solid #2a1808;border-radius:6px;padding:6px 14px 6px 6px;box-shadow:inset 0 0 0 2px #b98445,0 3px 0 #2a1808;gap:9px}
+.f1 .av{width:48px;height:48px;border:3px solid #2a1808;outline:2px solid #ffd23f;border-radius:4px;clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))}
+.f1 .t small{color:#ffd668}.f1:before,.f1:after{content:"";position:absolute;width:5px;height:5px;background:#d8d0c0;border:1px solid #2a1808;top:3px}.f1:before{right:5px}.f1:after{right:15px;display:none}
+/* 2 listón */
+.f2{gap:0}.f2 .av{width:54px;height:54px;border-radius:50%;border:4px solid #ffd23f;box-shadow:0 0 0 3px #17110a,0 3px 0 3px #17110a;position:relative;z-index:2}
+.f2 .t{margin-left:-14px;padding:6px 22px 6px 24px;background:linear-gradient(#e8484f,#b02a32);border:3px solid #17110a;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%);box-shadow:inset 0 3px 0 #ff8a8f}
+.f2 .t small{color:#ffe9a8}
+/* 3 escudo hexagonal */
+.f3 .av{width:58px;height:62px;clip-path:polygon(50% 0,100% 20%,100% 70%,50% 100%,0 70%,0 20%);background-color:#ffd23f;position:relative;z-index:2;box-shadow:none;border:0}
+.f3 .shw{position:absolute;left:12px;top:20px;width:58px;height:62px;background:#ffd23f;clip-path:polygon(50% 0,100% 20%,100% 70%,50% 100%,0 70%,0 20%);z-index:1}
+.f3 .av{background:url(a/97ac1ce6b0.webp) center/78% no-repeat,radial-gradient(#fff3b0,#ffd23f 70%,#c98a14)}
+.f3 .t{margin-left:-6px;padding:6px 18px 6px 14px;background:linear-gradient(90deg,#2a1b4a,#4a2a7a);border:2px solid #ffd23f;border-left:0;border-radius:0 14px 14px 0;height:34px;display:flex;flex-direction:column;justify-content:center}
+.f3 .t small{color:#bfa8ff}
+/* 4 kawaii nube pastel */
+.f4{background:#fff0f6;border:4px solid #fff;border-radius:40px;padding:5px 22px 5px 5px;box-shadow:0 0 0 3px #ff9db8,0 4px 0 3px #d6688a;gap:9px}
+.f4 .av{width:50px;height:50px;border-radius:50%;border:3px solid #ff9db8}
+.f4 .t b{color:#c04a72;text-shadow:0 2px 0 #fff}.f4 .t small{color:#d6688a}
+.f4:before{content:"♥";position:absolute;left:-2px;top:-12px;color:#ff6a96;font-size:18px;text-shadow:0 0 0 #fff,-1px 0 #fff,1px 0 #fff}
+/* 5 carnet */
+.f5{width:250px;box-sizing:border-box;background:#f7efd8;border:3px solid #17110a;border-radius:8px;padding:6px 14px 6px 6px;gap:8px;box-shadow:0 3px 0 #17110a;position:relative}
+.f5:before{content:"";position:absolute;left:50%;top:-4px;width:30px;height:7px;margin-left:-15px;background:#c9c0a8;border:2px solid #17110a;border-radius:4px}
+.f5 .av{width:46px;height:52px;border:3px solid #17110a;border-radius:4px}
+.f5 .t b{color:#3a2414}.f5 .t small{color:#8a6a30}
+.f5 .xp{height:7px;width:110px;background:#17110a;border-radius:4px;margin-top:3px;overflow:hidden}.f5 .xp u{display:block;height:100%;width:55%;background:linear-gradient(#ffe27a,#f2a72c)}
+/* 6 cristal con anillo de xp */
+.f6{background:linear-gradient(90deg,#10183acc,#1c2a5acc);border:2px solid #6fe8ff;border-radius:34px;padding:5px 22px 5px 5px;box-shadow:0 0 12px #6fe8ff88,inset 0 0 12px #6fe8ff33;gap:9px;backdrop-filter:blur(3px)}
+.f6 .ring{width:56px;height:56px;border-radius:50%;background:conic-gradient(#6fe8ff 0 60%,#ffffff22 0);display:grid;place-items:center}
+.f6 .av{width:46px;height:46px;border-radius:50%;border:2px solid #0b0820}
+.f6 .t b{color:#e9fbff;text-shadow:0 0 8px #6fe8ff}.f6 .t small{color:#8fdcff}
+/* 7 sol dorado con banner colgante */
+.f7{display:block;width:260px;height:64px}
+.f7 .sun{position:absolute;left:0;top:-4px;width:64px;height:64px;border-radius:50%;background:repeating-conic-gradient(#ffd23f 0 10deg,#b06a10 10deg 20deg);display:grid;place-items:center;filter:drop-shadow(0 2px 0 #17110a);z-index:2}
+.f7 .av{width:48px;height:48px;border-radius:50%;border:3px solid #17110a;box-shadow:0 0 0 2px #fff3b0}
+.f7 .bn{position:absolute;left:46px;top:14px;height:30px;padding:2px 16px 0 26px;background:linear-gradient(#5a3a1c,#2a180c);border:2px solid #17110a;border-radius:0 8px 8px 0;display:flex;align-items:center;gap:7px;z-index:1}
+.f7 .bn b{font:400 17px "Lilita One";color:#fff3d2}.f7 .bn small{font:700 11px Fredoka;color:#ffd668}
+/* 8 consola retro */
+.f8{box-sizing:border-box;background:#1a1a2e;border:3px solid #17110a;border-radius:4px;padding:0;display:block;width:270px;box-shadow:0 0 0 2px #8a6ae0,0 3px 0 2px #17110a}
+.f8 .bar{height:15px;background:linear-gradient(#8a6ae0,#5a3ab0);font:700 10px Fredoka;color:#fff;padding:1px 6px;letter-spacing:1px}
+.f8 .bd{display:flex;align-items:center;gap:8px;padding:6px 8px}
+.f8 .av{width:40px;height:40px;border:2px solid #fff;image-rendering:pixelated}
+.f8 .t b{font:400 16px "Lilita One";color:#7dff9b}.f8 .hp{height:6px;width:130px;background:#000;margin-top:3px;border:1px solid #7dff9b}.f8 .hp u{display:block;height:100%;width:60%;background:#7dff9b}
+.f8 .t small{color:#bfb6ff;font-size:11px}
+/* 9 halo y etiqueta flotante sin caja */
+.f9 .av{width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ffd23f,0 0 16px #ffe27a;position:relative}
+.f9 .av:before{content:"";position:absolute;left:8px;top:-12px;width:34px;height:10px;border:3px solid #ffd23f;border-radius:50%;box-shadow:0 0 8px #ffe27a}
+.f9 .t{margin-left:10px;padding-bottom:4px;border-bottom:3px dashed #ffd23f}
+.f9 .t b{font-size:21px;color:#fff;text-shadow:0 2px 0 #17110a,0 0 10px #ffd23f}.f9 .t small{color:#7a4a1a}
+/* 10 burbuja con orejitas */
+.f10{padding-top:8px}
+.f10 .bub{position:relative;display:flex;align-items:center;gap:9px;background:#ffe6c4;border:3px solid #17110a;border-radius:30px;padding:5px 22px 5px 5px;box-shadow:0 3px 0 #17110a}
+.f10 .bub:before,.f10 .bub:after{content:"";position:absolute;top:-11px;width:16px;height:16px;background:#ffe6c4;border:3px solid #17110a;border-bottom:0;border-radius:4px 4px 0 0;transform:rotate(-14deg)}
+.f10 .bub:before{left:12px}.f10 .bub:after{left:36px;transform:rotate(14deg)}
+.f10 .av{width:50px;height:50px;border-radius:50%;border:3px solid #17110a;position:relative;z-index:2;background-color:#ffd9a0}
+.f10 .t b{color:#5a3414}.f10 .t small{color:#a86a30}
+</style></head><body><div class="g">
+<div class="c"><span class="n">1 · Placa de madera</span><div class="f f1"><div class="av"></div><div class="t"><b class="ol">Comandante</b><small>Novata</small></div></div></div>
+<div class="c"><span class="n">2 · Listón rojo</span><div class="f f2"><div class="av"></div><div class="t"><b class="ol">Comandante</b><small class="ol">Novata</small></div></div></div>
+<div class="c"><span class="n">3 · Escudo y barra morada</span><div class="f f3"><div class="av"></div><div class="t"><b class="ol">Comandante</b><small>Novata</small></div></div></div>
+<div class="c"><span class="n">4 · Kawaii pastel</span><div class="f f4"><div class="av"></div><div class="t"><b>Comandante</b><small>Novata</small></div></div></div>
+<div class="c"><span class="n">5 · Carnet con XP</span><div class="f f5"><div class="av"></div><div class="t"><b>Comandante</b><small>Novata · Nv 8</small><div class="xp"><u></u></div></div></div></div>
+<div class="c"><span class="n">6 · Cristal con anillo de XP</span><div class="f f6"><div class="ring"><div class="av"></div></div><div class="t"><b>Comandante</b><small>Novata</small></div></div></div>
+<div class="c"><span class="n">7 · Sol dorado + banner</span><div class="f f7"><div class="bn"><b class="ol">Comandante</b><small>Novata</small></div><div class="sun"><div class="av"></div></div></div></div>
+<div class="c"><span class="n">8 · Consola retro</span><div class="f f8"><div class="bar">PERFIL</div><div class="bd"><div class="av"></div><div class="t"><b>Comandante</b><small>Novata</small><div class="hp"><u></u></div></div></div></div></div>
+<div class="c"><span class="n">9 · Halo y etiqueta</span><div class="f f9"><div class="av"></div><div class="t"><b>Comandante</b><small>Novata</small></div></div></div>
+<div class="c"><span class="n">10 · Burbuja con orejitas</span><div class="f f10"><div class="bub"><div class="av"></div><div class="t"><b>Comandante</b><small>Novata</small></div></div></div></div>
+</div></body></html>

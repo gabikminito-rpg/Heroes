@@ -1579,6 +1579,16 @@ nav button[data-tab=modes]{--ic:var(--p-modes,var(--i-swords))}
 #lobby .lbb[data-lh]{--ic:var(--p-hero,var(--i-heart))!important}
 #fmap i{background-image:var(--p-map,var(--i-map))}
 nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
+
+/* marco del perfil: cristal con anillo de XP (los otros 9 estan en marcos_perfil.html) */
+#app.lob #lbProf{border:2px solid #6fe8ff;background:linear-gradient(90deg,#10183ad9,#1c2a5ad9);box-shadow:0 0 12px #6fe8ff88,inset 0 0 12px #6fe8ff33;border-radius:34px;padding:5px 22px 5px 9px;gap:10px}
+#app.lob #lbProf:active{box-shadow:0 0 6px #6fe8ff88,inset 0 0 12px #6fe8ff33}
+#lbProf .pff{display:none}
+#lbProf .pfa{width:46px;height:46px}
+#lbProf .pfa img{width:46px;height:46px;border-radius:50%;border:2px solid #0b0820;box-sizing:border-box}
+#lbProf .pfa::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#6fe8ff calc(var(--xp,0)*1%),#ffffff26 0);-webkit-mask:radial-gradient(circle,transparent 22px,#000 23px);mask:radial-gradient(circle,transparent 22px,#000 23px)}
+#lbProf .pft b{color:#e9fbff;text-shadow:0 0 8px #6fe8ff,0 1px 0 #0b0820}
+#lbProf .pft small{color:#8fdcff}
 </style>
 </head>
 <body>
@@ -3432,7 +3442,7 @@ const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function prof(){if(!s.prof||typeof s.prof!=='object')s.prof={};const p=s.prof;if(!p.id)p.id=String(Math.floor(10000000+Math.random()*89999999));if(!p.n)p.n='Comandante';if(!p.since)p.since=Date.now();
   if(!p.a||!ART[p.a]||!s.own[p.a])p.a=(s.team||[]).find(id=>ART[id])||Object.keys(s.own).find(id=>ART[id])||'pip';return p}
 let pfSig='',pfN=0,pfT=0;
-function pfBox(){if((pfN++)%15)return;const b=$('#lbProf');if(!b||!b.querySelector)return;const p=prof(),t=curTit().n,sig=p.n+'|'+p.a+'|'+t;if(sig===pfSig)return;pfSig=sig;
+function pfBox(){if((pfN++)%15)return;const b=$('#lbProf');if(!b||!b.querySelector)return;const p=prof(),t=curTit().n,sig=p.n+'|'+p.a+'|'+t+'|'+(s.pass.xp%100);if(sig===pfSig)return;pfSig=sig;if(b.style&&b.style.setProperty)b.style.setProperty('--xp',s.pass.xp>=3000?100:s.pass.xp%100);
   const im=b.querySelector('img'),nb=b.querySelector('b'),sm=b.querySelector('small');if(im&&ART[p.a])im.src=ART[p.a].P;if(nb)nb.textContent=p.n;if(sm)sm.textContent=t;const h=ROSTER.find(r=>r.id===p.a);if(b.style&&b.style.setProperty)b.style.setProperty('--c',h?RCOL[h.r]:'#f2c14e')}
 function profOpen(){const p=prof(),own=Object.keys(s.own).filter(id=>ART[id]),h=ROSTER.find(r=>r.id===p.a)||{r:'R'},tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4,days=Math.max(1,Math.floor((Date.now()-p.since)/864e5)+1),
     acts={_keep:['pfsave','pfcopy'].concat(own.map(id=>'pa_'+id))};
