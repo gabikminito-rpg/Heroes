@@ -1593,6 +1593,25 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 .pfar:active{transform:translateY(2px);box-shadow:none}
 .pfpv{flex:1;min-width:0;height:62px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#8a6a3a33}
 .pfpv .pfw{transform:scale(.72);pointer-events:none;flex:none}
+
+/* perfil compacto */
+.pf .pfb{height:104px}
+.pf .pfav{left:18px!important;top:19px!important;padding:0;cursor:pointer;border:4px solid #17110a!important;box-shadow:0 0 0 3px var(--c),0 0 0 6px #17110a,0 0 14px 6px var(--c)!important;overflow:visible!important}
+.pf .pfav img{width:100%;height:100%;border-radius:50%}
+.pf .pfav .pff{display:none}
+.pfed{position:absolute;right:-9px;bottom:-9px;width:22px;height:22px;border-radius:50%;background:#f2c14e;border:2px solid #17110a;font:700 12px/18px Fredoka,sans-serif;color:#17110a;text-align:center;font-style:normal}
+.pf .pfid{left:104px!important;top:8px}
+.pf .pfs{gap:4px}
+.pf .pfs div{flex-direction:row;justify-content:space-between;align-items:center;gap:3px;padding:2px 7px;border-radius:7px;border-width:1.5px}
+.pf .pfs small{font-size:10px}
+.pf .pfs b{font-size:12.5px}
+.pflg{display:flex;align-items:center;gap:8px;padding:5px 10px;border:2px solid #17110a;border-radius:10px;background:linear-gradient(#5a3a1c,#2a180c);color:#fff3d2;cursor:pointer;box-shadow:0 2px 0 #17110a;font:400 14px "Lilita One",sans-serif}
+.pflg i{flex:1;height:8px;border-radius:5px;background:#0b0820;border:1.5px solid #17110a;overflow:hidden}
+.pflg u{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff9a4d)}
+.pflg b{font:400 13px "Lilita One",sans-serif;color:#ffd23f}
+.pflg em{font-style:normal;font-size:18px;line-height:1;color:#ffd23f}
+.pflg:active{transform:translateY(2px);box-shadow:none}
+.pfh small{text-shadow:none!important}
 </style>
 </head>
 <body>
@@ -3464,19 +3483,23 @@ const pfxId=()=>{const f=(prof()||{}).fr;return PFR.some(x=>x[0]===f)?f:'cristal
 function pfxApply(){const b=$('#lbProf');if(!b||!b.classList)return;const id=pfxId();[...b.classList].filter(c=>c.indexOf('pfx-')===0&&c!=='pfx-'+id).forEach(c=>b.classList.remove(c));b.classList.add('pfx-'+id)}
 function pfBox(){if((pfN++)%15)return;const b=$('#lbProf');if(!b||!b.querySelector)return;const p=prof(),t=curTit().n,sig=p.n+'|'+p.a+'|'+t+'|'+(s.pass.xp%100)+'|'+(p.fr||'');if(sig===pfSig)return;pfSig=sig;pfxApply();if(b.style&&b.style.setProperty)b.style.setProperty('--xp',s.pass.xp>=3000?100:s.pass.xp%100);
   const im=b.querySelector('img'),nb=b.querySelector('b'),sm=b.querySelector('small');if(im&&ART[p.a])im.src=ART[p.a].P;if(nb)nb.textContent=p.n;if(sm)sm.textContent=t;const h=ROSTER.find(r=>r.id===p.a);if(b.style&&b.style.setProperty)b.style.setProperty('--c',h?RCOL[h.r]:'#f2c14e')}
-function profOpen(){const p=prof(),own=Object.keys(s.own).filter(id=>ART[id]),h=ROSTER.find(r=>r.id===p.a)||{r:'R'},tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4,days=Math.max(1,Math.floor((Date.now()-p.since)/864e5)+1),
-    acts={_keep:['pfsave','pfcopy'].concat(own.map(id=>'pa_'+id),['frp','frn'])};
+function pfAch(){const tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4;
+  showModal(`<div class="pf"><h4 class="pfh">Logros <small style="color:#7a4a10">${tiers}/${tot}</small></h4><div class="pfbar"><i style="width:${Math.round(tiers/tot*100)}%"></i></div>
+  <div class="pfms">${ACH.map(a=>{const t=Math.min(4,s.ach[a.k]||0);return `<div class="${t>=4?'mx':''}"><span>${a.n}</span><b>${'★'.repeat(t)}<u>${'★'.repeat(4-t)}</u></b></div>`}).join('')}</div></div>`,[['Volver','pfback']],{pfback:()=>profOpen()})}
+function pfPick(){const p=prof(),own=Object.keys(s.own).filter(id=>ART[id]),acts={pfback:()=>profOpen()};
+  own.forEach(id=>acts['pa_'+id]=()=>{p.a=id;pfSig='';save();pfBox();profOpen()});
+  showModal(`<div class="pf"><h4 class="pfh">Elige tu ícono</h4><div class="pfg">${own.map(id=>{const r=ROSTER.find(q=>q.id===id);return `<button class="pfo${id===p.a?' on':''}" data-m="pa_${id}" style="--c:${r?RCOL[r.r]:'#fff'}" aria-label="${r?r.n:id}"><img src="${ART[id].P}" alt=""></button>`}).join('')}</div></div>`,[['Volver','pfback']],acts)}
+function profOpen(){const p=prof(),h=ROSTER.find(r=>r.id===p.a)||{r:'R'},tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4,days=Math.max(1,Math.floor((Date.now()-p.since)/864e5)+1),
+    acts={_keep:['pfsave','pfcopy','frp','frn']};
   const fi=PFR.findIndex(x=>x[0]===pfxId()),fgo=d=>()=>{p.fr=PFR[(fi+d+PFR.length)%PFR.length][0];pfSig='';save();pfBox();profOpen()};acts.frp=fgo(-1);acts.frn=fgo(1);
+  acts.pfpick=()=>pfPick();acts.pflog=()=>pfAch();
   acts.pfsave=()=>{const i=document.getElementById('pfIn');let v=i?String(i.value||''):'';v=v.replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,14);if(!v){toast('Escribe un nombre');return}p.n=v;pfSig='';save();toast('Nombre guardado');profOpen()};
   acts.pfcopy=()=>{try{navigator.clipboard.writeText(p.id).then(()=>toast('ID copiado'),()=>toast('Tu ID: '+p.id))}catch(e){toast('Tu ID: '+p.id)}};
-  own.forEach(id=>acts['pa_'+id]=()=>{p.a=id;pfSig='';save();profOpen()});
   const st=[['Poder',fmt(pwr())],['Etapa',stLabel().replace('Etapa ','')],['Héroes',Object.keys(s.own).length+'/'+ROSTER.length],['Torre','Piso '+Math.max(0,(s.tower||1)-1)],['Jefes',fmt(s.st.bosses||0)],['Días',days]];
-  showModal(`<div class="pf" style="--c:${RCOL[h.r]||'#ffd23f'}"><div class="pfb"><canvas id="pfcv"></canvas><div class="pfav"><img src="${ART[p.a].P}" alt=""><i class="pff"></i></div><div class="pfid"><span class="pftl">${escH(curTit().n)}</span><div class="pfnm"><input id="pfIn" maxlength="14" value="${escH(p.n)}" aria-label="Tu nombre" autocomplete="off"><button class="btn sm" data-m="pfsave">Guardar</button></div><small>ID ${p.id} <button class="pfc" data-m="pfcopy">Copiar</button></small></div></div>
+  showModal(`<div class="pf" style="--c:${RCOL[h.r]||'#ffd23f'}"><div class="pfb"><canvas id="pfcv"></canvas><button class="pfav" data-m="pfpick" aria-label="Cambiar ícono"><img src="${ART[p.a].P}" alt=""><i class="pfed">✎</i></button><div class="pfid"><span class="pftl">${escH(curTit().n)}</span><div class="pfnm"><input id="pfIn" maxlength="14" value="${escH(p.n)}" aria-label="Tu nombre" autocomplete="off"><button class="btn sm" data-m="pfsave">Guardar</button></div><small>ID ${p.id} <button class="pfc" data-m="pfcopy">Copiar</button></small></div></div>
   <div class="pfs">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
-  <h4 class="pfh">Logros <small>${tiers}/${tot}</small></h4><div class="pfbar"><i style="width:${Math.round(tiers/tot*100)}%"></i></div>
-  <div class="pfms">${ACH.map(a=>{const t=Math.min(4,s.ach[a.k]||0);return `<div class="${t>=4?'mx':''}"><span>${a.n}</span><b>${'★'.repeat(t)}<u>${'★'.repeat(4-t)}</u></b></div>`}).join('')}</div>
-  <h4 class="pfh">Tu marco <small style="color:#7a4a10">${PFR.findIndex(x=>x[0]===pfxId())+1}/${PFR.length} · ${PFR.find(x=>x[0]===pfxId())[1]}</small></h4><div class="pfsel"><button class="pfar" data-m="frp" aria-label="Anterior">‹</button><div class="pfpv"><div class="pfprev pfw pfx-${pfxId()}" style="--xp:${s.pass.xp%100}"><span class="pfa"><img src="${ART[p.a].P}" alt=""></span><span class="pft"><b>${escH(p.n)}</b><small>${escH(curTit().n)}</small></span></div></div><button class="pfar" data-m="frn" aria-label="Siguiente">›</button></div>
-  <h4 class="pfh">Elige tu ícono</h4><div class="pfg">${own.map(id=>{const r=ROSTER.find(q=>q.id===id);return `<button class="pfo${id===p.a?' on':''}" data-m="pa_${id}" style="--c:${r?RCOL[r.r]:'#fff'}" aria-label="${r?r.n:id}"><img src="${ART[id].P}" alt=""></button>`}).join('')}</div></div>`,[['Cerrar','close']],acts)}
+  <button class="pflg" data-m="pflog"><span>Logros</span><i><u style="width:${Math.round(tiers/tot*100)}%"></u></i><b>${tiers}/${tot}</b><em>›</em></button>
+  <h4 class="pfh">Tu marco <small style="color:#7a4a10">${PFR.findIndex(x=>x[0]===pfxId())+1}/${PFR.length} · ${PFR.find(x=>x[0]===pfxId())[1]}</small></h4><div class="pfsel"><button class="pfar" data-m="frp" aria-label="Anterior">‹</button><div class="pfpv"><div class="pfprev pfw pfx-${pfxId()}" style="--xp:${s.pass.xp%100}"><span class="pfa"><img src="${ART[p.a].P}" alt=""></span><span class="pft"><b>${escH(p.n)}</b><small>${escH(curTit().n)}</small></span></div></div><button class="pfar" data-m="frn" aria-label="Siguiente">›</button></div></div>`,[['Cerrar','close']],acts)}
 function pfTick(dt){const c=document.getElementById('pfcv');if(!c||!c.getContext||!modal.classList.contains('show'))return;pfT+=dt||.016;const p=prof(),h=ROSTER.find(r=>r.id===p.a),col=h?RCOL[h.r]:'#ffd23f',rc=c.getBoundingClientRect(),w=rc.width||300,hh=rc.height||120;
   if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(hh*dpr)}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const x0=w*.8;
   const bg=g.createRadialGradient(x0,hh*.65,6,x0,hh*.55,w*.8);bg.addColorStop(0,col);bg.addColorStop(.32,'#3a1f4a');bg.addColorStop(1,'#120a18');g.fillStyle=bg;g.fillRect(0,0,w,hh);
