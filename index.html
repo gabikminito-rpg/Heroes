@@ -1496,6 +1496,14 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .hc2 .hbt{overflow:visible}.hc2 .hbt em{white-space:normal;font-size:9.5px;line-height:1.1;display:block}.hc2 .hbt b{white-space:normal;font-size:11px}.hc2 .heb{padding:3px 3px;gap:3px}
 .hc2 .hb2 .hbt em,.hc2 .hb2 .hbt em.e0{white-space:normal;font-size:9.5px;line-height:1.1}.hc2 .hb2 .hbt b{white-space:normal;text-overflow:clip;font-size:11px}.hc2 .heq .hb2{padding:3px 2px;gap:2px}
 .hc2 .hb2 .hbi{width:22px;height:22px}.hc2 .hb2 .hbi canvas{width:20px;height:20px}.hc2 .hb2 .hbt b{font-size:9px;letter-spacing:-.2px}.hc2 .hb2 .hbt{overflow:hidden}
+.heqb{position:relative;min-height:28px!important;padding:0 16px 0 12px!important;font-size:12px!important;white-space:nowrap;width:auto!important}
+.heqb.dot::after{content:"";position:absolute;top:-6px;right:-9px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #17110a}
+.heqb.tpul{animation:hbtp 1s ease-in-out infinite}
+.eqpw{text-align:left}.eqpw h2{text-align:center}
+.eqhd{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:3px solid var(--k);background:radial-gradient(circle at 16% 50%,#7a55b8,#2a1d44 62%);box-shadow:0 3px 0 var(--k),inset 0 0 0 2px #ffd23f55;color:#fff}
+.eqhd .heq{flex:1;flex-direction:column;gap:6px;min-width:0}
+.eqhd .heq .hb2{padding:5px 6px;gap:6px}.eqhd .hb2 .hbi{width:30px;height:30px}.eqhd .hb2 .hbi canvas{width:28px;height:28px}.eqhd .hb2 .hbt b{font-size:12px}.eqhd .hb2 .hbt em{font-size:13px}
+.eqpw .heqw{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1816,7 +1824,7 @@ function eqFx(id,it,dp,dh,set0){const i=s.team.indexOf(id);if(i>=0){const f=feet
   const so=setOn(id),tx=[dp>0?`+${fmt(dp)} poder`:'',dh>0?`+${fmt(dh)} vida`:''].filter(Boolean).join(' · ');
   toast(so&&!set0?`¡Set ${so.z.n} activo! ${PK[so.z.k].n} +${so.v}%`:`${it.nm} puesto${tx?' · '+tx:''}`)}
 const tutEqSl=sl=>{const st=!s.tut.d&&TUT[s.tut.s];return !!st&&st.w===(sl==='w'?tutGW:tutGA)};
-const tutEqHint=()=>tutEqSl('w')?'<p class="note eqh">Pip: toca Arma y elige la Guitarra eléctrica.</p>':tutEqSl('a')?'<p class="note eqh">Pip: toca Accesorio y elige los Audífonos.</p>':'';
+const tutEqHint=f=>f?((tutEqSl('w')||tutEqSl('a'))?'<p class="note eqh">Pip: toca Equipamiento.</p>':''):tutEqSl('w')?'<p class="note eqh">Pip: toca Arma y elige la Guitarra eléctrica.</p>':tutEqSl('a')?'<p class="note eqh">Pip: toca Accesorio y elige los Audífonos.</p>':'';
 function tutEqGift(){const w={u:s.uid++,sl:'w',r:1,l:0,nm:'Guitarra eléctrica'},a={u:s.uid++,sl:'a',r:1,l:0,nm:'Audífonos'};s.inv.push(w,a);s.tut.gw=w.u;s.tut.ga=a.u;s.eqNews=1}
 const tutGW=()=>!s.inv.some(i=>i.u===s.tut.gw)||!!ownerOf(s.tut.gw);
 const tutGA=()=>!s.inv.some(i=>i.u===s.tut.ga)||!!ownerOf(s.tut.ga);
@@ -2283,22 +2291,27 @@ function cpAura(i){const id=s.team[i],o=s.own[id];if(!o||o.c<10)return;const f=f
   for(let j=0;j<6;j++){const u=(T*.5+j/6+ph)%1,x=f.x+Math.sin(j*2.7+ph)*bw*.8;ctx.globalAlpha=.55*Math.sin(u*Math.PI);ctx.fillStyle='#ffe27a';ctx.fillRect(x-.75,f.y-u*hh*1.1-6,1.5,6)}
   ctx.restore()}
 
+function eqPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const acts={back:()=>heroCard(id)};
+  acts.eqw=()=>eqPick(id,'w',()=>eqPop(id));acts.eqa=()=>eqPick(id,'a',()=>eqPop(id));
+  acts.eqb1=()=>{if(!(eqBetter(id,'w')||eqBetter(id,'a'))){toast('Ya tiene lo mejor que tienes');return eqPop(id)}eqBest1(id);save();setTab(tab);eqPop(id);toast('Equipo puesto')};
+  const slot=sl=>{const it=eqIt(id,sl);return `<button class="heb hb2${it?' r'+it.r:' emp'}${tutEqSl(sl)?' tpul':''}" data-m="eq${sl}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#8a80b0'}">${eqBetter(id,sl)?'<i class="hdot"></i>':''}<span class="hbi">${it?`<canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}`:'<i class="pl">+</i>'}</span><span class="hbt">${it?`<b>${it.nm}</b><em>+${itEff(it)}% ${sl==='w'?'ataque':'vida'}</em>`:`<b>${slTxt(sl)}</b><em class="e0">Toca para equipar</em>`}</span></button>`};
+  showModal(`<div class="eqpw"><h2>Equipamiento de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><div class="eqhd"><div class="cpbig">${pzSvg(id,60)}</div><div class="heq">${slot('w')}${slot('a')}</div></div>${tutLock('menu')?'':'<div class="heqw"><button class="btn pk sm heb1" data-m="eqb1">Equipar lo mejor</button></div>'}${tutEqHint()}${eqInfo(id)}</div>`,[['Volver','back']],acts);
+  mbox.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico))}
 function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;warmHero(id);
   const cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),lc=lvCost(id),acts={};
   const eqB=sl=>{const it=eqIt(id,sl);return `<button class="chip" data-m="eq${sl}" style="--rc:${it?RAR[it.r].c:'#4a4570'}">${slTxt(sl)}: ${it?`${it.nm} +${itEff(it)}%`:'vacío'}</button>`};
   acts.eqw=()=>eqPick(id,'w',()=>heroCard(id));acts.eqa=()=>eqPick(id,'a',()=>heroCard(id));
-  acts.tit=()=>titPick(id);acts.eqb1=()=>{eqBest1(id);save();setTab(tab);heroCard(id);toast('Equipo puesto')};acts.cp=()=>cpPop(id);acts._keep=['lvl'];acts.lvl=()=>{const cap=lvCap(id);if(o.l>=cap){toast('Sube sus copias para pasar del nivel '+cap);return}const c=lvCost(id);if(s.gold<c){toast('Te falta oro');return}
+  acts.tit=()=>titPick(id);acts.eqb1=()=>{eqBest1(id);save();setTab(tab);heroCard(id);toast('Equipo puesto')};acts.cp=()=>cpPop(id);acts.eqp=()=>eqPop(id);acts._keep=['lvl'];acts.lvl=()=>{const cap=lvCap(id);if(o.l>=cap){toast('Sube sus copias para pasar del nivel '+cap);return}const c=lvCost(id);if(s.gold<c){toast('Te falta oro');return}
     const d0=stDmg(id);s.gold-=c;o.l++;addStat('ups');save();setTab(tab);lvFx(mbox.querySelector('[data-m="lvl"]'),o.l,stDmg(id)-d0);
     const nv=document.getElementById('hcNv'),dm=document.getElementById('hcDm'),bt=mbox.querySelector('[data-m="lvl"]');
     if(nv)nv.textContent=`${r.role} · Nv ${o.l}/${lvCap(id)}${s.team.includes(id)?' · En el equipo':''}`;if(dm){dm.textContent=fmt(stDmg(id));dm.classList.remove('lvp');void dm.offsetWidth;dm.classList.add('lvp')}
     if(bt)bt.textContent=o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lvCost(id))} oro`};
   const inT=s.team.includes(id);
   acts.team=()=>{const i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<4)s.team.push(id);else toast('El equipo ya tiene 4');buildSkills();save();setTab(tab);heroCard(id)};
-  const eqI=sl=>{const it=eqIt(id,sl);return `<button class="heb hb2${it?' r'+it.r:' emp'}${tutEqSl(sl)?' tpul':''}" data-m="eq${sl}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#8a80b0'}">${eqBetter(id,sl)?'<i class="hdot"></i>':''}<span class="hbi">${it?`<canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}`:'<i class="pl">+</i>'}</span><span class="hbt">${it?`<b>${it.nm}</b><em>+${itEff(it)}% ${sl==='w'?'ataque':'vida'}</em>`:`<b>${slTxt(sl)}</b><em class="e0">Toca para equipar</em>`}</span></button>`};
   showModal(`<div class="hc2"${r.r==='UR'?' data-bg="UR"':r.r==='LR'||r.r==='LIM'?' data-bg="'+r.id+'"':''}><div class="hcard"><canvas id="hcv" style="width:1px;height:1px"></canvas><div class="seg"><button class="tg on" data-hv="0">Reposo</button><button class="tg" data-hv="1">Ataque</button>${a.S?'<button class="tg" data-hv="2">Habilidad</button>':''}</div></div>
     <div class="hinf"><h2>${r.n} <small class="r-${r.r}">${r.r} ${cpTx(o)}</small></h2><p class="note" id="hcNv">${r.role} · Nv ${o.l}/${lvCap(id)}${inT?' · En el equipo':''}</p>
     <div class="hst2"><div>Daño<b id="hcDm">${fmt(stDmg(id))}</b></div><div>Por ataque<b>${Math.round(r.rate/cpSpd(id)*100)/100}s</b></div><div>Crítico<b>${Math.round((critCh()+.01*o.c+pkSum('crit',id))*100)}%</b></div></div>
-    <div class="heqw"><div class="heq">${eqI('w')}${eqI('a')}</div>${(eqBetter(id,'w')||eqBetter(id,'a'))&&!tutLock('menu')?'<button class="btn pk sm heb1" data-m="eqb1">Equipar lo mejor</button>':''}</div></div></div>${tutEqHint()}${eqInfo(id)}${cpChip(id)}
+    <div class="heqw"><button class="btn ghost sm heqb${eqBetter(id,'w')||eqBetter(id,'a')?' dot':''}${tutEqSl('w')||tutEqSl('a')?' tpul':''}" data-m="eqp">Equipamiento</button></div></div></div>${tutEqHint(1)}${cpChip(id)}
     <div class="hln"><b>Básico:</b> lanza ${PJN[r.pj]||'un disparo'} al enemigo más cercano.</div>
     <div class="hln"><b>${r.sk}</b> <small>${Math.round(cd*10)/10} s</small>: ${SKD[r.type]||''}</div>${EYS[id]?`<div class="hln"><b>${EYS[id].b}</b> <small>${ECD} s</small>: Pose especial a pantalla completa y un golpe enorme a todos los enemigos (10× de daño). Se usa con su botón aparte.</div>`:''}${HTN[id]?`<button class="chip ttl" data-m="tit" style="--tc:${htOf(id)?htOf(id).c:'#cfe3ff'}">${htOf(id)?htPlate(id,htOf(id).k):'<b>Sin título</b>'}<small>Títulos ${htCnt(id)}/5 · ver</small></button>`:''}`,
     [['Cerrar','close'],[inT?'Quitar':'Al equipo','team'],[o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lc)} oro`,'lvl']],acts);
@@ -3436,8 +3449,8 @@ const TUT=[
  {h:1,w:()=>s.stage>=4},
  {t:'¡Te encontré equipo! Una Guitarra eléctrica y unos Audífonos. Las armas suben el ataque de su chica y los accesorios la vida de todo el escuadrón.',do:tutEqGift,gift:1,norp:1},
  {t:'Abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq',norp:1},
- {t:'Toca el retrato de una chica para abrir su ficha. Ahí están sus ranuras de equipo: ponle la guitarra en Arma.',at:'#panel .hcd [data-act="hero"]',w:tutGW,norp:1},
- {t:'Ahora abre otra vez su ficha y ponle los Audífonos en Accesorio. Juntos forman el Set Rockera y dan oro extra.',at:()=>{const o=ownerOf(s.tut.gw);return o?`#panel .hcd .pbtn[data-id="${o}"]`:'#panel .hcd [data-act="hero"]'},w:tutGA,norp:1},
+ {t:'Toca el retrato de una chica para abrir su ficha. Toca Equipamiento: ahí están sus ranuras. Ponle la guitarra en Arma.',at:'#panel .hcd [data-act="hero"]',w:tutGW,norp:1},
+ {t:'Ahora, en Equipamiento, ponle los Audífonos en Accesorio. Juntos forman el Set Rockera y dan oro extra.',at:()=>{const o=ownerOf(s.tut.gw);return o?`#panel .hcd .pbtn[data-id="${o}"]`:'#panel .hcd [data-act="hero"]'},w:tutGA,norp:1},
  {t:'¡Mira cómo brilla! Cada pieza trae un efecto propio, como más crítico o más oro. El punto rojo te avisa cuando tienes algo mejor para ponerle.',norp:1},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=5},
