@@ -1502,6 +1502,7 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .volw{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:#ffffff10;font:600 13px Fredoka,sans-serif;color:#fff3d2}.volw input{flex:1;accent-color:#ffd23f}.volw b{min-width:38px;text-align:right}
 .xta{width:100%;min-height:92px;box-sizing:border-box;border-radius:10px;border:2px solid #17110a;background:#0b0818;color:#fff3d2;font:500 11px/1.3 monospace;padding:6px;word-break:break-all;resize:vertical}
 .xcv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:3px 0 6px}.xcv div{padding:4px;border-radius:8px;background:#ffffff10;text-align:center}.xcv small{display:block;font:500 10px Fredoka,sans-serif;color:#cfc8ee}.xcv b{font:700 13px Fredoka,sans-serif}.xwarn{font:600 12px/1.35 Fredoka,sans-serif;color:#ffcf8a;margin:6px 0}
+#sheet>*{zoom:.9}
 </style>
 </head>
 <body>
@@ -2947,7 +2948,7 @@ const sumb=h=>`<div class="sumb">${h}</div>`;
 const SQ={o:'team',f:'all'},RRK={LIM:6,LR:5,UR:4,SSR:3,SR:2,R:1};
 function sqList(){let L=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]);if(SQ.f!=='all')L=L.filter(r=>SQ.f==='LR'?r.r==='LR'||r.r==='LIM':SQ.f==='SR'?r.r==='SR'||r.r==='R':r.r===SQ.f);
   const tm=r=>s.team.includes(r.id)?1:0,O={team:(a,b)=>tm(b)-tm(a),dmg:(a,b)=>stDmg(b.id)-stDmg(a.id),lv:(a,b)=>s.own[b.id].l-s.own[a.id].l,rar:(a,b)=>(RRK[b.r]||0)-(RRK[a.r]||0)};return L.sort((a,b)=>(O[SQ.o]||O.team)(a,b)||(RRK[b.r]||0)-(RRK[a.r]||0))}
-function sqBar(){const all=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]),has=k=>all.some(r=>k==='LR'?r.r==='LR'||r.r==='LIM':k==='SR'?r.r==='SR'||r.r==='R':r.r===k);
+function sqBar(){return '';const all=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]),has=k=>all.some(r=>k==='LR'?r.r==='LR'||r.r==='LIM':k==='SR'?r.r==='SR'||r.r==='R':r.r===k);
   const fs=['all','LR','UR','SSR','SR'].filter(k=>k==='all'||has(k));
   return `<div class="sqb"><span>Ordenar</span>${[['team','Equipo'],['dmg','Daño'],['lv','Nivel'],['rar','Rareza']].map(([k,t])=>`<button class="tg${SQ.o===k?' on':''}" data-act="sqs" data-v="${k}">${t}</button>`).join('')}</div>`+
    (fs.length>2?`<div class="sqb"><span>Ver</span>${fs.map(k=>`<button class="tg${SQ.f===k?' on':''}" data-act="sqf" data-v="${k}">${k==='all'?'Todos':k==='LR'?'LR+':k==='SR'?'SR y R':k}</button>`).join('')}</div>`:'')+
