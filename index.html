@@ -3534,8 +3534,9 @@ const TUT=[
 ];
 function tutLab(){return LAB.reduce((a,l)=>a+s.lab[l.k],0)}
 function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1;toast('Pip te regala 1 llave de la Bóveda')}if(s.stMode!=='map'||STV.list){s.stMode='map';STV.list=0;if(sheetOpen()&&tab==='modes')setTab('modes')}}
+function admGrant(){for(const r of ROSTER)if(ART[r.id]&&!s.own[r.id])s.own[r.id]={l:1,c:0,p:0};s.tix=s.tix||{};s.tix.p=Math.max(s.tix.p||0,99)}
 function admSet(on){s.adm=on?1:0;TEST=!!on;
-  if(on){s.gems=Math.max(s.gems,99999);for(const r of ROSTER)if(ART[r.id]&&!s.own[r.id]&&r.r!=='LIM')s.own[r.id]={l:1,c:0,p:0};toast('Modo administrador encendido')}
+  if(on){s.gems=Math.max(s.gems,99999);admGrant();toast('Modo administrador encendido')}
   else{s.gems=0;for(const id of Object.keys(s.own))if(!(s.got&&s.got[id])&&!['pip','nori','kiko'].includes(id)){delete s.own[id];if(s.eq)delete s.eq[id]}
     s.team=s.team.filter(id=>s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'].filter(id=>s.own[id]);toast('Modo administrador apagado')}
   buildSkills();save();hud()}
@@ -3690,7 +3691,7 @@ function phist(){const L=(s.ph||[]),ago=t=>{const m=Math.floor((Date.now()-t)/60
   showModal(`<h2>Historial de reclutas</h2><p class="note">Las últimas ${L.length} de 50 · Garantía UR: ${s.pityN||0}/100</p><div class="phl">${L.length?L.map(q=>{const r=RD[q.i]||{n:q.i,r:q.r};return `<div class="phr">${ART[q.i]?`<img src="${ART[q.i].P}" alt="">`:'<i></i>'}<b class="r-${q.r}">${r.n}</b><span class="phk r-${q.r}">${q.r}</span><small>${q.L?'Limited':'Normal'} · ${ago(q.t)}</small></div>`}).join(''):'<p>Aún no reclutas a nadie.</p>'}</div>`,[['Cerrar','close']])}
 function pityH(){const n=s.pityN||0;return `<div class="pity"><span>UR garantizado en <b>${100-n}</b></span><div class="pb"><i style="width:${n}%"></i></div><button class="btn ghost sm" data-act="phist">Historial</button></div>`}
 
-buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);
+if(s.adm)admGrant();buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);
 {const TI={m_quest:'scroll',m_ach:'trophy',m_inv:'bag',m_lab:'flask',m_col:'book',m_pass:'ticket',m_guide:'star',m_fair:'coin',m_shop:'cart',m_cal:'cal',m_map:'map'};
 const mk=(g,c)=>{const i=document.createElement('i');i.className='gi '+(c||'');i.style.setProperty('--g','var(--i-'+g+')');return i};
 function gdDeco(root){
