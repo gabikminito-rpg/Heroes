@@ -1568,6 +1568,17 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .chbox.big .chbi{width:66px;height:62px}
 .chbox.big .gqr{margin-top:3px}
 .chbox .ch{color:#fff3d2;background:#0008}
+
+/* iconos pixel del lobby */
+nav button[data-tab=m_quest]{--ic:var(--p-m_quest,var(--i-scroll))}
+nav button[data-tab=sq]{--ic:var(--p-sq,var(--i-shield))}
+nav button[data-tab=rec]{--ic:var(--p-rec,var(--i-star))}
+nav button[data-tab=modes]{--ic:var(--p-modes,var(--i-swords))}
+#lobby .lbb[data-go=m_cal]{--ic:var(--p-ev,var(--i-trophy))!important}
+#lobby .lbb[data-go=m_shop]{--ic:var(--p-shop,var(--i-bag))!important}
+#lobby .lbb[data-lh]{--ic:var(--p-hero,var(--i-heart))!important}
+#fmap i{background-image:var(--p-map,var(--i-map))}
+nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 </style>
 </head>
 <body>
@@ -2041,6 +2052,24 @@ function chGrid(op,c){const W=18,H=17,G=Array.from({length:H},()=>Array(W).fill(
   return O}
 (function(){try{const mk=op=>{const G=chGrid(op),c=document.createElement('canvas');c.width=18;c.height=17;const g=c.getContext('2d');for(let y=0;y<17;y++)for(let x=0;x<18;x++)if(G[y][x]){g.fillStyle=G[y][x];g.fillRect(x,y,1,1)}return 'url('+c.toDataURL()+')'};const r=document.documentElement.style;r.setProperty('--i-chest',mk(0));r.setProperty('--i-chest-o',mk(1))}catch(e){}})();
 GQI.stage='🗺️';GQI.tower='🗼';
+function lbGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
+const P=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&x<16&&y>=0&&y<16)G[y][x]=c},
+L=(x0,y0,x1,y1,c,w=1)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))||1;for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(y1-y0)*i/n;for(let a=0;a<w;a++)for(let b=0;b<w;b++)P(x+a,y+b,c)}},
+D=(cx,cy,r,c)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)if((x-cx)**2+(y-cy)**2<=r*r)G[y][x]=c},
+R=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++)P(x+i,y+j,c)},
+Pg=(pts,c)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y+.5)!==(yj>y+.5)&&x+.5<(xj-xi)*(y+.5-yi)/(yj-yi)+xi)ins=!ins}if(ins)G[y][x]=c}},
+ST=(n,ro,ri,c,a0)=>{const pts=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=a0+i*Math.PI/n;pts.push([7.5+Math.cos(a)*r,7.5+Math.sin(a)*r])}Pg(pts,c)};
+if(k==='Misiones'){R(4,2,9,12,'#fff3d2');R(2,1,12,2,'#e8b860');R(2,13,12,2,'#e8b860');R(5,5,6,1,'#c9a15a');R(5,7,6,1,'#c9a15a');R(5,9,4,1,'#c9a15a');R(10,9,3,5,'#ff5a5a');P(11,13,'#ff5a5a');P(2,1,'#ffe9a8')}
+if(k==='Modos'){L(2,1,11,10,'#e8f1ff',2);L(13,1,4,10,'#e8f1ff',2);L(2,1,3,2,'#fff');L(13,1,12,2,'#fff');L(9,12,13,8,'#ffcf4a',1);L(6,12,2,8,'#ffcf4a',1);L(12,11,14,13,'#9a5b2e',2);L(3,11,1,13,'#9a5b2e',2)}
+if(k==='Escuadrón'){Pg([[2,2],[14,2],[14,8],[8,15],[2,8]],'#ffcf4a');Pg([[4,4],[12,4],[12,8],[8,12.5],[4,8]],'#4a86e8');R(7,4,2,8,'#a9d0ff');R(4,6,8,2,'#a9d0ff');P(5,5,'#fff')}
+if(k==='Eventos'){Pg([[3,1],[13,1],[12,7],[4,7]],'#ffd23f');L(3,2,1,4,'#ffd23f',1);L(1,4,4,6,'#e8b020',1);L(13,2,15,4,'#ffd23f',1);L(15,4,12,6,'#e8b020',1);R(7,7,2,4,'#e8b020');R(4,11,8,3,'#a8642a');R(5,11,6,1,'#d89048');L(5,2,5,5,'#fff6b8',1)}
+if(k==='Reclutar'){ST(5,7.6,3.3,'#ffd23f',-Math.PI/2);D(8,8,2,'#fff1a0');P(6,5,'#fff')}
+if(k==='Tienda'){R(6,1,4,1,'#a86a30');P(5,2,'#a86a30');P(10,2,'#a86a30');R(4,3,8,11,'#c98a4c');R(4,3,8,4,'#a86a30');R(5,4,6,1,'#d89048');R(7,6,2,2,'#ffd23f');R(5,9,6,4,'#e8b878');R(5,9,6,1,'#c9985a');R(2,8,2,5,'#a86a30');R(12,8,2,5,'#a86a30')}
+if(k==='Héroe'){D(5,5.5,3.4,'#ff5a7a');D(10.5,5.5,3.4,'#ff5a7a');Pg([[1.8,7],[14.2,7],[8,14.5]],'#ff5a7a');R(4,4,2,2,'#ffb0c0');P(4,4,'#fff')}
+if(k==='Mapa'){R(2,3,12,10,'#f2e0b0');R(5,3,1,10,'#d9be84');R(10,3,1,10,'#d9be84');L(4,10,7,7,'#ff5a5a',1);L(7,7,11,9,'#ff5a5a',1);L(10,5,12,7,'#e03a3a',1);L(12,5,10,7,'#e03a3a',1);P(4,11,'#7a4a1a')}
+const O=G.map(r=>r.slice());for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(!G[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G[y+dy]&&G[y+dy][x+dx]))O[y][x]='#17110a';return O}
+
+(function(){try{const M={m_quest:'Misiones',modes:'Modos',sq:'Escuadrón',ev:'Eventos',rec:'Reclutar',shop:'Tienda',hero:'Héroe',map:'Mapa'},r=document.documentElement.style;for(const k in M){const A=lbGrid(M[k]),c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let y=0;y<16;y++)for(let i=0;i<16;i++)if(A[y][i]){x.fillStyle=A[y][i];x.fillRect(i*4,y*4,4,4)}r.setProperty('--p-'+k,'url('+c.toDataURL()+')')}}catch(e){}})();
 const GQG={kills:null,bosses:null,pulls:'rec',ups:'sq',duns:'modes',ads:null,dfull:null};
 function gqItems(o){const x=[];if(o.hero){const h=ROSTER.find(r=>r.id===o.hero)||{};x.push(['🧑‍🎤',h.n||'Héroe'])}if(o.gm)x.push(['<span class="ico gm"></span>',o.gm+' gemas']);if(o.goldK)x.push(['🪙','Oro x'+o.goldK]);if(o.co)x.push(['🔷',o.co+' núcleos']);if(o.sc)x.push(['⚙️',o.sc+' piezas']);if(o.tk)x.push(['🎫',o.tk+' boletos']);if(o.es)x.push(['✨',o.es+' esencia']);if(o.tn)x.push(['🎟️',o.tn+' ticket'+(o.tn>1?'s':'')]);if(o.tp)x.push(['🌟',o.tp+' dorado'+(o.tp>1?'s':'')]);if(o.it!=null)x.push(['🛡️','Equipo '+RAR[o.it].n+'+']);return x}
 const gqCh=a=>a.map(([i,t])=>`<span class="ch">${i.startsWith('<')?i:`<span style="font-size:13px">${i}</span>`}${t}</span>`).join('');
