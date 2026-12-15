@@ -1539,6 +1539,35 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .c7b{padding:2px 10px;font-size:12.5px}
 .c7.big{min-height:84px;padding-top:26px;margin:0 0 5px}.c7.big .c7h{height:22px;line-height:21px;font-size:14px}.c7.big .c7ic{width:36px;height:36px}.c7.big .c7r b{font-size:16px}.c7.big::before{width:200px;height:200px;margin:-100px 0 0 -100px}
 #panel>.note,.c7g~.note{font-size:11.5px;margin:2px 0 0;line-height:1.2}
+
+/* pase vertical */
+.bpl{flex-direction:column;gap:4px}
+.bpk{width:auto;flex-direction:row;display:grid;grid-template-columns:34px 1fr 1fr;gap:4px;padding-top:0}
+.bpk div{height:26px;flex-direction:row;gap:5px}
+.bpk svg{width:15px;height:15px}
+.bpr{overflow-x:hidden;overflow-y:auto;max-height:300px;overscroll-behavior:auto}
+.bpg{grid-auto-flow:row;grid-template-columns:34px 1fr 1fr;grid-template-rows:none;grid-auto-rows:56px;grid-auto-columns:auto;padding-right:0}
+.bpn{display:grid;place-items:center;clip-path:none;border-radius:9px;font:400 15px "Lilita One",sans-serif;line-height:1}
+.bpcd{text-align:left}
+.bpcd canvas{left:5px;width:38px;height:38px;top:50%;transform:translateY(-50%)}
+.bpcd .bnm{position:absolute;left:46px;right:3px;top:24px;font:600 10.5px/1.05 Fredoka,sans-serif;color:#cfc8ff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bpcd.big .bnm{top:12px;font-size:12px;color:#ffe27a}
+.bpcd .q{left:46px;right:3px;top:5px;bottom:auto;font-size:15px;white-space:nowrap;text-align:left}
+.bpcd .lk{left:2px;bottom:3px;width:13px;height:13px}
+/* historia */
+.chn .chi,.chbox .chbi,.ochst .och{image-rendering:pixelated}
+.chn.ok .chi{background-image:var(--i-chest-o);opacity:1}
+.chhd{display:flex;align-items:center;gap:9px;padding:8px 10px;border:3px solid #17110a;border-radius:14px;background:linear-gradient(#5a3a1c,#2a180c);box-shadow:inset 0 0 0 2px #b98013,0 3px 0 #17110a;color:#fff3d2}
+.chem{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:3px solid #17110a;background:radial-gradient(circle at 50% 35%,#ffe27a,#f2a72c 60%,#b06a10);font:400 24px "Lilita One",sans-serif;color:#2a1a00;box-shadow:0 0 10px #ffd23f88}
+.chtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.chtx small{font:700 11px Fredoka,sans-serif;color:#f2c14e;letter-spacing:.5px}
+.chtx b{font:400 19px/1 "Lilita One",sans-serif;text-shadow:0 2px 0 #17110a}
+.chct{flex:none;font:400 18px "Lilita One",sans-serif;color:#ffd23f;text-shadow:0 2px 0 #17110a}
+.chts{display:flex;flex-direction:column;gap:6px}
+.chbox.big{padding:9px 10px}
+.chbox.big .chbi{width:66px;height:62px}
+.chbox.big .gqr{margin-top:3px}
+.chbox .ch{color:#fff3d2;background:#0008}
 </style>
 </head>
 <body>
@@ -2001,6 +2030,16 @@ function gqRoam(dt,T){const sh=$('#sheet');if(!kcImg('idle').complete)return;
 function gqLoop(ts){GQ.raf=0;if(!document.querySelector('canvas.gqm')||!sheetOpen()){if(KG.el)KG.el.style.display='none';if(KG.bb)KG.bb.style.display='none';return}const dt=Math.min(.05,GQ.t?(ts-GQ.t)/1000:.016);GQ.t=ts;gqRoam(dt,ts/1000);GQ.raf=requestAnimationFrame(gqLoop)}
 function gqKick(){if(KG.el&&!document.querySelector('canvas.gqm')){KG.el.style.display='none';KG.bb.style.display='none'}if(!GQ.raf&&document.querySelector('canvas.gqm')){GQ.t=0;GQ.raf=requestAnimationFrame(gqLoop)}}
 const GQI={kills:'⚔️',bosses:'👹',pulls:'🎟️',ups:'⬆️',duns:'🏰',ads:'📺',dfull:'🏆'};
+function chGrid(op){const W=18,H=17,G=Array.from({length:H},()=>Array(W).fill(null)),oy=op?1:0;
+  const R=(x,y,w,h,c)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){const yy=y+j+oy;if(G[yy]&&x+i<W)G[yy][x+i]=c}};
+  const wd='#b8742e',hi='#e3a04c',dk='#7a4418',mt='#ffd23f',md='#c98a14';
+  if(!op){R(4,2,10,1,hi);R(2,3,14,4,wd);R(3,3,12,1,hi);R(1,7,16,8,wd);R(1,7,16,1,dk);R(1,13,16,2,dk);R(4,2,2,13,mt);R(12,2,2,13,mt);R(4,13,2,2,md);R(12,13,2,2,md);R(7,6,4,4,mt);R(8,7,2,2,dk)}
+  else{R(2,0,14,1,hi);R(1,1,16,3,wd);R(4,1,2,3,mt);R(12,1,2,3,mt);R(2,4,14,3,'#ffe27a');R(4,5,10,1,'#fff6c2');R(1,7,16,8,wd);R(1,7,16,1,dk);R(1,13,16,2,dk);R(4,7,2,8,mt);R(12,7,2,8,mt);R(4,13,2,2,md);R(12,13,2,2,md);R(7,7,4,3,mt);R(8,8,2,1,dk)}
+  const O=G.map(r=>r.slice());
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!G[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G[y+dy]&&G[y+dy][x+dx]))O[y][x]='#17110a';
+  return O}
+(function(){try{const mk=op=>{const G=chGrid(op),c=document.createElement('canvas');c.width=18;c.height=17;const g=c.getContext('2d');for(let y=0;y<17;y++)for(let x=0;x<18;x++)if(G[y][x]){g.fillStyle=G[y][x];g.fillRect(x,y,1,1)}return 'url('+c.toDataURL()+')'};const r=document.documentElement.style;r.setProperty('--i-chest',mk(0));r.setProperty('--i-chest-o',mk(1))}catch(e){}})();
+GQI.stage='🗺️';GQI.tower='🗼';
 const GQG={kills:null,bosses:null,pulls:'rec',ups:'sq',duns:'modes',ads:null,dfull:null};
 function gqItems(o){const x=[];if(o.hero){const h=ROSTER.find(r=>r.id===o.hero)||{};x.push(['🧑‍🎤',h.n||'Héroe'])}if(o.gm)x.push(['<span class="ico gm"></span>',o.gm+' gemas']);if(o.goldK)x.push(['🪙','Oro x'+o.goldK]);if(o.co)x.push(['🔷',o.co+' núcleos']);if(o.sc)x.push(['⚙️',o.sc+' piezas']);if(o.tk)x.push(['🎫',o.tk+' boletos']);if(o.es)x.push(['✨',o.es+' esencia']);if(o.tn)x.push(['🎟️',o.tn+' ticket'+(o.tn>1?'s':'')]);if(o.tp)x.push(['🌟',o.tp+' dorado'+(o.tp>1?'s':'')]);if(o.it!=null)x.push(['🛡️','Equipo '+RAR[o.it].n+'+']);return x}
 const gqCh=a=>a.map(([i,t])=>`<span class="ch">${i.startsWith('<')?i:`<span style="font-size:13px">${i}</span>`}${t}</span>`).join('');
@@ -2016,9 +2055,10 @@ function storyHtml(){const fin=s.ch.i>=CH.length,ci=Math.min(s.ch.i,CH.length);
   const road=`<div class="chroad">${CH.map((c,k)=>{const st=k<s.ch.i?'ok':k===s.ch.i?'now':'lk';return `${k?`<i class="chl ${k<=s.ch.i?'ok':''}"></i>`:''}<div class="chn ${st}"><span class="chi"></span><b>${st==='ok'?'✓':k+1}</b></div>`}).join('')}</div>`;
   if(fin)return qTabs()+`<div class="chst">${road}<div class="chbn"><small>Historia</small><b>¡Eres Leyenda!</b><span>Terminaste los ${CH.length} capítulos.</span></div></div>`;
   const C=CH[ci],n=s.ch.c.length,all=n>=4;
-  return qTabs()+`<div class="chst">${road}<div class="chbn"><small>Capítulo ${ci+1} de ${CH.length}</small><b>${C.n}</b></div>
-  <div class="chts">${C.t.map((q,j)=>{const got=s.ch.c.includes(j),ok=tkOk(q),pc=Math.min(100,tkV(q)/q[1]*100);return `<div class="cht ${got?'got':ok?'can':''}"><b>${tkTxt(q)}</b><div class="pbar"><i style="width:${pc}%"></i></div><small>${tkVal(q)} · 20 gemas</small><button class="btn gm sm" data-act="cht" data-j="${j}" ${ok&&!got?'':'disabled'}>${got?'Listo':'Reclamar'}</button></div>`}).join('')}</div>
-  <div class="chbox ${all?'can':''}"><span class="chbi"></span><div class="t"><small>Cofre del capítulo · ${n}/4</small><b>${rTxt(C.r)}</b></div><button class="btn pk" data-act="chend" ${all?'':'disabled'}>${all?'Abrir':'Bloqueado'}</button></div></div>`}
+  const chips=gqItems(C.r);if(C.r.tit)chips.push(['👑','Título '+((TIT.find(x=>x.id===C.r.tit)||{}).n||'')]);
+  return qTabs()+`<div class="chst">${road}<div class="chhd"><div class="chem">${ci+1}</div><div class="chtx"><small>CAPÍTULO ${ci+1} DE ${CH.length}</small><b>${C.n}</b><div class="pbar"><i style="width:${n/4*100}%"></i></div></div><span class="chct">${n}/4</span></div>
+  <div class="chts">${C.t.map((q,j)=>{const got=s.ch.c.includes(j),ok=tkOk(q);return gqCard(q[0],tkTxt(q),tkV(q),q[1],[['<span class="ico gm"></span>','20 gemas']],ok&&!got,got,'cht').replace('data-act="cht"',`data-act="cht" data-j="${j}"`).replace(/<em>[^<]*<\/em>/,`<em>${tkVal(q)}</em>`)}).join('')}</div>
+  <div class="chbox big ${all?'can':''}"><span class="chbi"></span><div class="t"><small>Cofre del capítulo</small><b>Premio final</b><div class="gqr">${gqCh(chips)}</div></div><button class="btn pk" data-act="chend" ${all?'':'disabled'}>${all?'Abrir':'Bloqueado'}</button></div></div>`}
 /* feria nocturna: boletos, rueda de la fortuna y premios */
 const WH=[{gm:50,w:24,c:'#3a1f6e'},{goldK:50,w:20,c:'#6e1f4a'},{co:5,w:16,c:'#1f3f6e'},{sc:20,w:14,c:'#5a2a1a'},{tk:30,w:10,c:'#1f5a4a'},{gm:150,w:8,c:'#6e1f4a'},{it:1,w:6,c:'#3a1f6e'},{gm:500,w:2,c:'#7a5a10'}];
 const WLB=o=>o.gm?o.gm+'':o.goldK?'x'+o.goldK:o.co?o.co+'':o.sc?o.sc+'':o.tk?o.tk+'':'Raro';
@@ -2256,8 +2296,8 @@ function extAct(a,b){const d=b.dataset;
   if(a==='chend'){const C=CH[s.ch.i];if(C&&s.ch.c.length>=4){const txt=grant(C.r);s.ch.i++;s.ch.c=[];obtWin('¡Capítulo completo!',C.n,txt,1)}return 1}
   if(a==='fspin'){fairSpin();return 1}
   if(a==='fbuy'){const f=FS.find(x=>x.k===d.k),n=s.fair.buy[f.k]||0;if(n<f.lim&&s.fair.tk>=f.c){s.fair.tk-=f.c;s.fair.buy[f.k]=n+1;const txt=grant(f.r);obtWin('Premio de la feria','',txt)}return 1}
-  if(a==='psel'){const r=document.querySelector('#panel .bpr');passSL=r?r.scrollLeft:null;passSel={i:+d.i,p:+d.p};setTab(tab);return 'keep'}
-  if(a==='pclaim'){const S=passSel;if(passCan(S.i,S.p)){(S.p?s.pass.cp:s.pass.cf).push(S.i);const txt=grant(passRew(S.i,S.p));save();obtWin('Premio del pase','',txt)}const r=document.querySelector('#panel .bpr');passSL=r?r.scrollLeft:null;setTab(tab);return 'keep'}
+  if(a==='psel'){const r=document.querySelector('#panel .bpr');passSL=r?r.scrollTop:null;passSel={i:+d.i,p:+d.p};setTab(tab);return 'keep'}
+  if(a==='pclaim'){const S=passSel;if(passCan(S.i,S.p)){(S.p?s.pass.cp:s.pass.cf).push(S.i);const txt=grant(passRew(S.i,S.p));save();obtWin('Premio del pase','',txt)}const r=document.querySelector('#panel .bpr');passSL=r?r.scrollTop:null;setTab(tab);return 'keep'}
   if(a==='passall'){const L=passLv(),got=[];for(let i=1;i<=L;i++){if(!s.pass.cf.includes(i)){s.pass.cf.push(i);got.push(grant(passRew(i,0)))}if(s.pass.prem&&!s.pass.cp.includes(i)){s.pass.cp.push(i);got.push(grant(passRew(i,1)))}}
     if(got.length)obtWin('Premios del pase','',got.join('<br>'));return 1}
   if(a==='cal'){if(calCan()){const i=s.att.n%7,txt=grant(CAL[i]);s.att.n++;s.att.last=today();obtWin(`Día ${i+1}`,'Calendario',txt)}return 1}
@@ -3174,16 +3214,16 @@ function pIco(g,o,cx,cy,R,t){g.save();g.lineJoin='round';g.lineWidth=Math.max(1.
 const LOCK='<svg class="lk" viewBox="0 0 20 20"><rect x="3" y="9" width="14" height="10" rx="2" fill="#ffd23f" stroke="#0b0820" stroke-width="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#0b0820" stroke-width="2.4"/></svg>';
 function passHtml(){const L=passLv(),xp=s.pass.xp%100,n=passClaimable(),S=passSel,o=passRew(S.i,S.p),inf=pRewInfo(o),pr=s.pass.prem,PH=ROSTER.find(r=>r.id===PASS_HERO)||{n:'',r:'UR',role:''};
   let st=passGot(S.i,S.p)?'Ya lo reclamaste':passCan(S.i,S.p)?'Listo para reclamar':S.p&&!pr?'Necesitas el pase premium':'Se desbloquea en el nivel '+S.i;
-  const cols=Array.from({length:30},(_,k)=>{const i=k+1;return `<div class="bpn${i===L+1||L===30&&i===30?' now':''}">Nv ${i}</div>`+[0,1].map(p=>{const r=passRew(i,p),f=pRewInfo(r);
-    return `<button class="bpcd${p?' pr':''}${r.hero?' big':''}${i>L?' off':''}${passGot(i,p)?' got':''}${passCan(i,p)?' can':''}${S.i===i&&S.p===p?' sel':''}" data-act="psel" data-i="${i}" data-p="${p}"><canvas data-pi="${i}" data-pp="${p}"></canvas>${r.hero?'':`<span class="q">${f.q}</span>`}<i class="bt" style="background:${f.c}"></i>${p&&!pr?LOCK:''}</button>`}).join('')}).join('');
+  const cols=Array.from({length:30},(_,k)=>{const i=k+1;return `<div class="bpn${i===L+1||L===30&&i===30?' now':''}">${i}</div>`+[0,1].map(p=>{const r=passRew(i,p),f=pRewInfo(r);
+    return `<button class="bpcd${p?' pr':''}${r.hero?' big':''}${i>L?' off':''}${passGot(i,p)?' got':''}${passCan(i,p)?' can':''}${S.i===i&&S.p===p?' sel':''}" data-act="psel" data-i="${i}" data-p="${p}"><canvas data-pi="${i}" data-pp="${p}"></canvas><span class="bnm">${f.n}</span>${r.hero?'':`<span class="q">${f.q}</span>`}<i class="bt" style="background:${f.c}"></i>${p&&!pr?LOCK:''}</button>`}).join('')}).join('');
   return `<div class="bp">
   <div class="bph"><div class="bplv">Nv<b>${L}</b></div><div class="bpt"><h3>PASE MOCHI</h3><div class="bpd"><span class="tm">⏱ ${passDays()} días</span><span>Temporada de la noche</span></div><div class="bpx"><span>EXP</span><i><u style="width:${L>=30?100:xp}%"></u></i><span>${L>=30?'MÁX':xp+'/100'}</span></div></div><button class="btn bpc" data-act="passall" ${n?'':'disabled'}>Reclamar${n?' '+n:''}</button></div>
   <div class="bpsh"><div class="bphw"><canvas id="bpcv"></canvas><span class="bpgt">PREMIO DEL PASE</span><div class="bphn"><b>${PH.n}</b><small>${PH.r} · ${PH.role}</small><span>${passGot(30,1)?'¡Ya es tuya!':'Nivel 30 · Premium'}</span></div></div><div class="bpi"><div class="bpit"><canvas id="bpsi"></canvas><span class="tg${S.p?' pr':''}">Nv ${S.i} · ${S.p?'Premium':'Gratis'}</span></div><h4>${inf.n}</h4><span class="rr" style="color:${inf.c}">${inf.sub}</span><p>${inf.d}</p><span class="st">${st}</span>${passCan(S.i,S.p)?`<button class="btn bpc" data-act="pclaim">Reclamar</button>`:''}</div></div>
-  <div class="bpl"><div class="bpk"><div class="fr"><svg viewBox="0 0 20 20"><path d="M10 2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#fff" stroke="#0b0820" stroke-width="1.5"/></svg>GRATIS</div><div class="pm">${pr?'<svg viewBox="0 0 20 20"><path d="M3 15h14l1-9-4.5 3L10 3 6.5 9 2 6z" fill="#fff" stroke="#2a1a00" stroke-width="1.5"/></svg>':LOCK.replace('class="lk"','')}PREMIUM</div></div><div class="bpr"><div class="bpg">${cols}</div></div></div>
+  <div class="bpl"><div class="bpk"><span></span><div class="fr"><svg viewBox="0 0 20 20"><path d="M10 2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#fff" stroke="#0b0820" stroke-width="1.5"/></svg>GRATIS</div><div class="pm">${pr?'<svg viewBox="0 0 20 20"><path d="M3 15h14l1-9-4.5 3L10 3 6.5 9 2 6z" fill="#fff" stroke="#2a1a00" stroke-width="1.5"/></svg>':LOCK.replace('class="lk"','')}PREMIUM</div></div><div class="bpr"><div class="bpg">${cols}</div></div></div>
   <div class="bpu">${pr?'<button class="btn bpm on" disabled>Premium activo</button>':`<span class="dc">-70%</span><button class="btn bpm" data-act="offer" data-k="pase">MEJORAR · $4.99<s>$16.99</s></button>`}</div>
   <p class="note" style="color:#bfb6ff;margin:0">Precio de ejemplo, no se cobra. Subes de nivel con misiones, jefes, mazmorras y torre.</p></div>`}
 function passPaint(){const dpr=window.devicePixelRatio||1;document.querySelectorAll('#panel .bpcd canvas').forEach(c=>{if(!c.getContext)return;c.width=40*dpr;c.height=40*dpr;const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);pIco(g,passRew(+c.dataset.pi,+c.dataset.pp),20,19,15,0)});
-  const r=document.querySelector('#panel .bpr');if(r){if(passSL!=null)r.scrollLeft=passSL;else{const L=passLv();r.scrollLeft=Math.max(0,(Math.min(L+1,30)-3)*64)}passSL=null}passTick(0)}
+  const r=document.querySelector('#panel .bpr');if(r){if(passSL!=null)r.scrollTop=passSL;else{const L=passLv();r.scrollTop=Math.max(0,(Math.min(L+1,30)-2)*60)}passSL=null}passTick(0)}
 let PTI=null;const passImg=()=>{if(!PTI&&typeof Image!=='undefined'){PTI=new Image();PTI.src='a/thordis_pase.webp'}return PTI};
 function passTick(dt){const c=document.getElementById('bpcv');if(!c||!c.getContext||!sheetOpen()||tab!=='m_pass')return;passT+=dt;const dpr=window.devicePixelRatio||1,w=c.clientWidth||180,h=c.clientHeight||200;
   if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
