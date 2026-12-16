@@ -3178,6 +3178,14 @@ function barDraw(){const x0=frontX(),q=Math.max(0,Math.min(1,hp/maxHp())),k=q>=.
   const bh=H*.675,sc=bh/BARM.h,bw=BARM.w*sc,dx=x0-BARM.ax*sc,dy=H*.99-bh;
   if(im&&im.complete&&im.naturalWidth){const sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(im,dx,dy,bw,bh);
     if(barShk>0){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(.45,barShk*2.5);ctx.drawImage(im,dx,dy,bw,bh);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}ctx.imageSmoothingEnabled=sm}
+  /* brillitos azules que suben por la barrera y un latido suave de la luz */
+  {const n=k==='full'?22:k==='half'?12:5,ty=k==='rota'?dy+bh*.25:dy;ctx.save();ctx.globalCompositeOperation='lighter';
+   if(k!=='rota'&&im&&im.complete&&im.naturalWidth){ctx.globalAlpha=.07+.06*Math.sin(T*2.2);ctx.drawImage(im,dx,dy,bw,bh)}
+   for(let i=0;i<n;i++){const r1=barRnd(i+3),r2=barRnd(i+41),r3=barRnd(i+97),sp=.10+.08*r2,u=(r1+T*sp)%1,yy=dy+bh*.97-(dy+bh*.97-ty)*u,xx=x0+(r3-.5)*bw*(k==='rota'?.9:.55)+Math.sin(T*1.7+i)*3,
+     tw=Math.max(0,Math.sin(T*(3+2*r2)+i*1.9)),a=tw*Math.sin(u*Math.PI)*(k==='rota'?.6:1),z=1+1.6*tw;if(a<.05)continue;
+     ctx.globalAlpha=a*.35;ctx.fillStyle='#4fd0ff';ctx.beginPath();ctx.arc(xx,yy,z*2.4,0,7);ctx.fill();
+     ctx.globalAlpha=a;ctx.fillStyle='#c9f6ff';ctx.fillRect(xx-z,yy-.5,z*2,1);ctx.fillRect(xx-.5,yy-z,1,z*2);ctx.fillStyle='#fff';ctx.fillRect(xx-.6,yy-.6,1.2,1.2)}
+   ctx.restore()}
   ctx.save();ctx.globalCompositeOperation='lighter';for(const h of barHits){const p=1-h.t/.4;ctx.strokeStyle=`rgba(127,232,255,${(1-p)*.9})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x0+2,h.y-10,6+p*10,10+p*26,0,-1.4,1.4);ctx.stroke()}ctx.restore();
   for(const p of barP){ctx.globalAlpha=Math.min(1,p.t*4);ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,2.5,2.5)}ctx.globalAlpha=1;
   ctx.restore()}
