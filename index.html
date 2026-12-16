@@ -1418,6 +1418,8 @@ header{pointer-events:none}
 #gskip{min-height:42px!important;font-size:15px!important;padding:0 14px!important;background:#fff3d2!important;color:#3a2410!important;border:2px solid #17110a!important;box-shadow:0 3px 0 #17110a!important}
 .ieb{display:flex;align-items:center;gap:8px;margin:6px 0}.ieb small{flex:1;text-align:left;font:600 11px Fredoka,sans-serif;opacity:.85}
 .heqw .heb1{display:block;margin:6px auto 0;min-height:34px!important}
+.heqw.heq2{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.heqw.heq2 .btn{margin:0!important;min-height:30px!important;padding:4px 12px!important;font-size:13px!important;width:auto!important;flex:0 0 auto}
 .lvf{position:fixed;z-index:9999;transform:translate(-50%,0);pointer-events:none;font:400 22px "Lilita One",sans-serif;color:#7dff9a;text-shadow:-2px -2px 0 #17110a,2px -2px 0 #17110a,-2px 2px 0 #17110a,2px 2px 0 #17110a;animation:lvf 1.2s ease-out both;white-space:nowrap}
 .lvf.b{font-size:16px;color:#ffd668}
 @keyframes lvf{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}15%{opacity:1;transform:translate(-50%,-6px) scale(1.25)}30%{transform:translate(-50%,-12px) scale(1)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
@@ -1766,6 +1768,7 @@ const ULT={"atena":{"sep":1,"n":36,"fps":12.0,"dur":4.2,"cB":6,"bw":173,"bh":197
 Object.assign(ULT,{"mary":{"sep":1,"n":48,"fps":12.0,"dur":4.6,"cB":6,"bw":166,"bh":234,"bax":80.0,"bay":205.0,"nf":30,"cF":5,"fw":605,"fh":351,"fy":0,"d0":1.6,"fdur":3.0,"fstep":1,"fsp":1.0,"px":302.5,"py":175.5,"hit":2.9,"nova":1,"ffps":10.0,"dfx":1.6,"sc":0.55,"cxf":0.68,"cyf":0.62,"B":"a/930c7e7a6f.webp","A":"a/f5c2dfea84.webp"},"rider":{"sep":1,"n":36,"fps":12.0,"dur":4.4,"cB":6,"bw":169,"bh":238,"bax":84.0,"bay":231.0,"nf":30,"cF":5,"fw":459,"fh":360,"fy":0,"d0":1.4,"fdur":3.0,"fstep":1,"fsp":1.0,"px":229.5,"py":180.0,"hit":2.7,"nova":1,"ffps":10.0,"dfx":1.4,"sc":0.55,"cxf":0.68,"cyf":0.6,"B":"a/cfd3e7be13.webp","A":"a/0ea96d649c.webp"}});
 for(const id in ULT){const u=ULT[id];lzI(u,'imA','A');lzI(u,'imB','B');if(u.G)lzI(u,'imG','G')}
 const ults=[],late=[];let shk=0;
+function skHit(id,e,d,c){if((fxG(id).hits||1)>1)ultHit(e,d,c,RD[id]?RD[id].c:'#fff',0,0);else hit(e,d,c)}
 function ultHit(e,d,c,col,dl,kb){const n=Math.max(1,Math.min(10,Math.round(fxG(hitBy).hits||1)));for(let k=0;k<n;k++)late.push({e,d:d/n,c,col,t:(dl||0)+k*.11,kb:k?0:kb,by:hitBy})}
 /* presentación épica de la ulti: quién la lanza */
 let CUT=null;const CUTI={};
@@ -2560,6 +2563,17 @@ function extAct(a,b){const d=b.dataset;
   return 0}
 
 /* ===== ficha de héroe ===== */
+/* nombres y textos de las ultis nuevas */
+const UXSK={pip:['Remolino de viento','Un remolino de viento cae sobre el grupo de enemigos y da 6 golpes de 130% de daño.'],
+ nori:['Anillos de luz','Anillos de luz aparecen bajo el escuadrón y curan 30% de la vida. En automático la usa cuando la vida baja de 70%.'],
+ kiko:['Anillo de fuego','Marca al enemigo con más vida y un anillo de fuego le hace 800% de daño.'],
+ yuzu:['Dragón de hielo','Un dragón de hielo hace 150% de daño a todos los enemigos y los vuelve lentos 4 s.'],
+ tama:['Esfera eléctrica','Una esfera eléctrica lanza un rayo que salta entre 4 enemigos con 300% de daño a cada uno.'],
+ mika:['Cometa','Un cometa cae sobre el grupo con 300% de daño y el escuadrón hace 50% más de daño durante 6 s.'],
+ adama:['Bola oscura','Lanza una bola oscura: 150% de daño a todos los enemigos y los vuelve lentos 4 s.'],
+ susanoa:['Galaxia','Una galaxia se abre sobre el grupo y reparte 6 golpes de 130% de daño entre los enemigos.'],
+ mary:['Tres rayos','Caen 3 rayos amarillos en zonas distintas; cada uno hace 400% de daño a los enemigos cercanos.']};
+for(const[k,v]of Object.entries(UXSK))if(RD[k])RD[k].sk=v[0];
 const SKD={burst:'Lanza 6 golpes repartidos entre los enemigos, 130% de daño cada uno.',heal:'Cura 30% de la vida del escuadrón. En automático la usa cuando la vida baja de 70%.',snipe:'Un tiro de 800% de daño al enemigo con más vida.',freeze:'Hace 150% de daño a todos y los vuelve lentos 4 s.',chain:'Un rayo salta entre 4 enemigos y hace 300% a cada uno.',buff:'Todo el escuadrón hace 50% más de daño durante 6 s.',nova:'Jala a los enemigos al centro y les hace 400% de daño.',beam:'Un láser atraviesa a todos los enemigos con 500% de daño.'};
 const PJN={slash:'un corte de espada',wave:'una onda',arrow:'una flecha',orb:'una esfera de energía',cup:'un vaso giratorio',star:'una estrella'};
 const boxC={};
@@ -2642,9 +2656,9 @@ function skGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
   for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(!G[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G[y+dy]&&G[y+dy][x+dx]))O[y][x]='#17110a';
   return O}
 function skIco(cv,k){const G=skGrid(k),S=3;cv.width=cv.height=16*S;const g=cv.getContext('2d');g.clearRect(0,0,48,48);for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(G[y][x]){g.fillStyle=G[y][x];g.fillRect(x*S,y*S,S,S)}}
-function skList(id){const r=RD[id],cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),L=[
+function skList(id){const r=RD[id],cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),nu=!EYS[id],X=UXSK[id],L=[
   {ic:PJN[r.pj]?r.pj:'orb',cl:'b',n:'Básico',tag:'Ataque básico',d:`Lanza ${PJN[r.pj]||'un disparo'} al enemigo más cercano.`},
-  {ic:r.type,cl:'s',n:r.sk,tag:`Habilidad · ${Math.round(cd*10)/10} s`,d:SKD[r.type]||''}];
+  {ic:r.type,cl:nu?'u':'s',n:r.sk,tag:`${nu?'Ultimate':'Habilidad'} · ${Math.round(cd*10)/10} s`,d:X?X[1]:SKD[r.type]||''}];
   if(EYS[id])L.push({ic:'ult',cl:'u',n:EYS[id].b,tag:`Ultimate · ${ECD} s`,d:'Pose especial a pantalla completa y un golpe enorme a todos los enemigos (10× de daño). Se usa con su botón aparte.'});
   return L}
 function skPop(id,i){const r=RD[id],it=skList(id)[i];if(!r||!it)return;
@@ -2653,8 +2667,9 @@ function skPop(id,i){const r=RD[id],it=skList(id)[i];if(!r||!it)return;
 function eqPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const acts={back:()=>heroCard(id)};
   acts.eqw=()=>eqPick(id,'w',()=>eqPop(id));acts.eqa=()=>eqPick(id,'a',()=>eqPop(id));
   acts.eqb1=()=>{if(!(eqBetter(id,'w')||eqBetter(id,'a'))){toast('Ya tiene lo mejor que tienes');return eqPop(id)}eqBest1(id);save();setTab(tab);eqPop(id);toast('Equipo puesto')};
+  acts.eqx=()=>{if(!eqIt(id,'w')&&!eqIt(id,'a')){toast('No tiene nada puesto');return eqPop(id)}delete s.eq[id];try{SFX.play('btn')}catch(e){}save();setTab(tab);eqPop(id);toast('Equipo quitado')};
   const slot=sl=>{const it=eqIt(id,sl);return `<button class="heb hb2${it?' r'+it.r:' emp'}${tutEqSl(sl)?' tpul':''}" data-m="eq${sl}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#8a80b0'}">${eqBetter(id,sl)?'<i class="hdot"></i>':''}<span class="hbi">${it?`<canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}`:'<i class="pl">+</i>'}</span><span class="hbt">${it?`<b>${it.nm}</b><em>+${itEff(it)}% ${sl==='w'?'ataque':'vida'}</em>`:`<b>${slTxt(sl)}</b><em class="e0">Toca para equipar</em>`}</span></button>`};
-  showModal(`<div class="eqpw"><h2>Equipamiento de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><div class="eqhd"><div class="cpbig">${pzSvg(id,60)}</div><div class="heq">${slot('w')}${slot('a')}</div></div>${tutLock('menu')?'':'<div class="heqw"><button class="btn pk sm heb1" data-m="eqb1">Equipar lo mejor</button></div>'}${tutEqHint()}${eqInfo(id)}</div>`,[['Volver','back']],acts);
+  showModal(`<div class="eqpw"><h2>Equipamiento de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><div class="eqhd"><div class="cpbig">${pzSvg(id,60)}</div><div class="heq">${slot('w')}${slot('a')}</div></div>${tutEqSl('w')||tutEqSl('a')?'':'<div class="heqw heq2"><button class="btn pk sm" data-m="eqb1">Equipar lo mejor</button><button class="btn ghost sm" data-m="eqx">Desequipar</button></div>'}${tutEqHint()}${eqInfo(id)}</div>`,[['Volver','back']],acts);
   mbox.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico))}
 function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;warmHero(id);
   const cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),lc=lvCost(id),acts={};
@@ -2777,9 +2792,9 @@ function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)
   if(uxCast(i,id,r))return;
   if(r.type==='burst'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);if(!a.length)return;const mz=muz(i);for(let k=0;k<6;k++){const t=a[k%a.length];const[d,c]=dmgRoll(id,skB(id)*1.3);if(ULT[id])ultHit(t,d,c,r.c,k*.06,0);else shots.push({by:id,x:mz.x,y:mz.y+(k-3)*3,e:t,d,c,col:r.c,w:k*.06,k:r.pj})}})}
   if(r.type==='heal'){ultRun(i,id,()=>skRun(id,()=>{{const h0=hp;hp=Math.min(maxHp(),hp+maxHp()*.3*skB(id));BST.hl+=Math.max(0,hp-h0)}if(!ULT[id])fx.push({k:'ring',x:p.x,y:p.y,r:10,t:.6,c:'#7fe3c8'})}))}
-  if(r.type==='snipe'){const t=a.reduce((m,e)=>e.hp>m.hp?e:m,a[0]);const[d,c]=dmgRoll(id,skB(id)*8);fx.push({k:'line',x:mz.x,y:mz.y,x2:t.x,y2:t.y,t:.25,c:r.c,w:4});hit(t,d,c)}
-  if(r.type==='freeze'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);if(!ULT[id])fx.push({k:'flash',t:.3,c:'#a8d8ff'});for(const e of a){e.slow=4;const[d,c]=dmgRoll(id,skB(id)*1.5);hit(e,d,c)}})}
-  if(r.type==='chain'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5),mz=muz(i);let px=mz.x,py=mz.y;for(const e of a.slice(0,4)){if(!ULT[id])fx.push({k:'line',x:px,y:py,x2:e.x,y2:e.y,t:.3,c:r.c,w:3});px=e.x;py=e.y;const[d,c]=dmgRoll(id,skB(id)*3);hit(e,d,c)}})}
+  if(r.type==='snipe'){const t=a.reduce((m,e)=>e.hp>m.hp?e:m,a[0]);const[d,c]=dmgRoll(id,skB(id)*8);fx.push({k:'line',x:mz.x,y:mz.y,x2:t.x,y2:t.y,t:.25,c:r.c,w:4});skHit(id,t,d,c)}
+  if(r.type==='freeze'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);if(!ULT[id])fx.push({k:'flash',t:.3,c:'#a8d8ff'});for(const e of a){e.slow=4;const[d,c]=dmgRoll(id,skB(id)*1.5);skHit(id,e,d,c)}})}
+  if(r.type==='chain'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5),mz=muz(i);let px=mz.x,py=mz.y;for(const e of a.slice(0,4)){if(!ULT[id])fx.push({k:'line',x:px,y:py,x2:e.x,y2:e.y,t:.3,c:r.c,w:3});px=e.x;py=e.y;const[d,c]=dmgRoll(id,skB(id)*3);skHit(id,e,d,c)}})}
   if(r.type==='buff'){skRun(id,()=>{buffT=6;fx.push({k:'ring',x:p.x,y:p.y,r:10,t:.6,c:'#ffb38a'})})}
   if(r.type==='nova'){ultRun(i,id,u=>{const a=alive().filter(e=>e.x<W+5),cx=u&&u.cx!=null?u.cx:W*.68,cy=u&&u.cy!=null?u.cy:H*.6;if(id!=='apolonia'&&id!=='kagura')fx.push({k:'ring',x:cx,y:cy,r:20,t:.6,c:r.c});for(const e of a){if(!e.boss)e.x+=(cx-e.x)*.5;const[d,c]=dmgRoll(id,skB(id)*4);ultHit(e,d,c,r.c,Math.random()*.15,0)}})}
   if(r.type==='beam'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);for(const e of a){const[d,c]=dmgRoll(id,skB(id)*5);ultHit(e,d,c,'#ff7a2a',Math.max(0,(e.x-80)/(W-80))*.35,10)}})}
@@ -3015,7 +3030,7 @@ function bgBlit(BX,rg){const M=8,x0=Math.floor(-vT.x/vk)-M,y0=Math.floor(-vT.y/v
 function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);const rg=region();const BX=BGX[(mode==='tower')?6:(regIdx()%7)];rg.c1=BX.c1;rg.c2=BX.c2;rg.gr=BX.gr;
   {const g0=ctx.createLinearGradient(0,Y0,0,Y0+H*.36);g0.addColorStop(0,rg.c1);g0.addColorStop(1,rg.c2);ctx.fillStyle=g0;ctx.fillRect(0,0,W,FH)}
-  const op=false,kt=op?Math.min(1,Math.max(.4,(FH-navH-sheet.offsetHeight-Y0-4)/(H*.68))):1,ot=op?H*.3:0;vk+=(kt-vk)*.2;vo+=(ot-vo)*.2;if(Math.abs(kt-vk)<.002){vk=kt;vo=ot}
+  let ab=0;try{ab=ALB.on&&albEl.offsetHeight||0}catch(e){}const av=FH-ab-Y0-4,op=ab>0&&av<H,kt=op?Math.min(1,Math.max(.4,av/(H*.68))):1,ot=op?H*.3:0;vk+=(kt-vk)*.2;vo+=(ot-vo)*.2;if(Math.abs(kt-vk)<.002){vk=kt;vo=ot}
   vT.x=Math.round(W*(1-vk)/2);vT.y=Math.round(Y0-vo*vk);vT.k=vk;ctx.translate(vT.x,vT.y);ctx.scale(vk,vk);if(shk>0)ctx.translate((Math.random()-.5)*shk*7,(Math.random()-.5)*shk*7);
   bgBlit(BX,rg);
   barDraw();
@@ -3189,25 +3204,49 @@ setInterval(save,3000);
 #alb .lr button.ex{background:#cfc6b0;flex:.8}
 #alb .li{font-size:12px;color:#d9c89a;margin:0 2px 2px;min-height:15px}
 #alb .lr .fv{flex:1;text-align:center;font-size:16px}
+#alb.ed{padding-top:4px}
+#alb.ed .lh{padding-bottom:3px;gap:4px}
+#alb.ed .lh button{width:38px;height:38px;border-width:2px;border-radius:9px}
+#alb.ed .li{font-size:11px;min-height:13px;margin-bottom:0}
+#alb.ed .lr{margin-top:4px;gap:4px}
+#alb.ed .lr b{min-width:46px;font-size:12px}
+#alb.ed .lr button{min-height:30px;font-size:13px;border-radius:8px;box-shadow:0 2px 0 #17110a;padding:0 3px}
+#alb.ed .lr button.go,#alb.ed .lr button.ul{min-height:32px;font-size:15px}
+#alb .lr button.eb{flex:.8}
+#alb .fxg{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:4px}
+#alb .fxc{display:flex;align-items:center;gap:3px;min-width:0}
+#alb .fxc b{font-weight:400;color:#f4dfa6;font-size:12px;min-width:40px}
+#alb .fxc button{flex:0 0 30px;min-height:28px;border:2px solid #17110a;border-radius:8px;background:#f0dba4;color:#17110a;font:inherit;box-shadow:0 2px 0 #17110a;padding:0}
+#alb .fxc .fv{flex:1;text-align:center;font-size:14px}
+#alb .fxc select{flex:1;width:100%;min-width:0;min-height:30px;border:2px solid #17110a;border-radius:8px;background:#f0dba4;color:#17110a;font:400 12px "Lilita One",sans-serif}
+#tut.tip.sm .tpf{width:46px;height:46px;border-radius:12px}
+#tut.tip.sm .ttx{min-height:0;padding:4px 9px}
+#tut.tip.sm .ttx b{font-size:14px}
+#tut.tip.sm .ttx p{font-size:13px}
+#tut.tip.sm .tbx{bottom:10px;opacity:.95}
+
 #alb .lr select{flex:3;min-height:38px;border:2px solid #17110a;border-radius:10px;background:#f0dba4;color:#17110a;font:inherit}`;document.head.appendChild(css)}
 const albEl=document.createElement('div');albEl.id='alb';$('#app').appendChild(albEl);
 const albY=()=>[H*.38,H*.6,H*.8][ALB.y],albX=()=>[W*.46,W*.7,W*.92][ALB.d];
 function albDummy(){let e=foes[0];if(!e){e={x:0,y:0,hp:1e12,max:1e12,atk:0,spd:0,slow:0,at:99,r:13,boss:false,ph:0,lab:1};foes=[e]}e.x=albX();e.y=albY();e.hp=e.max=1e12;e.dead=false;return e}
 function albPick(id){const S=hs(id);S.m=0;S.t=0;S.f=0;S.it=0;S.hurt=0;ALB.id=id;ALB.go=0;if(!s.own[id]){s.own[id]={l:1,c:0,p:0};ALB.tmp.push(id)}s.team=[id];warmHero(id);buildSkills();shots=[];slEnd=[];fx=[];nums.length=0;albDummy();albUI()}
-function albUI(){const ids=ROSTER.filter(r=>ART[r.id]);const r=RD[ALB.id],k=PFX[r.id]||r.id,an=!!SLX[k];
+function albUI(){const ids=ROSTER.filter(r=>ART[r.id]);const r=RD[ALB.id],k=PFX[r.id]||r.id,an=!!SLX[k],ed=!!(s.adm&&ALB.ed);
+  if(albEl.classList)albEl.classList.toggle('ed',ed);
+  const info=ALB.msg?ALB.msg:ALB.pk?'Toca el campo donde quieres que salga la ulti':`${r.n} · efecto: ${an?k+' (animado)':'código ('+r.pj+')'} · ulti: ${EYS[r.id]?'pantalla completa':ULT[r.id]?'animada':'código'}`;
+  const ul=EYS[r.id]?'<button class="ul" data-ul="1">¡ULTIMATE!</button><button data-sk="1">Habilidad</button>':'<button class="ul" data-sk="1">¡ULTIMATE!</button>';
+  const eb=s.adm?`<button class="eb${ed?' on':''}" data-ed="1" aria-label="Editor de efectos">✏️${ed?'':' Editor'}</button>`:'',rp=`<button data-rep="1" class="${ALB.rep?'on':''}">Repetir</button>`;
   albEl.innerHTML=`<div class="lh">${ids.map(q=>`<button data-h="${q.id}" class="${q.id===ALB.id?'on':''}" aria-label="${q.n}"><img src="${ART[q.id].P}" alt=""></button>`).join('')}</div>
-<div class="li">${ALB.msg?ALB.msg:ALB.pk?'Toca el campo donde quieres que salga la ulti':''}${ALB.msg||ALB.pk?'':`${r.n} · efecto:`} ${an?k+' (animado)':'código ('+r.pj+')'} · ${ALB.msg||ALB.pk?'':`ulti: ${EYS[r.id]?'pantalla completa':ULT[r.id]?'animada':'código'}`}</div>
-${s.adm?`<div class="lr"><button data-ed="1" class="${ALB.ed?'on':''}">✏️ Editor de efectos</button></div>`:''}${s.adm&&ALB.ed?fxUI(r):`<div class="lr"><b>Enemigo</b>${['Arriba','Medio','Abajo'].map((n,i)=>`<button data-y="${i}" class="${ALB.y===i?'on':''}">${n}</button>`).join('')}</div>
-<div class="lr"><b>Distancia</b>${['Cerca','Media','Lejos'].map((n,i)=>`<button data-d="${i}" class="${ALB.d===i?'on':''}">${n}</button>`).join('')}</div>`}
-<div class="lr"><b>Ulti</b>${EYS[r.id]?'<button class="ul" data-ul="1">¡ULTIMATE!</button><button data-sk="1">Habilidad</button>':'<button class="ul" data-sk="1">¡ULTIMATE!</button>'}</div>
-<div class="lr"><button class="go" data-go="1">¡DISPARAR!</button><button data-rep="1" class="${ALB.rep?'on':''}">Repetir</button><button class="ex" data-ex="1">Salir</button></div>`;
+<div class="li">${info}</div>`+(ed?`${fxUI(r)}<div class="lr">${ul}<button class="go" data-go="1">¡DISPARAR!</button></div>
+<div class="lr"><button data-fr="1">Restablecer</button><button data-fc="1">Copiar</button>${rp}${eb}<button class="ex" data-ex="1">Salir</button></div>`
+  :`<div class="lr"><b>Enemigo</b>${['Arriba','Medio','Abajo'].map((n,i)=>`<button data-y="${i}" class="${ALB.y===i?'on':''}">${n}</button>`).join('')}</div>
+<div class="lr"><b>Distancia</b>${['Cerca','Media','Lejos'].map((n,i)=>`<button data-d="${i}" class="${ALB.d===i?'on':''}">${n}</button>`).join('')}</div>
+<div class="lr"><b>Ulti</b>${ul}</div>
+<div class="lr"><button class="go" data-go="1">¡DISPARAR!</button>${rp}${eb}<button class="ex" data-ex="1">Salir</button></div>`);
   const hb=albEl.querySelector('.lh button.on');if(hb&&!ALB.sc){ALB.sc=1;hb.scrollIntoView({inline:'center',block:'nearest'})}}
 
 function fxUI(r){const f=fxG(r.id),st=(k,v)=>`<button data-fs="${k}" data-v="-1">−</button><span class="fv">${k==='hits'?v:v.toFixed(1)+'x'}</span><button data-fs="${k}" data-v="1">+</button>`;
-  return `<div class="lr"><b>Básico</b>${st('bsc',f.bsc)}</div><div class="lr"><b>Tamaño ulti</b>${st('usc',f.usc)}</div><div class="lr"><b>Golpes</b>${st('hits',f.hits)}</div>
-<div class="lr"><b>Sale en</b>${Object.entries(FXP).map(([k,n])=>`<button data-fp="${k}" class="${f.pos===k?'on':''}">${n}</button>`).join('')}</div>
-<div class="lr"><b>Efecto</b><select data-fu="1"><option value="">Original</option>${Object.entries(UXN).map(([k,n])=>`<option value="${k}"${f.ux===k?' selected':''}>${n}</option>`).join('')}</select></div>
-<div class="lr"><button data-fr="1">Restablecer</button><button data-fc="1">Copiar ajustes</button></div>`}
+  return `<div class="fxg"><div class="fxc"><b>Básico</b>${st('bsc',f.bsc)}</div><div class="fxc"><b>Ulti</b>${st('usc',f.usc)}</div><div class="fxc"><b>Golpes</b>${st('hits',f.hits)}</div><div class="fxc"><select data-fu="1" aria-label="Efecto de la ulti"><option value="">Efecto original</option>${Object.entries(UXN).map(([k,n])=>`<option value="${k}"${f.ux===k?' selected':''}>${n}</option>`).join('')}</select></div></div>
+<div class="lr"><b>Sale en</b>${Object.entries(FXP).map(([k,n])=>`<button data-fp="${k}" class="${f.pos===k?'on':''}">${n}</button>`).join('')}</div>`}
 const FXST={bsc:[.3,2.5,.1],usc:[.3,2.5,.1],hits:[1,10,1]};
 albEl.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.fu){fxSet(ALB.id,'ux',t.value);warmHero(ALB.id);ALB.msg=t.value?'Efecto: '+UXN[t.value]:'Efecto original';albUI()}});
 albEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.fc)ALB.msg='';
@@ -3967,7 +4006,8 @@ function tutTick(){if(!tutEl)return;
   if(st.bk&&mode==='farm'&&!document.querySelector('.stc')&&sheetOpen()&&tab==='modes'){s.tut.s--;tutTxt='';return}
   let show=!busy&&!st.h,tip=!!st.tip,txt=st.t,at=typeof st.at==='function'?st.at():st.at;
   if(typeof at==='string'&&(at.startsWith('nav ')||at.startsWith('#lobby'))&&!LOB.on&&!(at.startsWith('nav ')&&st.look)){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al cuarto.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al cuarto.'}}
-  if(st.h&&!busy&&mode==='farm'&&!fighting){show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}
+  if(st.h&&!busy&&mode==='farm'&&!fighting){if(sheetOpen()){if(s.bossFail&&tab==='sq'&&document.querySelector('#panel .hcd.on .pbtn')){show=true;tip=true;at='#panel .hcd.on .pbtn';txt='Toca el retrato de un héroe para abrir su ficha y subirlo de nivel. Luego regresa y toca ¡BATALLA!'}else show=false}
+    else{show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}}
   if(!show){tutEl.className='';tutUnZ();return}
   let el=at?document.querySelector(at):null;if(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)el=null}
   const miss=!!(at&&!el);if(miss&&!st.h)at=null;
@@ -3983,7 +4023,7 @@ function tutTick(){if(!tutEl)return;
     const hd=tutEl.querySelector('.thand');if(hd&&hd.style){hd.textContent=dn?'👇':'👆';hd.className='thand '+(dn?'dn':'upp');hd.style.left=(r.left+r.width/2)+'px';hd.style.top=(dn?r.top-4:r.bottom+4)+'px'}
     if(el!==tutPrev){tutUnZ();tutPrev=el;if(el.classList)el.classList.add('tutZ');if(ring.classList){ring.classList.remove('zin');void ring.offsetWidth;ring.classList.add('zin')}
       if((r.bottom>window.innerHeight-60||r.top<40)&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'})}}else{bx.classList.remove('up');tutUnZ()}
-  tutEl.className='on'+(el?' ring':' full')+(tip?' tip':'');tutBlock=!tip}
+  tutEl.className='on'+(el?' ring':' full')+(tip?' tip':'')+(tip&&sheetOpen()?' sm':'');tutBlock=!tip}
 function tutUnZ(){if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null}
 document.body.insertAdjacentHTML('beforeend',`<div id="tut"><div class="tring"></div><div class="thand"></div><div class="tbx"><button id="tutSk">Saltar guía ⏭</button><div class="tpf">${face(ROSTER.find(r=>r.id==='pip'))}</div><div class="ttx"><b>Pip</b><p></p><small class="tnx">Toca para seguir</small></div></div></div>`);
 tutEl=$('#tut');$('#tutSk').onclick=()=>{if(!s.tut.d)tutSkipAsk()};
