@@ -2828,12 +2828,12 @@ const hst={};const hs=id=>hst[id]||(hst[id]={m:0,t:0,f:0,it:Math.random()*3});
 const skRun=(id,fn)=>{const S=hs(id);if(ART[id].S){S.m=2;S.t=0;S.f=0;S.cb=fn}else fn()};
 
 let waveN=0;function spawnElite(){const h=enemyHp()*ENE.elite.hp;foes.push({x:W+50,y:H*.6,hp:h,max:h,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:1.5,r:22,boss:false,elite:true,hitT:0,ph:Math.random()*6})}
-function spawnWave(){if(mode==='farm'&&++waveN%4===0)spawnElite();const n=4+Math.min(4,Math.floor(s.stage/3));for(let i=0;i<n;i++)foes.push({x:W+20+i*38,y:H*(.38+Math.random()*.46),hp:enemyHp()*ENE.normal.hp,max:enemyHp()*ENE.normal.hp,atk:enemyAtk()*ENE.normal.atk,spd:ENE.normal.spd[0]+Math.random()*(ENE.normal.spd[1]-ENE.normal.spd[0]),slow:0,at:.6+Math.random()*.9,r:13,boss:false,ph:Math.random()*6})}
+function spawnWave(){if(mode==='farm'&&++waveN%4===0)spawnElite();const n=4+Math.min(4,Math.floor(s.stage/3));const LN=laneYs(n);for(let i=0;i<n;i++)foes.push({x:W+20+i*52,y:LN[i],hp:enemyHp()*ENE.normal.hp,max:enemyHp()*ENE.normal.hp,atk:enemyAtk()*ENE.normal.atk,spd:ENE.normal.spd[0]+Math.random()*(ENE.normal.spd[1]-ENE.normal.spd[0]),slow:0,at:.6+Math.random()*.9,r:13,boss:false,ph:Math.random()*6})}
 /* campaña por oleadas: cada etapa 3 a 5 oleadas, la última con élite, luego el jefe */
 let wv={w:0,n:3,st:0,live:false,k:0,tot:1};
 const wvN=()=>3+Math.min(2,Math.floor((s.stage-1)/10));
 function wvNext(){if(wv.st!==s.stage||wv.w>=wv.n){wv.w=0;wv.st=s.stage}wv.n=wvN();wv.w++;wv.live=true;wv.k=0;const last=wv.w===wv.n,c=3+wv.w+Math.min(3,Math.floor(s.stage/5)),hm=1+ENE.wave.hpUp*(wv.w-1);
-  for(let i=0;i<c;i++){const h=enemyHp()*hm*ENE.normal.hp;foes.push({x:W+20+i*38,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*ENE.normal.atk,spd:ENE.normal.spd[0]+Math.random()*(ENE.normal.spd[1]-ENE.normal.spd[0]),slow:0,at:.6+Math.random()*.9,r:13,boss:false,ph:Math.random()*6})}
+  const LN=laneYs(c);for(let i=0;i<c;i++){const h=enemyHp()*hm*ENE.normal.hp;foes.push({x:W+20+i*52,y:LN[i],hp:h,max:h,atk:enemyAtk()*ENE.normal.atk,spd:ENE.normal.spd[0]+Math.random()*(ENE.normal.spd[1]-ENE.normal.spd[0]),slow:0,at:.6+Math.random()*.9,r:13,boss:false,ph:Math.random()*6})}
   if(last)spawnElite();wv.tot=c+(last?1:0);
   banner(`OLEADA ${wv.w}/${wv.n}`,last?'#ff9a4d':'#9ff1ff',last?'¡Élite!':'',1)}
 function wvClear(){wv.live=false;spawnT=1.6;const g=goldKill()*(2+wv.w);s.gold+=g;addStat('gold',g);
@@ -2905,7 +2905,8 @@ function update(dt){fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);barTick(dt);
   const fx0=frontX();
   for(const id of s.team){const S=hs(id);if(S.hurt>0)S.hurt-=dt}
   if(!SLPRE&&slZone()&&(mode==='farm'||mode==='boss')){SLPRE=1;for(const n in SLM)for(const st of 'iwa')slImg(n,st)}
-  for(const e of foes){if(e.dead)continue;if(e.sl===undefined)slInit(e);e.slow=Math.max(0,e.slow-dt);if(e.hitT>0)e.hitT-=dt;if(e.lg>0)e.lg-=dt;const stop=fStop(e,fx0);
+  for(const e of foes)if(!e.dead&&e.sl===undefined)slInit(e);foeQueue(fx0,dt);
+  for(const e of foes){if(e.dead)continue;if(e.sl===undefined)slInit(e);e.slow=Math.max(0,e.slow-dt);if(e.hitT>0)e.hitT-=dt;if(e.lg>0)e.lg-=dt;const stop=e.qx!=null&&!e.kb&&!e.gj&&!e.rs?Math.max(fStop(e,fx0),e.qx):fStop(e,fx0);
     if(e.kb){kbTick(e,dt,stop);continue}
     if(e.rs){rsTick(e,dt,stop);continue}
     if(e.gj){gjTick(e,dt,stop);continue}
@@ -3077,6 +3078,14 @@ function rsDraw(e){const[c,f]=rsFrame(e),o=RS[c],x=e.x+(e.kx||0),fy=e.y+39;
   ctx.imageSmoothingEnabled=sm;
   if(!e.rsd&&!BOSSBAR()){const bw=60,by=fy-110;ctx.fillStyle='#0008';ctx.fillRect(x-bw/2,by,bw,5);ctx.fillStyle='#ff5a6e';ctx.fillRect(x-bw/2,by,bw*Math.max(0,e.hp/e.max),5)}
   ctx.fillStyle='#fff';ctx.font='800 12px "Fredoka",sans-serif';ctx.textAlign='center';ctx.fillText(e.lbl||'REY SLIME',x,fy+14)}
+/* v61: cuánto ocupa cada enemigo (medido en sus animaciones idle y walk, px CSS: izq, der, alto) */
+const SLB={"redondo":[34,33,67],"arrastrado":[27,27,40],"patineta":[31,33,52],"mago":[45,27,68],"bandroja":[45,33,82],"ninja":[38,29,74],"silla":[39,50,62],"gorra":[33,70,64],"copa":[34,36,92],"grandote":[51,42,85]};
+function laneYs(n){const a=[];for(let k=0;k<n;k++)a.push(H*(.38+(k+.2+.6*Math.random())/n*.46));for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function foeBox(e){if(e.sl&&SLB[e.sl])return SLB[e.sl];const m=GBM[gbId(e)]||{dh:52},w=m.dh*.42;return[w,w,m.dh]}
+function foeQueue(fx0,dt){if(mode==='horde'){for(const e of foes)e.qx=null;return}const L=foes.filter(e=>!e.dead&&!e.kb&&!e.gj&&!e.rs&&!e.vault);L.sort((a,b)=>a.x-b.x);
+  for(let i=0;i<L.length;i++){const e=L[i],be=foeBox(e);let q=fStop(e,fx0);
+    for(let j=0;j<i;j++){const f=L[j],bf=foeBox(f);if(Math.abs(e.y-f.y)<(be[2]+bf[2])*.3)q=Math.max(q,f.x+(bf[1]+be[0])*.82)}
+    q=Math.min(q,W-40);e.qx=q;if(e.x<q-2)e.x+=Math.min(q-e.x,45*dt)}}
 function kbGo(e,st){e.ks=st;e.kt=0;e.kd=0;e.vul=(st==='back'||st==='dazed'||st==='fall'||st==='lie')?1:0}
 function kbAtk(e){kbGo(e,'atk');e.at=KBL*GKM.atk.imp/GKM.atk.n}
 function kbTick(e,dt,stop){e.kt+=dt;const hf=e.hp/e.max,st=e.ks;
