@@ -1806,11 +1806,15 @@ const ults=[],late=[];let shk=0;
 function skHit(id,e,d,c){if((fxG(id).hits||1)>1)ultHit(e,d,c,RD[id]?RD[id].c:'#fff',0,0);else hit(e,d,c)}
 function ultHit(e,d,c,col,dl,kb){const n=Math.max(1,Math.min(10,Math.round(fxG(hitBy).hits||1)));for(let k=0;k<n;k++)late.push({e,d:d/n,c,col,t:(dl||0)+k*.11,kb:k?0:kb,by:hitBy})}
 /* presentación épica de la ulti: quién la lanza */
-let CUT=null;const CUTI={};
+let CUT=null,CUTQ=[];const CUTI={};
 const cutIm=id=>{let im=CUTI[id];if(!im&&typeof Image!=='undefined'&&ART[id]&&ART[id].P){im=CUTI[id]=new Image();im.src=ART[id].P}return im};
-const CUTC={SSR:'#ffd23f',UR:'#ff7a45'};
-function cutStart(i,id){const r=RD[id];if(!r||EYS[id])return;cutIm(id);CUT={id,i,t:0,d:1.35};SFX.play('ult');vib(30)}
-function cutTick(dt){if(CUT){CUT.t+=dt;if(CUT.t>=CUT.d)CUT=null}}
+const CUTC={SSR:'#ffd23f',UR:'#ff7a45',LR:'#ffe27a',LIM:'#ff5fa2'};
+function cutGo(q,d){CUT={id:q.id,i:q.i,sk:q.sk,t:0,d};SFX.play('ult');vib(30)}
+/* v65: todas las ultis tienen cut-in; si ya hay uno, el siguiente espera su turno (la ulti no espera) */
+function cutStart(i,id,sk){const r=RD[id];if(!r||EYS[id]&&!sk)return;cutIm(id);const q={id,i,sk,a:0};
+  if(sk){if(CUT&&!CUT.sk&&CUT.t<CUT.d-.3)CUTQ.unshift({id:CUT.id,i:CUT.i,a:0});cutGo(q,1.35);return}
+  if(CUT&&CUT.t<CUT.d-.3){if(CUTQ.length<3&&CUT.id!==id&&!CUTQ.some(x=>x.id===id))CUTQ.push(q);return}cutGo(q,1.35)}
+function cutTick(dt){for(const q of CUTQ)q.a+=dt;while(CUTQ.length&&CUTQ[0].a>2.5)CUTQ.shift();if(CUT){CUT.t+=dt;if(CUT.t>=CUT.d)CUT=null}if(!CUT&&CUTQ.length)cutGo(CUTQ.shift(),CUTQ.length?1:1.2)}
 function ultTag(){for(const u of ults){const r=RD[u.id];if(!r||EYS[u.id]||u.i==null)continue;const f=feet(u.i),c=CUTC[r.r]||r.c,pl=.5+.5*Math.sin(T*14);
   ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(f.x,f.y-34,4,f.x,f.y-34,58);g.addColorStop(0,c+'aa');g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.globalAlpha=.55+.35*pl;ctx.beginPath();ctx.arc(f.x,f.y-34,58,0,7);ctx.fill();ctx.restore();
   ctx.save();ctx.font='400 15px "Lilita One",sans-serif';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#17110a';const y=f.y-84-3*pl;ctx.strokeText(r.n,f.x,y);ctx.fillStyle=c;ctx.fillText(r.n,f.x,y);
@@ -1827,12 +1831,12 @@ function cutDraw(){if(!CUT)return;const C=CUT,r=RD[C.id];if(!r)return;const t=C.
   ctx.restore();
   const ps=76,px=bx+18,py=cy-ps/2,im=CUTI[C.id];
   ctx.save();ctx.shadowColor=c;ctx.shadowBlur=18;ctx.fillStyle='#140c26';ctx.beginPath();ctx.arc(px+ps/2,py+ps/2,ps/2+4,0,7);ctx.fill();ctx.restore();
-  if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(px+ps/2,py+ps/2,ps/2,0,7);ctx.clip();ctx.drawImage(im,px,py,ps,ps);ctx.restore()}
+  if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(px+ps/2,py+ps/2,ps/2,0,7);ctx.clip();ctx.imageSmoothingEnabled=false;ctx.drawImage(im,px,py,ps,ps);ctx.restore()}
   ctx.lineWidth=3;ctx.strokeStyle=c;ctx.beginPath();ctx.arc(px+ps/2,py+ps/2,ps/2+2,0,7);ctx.stroke();
   const tx=px+ps+14;ctx.lineJoin='round';ctx.textAlign='left';ctx.textBaseline='alphabetic';
   ctx.font='400 30px "Lilita One",sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#17110a';ctx.strokeText(r.n,tx,cy+2);ctx.fillStyle='#fff';ctx.fillText(r.n,tx,cy+2);
   const nw=ctx.measureText(r.n).width;ctx.font='400 13px "Lilita One",sans-serif';const rw=ctx.measureText(r.r).width+12;ctx.fillStyle=c;ctx.fillRect(tx+nw+8,cy-20,rw,17);ctx.fillStyle='#17110a';ctx.fillText(r.r,tx+nw+14,cy-7);
-  ctx.font='700 15px Fredoka,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#17110a';ctx.strokeText('✦ '+r.sk,tx+2,cy+24);ctx.fillStyle=c;ctx.fillText('✦ '+r.sk,tx+2,cy+24);
+  ctx.font='700 15px Fredoka,sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#17110a';const skn='✦ '+(C.sk||r.sk);ctx.strokeText(skn,tx+2,cy+24);ctx.fillStyle=c;ctx.fillText(skn,tx+2,cy+24);
   ctx.restore()}
 const ultOf=id=>ults.find(u=>u.id===id);
 const cineOn=false,pend=[];let cdim=0,cflash=0,hstop=0,lastHs=-9;
@@ -1886,7 +1890,7 @@ function ruTick(dt){const R=RUa;if(!R)return;R.t+=dt;const tt=R.t/RU.ts,nb=RU.se
 function ruDraw(){const R=RUa;if(!R||!RU.A||!RU.A.complete||!RU.A.naturalWidth)return;const rt=R.t/RU.ts,f=Math.min(RU.n-1,Math.floor(rt*RU.fps)),sc=RU.sc,sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const fa=rt>RU.end-.5?Math.max(0,(RU.end-rt)/.5):1;ctx.save();ctx.globalAlpha=fa;ctx.drawImage(RU.A,(f%RU.cols)*RU.cw,Math.floor(f/RU.cols)*RU.ch,RU.cw,RU.ch,R.tx-RU.cw*sc/2,R.ty-RU.gy*sc,RU.cw*sc,RU.ch*sc);ctx.restore();ctx.imageSmoothingEnabled=sm}
 function eyeCast(i){const id=s.team[i];if(!id||!EYS[id]||(ecd[id]||0)>0||eyeA||cineFrozen()||mode==='farm'&&!fighting)return;
-  if(!alive().some(e=>e.x<W+5))return;ecd[id]=ECD*Math.max(.4,1-.03*s.lab.cd);eyeA={id,i,t:0,hit:false,shown:false};if(id==='mary')muStart();else if(id==='rider')ruStart();else eyeShow(id)}
+  if(!alive().some(e=>e.x<W+5))return;ecd[id]=ECD*Math.max(.4,1-.03*s.lab.cd);eyeA={id,i,t:0,hit:false,shown:false};if(id==='mary')muStart();else if(id==='rider')ruStart();else eyeShow(id);if(eyeA)cutStart(i,id,EYS[id].n||'Ultimate')}
 function eyeShow(id){eyeEnd(true);const o=document.createElement('div');o.id='lreye';o.innerHTML='<div class="bd"></div>';
   $('#field').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   setTimeout(()=>{if(!eyeA||eyeA.id!==id)return;if(ULT[id]){eyeA.shown=true;return}const d=EYS[id],A=ART[id],i=eyeA.i,f=feet(i),K=EK,Wf=d.W||720,Hf=d.H||1280,r=A.fh*SK*.8*K/(d.ch||830),fy=d.fy||{atena:998,lubu:998,kagura:1029}[id]||1000,
@@ -2889,6 +2893,7 @@ const nearest=()=>{let b=null;for(const e of foes)if(!e.dead&&e.x<W+5&&(!b||e.x<
 
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
   if(r.type!=='heal'&&r.type!=='buff'&&!a.length)return;cds[id]=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id);if(HTN[id])htSt(id).sk++;
+  if(!ULT[id])cutStart(i,id);
   if(uxCast(i,id,r))return;
   if(r.type==='burst'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);if(!a.length)return;const mz=muz(i);for(let k=0;k<6;k++){const t=a[k%a.length];const[d,c]=dmgRoll(id,skB(id)*1.3);if(ULT[id])ultHit(t,d,c,r.c,k*.06,0);else shots.push({by:id,x:mz.x,y:mz.y+(k-3)*3,e:t,d,c,col:r.c,w:k*.06,k:r.pj})}})}
   if(r.type==='heal'){ultRun(i,id,()=>skRun(id,()=>{{const h0=hp;hp=Math.min(maxHp(),hp+maxHp()*.3*skB(id));BST.hl+=Math.max(0,hp-h0)}if(!ULT[id])fx.push({k:'ring',x:p.x,y:p.y,r:10,t:.6,c:'#7fe3c8'})}))}
