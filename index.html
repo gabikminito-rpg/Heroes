@@ -1504,6 +1504,9 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .hc2 .hb2 .hbt em,.hc2 .hb2 .hbt em.e0{white-space:normal;font-size:9.5px;line-height:1.1}.hc2 .hb2 .hbt b{white-space:normal;text-overflow:clip;font-size:11px}.hc2 .heq .hb2{padding:3px 2px;gap:2px}
 .hc2 .hb2 .hbi{width:22px;height:22px}.hc2 .hb2 .hbi canvas{width:20px;height:20px}.hc2 .hb2 .hbt b{font-size:9px;letter-spacing:-.2px}.hc2 .hb2 .hbt{overflow:hidden}
 .rlb{margin-left:6px}
+#mbox[data-bg=rel]{background:var(--o-c0_tl) left 2px top 2px/28px auto no-repeat,var(--o-c0_tr) right 2px top 2px/28px auto no-repeat,var(--o-c0_bl) left 2px bottom 2px/28px auto no-repeat,var(--o-c0_br) right 2px bottom 2px/28px auto no-repeat,linear-gradient(#22182e,#0f0a16)!important}
+#mbox[data-bg=rel] h2{color:#fff3d2!important}
+#mbox[data-bg=rel] .note{color:#e6dcff!important}
 .rlw .rlg{display:grid;grid-template-columns:repeat(3,86px);gap:8px;justify-content:center;margin-top:8px}
 .rlc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;width:86px;text-align:center;color:#fff}
 .rlp{position:relative;display:block;width:86px;height:154px;background:url(a/packs.webp) no-repeat;image-rendering:pixelated}
@@ -1515,12 +1518,10 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .rll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:1px 6px;border-radius:8px;background:#17110a;border:2px solid #4a4570;font:400 12px "Lilita One",sans-serif;color:#cfe3ff;white-space:nowrap}
 .rll.go{background:#2bb36b;border-color:#17110a;color:#fff;animation:rlgo 1s ease-in-out infinite}
 @keyframes rlgo{50%{transform:translateX(-50%) scale(1.08)}}
-.rlt{flex:1;display:flex;flex-direction:column;gap:3px;width:100%;box-sizing:border-box;margin-top:4px;padding:5px 4px 6px;border-radius:9px;border:2px solid #17110a;background:#241a33;box-shadow:0 2px 0 #17110a}
-.rlc b{font:400 13px/1.1 "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #17110a}
-.rlc em{font:700 10px/1.15 Fredoka,sans-serif;font-style:normal;color:#ffd23f}
-.rlc small{font:600 10px/1.2 Fredoka,sans-serif;color:#e6dcff}
-.rlc.lk .rlt{background:#2b2733}
-.rlc.on .rlt{border-color:#ffd23f}
+.rlc b{font:400 13px/1.1 "Lilita One",sans-serif;margin-top:3px}
+.rlc em{font:700 10px/1.15 Fredoka,sans-serif;font-style:normal;color:#ffd668}
+.rlc.lk em,.rlc.lk b{opacity:.6}
+.rlc small{font:600 10px/1.2 Fredoka,sans-serif;color:#cfc6e8}
 .heqb{position:relative;min-height:28px!important;padding:0 16px 0 12px!important;font-size:12px!important;white-space:nowrap;width:auto!important}
 .heqb.dot::after{content:"";position:absolute;top:-6px;right:-9px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #17110a}
 .heqb.tpul{animation:hbtp 1s ease-in-out infinite}
@@ -2735,8 +2736,8 @@ function relPop(id){const r=RD[id],o=s.own[id];if(!r||!o||!relHas(id))return;con
   RELL.forEach((L,i)=>acts['ra'+i]=()=>{if(o.l<L){toast('Se desbloquea en Nv '+L);return relPop(id)}if(relAct(id)[i])return relPop(id);
     s.rel=s.rel||{};const a=(s.rel[id]=relAct(id).slice());a[i]=1;try{SFX.play('coin')}catch(e){}save();setTab(tab);relPop(id);const c=mbox.querySelector('.rlc[data-i="'+i+'"]');if(c)c.classList.add('rlnew');toast(REL[id][i][0]+' activa')});
   const card=(q,i)=>{const L=RELL[i],on=!!relAct(id)[i],lk=o.l<L;
-    return `<button class="rlc${on?' on':lk?' lk':' rd'}" data-m="ra${i}" data-i="${i}"><span class="rlp" style="background-position:-${ix*86}px 0"><canvas data-sk="r_${q[1]}"></canvas>${lk?`<i class="rll">Nv ${L}</i>`:on?'':'<i class="rll go">Activar</i>'}</span><span class="rlt"><b>${q[0]}</b><em>${relTxt(id,i)}</em><small>${q[2]}</small></span></button>`};
-  showModal(`<div class="rlw"><h2>Reliquias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><p class="note">Nv ${o.l} · se desbloquean a Nv 20, 40 y 60</p><div class="rlg">${REL[id].map(card).join('')}</div></div>`,[['Volver','back']],acts);
+    return `<button class="rlc${on?' on':lk?' lk':' rd'}" data-m="ra${i}" data-i="${i}"><span class="rlp" style="background-position:-${ix*86}px 0"><canvas data-sk="r_${q[1]}"></canvas>${lk?`<i class="rll">Nv ${L}</i>`:on?'':'<i class="rll go">Activar</i>'}</span><b>${q[0]}</b><em>${relTxt(id,i)}</em><small>${q[2]}</small></button>`};
+  showModal(`<div class="rlw"><h2>Reliquias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><p class="note">Nv ${o.l} · se desbloquean a Nv 20, 40 y 60</p><div class="rlg">${REL[id].map(card).join('')}</div></div>`,[['Volver','back']],acts);mbox.dataset.bg='rel';
   mbox.querySelectorAll('canvas[data-sk]').forEach(c=>skIco(c,c.dataset.sk))}
 function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;warmHero(id);
   const cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),lc=lvCost(id),acts={};
