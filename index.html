@@ -1842,10 +1842,10 @@ const cineFrozen=()=>!!eyeA||cineOn&&ults.some(u=>u.t<ultFz(u));
 
 /* ULTIMATE DE MARY: el ángel baja en picada, tajo, alza la espada y al bajarla cae una columna de luz sobre todos */
 const MU={ts:1.25,sc:.432,lx:320,ly:325,A:null,B:null,cw:494,ch:360,cw2:170,ch2:300,fps:10,h1:1.4,col:2.25,h2:2.67,end:4.4};
-function muLoad(){if(MU.A||typeof Image==='undefined')return;MU.A=new Image();MU.A.src='a/mary_ang.webp'}
-function muStart(){muLoad();const E=eyeA;E.mu=1;E.shown=true;E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));let tx=W*.6,ty=H*.5;if(E.cols.length){const n=E.cols.reduce((a,c)=>c.x<a.x?c:a);tx=Math.max(W*.3,Math.min(W-60,n.x-34));ty=n.y+18}E.tx=tx;E.ty=ty}
-function muHit(E,k){const id=E.id,r=RD[id];E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));if(!E.cols.length){E.t=Math.max(E.t,MU.end);return}shk=1;cflash=k===2?.6:.4;for(const e of alive().filter(e=>e.x<W+5)){const[d,c]=dmgRoll(id,skB(id)*5);ultHit(e,d,c,r.c,.05+Math.random()*.25,0);if(late.length)late[late.length-1].bg=3}}
-function muBolts(){const so=alive().filter(e=>e.x<W+5).sort((p,q)=>p.x-q.x),n=so.length,pts=[];if(!n)return;
+function muLoad(){if(typeof uxIm==='function')uxIm('rayo');if(MU.A||typeof Image==='undefined')return;MU.A=new Image();MU.A.src='a/mary_ang.webp'}
+function muStart(){muLoad();const E=eyeA;E.mu=1;E.shown=true;E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));let tx=W*.6,ty=H*.5;if(E.cols.length){const n=E.cols.reduce((a,c)=>c.x<a.x?c:a);tx=Math.max(W*.3,Math.min(W-60,n.x-34));ty=n.y+18}E.tx=tx;E.ty=ty;E.bp=E.cols.map(c=>({x:c.x,y:c.y,r:c.r}))}
+function muHit(E,k){const id=E.id,r=RD[id];E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));if(!E.cols.length)return;shk=1;cflash=k===2?.6:.4;for(const e of alive().filter(e=>e.x<W+5)){const[d,c]=dmgRoll(id,skB(id)*5);ultHit(e,d,c,r.c,.05+Math.random()*.25,0);if(late.length)late[late.length-1].bg=3}}
+function muBolts(){let so=alive().filter(e=>e.x<W+5).sort((p,q)=>p.x-q.x);if(!so.length){const bp=eyeA&&eyeA.bp&&eyeA.bp.length?eyeA.bp:[{x:Math.min(W-40,frontX()+110),y:H*.62,r:13}];so=bp.slice().sort((p,q)=>p.x-q.x)}const n=so.length,pts=[];
   if(n>=3){for(let k=0;k<3;k++){const gr=so.slice(Math.floor(k*n/3),Math.floor((k+1)*n/3));pts.push(gr[Math.floor(gr.length/2)])}}
   else{for(const e of so)pts.push(e);const b=so[0],dx=[70,-70,140,-140];for(let k=0;pts.length<3;k++){const x=Math.max(frontX()+20,Math.min(W-24,b.x+dx[k%4]));pts.push({x,y:b.y+(k%2?-24:24),r:b.r})}}
   pts.forEach((t,k)=>uxAdd('rayo',t.x,uxGy(t),{sc:.5,fy:1,dl:k*.06}))}
@@ -1874,7 +1874,7 @@ function ruDraw(){const R=RUa;if(!R||!RU.A||!RU.A.complete||!RU.A.naturalWidth)r
 function eyeCast(i){const id=s.team[i];if(!id||!EYS[id]||(ecd[id]||0)>0||eyeA||cineFrozen()||mode==='farm'&&!fighting)return;
   if(!alive().some(e=>e.x<W+5))return;ecd[id]=ECD*Math.max(.4,1-.03*s.lab.cd);eyeA={id,i,t:0,hit:false,shown:false};if(id==='mary')muStart();else if(id==='rider')ruStart();else eyeShow(id)}
 function eyeShow(id){eyeEnd(true);const o=document.createElement('div');o.id='lreye';o.innerHTML='<div class="bd"></div>';
-  $('#field').appendChild(o);eyeCam(E_I(id),true);requestAnimationFrame(()=>o.classList.add('on'));
+  $('#field').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   setTimeout(()=>{if(!eyeA||eyeA.id!==id)return;if(ULT[id]){eyeA.shown=true;return}const d=EYS[id],A=ART[id],i=eyeA.i,f=feet(i),K=EK,Wf=d.W||720,Hf=d.H||1280,r=A.fh*SK*.8*K/(d.ch||830),fy=d.fy||{atena:998,lubu:998,kagura:1029}[id]||1000,
     im=new Image();im.id='lrpose';im.alt='';im.style.cssText='position:absolute;pointer-events:none;width:'+(Wf*r)+'px;height:'+(Hf*r)+'px;left:'+(W/2-Wf/2*r)+'px;top:'+(FH*.42+22*K-fy*r)+'px';
     im.src=d.src;o.appendChild(im);eyeA.shown=true},520)}
