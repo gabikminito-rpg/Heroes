@@ -2612,7 +2612,7 @@ const cv=$('#cv'),ctx=cv.getContext('2d');
 let W=300,H=280,dpr=1,city=[],FH=600,Y0=90,navH=52,vk=1,vo=0;
 const sheet=$('#sheet');const sheetOpen=()=>sheet.classList.contains('open');
 function closeSheet(){lastScr='';sheet.classList.remove('open');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'))}
-function size(){const r=cv.getBoundingClientRect();dpr=Math.min(3,window.devicePixelRatio||1);W=r.width;FH=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(FH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingQuality='high';
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;FH=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(FH*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingQuality='high';
   Y0=Math.round($('#top').getBoundingClientRect().bottom-r.top+8);const yb=$('#bot').getBoundingClientRect().top-r.top-6;H=Math.max(200,Math.round(yb-Y0));navH=$('nav').offsetHeight||52;
   city=[];let x=-W;while(x<W*2){const w=18+Math.random()*34;city.push([x,w,30+Math.random()*H*.28]);x+=w+2}}
 const sizer=new ResizeObserver(size);sizer.observe(cv);size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
@@ -3673,7 +3673,7 @@ function lbLay(im,w,h,dp){const W=Math.round(w*dp),H=Math.round(h*dp),k=im.src+'
 /* cuadro actual del sprite ya escalado: se reescala solo cuando cambia de cuadro (12 por seg), no en cada refresco */
 const SPC={};function sprC(slot,im,sx,sy,sw,sh,dw,dh,dp){const W=Math.max(1,Math.round(dw*dp)),H=Math.max(1,Math.round(dh*dp)),k=im.src+'|'+sx+'|'+sy+'|'+W+'|'+H;let o=SPC[slot];if(!o)o=SPC[slot]={k:'',c:document.createElement('canvas')};
   if(o.k!==k){o.k=k;const c=o.c;if(c.width!==W||c.height!==H){c.width=W;c.height=H}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.imageSmoothingEnabled=true;if('imageSmoothingQuality'in x)x.imageSmoothingQuality='high';x.drawImage(im,sx,sy,sw,sh,0,0,W,H)}return o.c}
-function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const SZ=elSz(c),W2=SZ.w,H2=SZ.h;if(!W2||!H2)return;const dp=Math.min(3,window.devicePixelRatio||1);
+function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const SZ=elSz(c),W2=SZ.w,H2=SZ.h;if(!W2||!H2)return;const dp=Math.min(2,window.devicePixelRatio||1);
   if(c.width!==Math.round(W2*dp)||c.height!==Math.round(H2*dp)){c.width=Math.round(W2*dp);c.height=Math.round(H2*dp)}
   const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.imageSmoothingEnabled=true;if('imageSmoothingQuality'in g)g.imageSmoothingQuality='high';
   LOB.t+=dt;const gyro=LOB.gt&&performance.now()-LOB.gt<1500,tx=gyro?LOB.gx:Math.sin(LOB.t*.33)*.8,ty=gyro?LOB.gy:Math.sin(LOB.t*.23+1)*.5;LOB.sx+=(tx-LOB.sx)*Math.min(1,dt*3);LOB.sy+=(ty-LOB.sy)*Math.min(1,dt*3);
