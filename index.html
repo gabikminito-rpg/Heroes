@@ -1503,6 +1503,22 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .hc2 .hbt{overflow:visible}.hc2 .hbt em{white-space:normal;font-size:9.5px;line-height:1.1;display:block}.hc2 .hbt b{white-space:normal;font-size:11px}.hc2 .heb{padding:3px 3px;gap:3px}
 .hc2 .hb2 .hbt em,.hc2 .hb2 .hbt em.e0{white-space:normal;font-size:9.5px;line-height:1.1}.hc2 .hb2 .hbt b{white-space:normal;text-overflow:clip;font-size:11px}.hc2 .heq .hb2{padding:3px 2px;gap:2px}
 .hc2 .hb2 .hbi{width:22px;height:22px}.hc2 .hb2 .hbi canvas{width:20px;height:20px}.hc2 .hb2 .hbt b{font-size:9px;letter-spacing:-.2px}.hc2 .hb2 .hbt{overflow:hidden}
+.rlb{margin-left:6px}
+.rlw .rlg{display:grid;grid-template-columns:repeat(3,86px);gap:8px;justify-content:center;margin-top:8px}
+.rlc{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;width:86px;text-align:center;color:#fff}
+.rlp{position:relative;display:block;width:86px;height:154px;background:url(a/packs.webp) no-repeat;image-rendering:pixelated}
+.rlp canvas{position:absolute;left:19px;top:47px;width:48px;height:48px;image-rendering:pixelated}
+.rlc.lk .rlp{filter:grayscale(1) brightness(.55)}
+.rlc.on .rlp{filter:drop-shadow(0 0 6px #ffd23f)}
+.rlc.rlnew .rlp{animation:rlpop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes rlpop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.rll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:1px 6px;border-radius:8px;background:#17110a;border:2px solid #4a4570;font:400 12px "Lilita One",sans-serif;color:#cfe3ff;white-space:nowrap}
+.rll.go{background:#2bb36b;border-color:#17110a;color:#fff;animation:rlgo 1s ease-in-out infinite}
+@keyframes rlgo{50%{transform:translateX(-50%) scale(1.08)}}
+.rlc b{font:400 13px/1.1 "Lilita One",sans-serif;margin-top:3px}
+.rlc em{font:700 10px/1.15 Fredoka,sans-serif;font-style:normal;color:#ffd668}
+.rlc.lk em,.rlc.lk b{opacity:.6}
+.rlc small{font:600 10px/1.2 Fredoka,sans-serif;color:#cfc6e8}
 .heqb{position:relative;min-height:28px!important;padding:0 16px 0 12px!important;font-size:12px!important;white-space:nowrap;width:auto!important}
 .heqb.dot::after{content:"";position:absolute;top:-6px;right:-9px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #17110a}
 .heqb.tpul{animation:hbtp 1s ease-in-out infinite}
@@ -2063,6 +2079,22 @@ const accHp=()=>s.team.reduce((a,id)=>{const it=eqIt(id,'a');return a+(it?itPow(
 /* v29: efecto propio por pieza, sets de dos piezas, equipo visible */
 const PK={crit:{n:'Crítico',v:[1,2,3,5,8]},cdmg:{n:'Daño crítico',v:[10,20,35,60,100]},cd:{n:'Habilidad más rápida',v:[3,5,8,12,18]},atk:{n:'Ataque extra',v:[4,8,15,30,60]},boss:{n:'Daño a jefes',v:[4,8,14,24,40]},gold:{n:'Oro',v:[4,8,14,24,40]},hp:{n:'Vida extra',v:[3,6,10,18,30]},reg:{n:'Curación',v:[.2,.4,.6,1,1.5]}};
 const PKH={crit:1,cdmg:1,cd:1,atk:1};
+/* v52: reliquias (pasivas) de UR y LIM, se desbloquean a Nv 20, 40 y 60 */
+const RELV={atk:[20,35,50],crit:[4,6,8],cdmg:[30,50,80],cd:[8,12,16],boss:[15,25,40],gold:[15,25,40],hp:[8,12,20],reg:[.5,.8,1.2]},RELL=[20,40,60],RELX={UR:3,LIM:5};
+const REL={
+ thordis:[['Nudillos cargados','crit','Sus puños guardan chispas: a veces un golpe suelta todo el trueno.'],['Eco del trueno','cd','Cada trueno llama al siguiente, así que su habilidad vuelve antes.'],['Martillo del cielo','boss','Entre más grande el rival, más fuerte truena.']],
+ zenobia:[['Balanza justa','hp','Nadie del escuadrón cae sin juicio: todos aguantan más.'],['Sentencia','cdmg','Cuando encuentra la falta, el castigo pega el doble.'],['Ley del Olimpo','boss','Hasta los jefes responden ante su tribunal.']],
+ cipria:[['Perfume de pétalos','reg','Mientras ella esté, el escuadrón se cura poco a poco.'],['Mirada encantadora','crit','Un guiño y el enemigo baja la guardia.'],['Primavera eterna','hp','Sus flores protegen a todo el escuadrón.']],
+ apolonia:[['Amanecer','atk','Cada mañana sale con más fuerza que ayer.'],['Rayos dorados','gold','Todo lo que toca su luz brilla como oro.'],['Cénit','cdmg','En el punto más alto del sol, sus críticos queman.']],
+ adama:[['Raíz firme','hp','Planta los pies y el escuadrón no se mueve.'],['Savia viva','reg','La fuerza del bosque cura al escuadrón con el tiempo.'],['Fuerza del roble','atk','Golpea con el peso de un árbol de mil años.']],
+ susanoa:[['Filo de viento','cd','Desenvaina tan rápido que la tormenta vuelve antes.'],['Ojo de la tormenta','crit','En la calma del centro, encuentra el punto débil.'],['Corte del huracán','cdmg','Un solo tajo con la furia de todo el cielo.']],
+ mary:[['Alas de luz','reg','Su luz cura al escuadrón sin que lo pida.'],['Bendición','gold','Los cielos premian al escuadrón con más oro.'],['Juicio final','atk','Su luz no perdona: cada ataque pega más.']],
+ rider:[['Sed carmesí','atk','Entre más pelea, más filo tiene su katana.'],['Filo maldito','cdmg','Sus críticos dejan cortes que no cierran.'],['Cazadora de reyes','boss','Vino por las coronas: pega más a los jefes.']]};
+const relHas=id=>!!REL[id]&&!!RELX[RD[id]&&RD[id].r];
+const relV=(id,i)=>{const q=REL[id][i];return Math.round(RELV[q[1]][i]*(RD[id].r==='LIM'?1.3:1)*10)/10};
+const relAct=id=>(s.rel&&s.rel[id])||[];
+const relCan=id=>relHas(id)&&!!s.own[id]&&RELL.some((L,i)=>s.own[id].l>=L&&!relAct(id)[i]);
+const relTxt=(id,i)=>{const k=REL[id][i][1];return `${PK[k].n} +${relV(id,i)}%${k==='reg'?'/s':''} (${PKH[k]?'solo '+RD[id].n:'escuadrón'})`};
 const ITPK={'Espada de práctica':'crit','Arco de goma':'cd','Martillo de bolsillo':'cdmg','Cetro de neón':'boss','Guitarra eléctrica':'gold','Vaso cósmico':'atk','Moño':'gold','Brazalete':'hp','Audífonos':'cd','Bufanda':'reg','Insignia':'boss','Amuleto':'crit'};
 const SETS=[{n:'Aprendiz',w:'Espada de práctica',a:'Bufanda',k:'atk',v:10},{n:'Arquera',w:'Arco de goma',a:'Brazalete',k:'crit',v:4},{n:'Herrera',w:'Martillo de bolsillo',a:'Insignia',k:'boss',v:15},{n:'Hechicera',w:'Cetro de neón',a:'Amuleto',k:'cd',v:10},{n:'Rockera',w:'Guitarra eléctrica',a:'Audífonos',k:'gold',v:20},{n:'Cósmica',w:'Vaso cósmico',a:'Moño',k:'hp',v:8}];
 const SETM=[1,1.5,2,3,4];
@@ -2074,7 +2106,8 @@ const setTxt=z=>`Set ${z.n}: ${z.w} + ${z.a} = ${PK[z.k].n} +${z.v}% o más`;
 function pkSum(k,id){let v=0;const out=id&&!s.team.includes(id);
   for(const t of out?[...s.team,id]:s.team){const me=t===id,tm=!(out&&me);
     for(const sl of['w','a']){const it=eqIt(t,sl);if(!it||ITPK[it.nm]!==k)continue;if(sl==='w'&&PKH[k]?!me:!tm)continue;v+=pkVal(it)}
-    const so=setOn(t);if(so&&so.z.k===k&&(PKH[k]?me:tm))v+=so.v}
+    const so=setOn(t);if(so&&so.z.k===k&&(PKH[k]?me:tm))v+=so.v;
+    if(REL[t]&&(PKH[k]?me:tm))relAct(t).forEach((a,i)=>{if(a&&REL[t][i][1]===k)v+=relV(t,i)})}
   return v/100}
 const eqBetter=(id,sl)=>{if(!s.team.includes(id))return false;const cur=eqIt(id,sl),cp=cur?itEff(cur):-1;return s.inv.some(i=>i.sl===sl&&!ownerOf(i.u)&&itEff(i)>cp)};
 const eqDot=()=>s.team.some(id=>eqBetter(id,'w')||eqBetter(id,'a'));
@@ -2665,6 +2698,14 @@ function skGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
   else if(k==='ugal'){for(let t=0;t<=6.6;t+=.06){const r=.9+t*.95;for(const o of[0,Math.PI]){const a=t+o;P(7.5+Math.cos(a)*r,7.5+Math.sin(a)*r,t<2.4?'#ffd0f4':t<4.6?'#ff7ad8':'#9a6bff')}}D(8,8,1.5,'#fff');P(1,2,'#fff');P(14,1,'#fff6c2');P(13,14,'#fff');P(2,13,'#fff6c2')}
   else if(k==='ubolts'){for(const[x,y]of[[5.5,0],[0,5.5],[11,5.5]]){Pg([[x+3.2,y],[x,y+5.4],[x+2,y+5.4],[x+1,y+10.5],[x+4.5,y+4],[x+2.4,y+4],[x+4.6,y]],'#ffe23f');P(x+3,y+1,'#fff')}}
   else if(k==='ult'){ST(8,7.4,3.4,'#ffd23f',-Math.PI/2);D(8,8,2.6,'#ff5ac8');D(7,7,1,'#fff')}
+  else if(k==='r_atk'){R(7,1,2,10,'#e8f1ff');P(7,0,'#fff');P(8,0,'#fff');R(8,2,1,8,'#a8b8d8');R(4,11,8,2,'#ffcf4a');R(7,13,2,2,'#9a5b2e');P(7,15,'#ffcf4a');P(8,15,'#ffcf4a')}
+  else if(k==='r_crit'){Pg([[1,8],[8,3],[15,8],[8,13]],'#fff6ec');D(8,8,3,'#ff4d5e');D(8,8,1.4,'#17110a');P(7,6,'#fff')}
+  else if(k==='r_cdmg'){ST(8,7.6,3,'#ff5a3c',0);ST(8,5,2,'#ffb03c',Math.PI/8);D(8,8,1.8,'#fff2a8')}
+  else if(k==='r_cd'){R(3,1,10,2,'#c9a06a');R(3,13,10,2,'#c9a06a');Pg([[4,3],[12,3],[8.5,8.5],[7.5,8.5]],'#bff0ff');Pg([[4,13],[12,13],[8.5,7.5],[7.5,7.5]],'#bff0ff');R(5,11,6,2,'#ffd23f');R(7,9,2,2,'#ffd23f')}
+  else if(k==='r_boss'){Pg([[2,13],[2,5],[5,9],[8,2],[11,9],[14,5],[14,13]],'#ffd23f');R(2,12,13,2,'#e09a20');P(8,6,'#ff4d6d');P(5,10,'#6fe0ff');P(11,10,'#6fe0ff')}
+  else if(k==='r_gold'){D(8,8,6.6,'#c98a14');D(8,8,5.2,'#ffd23f');R(7,5,2,6,'#fff3a8');R(6,5,4,1,'#fff3a8');R(6,10,4,1,'#fff3a8')}
+  else if(k==='r_hp'){D(5,6,3.3,'#ff4d6d');D(11,6,3.3,'#ff4d6d');Pg([[1.8,7],[14.2,7],[8,14.5]],'#ff4d6d');P(4,4,'#ffc2cc');P(5,4,'#ffc2cc');P(4,5,'#ffc2cc')}
+  else if(k==='r_reg'){Pg([[2,14],[4,6],[10,1],[14,2],[13,8],[7,13]],'#3ddc84');L(3,13,11,4,'#1f9a55',1);R(10,9,2,6,'#a6ffc9');R(8,11,6,2,'#a6ffc9')}
   else{D(8,8,6,'#cfe3ff')}
   const O=Array.from({length:16},(_,y)=>G[y].slice());
   for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(!G[y][x]&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>G[y+dy]&&G[y+dy][x+dx]))O[y][x]='#17110a';
@@ -2685,11 +2726,18 @@ function eqPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const acts={back:
   const slot=sl=>{const it=eqIt(id,sl);return `<button class="heb hb2${it?' r'+it.r:' emp'}${tutEqSl(sl)?' tpul':''}" data-m="eq${sl}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#8a80b0'}">${eqBetter(id,sl)?'<i class="hdot"></i>':''}<span class="hbi">${it?`<canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}`:'<i class="pl">+</i>'}</span><span class="hbt">${it?`<b>${it.nm}</b><em>+${itEff(it)}% ${sl==='w'?'ataque':'vida'}</em>`:`<b>${slTxt(sl)}</b><em class="e0">Toca para equipar</em>`}</span></button>`};
   showModal(`<div class="eqpw"><h2>Equipamiento de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><div class="eqhd"><div class="cpbig">${pzSvg(id,60)}</div><div class="heq">${slot('w')}${slot('a')}</div></div>${tutEqSl('w')||tutEqSl('a')?'':'<div class="heqw heq2"><button class="btn pk sm" data-m="eqb1">Equipar lo mejor</button><button class="btn ghost sm" data-m="eqx">Desequipar</button></div>'}${tutEqHint()}${eqInfo(id)}</div>`,[['Volver','back']],acts);
   mbox.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico))}
+function relPop(id){const r=RD[id],o=s.own[id];if(!r||!o||!relHas(id))return;const acts={back:()=>heroCard(id)},ix=RELX[r.r];
+  RELL.forEach((L,i)=>acts['ra'+i]=()=>{if(o.l<L){toast('Se desbloquea en Nv '+L);return relPop(id)}if(relAct(id)[i])return relPop(id);
+    s.rel=s.rel||{};const a=(s.rel[id]=relAct(id).slice());a[i]=1;try{SFX.play('coin')}catch(e){}save();setTab(tab);relPop(id);const c=mbox.querySelector('.rlc[data-i="'+i+'"]');if(c)c.classList.add('rlnew');toast(REL[id][i][0]+' activa')});
+  const card=(q,i)=>{const L=RELL[i],on=!!relAct(id)[i],lk=o.l<L;
+    return `<button class="rlc${on?' on':lk?' lk':' rd'}" data-m="ra${i}" data-i="${i}"><span class="rlp" style="background-position:-${ix*86}px 0"><canvas data-sk="r_${q[1]}"></canvas>${lk?`<i class="rll">Nv ${L}</i>`:on?'':'<i class="rll go">Activar</i>'}</span><b>${q[0]}</b><em>${relTxt(id,i)}</em><small>${q[2]}</small></button>`};
+  showModal(`<div class="rlw"><h2>Reliquias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><p class="note">Nv ${o.l} · se desbloquean a Nv 20, 40 y 60</p><div class="rlg">${REL[id].map(card).join('')}</div></div>`,[['Volver','back']],acts);
+  mbox.querySelectorAll('canvas[data-sk]').forEach(c=>skIco(c,c.dataset.sk))}
 function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;warmHero(id);
   const cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),lc=lvCost(id),acts={};
   const eqB=sl=>{const it=eqIt(id,sl);return `<button class="chip" data-m="eq${sl}" style="--rc:${it?RAR[it.r].c:'#4a4570'}">${slTxt(sl)}: ${it?`${it.nm} +${itEff(it)}%`:'vacío'}</button>`};
   acts.eqw=()=>eqPick(id,'w',()=>heroCard(id));acts.eqa=()=>eqPick(id,'a',()=>heroCard(id));
-  acts.tit=()=>titPick(id);acts.eqb1=()=>{eqBest1(id);save();setTab(tab);heroCard(id);toast('Equipo puesto')};acts.cp=()=>cpPop(id);acts.eqp=()=>eqPop(id);for(let q=0;q<3;q++)acts['sk'+q]=()=>skPop(id,q);acts._keep=['lvl'];acts.lvl=()=>{const cap=lvCap(id);if(o.l>=cap){toast('Sube sus copias para pasar del nivel '+cap);return}const c=lvCost(id);if(s.gold<c){toast('Te falta oro');return}
+  acts.tit=()=>titPick(id);acts.eqb1=()=>{eqBest1(id);save();setTab(tab);heroCard(id);toast('Equipo puesto')};acts.cp=()=>cpPop(id);acts.eqp=()=>eqPop(id);acts.rel=()=>relPop(id);for(let q=0;q<3;q++)acts['sk'+q]=()=>skPop(id,q);acts._keep=['lvl'];acts.lvl=()=>{const cap=lvCap(id);if(o.l>=cap){toast('Sube sus copias para pasar del nivel '+cap);return}const c=lvCost(id);if(s.gold<c){toast('Te falta oro');return}
     const d0=stDmg(id);s.gold-=c;o.l++;addStat('ups');save();setTab(tab);lvFx(mbox.querySelector('[data-m="lvl"]'),o.l,stDmg(id)-d0);
     const nv=document.getElementById('hcNv'),dm=document.getElementById('hcDm'),bt=mbox.querySelector('[data-m="lvl"]');
     if(nv)nv.textContent=`${r.role} · Nv ${o.l}/${lvCap(id)}${s.team.includes(id)?' · En el equipo':''}`;if(dm){dm.textContent=fmt(stDmg(id));dm.classList.remove('lvp');void dm.offsetWidth;dm.classList.add('lvp')}
@@ -2699,7 +2747,7 @@ function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;
   showModal(`<div class="hc2"${r.r==='UR'?' data-bg="UR"':r.r==='LR'||r.r==='LIM'?' data-bg="'+r.id+'"':''}><div class="hcard"><canvas id="hcv" style="width:1px;height:1px"></canvas><div class="seg"><button class="tg on" data-hv="0">Reposo</button><button class="tg" data-hv="1">Ataque</button>${a.S?'<button class="tg" data-hv="2">Habilidad</button>':''}</div></div>
     <div class="hinf"><h2>${r.n} <small class="r-${r.r}">${r.r} ${cpTx(o)}</small></h2><p class="note" id="hcNv">${r.role} · Nv ${o.l}/${lvCap(id)}${inT?' · En el equipo':''}</p>
     <div class="hst2"><div>Daño<b id="hcDm">${fmt(stDmg(id))}</b></div><div>Por ataque<b>${Math.round(r.rate/cpSpd(id)*100)/100}s</b></div><div>Crítico<b>${Math.round((critCh()+.01*o.c+pkSum('crit',id))*100)}%</b></div></div>
-    <div class="heqw"><button class="btn ghost sm heqb${eqBetter(id,'w')||eqBetter(id,'a')?' dot':''}${tutEqSl('w')||tutEqSl('a')?' tpul':''}" data-m="eqp">Equipamiento</button></div></div></div>${tutEqHint(1)}${cpChip(id)}
+    <div class="heqw"><button class="btn ghost sm heqb${eqBetter(id,'w')||eqBetter(id,'a')?' dot':''}${tutEqSl('w')||tutEqSl('a')?' tpul':''}" data-m="eqp">Equipamiento</button>${relHas(id)?`<button class="btn ghost sm heqb rlb${relCan(id)?' dot':''}" data-m="rel">Reliquias</button>`:''}</div></div></div>${tutEqHint(1)}${cpChip(id)}
     <div class="hsk">${skList(id).map((k,i)=>`<button class="hsb ${k.cl}" data-m="sk${i}"><i class="c"><canvas data-sk="${k.ic}"></canvas></i><small>${k.n}</small></button>`).join('')}</div>${HTN[id]?`<button class="chip ttl" data-m="tit" style="--tc:${htOf(id)?htOf(id).c:'#cfe3ff'}">${htOf(id)?htPlate(id,htOf(id).k):'<b>Sin título</b>'}<small>Títulos ${htCnt(id)}/5 · ver</small></button>`:''}`,
     [['Cerrar','close'],[inT?'Quitar':'Al equipo','team'],[o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lc)} oro`,'lvl']],acts);
   mbox.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico));mbox.querySelectorAll('canvas[data-sk]').forEach(c=>skIco(c,c.dataset.sk));
