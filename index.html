@@ -2079,8 +2079,8 @@ const accHp=()=>s.team.reduce((a,id)=>{const it=eqIt(id,'a');return a+(it?itPow(
 /* v29: efecto propio por pieza, sets de dos piezas, equipo visible */
 const PK={crit:{n:'Crítico',v:[1,2,3,5,8]},cdmg:{n:'Daño crítico',v:[10,20,35,60,100]},cd:{n:'Habilidad más rápida',v:[3,5,8,12,18]},atk:{n:'Ataque extra',v:[4,8,15,30,60]},boss:{n:'Daño a jefes',v:[4,8,14,24,40]},gold:{n:'Oro',v:[4,8,14,24,40]},hp:{n:'Vida extra',v:[3,6,10,18,30]},reg:{n:'Curación',v:[.2,.4,.6,1,1.5]}};
 const PKH={crit:1,cdmg:1,cd:1,atk:1};
-/* v52: reliquias (pasivas) de UR y LIM, se desbloquean a Nv 20, 40 y 60 */
-const RELV={atk:[20,35,50],crit:[4,6,8],cdmg:[30,50,80],cd:[8,12,16],boss:[15,25,40],gold:[15,25,40],hp:[8,12,20],reg:[.5,.8,1.2]},RELL=[20,40,60],RELX={UR:3,LIM:5};
+/* v52: reliquias (pasivas) de UR, LR y LIM, se desbloquean a Nv 20, 40 y 60 */
+const RELV={atk:[20,35,50],crit:[4,6,8],cdmg:[30,50,80],cd:[8,12,16],boss:[15,25,40],gold:[15,25,40],hp:[8,12,20],reg:[.5,.8,1.2]},RELL=[20,40,60],RELX={UR:3,LR:4,LIM:5},RELM={UR:1,LR:1.15,LIM:1.3};
 const REL={
  thordis:[['Nudillos cargados','crit','Sus puños guardan chispas: a veces un golpe suelta todo el trueno.'],['Eco del trueno','cd','Cada trueno llama al siguiente, así que su habilidad vuelve antes.'],['Martillo del cielo','boss','Entre más grande el rival, más fuerte truena.']],
  zenobia:[['Balanza justa','hp','Nadie del escuadrón cae sin juicio: todos aguantan más.'],['Sentencia','cdmg','Cuando encuentra la falta, el castigo pega el doble.'],['Ley del Olimpo','boss','Hasta los jefes responden ante su tribunal.']],
@@ -2088,10 +2088,13 @@ const REL={
  apolonia:[['Amanecer','atk','Cada mañana sale con más fuerza que ayer.'],['Rayos dorados','gold','Todo lo que toca su luz brilla como oro.'],['Cénit','cdmg','En el punto más alto del sol, sus críticos queman.']],
  adama:[['Raíz firme','hp','Planta los pies y el escuadrón no se mueve.'],['Savia viva','reg','La fuerza del bosque cura al escuadrón con el tiempo.'],['Fuerza del roble','atk','Golpea con el peso de un árbol de mil años.']],
  susanoa:[['Filo de viento','cd','Desenvaina tan rápido que la tormenta vuelve antes.'],['Ojo de la tormenta','crit','En la calma del centro, encuentra el punto débil.'],['Corte del huracán','cdmg','Un solo tajo con la furia de todo el cielo.']],
+ atena:[['Estrategia','cd','Siempre piensa un paso adelante: su habilidad vuelve antes.'],['Égida','hp','Su escudo cubre a todo el escuadrón.'],['Lanza certera','crit','La sabiduría encuentra el punto débil.']],
+ lubu:[['Furia del guerrero','atk','Cada golpe de su alabarda pesa más que el anterior.'],['Sin rival','boss','Busca al más fuerte del campo para retarlo.'],['Golpe demoledor','cdmg','Cuando acierta de lleno, no queda nada en pie.']],
+ kagura:[['Lluvia de monedas','gold','Al girar su sombrilla caen monedas.'],['Llovizna','reg','La lluvia fresca cura al escuadrón poco a poco.'],['Rayo bajo la lluvia','cdmg','Sus críticos caen como relámpagos en plena tormenta.']],
  mary:[['Alas de luz','reg','Su luz cura al escuadrón sin que lo pida.'],['Bendición','gold','Los cielos premian al escuadrón con más oro.'],['Juicio final','atk','Su luz no perdona: cada ataque pega más.']],
  rider:[['Sed carmesí','atk','Entre más pelea, más filo tiene su katana.'],['Filo maldito','cdmg','Sus críticos dejan cortes que no cierran.'],['Cazadora de reyes','boss','Vino por las coronas: pega más a los jefes.']]};
 const relHas=id=>!!REL[id]&&!!RELX[RD[id]&&RD[id].r];
-const relV=(id,i)=>{const q=REL[id][i];return Math.round(RELV[q[1]][i]*(RD[id].r==='LIM'?1.3:1)*10)/10};
+const relV=(id,i)=>{const q=REL[id][i];return Math.round(RELV[q[1]][i]*(RELM[RD[id].r]||1)*10)/10};
 const relAct=id=>(s.rel&&s.rel[id])||[];
 const relCan=id=>relHas(id)&&!!s.own[id]&&RELL.some((L,i)=>s.own[id].l>=L&&!relAct(id)[i]);
 const relTxt=(id,i)=>{const k=REL[id][i][1];return `${PK[k].n} +${relV(id,i)}%${k==='reg'?'/s':''} (${PKH[k]?'solo '+RD[id].n:'escuadrón'})`};
