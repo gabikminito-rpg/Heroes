@@ -1515,10 +1515,12 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .rll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:1px 6px;border-radius:8px;background:#17110a;border:2px solid #4a4570;font:400 12px "Lilita One",sans-serif;color:#cfe3ff;white-space:nowrap}
 .rll.go{background:#2bb36b;border-color:#17110a;color:#fff;animation:rlgo 1s ease-in-out infinite}
 @keyframes rlgo{50%{transform:translateX(-50%) scale(1.08)}}
-.rlc b{font:400 13px/1.1 "Lilita One",sans-serif;margin-top:3px}
-.rlc em{font:700 10px/1.15 Fredoka,sans-serif;font-style:normal;color:#ffd668}
-.rlc.lk em,.rlc.lk b{opacity:.6}
-.rlc small{font:600 10px/1.2 Fredoka,sans-serif;color:#cfc6e8}
+.rlt{flex:1;display:flex;flex-direction:column;gap:3px;width:100%;box-sizing:border-box;margin-top:4px;padding:5px 4px 6px;border-radius:9px;border:2px solid #17110a;background:#241a33;box-shadow:0 2px 0 #17110a}
+.rlc b{font:400 13px/1.1 "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #17110a}
+.rlc em{font:700 10px/1.15 Fredoka,sans-serif;font-style:normal;color:#ffd23f}
+.rlc small{font:600 10px/1.2 Fredoka,sans-serif;color:#e6dcff}
+.rlc.lk .rlt{background:#2b2733}
+.rlc.on .rlt{border-color:#ffd23f}
 .heqb{position:relative;min-height:28px!important;padding:0 16px 0 12px!important;font-size:12px!important;white-space:nowrap;width:auto!important}
 .heqb.dot::after{content:"";position:absolute;top:-6px;right:-9px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid #17110a}
 .heqb.tpul{animation:hbtp 1s ease-in-out infinite}
@@ -2733,7 +2735,7 @@ function relPop(id){const r=RD[id],o=s.own[id];if(!r||!o||!relHas(id))return;con
   RELL.forEach((L,i)=>acts['ra'+i]=()=>{if(o.l<L){toast('Se desbloquea en Nv '+L);return relPop(id)}if(relAct(id)[i])return relPop(id);
     s.rel=s.rel||{};const a=(s.rel[id]=relAct(id).slice());a[i]=1;try{SFX.play('coin')}catch(e){}save();setTab(tab);relPop(id);const c=mbox.querySelector('.rlc[data-i="'+i+'"]');if(c)c.classList.add('rlnew');toast(REL[id][i][0]+' activa')});
   const card=(q,i)=>{const L=RELL[i],on=!!relAct(id)[i],lk=o.l<L;
-    return `<button class="rlc${on?' on':lk?' lk':' rd'}" data-m="ra${i}" data-i="${i}"><span class="rlp" style="background-position:-${ix*86}px 0"><canvas data-sk="r_${q[1]}"></canvas>${lk?`<i class="rll">Nv ${L}</i>`:on?'':'<i class="rll go">Activar</i>'}</span><b>${q[0]}</b><em>${relTxt(id,i)}</em><small>${q[2]}</small></button>`};
+    return `<button class="rlc${on?' on':lk?' lk':' rd'}" data-m="ra${i}" data-i="${i}"><span class="rlp" style="background-position:-${ix*86}px 0"><canvas data-sk="r_${q[1]}"></canvas>${lk?`<i class="rll">Nv ${L}</i>`:on?'':'<i class="rll go">Activar</i>'}</span><span class="rlt"><b>${q[0]}</b><em>${relTxt(id,i)}</em><small>${q[2]}</small></span></button>`};
   showModal(`<div class="rlw"><h2>Reliquias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><p class="note">Nv ${o.l} · se desbloquean a Nv 20, 40 y 60</p><div class="rlg">${REL[id].map(card).join('')}</div></div>`,[['Volver','back']],acts);
   mbox.querySelectorAll('canvas[data-sk]').forEach(c=>skIco(c,c.dataset.sk))}
 function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;warmHero(id);
