@@ -2497,7 +2497,7 @@ const wPts=()=>WQ.reduce((a,q)=>a+(s.wqc.includes(q.k)?q.p:0),0);
 const wOk=q=>(s.wq[q.k]||0)>=q.g;
 const wChOk=i=>wPts()>=WCH[i].p;
 const wDot=()=>WQ.some(q=>wOk(q)&&!s.wqc.includes(q.k))||WCH.some((_,i)=>wChOk(i)&&!s.wqb.includes(i));
-function newWeek(){s.wk=weekId();s.wq={kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0};s.wqc=[];s.wqb=[]}
+function newWeek(){s.wk=weekId();s.wq={kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0};s.wqc=[];s.wqb=[];s.ebuy=0}
 const QCOL=['#cfe3ff','#7dff9b','#6fe8ff','#ffd23f','#ff7a45'];
 function qBar(tt,sub,pct,L,got,act){return `<div class="nvb qb"><div class="nvt"><b>${tt}</b><span>${sub}</span></div><div class="nvbar"><i style="width:${Math.min(100,pct)}%"></i>${L.map((b,i)=>{const ok=pct>=b.p,g=got.includes(i);return `<button class="nvc${ok&&!g?' can':''}${g?' got':''}" style="left:${b.p}%" data-act="${act}" data-i="${i}">${CHEST(QCOL[i],g)}<small>${b.p}</small></button>`}).join('')}${gqMiniBar(pct,L,got)}</div></div>`}
 
@@ -2674,7 +2674,7 @@ function artBox(id){if(boxC[id])return boxC[id];const a=ART[id];let b=null;
 let hv=null;
 /* ---------- copias (piezas de rompecabezas) ---------- */
 const CPN={LIM:[1,2,2,3,3,4,4,5,5,6],LR:[1,2,2,3,3,4,4,5,5,6],UR:[1,1,2,2,2,3,3,3,4,4],SSR:[1,1,1,2,2,2,2,3,3,3],SR:[1,1,1,1,2,2,2,2,2,2],R:[1,1,1,1,1,1,1,1,1,1]};
-const ESSG={LIM:80,LR:40,UR:15,SSR:5,SR:2,R:1},ESSC={LIM:300,LR:150,UR:60,SSR:25,SR:10,R:5};
+const ESSG={LIM:80,LR:40,UR:15,SSR:5,SR:2,R:1},ESSC={LIM:300,LR:150,UR:60,SSR:40,SR:15,R:5},EBW=5;/* v68: SSR 40, SR 15, 5 compras con esencia por semana */
 const CPMS=[[3,'Habilidad +25% de daño'],[5,'Recarga de habilidad 15% más rápida'],[10,'Despertar: aura dorada en batalla']];
 const cpR=id=>RD[id]&&CPN[RD[id].r]?RD[id].r:'R';
 const cpC=id=>(s.own[id]&&s.own[id].c)||0;
@@ -2703,14 +2703,14 @@ function cpPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const c=o.c,need=
   const pct=v=>`+${v}%`,row=(n,f)=>`<div class="cpr"><span>${n}</span><b>${f(c)}</b>${mx?'':`<i>${f(c+1)}</i>`}</div>`;
   acts.up=()=>{if(mx){toast('Ya está en copias +10');return cpPop(id)}if(o.p<need){toast(`Te ${need-o.p>1?'faltan':'falta'} ${need-o.p} ${need-o.p>1?'copias':'copia'}`);return cpPop(id)}
     o.p-=need;o.c++;save();setTab(tab);cpPop(id);const m=CPMS.find(x=>x[0]===o.c);toast(m?`¡Copias +${o.c}! ${m[1]}`:`¡${r.n} subió a copias +${o.c}!`);const bg=mbox.querySelector('.cpbig');if(bg)bg.classList.add('pop')};
-  acts.buy=()=>{if(mx)toast('Ya está en copias +10');else if(o.p>=cpLeft(id))toast('Ya tienes todas las copias que necesita');else if(s.ess<ec)toast('Te falta esencia');else{s.ess-=ec;if(FN){const m=frAdd(id,FRG);toast(m?'¡Los fragmentos formaron una copia!':'Fragmentos +'+FRG)}else o.p++;save();setTab(tab)}cpPop(id)};
+  acts.buy=()=>{if(mx)toast('Ya está en copias +10');else if(o.p>=cpLeft(id))toast('Ya tienes todas las copias que necesita');else if((s.ebuy||0)>=EBW)toast(`Ya usaste tus ${EBW} compras con esencia de esta semana`);else if(s.ess<ec)toast('Te falta esencia');else{s.ess-=ec;s.ebuy=(s.ebuy||0)+1;if(FN){const m=frAdd(id,FRG);toast(m?'¡Los fragmentos formaron una copia!':'Fragmentos +'+FRG)}else o.p++;save();setTab(tab)}cpPop(id)};
   showModal(`<div class="cpw"><h2>Copias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2>
    <div class="cphd"><div class="cpbig">${pzSvg(id,68)}<span class="cpn">×${o.p}</span></div>
     <div class="cpinf"><b class="cplv">Copias +${c}<small> /10</small></b><div class="cppips">${Array.from({length:10},(_,k)=>`<i class="${k<c?'on':''}${[2,4,9].includes(k)?' ms':''}"></i>`).join('')}</div>
     <div class="cpbar"><i style="width:${mx?100:Math.min(100,o.p/need*100)}%"></i></div><small class="cpnx">${mx?'Al máximo':`${Math.min(o.p,need)}/${need} ${need>1?'copias':'copia'} para +${c+1}`}</small>${FN&&!mx?`<div class="cpbar cpfr"><i style="width:${Math.min(100,(o.f||0)/FN*100)}%"></i></div><small class="cpnx">Fragmentos ${o.f||0}/${FN} para 1 copia</small>`:''}</div></div>
    <div class="cpst">${row('Ataque',k=>pct(8*k))}${row('Daño crítico',k=>pct(5*k))}${row('Velocidad',k=>pct(3*k))}${row('Prob. crítica',k=>pct(k))}${row('Vida',k=>pct(4*k))}${row('Tope de nivel',k=>40+2*k)}</div>
    <div class="cpms">${CPMS.map(([k,t])=>`<div class="${c>=k?'on':''}"><b>+${k}</b><span>${t}</span><i>${c>=k?'✓':''}</i></div>`).join('')}</div>
-   <div class="cpes"><span><i class="ess"></i>Esencia <b>${fmt(s.ess)}</b></span><button class="btn ghost sm" data-m="buy" ${mx?'disabled':''}>${FN?`Comprar ${FRG} fragmentos`:'Comprar copia'} · ${ec}</button></div>
+   <div class="cpes"><span><i class="ess"></i>Esencia <b>${fmt(s.ess)}</b><small> · compras ${s.ebuy||0}/${EBW} esta semana</small></span><button class="btn ghost sm" data-m="buy" ${mx?'disabled':''}>${FN?`Comprar ${FRG} fragmentos`:'Comprar copia'} · ${ec}</button></div>
    <p class="note">${FN?`Cada repetida da ${FRG} fragmentos; con ${FN} se forma una copia.`:'Cada repetida llega como una copia con su cara.'} Si ya no la necesita, se vuelve esencia.</p></div>`,[['Volver','back'],[mx?'Al máximo':'Subir copia','up']],acts)}
 /* despertar (copias +10): aura dorada detrás de la heroína */
 function cpAura(i){const id=s.team[i],o=s.own[id];if(!o||o.c<10)return;const f=feet(i),a=ART[id],b=idleBox(id),top=f.y-a.ay*SK+(b?b.y0*SK:-40),hh=Math.max(20,f.y-top),bw=b?Math.min(60,(b.x1-b.x0)*SK*.5):18,ph=i*2.1,p=.5+.5*Math.sin(T*2.4+ph),cy=f.y-hh*.45;
