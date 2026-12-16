@@ -1843,13 +1843,16 @@ const cineFrozen=()=>!!eyeA||cineOn&&ults.some(u=>u.t<ultFz(u));
 /* ULTIMATE DE MARY: el ángel baja en picada, tajo, alza la espada y al bajarla cae una columna de luz sobre todos */
 const MU={ts:1.25,sc:.432,lx:320,ly:325,A:null,B:null,cw:494,ch:360,cw2:170,ch2:300,fps:10,h1:1.4,col:2.25,h2:2.67,end:4.4};
 function muLoad(){if(typeof uxIm==='function')uxIm('rayo');if(MU.A||typeof Image==='undefined')return;MU.A=new Image();MU.A.src='a/mary_ang.webp'}
-function muStart(){muLoad();const E=eyeA;E.mu=1;E.shown=true;E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));let tx=W*.6,ty=H*.5;if(E.cols.length){const n=E.cols.reduce((a,c)=>c.x<a.x?c:a);tx=Math.max(W*.3,Math.min(W-60,n.x-34));ty=n.y+18}E.tx=tx;E.ty=ty;E.bp=E.cols.map(c=>({x:c.x,y:c.y,r:c.r}))}
+function muStart(){muLoad();const E=eyeA;E.mu=1;E.shown=true;E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));let tx=W*.6,ty=H*.5;if(E.cols.length){const n=ruDense(E.cols);tx=Math.max(W*.3,Math.min(W-60,n.x-34));ty=n.y+18}E.tx=tx;E.ty=ty;E.gx=tx;E.gy=ty;E.bp=E.cols.map(c=>({x:c.x,y:c.y,r:c.r}))}
 function muHit(E,k){const id=E.id,r=RD[id];E.cols=alive().filter(e=>e.x<W+5).map(e=>({x:e.x,y:e.y,r:e.r}));if(!E.cols.length)return;shk=1;cflash=k===2?.6:.4;for(const e of alive().filter(e=>e.x<W+5)){const[d,c]=dmgRoll(id,skB(id)*5);ultHit(e,d,c,r.c,.05+Math.random()*.25,0);if(late.length)late[late.length-1].bg=3}}
 function muBolts(){let so=alive().filter(e=>e.x<W+5).sort((p,q)=>p.x-q.x);if(!so.length){const bp=eyeA&&eyeA.bp&&eyeA.bp.length?eyeA.bp:[{x:Math.min(W-40,frontX()+110),y:H*.62,r:13}];so=bp.slice().sort((p,q)=>p.x-q.x)}const n=so.length,pts=[];
   if(n>=3){for(let k=0;k<3;k++){const gr=so.slice(Math.floor(k*n/3),Math.floor((k+1)*n/3));pts.push(gr[Math.floor(gr.length/2)])}}
   else{for(const e of so)pts.push(e);const b=so[0],dx=[70,-70,140,-140];for(let k=0;pts.length<3;k++){const x=Math.max(frontX()+20,Math.min(W-24,b.x+dx[k%4]));pts.push({x,y:b.y+(k%2?-24:24),r:b.r})}}
   pts.forEach((t,k)=>uxAdd('rayo',t.x,uxGy(t),{sc:.5,fy:1,dl:k*.06}))}
-function muTick(E){if(E.mu===2){if(E.t>=RU.freeze*RU.ts){eyeA=null;eyeEnd()}return}const T=MU.ts;if(!E.hit&&E.t>=MU.h1*T){E.hit=true;muHit(E,1)}
+function muTick(E){if(E.mu===2){if(E.t>=RU.freeze*RU.ts){eyeA=null;eyeEnd()}return}const T=MU.ts,dt=E.t-(E.pt||0);E.pt=E.t;
+  if(!E.re&&E.t>=MU.h1*T-.45){E.re=1;const al=alive().filter(e=>e.x<W+5);if(al.length&&!al.some(e=>Math.abs(e.x-(E.tx+34))<70&&Math.abs(e.y+18-E.ty)<50)){const n=ruDense(al);E.gx=Math.max(W*.3,Math.min(W-60,n.x-34));E.gy=n.y+18}}
+  if(E.gx!=null&&!E.hit){const st=700*dt;E.tx+=Math.max(-st,Math.min(st,E.gx-E.tx));E.ty+=Math.max(-st,Math.min(st,E.gy-E.ty))}
+  if(!E.hit&&E.t>=MU.h1*T){E.hit=true;muHit(E,1)}
   if(!E.bo&&E.t>=MU.h2*T-.5){E.bo=true;muBolts()}
   if(!E.h2&&E.t>=MU.h2*T){E.h2=true;muHit(E,2)}
   if(E.t>=MU.end*T){eyeA=null;eyeEnd()}}
@@ -1863,11 +1866,22 @@ const RU={ts:1.12,A:null,cw:472,ch:260,cols:10,n:100,fps:10,sc:.504,gy:240,freez
 let RUa=null;
 function ruLoad(){if(RU.A||typeof Image==='undefined')return;RU.A=new Image();RU.A.src='a/rider_ulti.webp'}
 function ruLive(){return alive().filter(e=>e.x<W+5&&e.x>0)}
-function ruPick(R){const al=ruLive().sort((a,b)=>a.x-b.x);if(!al.length)return false;const e=al[R.seg%al.length];R.tg=e;const hw=RU.cw*RU.sc/2;R.tx=Math.max(hw+6,Math.min(W-hw-6,e.x-18));R.ty=e.y+18;return true}
-function ruStart(){ruLoad();const E=eyeA;E.mu=2;E.shown=true;RUa={t:0,done:0,seg:0};if(!ruPick(RUa)){RUa=null;eyeA=null;eyeEnd()}}
-function ruHit(w,k){const id='rider',r=RD[id],R=RUa;shk=k>=3?1:.6;if(k===3||k===4)cflash=.45;let tg=R.tg&&alive().includes(R.tg)?[R.tg]:[];if(!tg.length){const al=ruLive();if(al.length)tg=[al.reduce((a,e)=>Math.abs(e.x-R.tx)<Math.abs(a.x-R.tx)?e:a)]}
-  if(k>=5)tg=ruLive().filter(e=>Math.abs(e.x-R.tx)<110);for(const e of tg){const[d,c]=dmgRoll(id,skB(id)*10*w);ultHit(e,d,c,r.c,.05+Math.random()*.2,0);if(late.length)late[late.length-1].bg=k===3?3:2}}
+/* v62: dónde cae el filo de Rider en cada golpe (px CSS desde su centro, medido en su animación) y su alcance */
+const RUS=[40,40,45,-19,30,0,0,0],RUR=[70,70,70,48,58,110,110,110];
+function ruDense(al){let b=al[0],bn=-1;for(const e of al){const n=al.filter(o=>Math.abs(o.x-e.x)<85&&Math.abs(o.y-e.y)<60).length;if(n>bn||n===bn&&e.x<b.x){bn=n;b=e}}return b}
+function ruGo(R,e,k){R.tg=e;const hw=RU.cw*RU.sc*.3;R.gx=Math.max(hw,Math.min(W-hw,e.x-RUS[k]));R.gy=e.y+18}
+function ruPick(R){const al=ruLive();if(!al.length)return false;const k=Math.min(R.done,RUS.length-1),e=ruDense(al);ruGo(R,e,k);if(R.tx==null){R.tx=R.gx;R.ty=R.gy}return true}
+function ruAim(R,k){const al=ruLive();if(!al.length)return;const sp=R.gx+RUS[k],t=R.tg;
+  if(t&&al.includes(t)&&Math.abs(t.x-sp)<RUR[k]*.6&&Math.abs(t.y+18-R.gy)<40){ruGo(R,t,k);return}
+  ruGo(R,al.reduce((a,e)=>Math.hypot(e.x-sp,e.y+18-R.gy)<Math.hypot(a.x-sp,a.y+18-R.gy)?e:a),k)}
+function ruStart(){ruLoad();const E=eyeA;E.mu=2;E.shown=true;RUa={t:0,done:0,seg:0,tx:null,ty:null};if(!ruPick(RUa)){RUa=null;eyeA=null;eyeEnd()}}
+function ruHit(w,k){const id='rider',r=RD[id],R=RUa;shk=k>=3?1:.6;if(k===3||k===4)cflash=.45;const al=ruLive();if(!al.length)return;const sp=R.tx+RUS[k],ty=R.ty,inR=e=>Math.abs(e.x-sp)<RUR[k]&&Math.abs(e.y+18-ty)<(k>=5?70:45);
+  let tg;if(k>=5){tg=al.filter(inR)}else{tg=R.tg&&al.includes(R.tg)&&inR(R.tg)?[R.tg]:al.filter(inR).sort((a,b)=>Math.abs(a.x-sp)-Math.abs(b.x-sp)).slice(0,1)}
+  if(!tg.length)tg=[al.reduce((a,e)=>Math.hypot(e.x-sp,e.y+18-ty)<Math.hypot(a.x-sp,a.y+18-ty)?e:a)];
+  for(const e of tg){const[d,c]=dmgRoll(id,skB(id)*10*w);ultHit(e,d,c,r.c,.05+Math.random()*.2,0);if(late.length)late[late.length-1].bg=k===3?3:2}}
 function ruTick(dt){const R=RUa;if(!R)return;R.t+=dt;const tt=R.t/RU.ts,nb=RU.segs[R.seg+1];if(nb!==undefined&&tt>=nb){R.seg++;if(!ruPick(R)){RUa=null;if(eyeA&&eyeA.mu===2){eyeA=null;eyeEnd()}return}}
+  if(R.done<RU.hits.length&&R.pre!==R.done&&tt>=RU.hits[R.done][0]-.25/RU.ts){R.pre=R.done;ruAim(R,R.done)}
+  if(R.gx!=null){const st=900*dt;R.tx+=Math.max(-st,Math.min(st,R.gx-R.tx));R.ty+=Math.max(-st,Math.min(st,R.gy-R.ty))}
   while(R.done<RU.hits.length&&tt>=RU.hits[R.done][0]){ruHit(RU.hits[R.done][1],R.done);R.done++}if(tt>=RU.end)RUa=null}
 function ruDraw(){const R=RUa;if(!R||!RU.A||!RU.A.complete||!RU.A.naturalWidth)return;const rt=R.t/RU.ts,f=Math.min(RU.n-1,Math.floor(rt*RU.fps)),sc=RU.sc,sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const fa=rt>RU.end-.5?Math.max(0,(RU.end-rt)/.5):1;ctx.save();ctx.globalAlpha=fa;ctx.drawImage(RU.A,(f%RU.cols)*RU.cw,Math.floor(f/RU.cols)*RU.ch,RU.cw,RU.ch,R.tx-RU.cw*sc/2,R.ty-RU.gy*sc,RU.cw*sc,RU.ch*sc);ctx.restore();ctx.imageSmoothingEnabled=sm}
