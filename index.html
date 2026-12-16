@@ -1639,6 +1639,14 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 .pf .pfav .pff{display:none}
 .pfed{position:absolute;right:-9px;bottom:-9px;width:22px;height:22px;border-radius:50%;background:#f2c14e;border:2px solid #17110a;font:700 12px/18px Fredoka,sans-serif;color:#17110a;text-align:center;font-style:normal}
 .pf .pfid{left:104px!important;top:8px}
+/* v67: el nombre va abajo a la izquierda y no tapa al personaje del banner (ocupa el 38% derecho) */
+.pf .pfb{height:128px}
+.pf .pfb .pfav{left:14px!important;top:10px!important}
+.pf .pfb .pfid{left:92px!important;top:10px;right:auto;width:calc(62% - 98px);max-width:none;gap:3px;align-items:flex-start}
+.pf .pfb .pftl{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf .pfb .pfid small{white-space:nowrap}
+.pf .pfb .pfnm{position:absolute;left:10px;top:88px;width:calc(62% - 16px)}
+.pf .pfb .pfnm input{padding:4px 7px;font-size:14px}
 .pf .pfs{gap:4px}
 .pf .pfs div{flex-direction:row;justify-content:space-between;align-items:center;gap:3px;padding:2px 7px;border-radius:7px;border-width:1.5px}
 .pf .pfs small{font-size:10px}
@@ -2932,7 +2940,7 @@ function update(dt){fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);barTick(dt);
     if(e.x>stop)e.x-=e.spd*(e.slow>0?.4:1)*dt;
     else if(e.atk){if(!e.arr){e.arr=1;e.at=e.sl?slQ(e):gbQ(e)}e.at-=dt;if(e.at<=0){e.sh=1;e.at=e.sl?slL(e):e.boss||e.elite?1.5:1.2;if(e.elite)e.hitT=.3;else e.lg=.28;if(fRng(e))WPJ.push({x:e.x-16,y:e.y-14,x0:e.x-16,y0:e.y-14,tx:fx0+4,ty:e.y-6,t:0,d:.4,dm:foeDmg(e)*slD(e)});else{barHit(e.y);squadHit(foeDmg(e)*slD(e))}}}}
   wpTick(dt);
-  if(hp<=0){if(mode!=='farm'){endMode(false);return}foes=[];shots=[];hp=maxHp();spawnT=1.5;banner('RETIRADA','#fbe6a8','Mejora tu escuadrón y vuelve a intentar')}
+  if(hp<=0){if(mode!=='farm'){endMode(false);return}/* v67: perder ya no cuenta la oleada como ganada: vuelves a la oleada 1 de la etapa */foes=[];shots=[];slEnd=[];WVK=null;wv.live=false;wv.w=0;wv.k=0;hp=maxHp();spawnT=2;banner('RETIRADA','#fbe6a8','Vuelves a la oleada 1. Mejora tu escuadrón')}
   s.team.forEach((id,i)=>{cds[id]=Math.max(0,(cds[id]||0)-dt);ecd[id]=Math.max(0,(ecd[id]||0)-dt);const S=hs(id),a=ART[id];
     if(S.m===2){S.t+=dt;if(!S.f&&S.t>=a.skFireT){S.f=1;if(S.cb){S.cb();S.cb=null}}if(S.t>=a.skDur){if(S.cb){S.cb();S.cb=null}S.m=0;S.it=0;S.f=0}}
     else if(!S.m){S.it+=dt;if(nearest()&&(!ALB.on||ALB.go||ALB.rep)){S.m=1;S.t=0;S.f=0;ALB.go=0}}
@@ -3944,7 +3952,7 @@ function profOpen(){const p=prof(),h=ROSTER.find(r=>r.id===p.a)||{r:'R'},tiers=A
   acts.pfsave=()=>{const i=document.getElementById('pfIn');let v=i?String(i.value||''):'';v=v.replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,14);if(!v){toast('Escribe un nombre');return}p.n=v;pfSig='';save();toast('Nombre guardado');profOpen()};
   acts.pfcopy=()=>{try{navigator.clipboard.writeText(p.id).then(()=>toast('ID copiado'),()=>toast('Tu ID: '+p.id))}catch(e){toast('Tu ID: '+p.id)}};
   const st=[['Poder',fmt(pwr())],['Etapa',stLabel().replace('Etapa ','')],['Héroes',Object.keys(s.own).length+'/'+ROSTER.length],['Torre','Piso '+Math.max(0,(s.tower||1)-1)],['Jefes',fmt(s.st.bosses||0)],['Días',days]];
-  showModal(`<div class="pf" style="--c:${RCOL[h.r]||'#ffd23f'}"><div class="pfb"><canvas id="pfcv"></canvas><button class="pfav" data-m="pfpick" aria-label="Cambiar ícono"><img src="${ART[p.a].P}" alt=""><i class="pfed">✎</i></button><div class="pfid"><span class="pftl">${escH(curTit().n)}</span><div class="pfnm"><input id="pfIn" maxlength="14" value="${escH(p.n)}" aria-label="Tu nombre" autocomplete="off"></div><small>ID ${p.id} <button class="pfc" data-m="pfcopy">Copiar</button></small></div></div>
+  showModal(`<div class="pf" style="--c:${RCOL[h.r]||'#ffd23f'}"><div class="pfb"><canvas id="pfcv"></canvas><button class="pfav" data-m="pfpick" aria-label="Cambiar ícono"><img src="${ART[p.a].P}" alt=""><i class="pfed">✎</i></button><div class="pfid"><span class="pftl">${escH(curTit().n)}</span><small>ID ${p.id}</small><button class="pfc" data-m="pfcopy">Copiar</button></div><div class="pfnm"><input id="pfIn" maxlength="14" value="${escH(p.n)}" aria-label="Tu nombre" autocomplete="off"></div></div>
   <div class="pfs">${st.map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>
   <button class="pflg" data-m="pflog"><span>Logros</span><i><u style="width:${Math.round(tiers/tot*100)}%"></u></i><b>${tiers}/${tot}</b><em>›</em></button>
   <h4 class="pfh">Tu marco <small style="color:#7a4a10">${PFR.findIndex(x=>x[0]===pfxId())+1}/${PFR.length} · ${PFR.find(x=>x[0]===pfxId())[1]}</small></h4><div class="pfsel"><button class="pfar" data-m="frp" aria-label="Anterior">‹</button><div class="pfpv"><div class="pfprev pfw pfx-${pfxId()}" style="--xp:${s.pass.xp%100}"><span class="pfa"><img src="${ART[p.a].P}" alt=""></span><span class="pft"><b>${escH(p.n)}</b><small>${escH(curTit().n)}</small></span></div></div><button class="pfar" data-m="frn" aria-label="Siguiente">›</button></div></div>`,[['Cerrar','close'],['Guardar','pfsave']],acts);{const a=mbox.querySelector('.acts');if(a&&a.classList)a.classList.add('pfacts')}}
