@@ -634,6 +634,7 @@ nav button[data-tab=m_quest]{--ic:var(--i-scroll)}
 .cppips i.on.ms{box-shadow:0 0 8px #ffd23f}
 .cpbar{height:9px;border-radius:5px;background:#0006;overflow:hidden;border:1px solid #ffd23f55}
 .cpbar i{display:block;height:100%;background:linear-gradient(90deg,#c9a8ff,#ffd23f)}
+.cpbar.cpfr{margin-top:5px;border-color:#7fe3ff55}.cpbar.cpfr i{background:linear-gradient(90deg,#5fd0ff,#c9a8ff)}
 .cpnx{display:block;margin-top:3px;font-size:13px;color:#e9ddff}
 .cpst{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0}
 .cpr{display:flex;align-items:baseline;gap:4px;font-size:14px;padding:3px 7px;border:2px solid var(--k);border-radius:9px;background:linear-gradient(#fffefa,#f2e3b8);color:var(--tx)}
@@ -2685,7 +2686,11 @@ const cdB=id=>(cpC(id)>=5?.85:1)/(1+pkSum('cd',id));
 const cpSpd=id=>1+.03*cpC(id);
 const cpCan=id=>{const o=s.own[id];return !!o&&o.c<10&&o.p>=cpNeed(id)};
 const navK=t=>['m_quest','m_week','m_story','m_ach'].includes(t)?'m_quest':t.startsWith('m_')?'menu':t;
-function cpGain(id){const o=s.own[id];if(o.p>=cpLeft(id)){const e=ESSG[cpR(id)];s.ess+=e;return{t:'Esencia +'+e,e}}o.p++;return{t:'Copia +1'}}
+/* v68: UR, LR y limitados reciben fragmentos (10 por repetida); 20/30/40 forman una copia */
+const FRN={UR:20,LR:30,LIM:40},FRG=10;
+const frN=id=>FRN[cpR(id)]||0;
+function frAdd(id,n){const o=s.own[id],N=frN(id);o.f=(o.f||0)+n;let m=0;while(o.f>=N&&o.p<cpLeft(id)){o.f-=N;o.p++;m++}if(o.p>=cpLeft(id))o.f=0;return m}
+function cpGain(id){const o=s.own[id];if(o.p>=cpLeft(id)){const e=ESSG[cpR(id)];s.ess+=e;return{t:'Esencia +'+e,e}}if(frN(id)){const m=frAdd(id,FRG);return{t:'Fragmentos +'+FRG+(m?' · ¡Copia +1!':''),f:FRG,m}}o.p++;return{t:'Copia +1'}}
 let pzN=0;
 const PZD='M18 18H40C40 5 60 5 60 18H82V40C95 40 95 60 82 60V82H60C60 70 40 70 40 82H18V60C30 60 30 40 18 40Z';
 function pzSvg(id,w){const r=RD[id],a=ART[id],k='pz'+(++pzN),col=RCOL[r.r]||'#cfe3ff';
@@ -2693,20 +2698,20 @@ function pzSvg(id,w){const r=RD[id],a=ART[id],k='pz'+(++pzN),col=RCOL[r.r]||'#cf
   `<path d="${PZD}" fill="#2a1d0e" transform="translate(0 4)"/><path d="${PZD}" fill="#1b1530"/><g clip-path="url(#${k})">${a&&a.P?`<image href="${a.P}" x="18" y="18" width="64" height="64"/>`:''}<path d="${PZD}" fill="url(#${k}g)"/></g>`+
   `<path d="${PZD}" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/><path d="${PZD}" fill="none" stroke="#2a1d0e" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
 const cpTx=o=>o&&o.c?'+'+o.c:'';
-const cpChip=id=>{const o=s.own[id];return `<button class="cpb ${cpCan(id)?'dot':''}" data-m="cp">${pzSvg(id,34)}<span><b>Copias +${o.c}</b><small>${o.c>=10?'Al máximo':`${o.p}/${cpNeed(id)} copias para +${o.c+1}`}</small></span><i>Ver</i></button>`};
-function cpPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const c=o.c,need=cpNeed(id),mx=c>=10,ec=ESSC[cpR(id)],acts={back:()=>heroCard(id)};
+const cpChip=id=>{const o=s.own[id];return `<button class="cpb ${cpCan(id)?'dot':''}" data-m="cp">${pzSvg(id,34)}<span><b>Copias +${o.c}</b><small>${o.c>=10?'Al máximo':`${o.p}/${cpNeed(id)} copias para +${o.c+1}`+(frN(id)?` · ${o.f||0}/${frN(id)} frag.`:'')}</small></span><i>Ver</i></button>`};
+function cpPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const c=o.c,need=cpNeed(id),mx=c>=10,ec=ESSC[cpR(id)],FN=frN(id),acts={back:()=>heroCard(id)};
   const pct=v=>`+${v}%`,row=(n,f)=>`<div class="cpr"><span>${n}</span><b>${f(c)}</b>${mx?'':`<i>${f(c+1)}</i>`}</div>`;
   acts.up=()=>{if(mx){toast('Ya está en copias +10');return cpPop(id)}if(o.p<need){toast(`Te ${need-o.p>1?'faltan':'falta'} ${need-o.p} ${need-o.p>1?'copias':'copia'}`);return cpPop(id)}
     o.p-=need;o.c++;save();setTab(tab);cpPop(id);const m=CPMS.find(x=>x[0]===o.c);toast(m?`¡Copias +${o.c}! ${m[1]}`:`¡${r.n} subió a copias +${o.c}!`);const bg=mbox.querySelector('.cpbig');if(bg)bg.classList.add('pop')};
-  acts.buy=()=>{if(mx)toast('Ya está en copias +10');else if(o.p>=cpLeft(id))toast('Ya tienes todas las copias que necesita');else if(s.ess<ec)toast('Te falta esencia');else{s.ess-=ec;o.p++;save();setTab(tab)}cpPop(id)};
+  acts.buy=()=>{if(mx)toast('Ya está en copias +10');else if(o.p>=cpLeft(id))toast('Ya tienes todas las copias que necesita');else if(s.ess<ec)toast('Te falta esencia');else{s.ess-=ec;if(FN){const m=frAdd(id,FRG);toast(m?'¡Los fragmentos formaron una copia!':'Fragmentos +'+FRG)}else o.p++;save();setTab(tab)}cpPop(id)};
   showModal(`<div class="cpw"><h2>Copias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2>
    <div class="cphd"><div class="cpbig">${pzSvg(id,68)}<span class="cpn">×${o.p}</span></div>
     <div class="cpinf"><b class="cplv">Copias +${c}<small> /10</small></b><div class="cppips">${Array.from({length:10},(_,k)=>`<i class="${k<c?'on':''}${[2,4,9].includes(k)?' ms':''}"></i>`).join('')}</div>
-    <div class="cpbar"><i style="width:${mx?100:Math.min(100,o.p/need*100)}%"></i></div><small class="cpnx">${mx?'Al máximo':`${Math.min(o.p,need)}/${need} ${need>1?'copias':'copia'} para +${c+1}`}</small></div></div>
+    <div class="cpbar"><i style="width:${mx?100:Math.min(100,o.p/need*100)}%"></i></div><small class="cpnx">${mx?'Al máximo':`${Math.min(o.p,need)}/${need} ${need>1?'copias':'copia'} para +${c+1}`}</small>${FN&&!mx?`<div class="cpbar cpfr"><i style="width:${Math.min(100,(o.f||0)/FN*100)}%"></i></div><small class="cpnx">Fragmentos ${o.f||0}/${FN} para 1 copia</small>`:''}</div></div>
    <div class="cpst">${row('Ataque',k=>pct(8*k))}${row('Daño crítico',k=>pct(5*k))}${row('Velocidad',k=>pct(3*k))}${row('Prob. crítica',k=>pct(k))}${row('Vida',k=>pct(4*k))}${row('Tope de nivel',k=>40+2*k)}</div>
    <div class="cpms">${CPMS.map(([k,t])=>`<div class="${c>=k?'on':''}"><b>+${k}</b><span>${t}</span><i>${c>=k?'✓':''}</i></div>`).join('')}</div>
-   <div class="cpes"><span><i class="ess"></i>Esencia <b>${fmt(s.ess)}</b></span><button class="btn ghost sm" data-m="buy" ${mx?'disabled':''}>Comprar copia · ${ec}</button></div>
-   <p class="note">Cada repetida llega como una copia con su cara. Si ya no la necesita, se vuelve esencia.</p></div>`,[['Volver','back'],[mx?'Al máximo':'Subir copia','up']],acts)}
+   <div class="cpes"><span><i class="ess"></i>Esencia <b>${fmt(s.ess)}</b></span><button class="btn ghost sm" data-m="buy" ${mx?'disabled':''}>${FN?`Comprar ${FRG} fragmentos`:'Comprar copia'} · ${ec}</button></div>
+   <p class="note">${FN?`Cada repetida da ${FRG} fragmentos; con ${FN} se forma una copia.`:'Cada repetida llega como una copia con su cara.'} Si ya no la necesita, se vuelve esencia.</p></div>`,[['Volver','back'],[mx?'Al máximo':'Subir copia','up']],acts)}
 /* despertar (copias +10): aura dorada detrás de la heroína */
 function cpAura(i){const id=s.team[i],o=s.own[id];if(!o||o.c<10)return;const f=feet(i),a=ART[id],b=idleBox(id),top=f.y-a.ay*SK+(b?b.y0*SK:-40),hh=Math.max(20,f.y-top),bw=b?Math.min(60,(b.x1-b.x0)*SK*.5):18,ph=i*2.1,p=.5+.5*Math.sin(T*2.4+ph),cy=f.y-hh*.45;
   ctx.save();ctx.globalCompositeOperation='lighter';const g=ctx.createRadialGradient(f.x,cy,2,f.x,cy,hh*.8);g.addColorStop(0,'rgba(255,214,90,'+(.2+.1*p)+')');g.addColorStop(1,'rgba(255,170,40,0)');ctx.fillStyle=g;ctx.fillRect(f.x-hh,cy-hh*.85,hh*2,hh*1.7);
