@@ -1514,6 +1514,7 @@ nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res
 .hsb canvas,.skic canvas{width:38px;height:38px;image-rendering:pixelated}
 .hsb:active .c{transform:translateY(2px)}
 .hsb small{font:700 10.5px/1.1 Fredoka,sans-serif;color:var(--tx);max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hsk{gap:8px}.hsb{width:86px}.hsb small{white-space:normal;max-width:86px;text-align:center;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:23px}
 .skp{text-align:left}.skph{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;border:3px solid var(--k);background:radial-gradient(circle at 14% 50%,#7a55b8,#2a1d44 62%);box-shadow:0 3px 0 var(--k),inset 0 0 0 2px #ffd23f55;color:#fff}
 .skt{flex:1;min-width:0}.skt b{display:block;font-size:18px;color:#ffe27a;text-shadow:0 2px 0 #000a;line-height:1.1}.skt small{display:block;font-size:13px;color:#e9ddff;margin-top:2px}
 .skic{--c1:#ffd86b;--c2:#c4801a;flex:none;width:46px;height:46px}.skic.b{--c1:#8fd0ff;--c2:#3a6fb8}.skic.u{--c1:#ff9ae0;--c2:#8a2fb0}.skic canvas{width:32px;height:32px}
@@ -1851,7 +1852,7 @@ function eyeTick(dt){const E=eyeA;if(!E)return;const D=EYS[E.id];E.t+=dt;if(E.mu
 const UXD={"dragon":{"src":"a/ux_dragon.webp","cw":550,"ch":292,"cols":6,"n":30,"ax":275,"ay":155},"esfera":{"src":"a/ux_esfera.webp","cw":584,"ch":284,"cols":6,"n":30,"ax":294,"ay":212},"cometa":{"src":"a/ux_cometa.webp","cw":328,"ch":306,"cols":10,"n":30,"ax":65,"ay":234},"rayo":{"src":"a/ux_rayo.webp","cw":240,"ch":350,"cols":15,"n":21,"ax":110,"ay":305},"anillos":{"src":"a/ux_anillos.webp","cw":320,"ch":232,"cols":11,"n":16,"ax":158,"ay":175},"viento":{"src":"a/ux_viento.webp","cw":346,"ch":244,"cols":10,"n":30,"ax":176,"ay":222},"aro":{"src":"a/ux_aro.webp","cw":248,"ch":250,"cols":14,"n":30,"ax":124,"ay":212},"galaxia":{"src":"a/ux_galaxia.webp","cw":296,"ch":290,"cols":12,"n":30,"ax":154,"ay":148},"oscura":{"src":"a/ux_oscura.webp","cw":274,"ch":148,"cols":13,"n":30,"ax":229,"ay":76},"fuego":{"src":"a/ux_fuego.webp","cw":468,"ch":270,"cols":7,"n":30,"ax":234,"ay":252},"columna":{"src":"a/ux_columna.webp","cw":498,"ch":318,"cols":7,"n":30,"ax":248,"ay":306},"agua":{"src":"a/ux_agua.webp","cw":402,"ch":186,"cols":8,"n":28,"ax":204,"ay":168}};
 const UXA=[];
 /* ===== editor de efectos (solo modo administrador) ===== */
-const FXD={};/* ajustes fijos del juego: aquí se pegan los que Gabriel copie */
+const FXD={"pip":{"usc":0.7,"px":0.74,"py":0.86},"nori":{"usc":0.8},"kiko":{"usc":0.8},"yuzu":{"usc":0.7},"tama":{"usc":0.8,"hits":5,"pos":"cerca"},"mika":{"usc":0.8,"hits":2},"sora":{"usc":0.7,"hits":3},"rin":{"usc":1.5,"hits":3},"thordis":{"usc":0.8,"pos":"punto","px":0.82,"py":0.61,"hits":2},"zenobia":{"usc":0.8,"hits":2},"cipria":{"usc":0.8},"apolonia":{"usc":1.2,"hits":5},"adama":{"usc":1.2,"hits":5},"susanoa":{"hits":4,"usc":0.8},"mary":{"usc":0.9,"pos":"centro","hits":3},"rider":{"usc":0.9,"hits":10}};/* ajustes fijos del juego: aquí se pegan los que Gabriel copie */
 const FXK='mochi_fx',FX0={bsc:1,usc:1,hits:1,pos:'grupo',ux:''};let FXL={},FXC={};
 try{FXL=JSON.parse((typeof localStorage!=='undefined'&&localStorage.getItem(FXK))||'{}')||{}}catch(e){FXL={}}
 function fxG(id){if(!id)return FX0;let c=FXC[id];if(!c)c=FXC[id]=Object.assign({},FX0,FXD[id]||{},FXL[id]||{});return c}
@@ -2564,15 +2565,15 @@ function extAct(a,b){const d=b.dataset;
 
 /* ===== ficha de héroe ===== */
 /* nombres y textos de las ultis nuevas */
-const UXSK={pip:['Remolino de viento','Un remolino de viento cae sobre el grupo de enemigos y da 6 golpes de 130% de daño.'],
- nori:['Anillos de luz','Anillos de luz aparecen bajo el escuadrón y curan 30% de la vida. En automático la usa cuando la vida baja de 70%.'],
- kiko:['Anillo de fuego','Marca al enemigo con más vida y un anillo de fuego le hace 800% de daño.'],
- yuzu:['Dragón de hielo','Un dragón de hielo hace 150% de daño a todos los enemigos y los vuelve lentos 4 s.'],
- tama:['Esfera eléctrica','Una esfera eléctrica lanza un rayo que salta entre 4 enemigos con 300% de daño a cada uno.'],
- mika:['Cometa','Un cometa cae sobre el grupo con 300% de daño y el escuadrón hace 50% más de daño durante 6 s.'],
- adama:['Bola oscura','Lanza una bola oscura: 150% de daño a todos los enemigos y los vuelve lentos 4 s.'],
- susanoa:['Galaxia','Una galaxia se abre sobre el grupo y reparte 6 golpes de 130% de daño entre los enemigos.'],
- mary:['Tres rayos','Caen 3 rayos amarillos en zonas distintas; cada uno hace 400% de daño a los enemigos cercanos.']};
+const UXSK={pip:['Remolino de viento','Un remolino de viento cae sobre el grupo de enemigos y da 6 golpes de 130% de daño.','uwind'],
+ nori:['Anillos de luz','Anillos de luz aparecen bajo el escuadrón y curan 30% de la vida. En automático la usa cuando la vida baja de 70%.','uring'],
+ kiko:['Anillo de fuego','Marca al enemigo con más vida y un anillo de fuego le hace 800% de daño.','ufire'],
+ yuzu:['Dragón de hielo','Un dragón de hielo hace 150% de daño a todos los enemigos y los vuelve lentos 4 s.','udragon'],
+ tama:['Esfera eléctrica','Una esfera eléctrica lanza un rayo que salta entre 4 enemigos con 300% de daño a cada uno.','uorb'],
+ mika:['Cometa','Un cometa cae sobre el grupo con 300% de daño y el escuadrón hace 50% más de daño durante 6 s.','ucomet'],
+ adama:['Bola oscura','Lanza una bola oscura: 150% de daño a todos los enemigos y los vuelve lentos 4 s.','udark'],
+ susanoa:['Galaxia','Una galaxia se abre sobre el grupo y reparte 6 golpes de 130% de daño entre los enemigos.','ugal'],
+ mary:['Tres rayos','Caen 3 rayos amarillos en zonas distintas; cada uno hace 400% de daño a los enemigos cercanos.','ubolts']};
 for(const[k,v]of Object.entries(UXSK))if(RD[k])RD[k].sk=v[0];
 const SKD={burst:'Lanza 6 golpes repartidos entre los enemigos, 130% de daño cada uno.',heal:'Cura 30% de la vida del escuadrón. En automático la usa cuando la vida baja de 70%.',snipe:'Un tiro de 800% de daño al enemigo con más vida.',freeze:'Hace 150% de daño a todos y los vuelve lentos 4 s.',chain:'Un rayo salta entre 4 enemigos y hace 300% a cada uno.',buff:'Todo el escuadrón hace 50% más de daño durante 6 s.',nova:'Jala a los enemigos al centro y les hace 400% de daño.',beam:'Un láser atraviesa a todos los enemigos con 500% de daño.'};
 const PJN={slash:'un corte de espada',wave:'una onda',arrow:'una flecha',orb:'una esfera de energía',cup:'un vaso giratorio',star:'una estrella'};
@@ -2650,6 +2651,15 @@ function skGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
   else if(k==='buff'){Pg([[8,1],[14,8],[10,8],[10,14],[6,14],[6,8],[2,8]],'#ff8a3c');R(7,5,2,8,'#ffc38a')}
   else if(k==='nova'){D(8,8,6.5,'#5a2fa0');D(8,8,4.5,'#9a6bff');D(8,8,2,'#fff');P(2,2,'#d9c2ff');P(13,3,'#d9c2ff');P(3,13,'#d9c2ff');P(13,13,'#d9c2ff')}
   else if(k==='beam'){R(0,6,16,4,'#46d6ff');R(1,7,14,2,'#fff');P(2,3,'#bff3ff');P(13,12,'#bff3ff');P(7,4,'#bff3ff');P(9,11,'#bff3ff')}
+  else if(k==='uwind'){for(let t=0;t<=9.4;t+=.08){const r=6.6-t*.62,a=t;P(7.5+Math.cos(a)*r,7.5+Math.sin(a)*r,t<3.2?'#7fe8d0':t<6.4?'#c6fff1':'#fff')}for(let t=0;t<=4;t+=.08){const r=6.6-t*.62-.9;P(7.5+Math.cos(t)*r,7.5+Math.sin(t)*r,'#7fe8d0')}}
+  else if(k==='uring'){for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d>5.4&&d<7)G[y][x]='#ffd23f';else if(d>2.6&&d<3.9)G[y][x]='#fff6c2'}D(8,8,1.2,'#7dffb0');P(7.5,0,'#fff');P(1,4,'#fff6c2');P(14,11,'#fff6c2')}
+  else if(k==='ufire'){for(let y=0;y<16;y++)for(let x=0;x<16;x++){const d=Math.hypot(x-7.5,y-7.5);if(d>3.6&&d<4.7)G[y][x]='#ffd23f';else if(d>=4.7&&d<6)G[y][x]='#ff7a2a'}for(let i=0;i<8;i++){const a=i*Math.PI/4+.4;P(7.5+Math.cos(a)*6.6,7.5+Math.sin(a)*6.6,'#ff3d2a');P(7.5+Math.cos(a)*7.4,7.5+Math.sin(a)*7.4,'#ff3d2a')}D(8,8,1,'#fff6c2')}
+  else if(k==='udragon'){Pg([[1,12],[4,7],[8,4],[11,1],[11,4],[15,5],[13,8],[15,11],[10,11],[7,14],[2,14]],'#9fdcff');Pg([[4,9],[8,6],[12,6],[11,8],[7,9]],'#d8f4ff');L(8,4,6,1,'#e8f7ff');P(10,6,'#17110a');P(11,6,'#17110a');L(10,11,13,11,'#fff');P(3,3,'#fff');P(2,2,'#bdeaff');P(4,2,'#bdeaff');P(3,1,'#bdeaff');P(3,4,'#bdeaff')}
+  else if(k==='uorb'){D(8,8,5.6,'#3d6bff');D(7,7,3.6,'#7fb4ff');D(6,6,1.4,'#fff');L(9,3,6,8,'#ffe23f');L(6,8,10,8,'#ffe23f');L(10,8,7,13,'#ffe23f');P(1,2,'#ffe23f');P(14,3,'#ffe23f');P(14,13,'#ffe23f');P(1,13,'#ffe23f')}
+  else if(k==='ucomet'){Pg([[0,16],[6,4],[12,10]],'#ff5a3c');Pg([[2,14],[7,6],[10,9]],'#ff9a3c');Pg([[4,12],[8,7],[9,8]],'#ffd23f');D(10,5.5,3.6,'#ffd23f');D(10,5,1.9,'#fff6c2');P(14,13,'#fff');P(3,2,'#fff')}
+  else if(k==='udark'){D(8,8,6.4,'#2a0f45');D(8,8,4.6,'#5a2296');D(8,8,2.4,'#8f4fe0');D(6,6,1.2,'#d8b8ff');P(1,1,'#b07cff');P(14,2,'#b07cff');P(1,14,'#b07cff');P(15,14,'#b07cff')}
+  else if(k==='ugal'){for(let t=0;t<=6.6;t+=.06){const r=.9+t*.95;for(const o of[0,Math.PI]){const a=t+o;P(7.5+Math.cos(a)*r,7.5+Math.sin(a)*r,t<2.4?'#ffd0f4':t<4.6?'#ff7ad8':'#9a6bff')}}D(8,8,1.5,'#fff');P(1,2,'#fff');P(14,1,'#fff6c2');P(13,14,'#fff');P(2,13,'#fff6c2')}
+  else if(k==='ubolts'){for(const[x,y]of[[5.5,0],[0,5.5],[11,5.5]]){Pg([[x+3.2,y],[x,y+5.4],[x+2,y+5.4],[x+1,y+10.5],[x+4.5,y+4],[x+2.4,y+4],[x+4.6,y]],'#ffe23f');P(x+3,y+1,'#fff')}}
   else if(k==='ult'){ST(8,7.4,3.4,'#ffd23f',-Math.PI/2);D(8,8,2.6,'#ff5ac8');D(7,7,1,'#fff')}
   else{D(8,8,6,'#cfe3ff')}
   const O=Array.from({length:16},(_,y)=>G[y].slice());
@@ -2658,7 +2668,7 @@ function skGrid(k){const G=Array.from({length:16},()=>Array(16).fill(null));
 function skIco(cv,k){const G=skGrid(k),S=3;cv.width=cv.height=16*S;const g=cv.getContext('2d');g.clearRect(0,0,48,48);for(let y=0;y<16;y++)for(let x=0;x<16;x++)if(G[y][x]){g.fillStyle=G[y][x];g.fillRect(x*S,y*S,S,S)}}
 function skList(id){const r=RD[id],cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),nu=!EYS[id],X=UXSK[id],L=[
   {ic:PJN[r.pj]?r.pj:'orb',cl:'b',n:'Básico',tag:'Ataque básico',d:`Lanza ${PJN[r.pj]||'un disparo'} al enemigo más cercano.`},
-  {ic:r.type,cl:nu?'u':'s',n:r.sk,tag:`${nu?'Ultimate':'Habilidad'} · ${Math.round(cd*10)/10} s`,d:X?X[1]:SKD[r.type]||''}];
+  {ic:X&&X[2]?X[2]:r.type,cl:nu?'u':'s',n:r.sk,tag:`${nu?'Ultimate':'Habilidad'} · ${Math.round(cd*10)/10} s`,d:X?X[1]:SKD[r.type]||''}];
   if(EYS[id])L.push({ic:'ult',cl:'u',n:EYS[id].b,tag:`Ultimate · ${ECD} s`,d:'Pose especial a pantalla completa y un golpe enorme a todos los enemigos (10× de daño). Se usa con su botón aparte.'});
   return L}
 function skPop(id,i){const r=RD[id],it=skList(id)[i];if(!r||!it)return;
