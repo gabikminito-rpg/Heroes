@@ -61,6 +61,19 @@ canvas{display:block;width:100%;height:clamp(240px,40vh,360px)}
 .sk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p,0)*100%);background:#000a;pointer-events:none}
 .sk.on{box-shadow:inset 0 0 0 2px var(--c)}
 .sk.empty{opacity:.35}
+/* v70: combate por turnos */
+#tbo{position:absolute;left:8px;right:8px;top:50px;display:flex;gap:5px;align-items:center;pointer-events:none;z-index:3}
+#tbo[hidden],#tbm[hidden]{display:none}
+#tbo i{width:28px;height:28px;border-radius:50%;background:#1b1530 center/cover no-repeat;border:2px solid #fff4;opacity:.75;flex:none;display:grid;place-items:center;font:800 11px "Fredoka",sans-serif;color:#fff;font-style:normal}
+#tbo i.on{width:38px;height:38px;border-color:#ffd23f;opacity:1;box-shadow:0 0 10px #ffd23f99}
+#tbo i.en{background:#5a1830;border-color:#ff5a6e88}
+#tbo i.dn{opacity:.3}
+#tbm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 10px;background:var(--pan)}
+#tbm .tbh{grid-column:1/-1;font:800 13px "Fredoka",sans-serif;color:var(--mut);display:flex;gap:6px;align-items:center}
+#tbm .tbh b{color:var(--ink)}
+#tbm button{border:0;border-radius:14px;min-height:52px;background:var(--pan2);color:var(--ink);font:800 14px/1.1 "Fredoka",sans-serif;padding:6px 4px;box-shadow:inset 0 0 0 2px var(--c,#fff3)}
+#tbm button small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:2px}
+#tbm button:disabled{opacity:.4;box-shadow:none}
 #tog{display:flex;gap:6px;padding:0 10px 8px;background:var(--pan)}
 .tg{flex:1;border:0;border-radius:10px;min-height:36px;font:700 14px "Fredoka",sans-serif;background:var(--bg);color:var(--mut)}
 .tg.on{background:var(--mint);color:#123}
@@ -1750,7 +1763,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
     <div id="stg">Etapa 1-1</div>
   </header>
   <div id="field">
-    <canvas id="cv"></canvas>
+    <canvas id="cv"></canvas><div id="tbo" hidden></div>
     <div id="lobby"><canvas id="lbcv"></canvas><button id="lbProf" class="pfx-cristal" aria-label="Tu perfil"><span class="pfa"><img alt=""><i class="pff"></i></span><span class="pft"><b>Comandante</b><small></small></span></button><button class="lbb" data-go="m_cal" style="--ic:var(--i-trophy)">Eventos</button><button class="lbb" data-go="m_shop" style="--ic:var(--i-bag)">Tienda</button><button class="lbb" data-lh="1" style="--ic:var(--i-heart)">Héroe</button></div>
     <button id="home" aria-label="Volver al cuarto"><i>🏠</i>Casa</button>
     <div id="top"><div id="pw"><span class="ico sw"></span><span id="pwv">0</span><small>poder</small><b id="pwg"></b></div><span id="ptxt">0/15</span><div class="bar" id="prog"><i></i></div><button id="boss" disabled>Jefe</button></div>
@@ -1761,6 +1774,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
     <div id="bot"><div id="hptxt">Escuadrón</div><div class="bar" id="hp"><i></i></div></div>
   </div>
   <div id="skills"></div>
+  <div id="tbm" hidden></div>
   <div id="tog">
     <button class="tg" id="tAuto">Auto</button>
     <button class="tg" id="tSpd">Velocidad x1</button>
@@ -2040,7 +2054,7 @@ const BOSSN=['Jefa Goblin','Rey Goblin','Rey Slime','Rey Slime','Rey Chatarra','
 const bossName=()=>BOSSN[Math.floor((s.stage-1)/10)%7];
 const KEY='mochiProto1',NEED=15,BOSS_T=30,DUN_T=30;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const fresh=()=>({gold:50,gems:TEST?99999:300,stage:1,kills:0,lv:{atk:0,hp:0,crit:0,gold:0},own:{pip:{l:1,c:0,p:0},nori:{l:1,c:0,p:0},kiko:{l:1,c:0,p:0}},team:['pip','nori','kiko'],drone:0,keys:2,adGems:0,day:today(),auto:false,spd:1,buy:1,last:Date.now(),bossFail:false,st:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0,gold:0},dq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0},dqc:[],dqAll:false,dqb:[],wk:0,wq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0},wqc:[],wqb:[],ach:{},inv:[{u:1,sl:'w',r:1,l:0,nm:'Espada de práctica'},{u:2,sl:'a',r:0,l:0,nm:'Moño'}],eq:{},uid:3,scrap:0,cores:0,dkeys:{gold:2,gems:2,cores:2},tower:1,lab:{dp:0,dr:0,boss:0,cd:0,gd:0,off:0},title:'novata',pass:{xp:0,prem:false,cf:[],cp:[]},nv:{d0:today(),c:[],bx:[]},ch:{i:0,c:[]},fair:{tk:0,kf:0,spin:'',buy:{}},ht:{},hst:{},htu:{},tits:[],att:{n:0,last:''},reg:0,shop:{},got:{pip:1,nori:1,kiko:1},tix:{n:0,p:0},tut:{s:0,d:0,q:1,v:2},tf:0,pityN:0,ph:[],snd:1});
+const fresh=()=>({gold:50,gems:TEST?99999:300,stage:1,kills:0,lv:{atk:0,hp:0,crit:0,gold:0},own:{pip:{l:1,c:0,p:0},nori:{l:1,c:0,p:0},kiko:{l:1,c:0,p:0}},team:['pip','nori','kiko'],drone:0,keys:2,adGems:0,day:today(),auto:false,spd:1,tb:1,buy:1,last:Date.now(),bossFail:false,st:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0,gold:0},dq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0},dqc:[],dqAll:false,dqb:[],wk:0,wq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0},wqc:[],wqb:[],ach:{},inv:[{u:1,sl:'w',r:1,l:0,nm:'Espada de práctica'},{u:2,sl:'a',r:0,l:0,nm:'Moño'}],eq:{},uid:3,scrap:0,cores:0,dkeys:{gold:2,gems:2,cores:2},tower:1,lab:{dp:0,dr:0,boss:0,cd:0,gd:0,off:0},title:'novata',pass:{xp:0,prem:false,cf:[],cp:[]},nv:{d0:today(),c:[],bx:[]},ch:{i:0,c:[]},fair:{tk:0,kf:0,spin:'',buy:{}},ht:{},hst:{},htu:{},tits:[],att:{n:0,last:''},reg:0,shop:{},got:{pip:1,nori:1,kiko:1},tix:{n:0,p:0},tut:{s:0,d:0,q:1,v:2},tf:0,pityN:0,ph:[],snd:1});
 let s=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)s=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 for(const[k,v]of Object.entries(fresh()))if(k!=='own'&&v&&typeof v==='object'&&!Array.isArray(v)&&s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k]))s[k]=Object.assign({},v,s[k]);
@@ -2903,6 +2917,50 @@ function bstUI(){const el=$('#bst');if(!el)return;const on=!!(fighting||mode!=='
 function dmgRoll(id,m){hitC=RD[id]?RD[id].c:null;hitBy=id;const k=cpC(id),c=Math.random()<critCh()+.01*k+pkSum('crit',id);return [stDmg(id)*m*(buffT>0?1.5:1)*(c?2+.05*k+pkSum('cdmg',id):1),c]}
 const alive=()=>foes.filter(e=>!e.dead);
 const nearest=()=>{let b=null;for(const e of foes)if(!e.dead&&e.x<W+5&&(!b||e.x<b.x))b=e;return b};
+/* v70: combate por turnos. Orden: tus héroes y luego todos los enemigos juntos. AUTO elige solo; x2 lo acelera */
+const TB={ph:'wait',q:[],i:0,t:0,id:null,tcd:{},uc:{},k:''},TBU=4;
+const tbOn=()=>!!s.tb&&!ALB.on&&(mode==='farm'&&fighting||mode==='boss');
+const tbWait=()=>tbOn()&&TB.ph==='hero';
+const tbCd=id=>Math.min(4,Math.max(2,Math.round(RD[id].cd*cdB(id)/6)));
+const tbSp=e=>e.kb||e.rs||e.gj;
+const tbIn=()=>alive().filter(e=>e.x<W+5);
+function tbRound(){TB.q=s.team.map((id,i)=>id?i:-1).filter(i=>i>=0);TB.q.push(-1);TB.i=0;tbStart()}
+function tbStart(){TB.t=0;TB.id=null;const k=TB.q[TB.i];if(k===undefined)return tbRound();
+  if(k<0){TB.ph='foe';let d=.15;for(const e of alive())if(e.arr&&e.atk&&!tbSp(e)){e.go=1;e.at=d;d+=.22}TB.fd=d}else TB.ph='hero';tbUI(1)}
+function tbNext(){TB.i++;tbStart()}
+function tbBusy(id){const S=hs(id);return S.m!==0||shots.some(b=>b.by===id)||ults.length||late.length||UXA.length||!!eyeA}
+function tbDo(k){if(!tbOn()||TB.ph!=='hero')return;const i=TB.q[TB.i],id=s.team[i];if(!id)return tbNext();
+  if(k==='sk'&&(TB.tcd[id]||0)>0)return;if(k==='ult'&&!(EYS[id]&&(TB.uc[id]||0)>=TBU))return;
+  if(k==='atk'){const S=hs(id);S.m=1;S.t=0;S.f=0}
+  else if(k==='sk'){cds[id]=0;cast(i);TB.tcd[id]=tbCd(id)+1}
+  else{ecd[id]=0;eyeCast(i);TB.uc[id]=-1}
+  if(EYS[id])TB.uc[id]=Math.min(TBU,(TB.uc[id]||0)+1);
+  if(TB.tcd[id]>0)TB.tcd[id]--;
+  TB.ph='act';TB.t=0;TB.id=id;TB.k=k;tbUI(1)}
+function tbAuto(){const i=TB.q[TB.i],id=s.team[i];if(!id)return tbNext();const a=tbIn(),r=RD[id];
+  if(EYS[id]&&(TB.uc[id]||0)>=TBU)return tbDo('ult');
+  if(!(TB.tcd[id]>0)){const ok=r.type==='heal'?hp<maxHp()*.6:r.type==='buff'?true:a.some(e=>e.boss||e.elite)||a.length>=2;if(ok)return tbDo('sk')}
+  tbDo('atk')}
+function tbTick(dt){if(!tbOn()){if(TB.ph!=='wait'||TB.q.length){TB.ph='wait';TB.q=[];tbUI(1)}return}
+  TB.t+=dt;const a=tbIn();
+  if(!a.length&&TB.ph!=='act'){if(TB.ph!=='wait'){TB.ph='wait';TB.q=[];tbUI(1)}TB.t=0;return}
+  if(TB.ph==='wait'){if(a.every(e=>e.arr||tbSp(e))||TB.t>4)tbRound();return}
+  if(TB.ph==='hero'){if(s.auto&&TB.t>=.3)tbAuto();return}
+  if(TB.ph==='act'){if((TB.t>=.45&&!tbBusy(TB.id))||TB.t>8)tbNext();return}
+  if(TB.ph==='foe'){const sp=a.some(tbSp);if(TB.t>=(sp?2.6:TB.fd+1)&&!WPJ.length&&!alive().some(e=>e.go))tbNext();else if(TB.t>8){for(const e of alive())e.go=0;tbNext()}}}
+let tbK='';
+function tbUI(f){const on=tbOn()&&TB.q.length>0,o=$('#tbo'),m=$('#tbm');if(!o||!m)return;
+  const k=[on,TB.ph,TB.i,TB.q.join(),s.auto,TB.id,JSON.stringify(TB.tcd),JSON.stringify(TB.uc)].join('|');if(!f&&k===tbK)return;tbK=k;
+  o.hidden=!on;m.hidden=!tbOn();skillsEl.hidden=tbOn();if(!tbOn())return;
+  o.innerHTML=TB.q.map((q,n)=>{const id=s.team[q],c=n===TB.i?'on':n<TB.i?'dn':'';if(q<0)return `<i class="en ${c}">ENE</i>`;const P=ART[id]&&ART[id].P;return `<i class="${c}" style="${P?`background-image:url(${P})`:''}">${P?'':RD[id].n[0]}</i>`}).join('');
+  const q=TB.q[TB.i],id=q>=0?s.team[q]:null;
+  if(TB.ph!=='hero'||!id){m.innerHTML=`<div class="tbh">${!TB.q.length?'Esperando enemigos…':TB.ph==='foe'?'Turno de los <b>enemigos</b>':TB.id?`<b>${RD[TB.id].n}</b> en acción`:''}</div><button disabled>Atacar</button><button disabled>Habilidad</button><button disabled>Ultimate</button>`;return}
+  const r=RD[id],cd=TB.tcd[id]||0,uc=Math.max(0,TB.uc[id]||0),ue=!!EYS[id];
+  m.innerHTML=`<div class="tbh">Turno de <b>${r.n}</b>${s.auto?' · AUTO':''}</div>`+
+   `<button data-tb="atk" style="--c:${r.c}">Atacar<small>Golpe normal</small></button>`+
+   `<button data-tb="sk" style="--c:${r.c}" ${cd>0?'disabled':''}>Habilidad<small>${cd>0?`Lista en ${cd} turno${cd>1?'s':''}`:r.sk}</small></button>`+
+   `<button data-tb="ult" style="--c:${r.c}" ${!ue||uc<TBU?'disabled':''}>Ultimate<small>${ue?(uc>=TBU?EYS[id].n:`Carga ${uc}/${TBU}`):'No tiene'}</small></button>`}
+{const m=$('#tbm');if(m&&m.addEventListener)m.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tb]');if(b&&!b.disabled)tbDo(b.dataset.tb)})}
 
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
   if(r.type!=='heal'&&r.type!=='buff'&&!a.length)return;cds[id]=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id);if(HTN[id])htSt(id).sk++;
@@ -2932,29 +2990,30 @@ function update(dt){fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);barTick(dt);
   if(mode==='horde'){spawnT-=dt;if(spawnT<=0){spawnT=.55;hordeSpawn()}}
   if(mode!=='farm')fighting=true;if(fighting)BST.t+=dt;
   if(mode==='farm'){if(!fighting);else if(!alive().length){if(wv.live)wvClear();spawnT-=dt;if(spawnT<=0){if(s.auto&&s.kills>=NEED&&!s.bossFail)startBoss();else wvNext()}}}
-  else{timer-=dt;if(timer<=0){endMode(false);return}}
-  {const h0=hp;hp=Math.min(maxHp(),hp+maxHp()*pkSum('reg')*dt);if(fighting)BST.hl+=Math.max(0,hp-h0)}
+  else{if(!tbWait())timer-=dt;if(timer<=0){endMode(false);return}}
+  {const h0=hp;if(!tbOn()||TB.ph==='foe')hp=Math.min(maxHp(),hp+maxHp()*pkSum('reg')*dt*(tbOn()?3:1));if(fighting)BST.hl+=Math.max(0,hp-h0)}
   const fx0=frontX();
   for(const id of s.team){const S=hs(id);if(S.hurt>0)S.hurt-=dt}
   if(!SLPRE&&slZone()&&(mode==='farm'||mode==='boss')){SLPRE=1;for(const n in SLM)for(const st of 'iwa')slImg(n,st)}
-  for(const e of foes)if(!e.dead&&e.sl===undefined)slInit(e);foeQueue(fx0,dt);
+  for(const e of foes)if(!e.dead&&e.sl===undefined)slInit(e);foeQueue(fx0,dt);tbTick(dt);const tbF=tbOn()&&TB.ph!=='foe'&&TB.ph!=='wait';
   for(const e of foes){if(e.dead)continue;if(e.sl===undefined)slInit(e);e.slow=Math.max(0,e.slow-dt);if(e.hitT>0)e.hitT-=dt;if(e.lg>0)e.lg-=dt;const stop=e.qx!=null&&!e.kb&&!e.gj&&!e.rs?Math.max(fStop(e,fx0),e.qx):fStop(e,fx0);
+    if(tbF&&tbSp(e))continue;
     if(e.kb){kbTick(e,dt,stop);continue}
     if(e.rs){rsTick(e,dt,stop);continue}
     if(e.gj){gjTick(e,dt,stop);continue}
     if(e.x>stop)e.x-=e.spd*(e.slow>0?.4:1)*dt;
-    else if(e.atk){if(!e.arr){e.arr=1;e.at=e.sl?slQ(e):gbQ(e)}e.at-=dt;if(e.at<=0){e.sh=1;e.at=e.sl?slL(e):e.boss||e.elite?1.5:1.2;if(e.elite)e.hitT=.3;else e.lg=.28;if(fRng(e))WPJ.push({x:e.x-16,y:e.y-14,x0:e.x-16,y0:e.y-14,tx:fx0+4,ty:e.y-6,t:0,d:.4,dm:foeDmg(e)*slD(e)});else{barHit(e.y);squadHit(foeDmg(e)*slD(e))}}}}
+    else if(e.atk){if(!e.arr){e.arr=1;e.at=e.sl?slQ(e):gbQ(e)}if(tbOn()&&!e.go)continue;e.at-=dt;if(e.at<=0){e.go=0;e.sh=1;e.at=e.sl?slL(e):e.boss||e.elite?1.5:1.2;if(e.elite)e.hitT=.3;else e.lg=.28;if(fRng(e))WPJ.push({x:e.x-16,y:e.y-14,x0:e.x-16,y0:e.y-14,tx:fx0+4,ty:e.y-6,t:0,d:.4,dm:foeDmg(e)*slD(e)});else{barHit(e.y);squadHit(foeDmg(e)*slD(e))}}}}
   wpTick(dt);
   if(hp<=0){if(mode!=='farm'){endMode(false);return}/* v67: perder ya no cuenta la oleada como ganada: vuelves a la oleada 1 de la etapa */foes=[];shots=[];slEnd=[];WVK=null;wv.live=false;wv.w=0;wv.k=0;hp=maxHp();spawnT=2;banner('RETIRADA','#fbe6a8','Vuelves a la oleada 1. Mejora tu escuadrón')}
   s.team.forEach((id,i)=>{cds[id]=Math.max(0,(cds[id]||0)-dt);ecd[id]=Math.max(0,(ecd[id]||0)-dt);const S=hs(id),a=ART[id];
     if(S.m===2){S.t+=dt;if(!S.f&&S.t>=a.skFireT){S.f=1;if(S.cb){S.cb();S.cb=null}}if(S.t>=a.skDur){if(S.cb){S.cb();S.cb=null}S.m=0;S.it=0;S.f=0}}
-    else if(!S.m){S.it+=dt;if(nearest()&&(!ALB.on||ALB.go||ALB.rep)){S.m=1;S.t=0;S.f=0;ALB.go=0}}
+    else if(!S.m){S.it+=dt;if(!tbOn()&&nearest()&&(!ALB.on||ALB.go||ALB.rep)){S.m=1;S.t=0;S.f=0;ALB.go=0}}
     else{S.t+=dt*cpSpd(id);
       if(!S.f&&S.t>=a.fireT){S.f=1;const t=nearest();if(t){const mz=muz(i),[d,c]=dmgRoll(id,a.dur/RD[id].rate);{const sk=PFX[id]||id,at=SLX[sk]&&SLX[sk].at;shots.push({by:id,x:at?t.x:mz.x,y:at?t.y:mz.y,e:t,d,c,col:RD[id].c,w:0,k:RD[id].pj,sl:sk,d0:Math.hypot(t.x-mz.x,t.y-mz.y)||1,T:SLX[sk]?(at?.3:.45):0,tx:t.x,ty:t.y})}}}
-      if(S.t>=a.dur){S.t-=a.dur;S.f=0;if(!nearest()||ALB.on&&!ALB.rep){S.m=0;S.it=0}}}
-    if(!ALB.on&&s.auto&&cds[id]<=0&&nearest()){const ok=smartOk(id,dt);if(ok)cast(i)}else if(cds[id]>0)idleT[id]=0});
-  if(!ALB.on&&s.auto&&!eyeA)for(let i=0;i<s.team.length;i++){const id=s.team[i];if(EYS[id]&&(ecd[id]||0)<=0){const a=alive().filter(e=>e.x<W+5);if(a.some(e=>e.boss)||a.length>=4){eyeCast(i);if(eyeA)break}}}
-  if(s.drone){droneT-=dt;const t=nearest();if(t&&droneT<=0){droneT=.5/(1+.05*s.lab.dr);const c=Math.random()<critCh();shots.push({by:'drone',x:70,y:H*.24,e:t,d:droneDps()*.5*(c?2:1),c,col:'#6fd3ff',w:0})}}
+      if(S.t>=a.dur){S.t-=a.dur;S.f=0;if(tbOn()||!nearest()||ALB.on&&!ALB.rep){S.m=0;S.it=0}}}
+    if(!tbOn()&&!ALB.on&&s.auto&&cds[id]<=0&&nearest()){const ok=smartOk(id,dt);if(ok)cast(i)}else if(cds[id]>0)idleT[id]=0});
+  if(!tbOn()&&!ALB.on&&s.auto&&!eyeA)for(let i=0;i<s.team.length;i++){const id=s.team[i];if(EYS[id]&&(ecd[id]||0)<=0){const a=alive().filter(e=>e.x<W+5);if(a.some(e=>e.boss)||a.length>=4){eyeCast(i);if(eyeA)break}}}
+  if(s.drone){droneT-=dt;const t=nearest();if(t&&droneT<=0&&(!tbOn()||TB.ph==='act')){droneT=.5/(1+.05*s.lab.dr);const c=Math.random()<critCh();shots.push({by:'drone',x:70,y:H*.24,e:t,d:droneDps()*.5*(c?2:1),c,col:'#6fd3ff',w:0})}}
   for(const b of shots){if(b.w>0){b.w-=dt;continue}const e=b.e;
     if(b.T){/* efecto animado: dura siempre lo mismo y llega justo al terminar */
       if(!e.dead){b.tx=e.x;b.ty=e.y}b.age=(b.age||0)+dt;const dx=b.tx-b.x,dy=b.ty-b.y,L=Math.hypot(dx,dy)||.001;if(L>3||b.a===undefined)b.a=Math.atan2(dy,dx);b.p=Math.min(1,b.age/b.T);
@@ -3255,10 +3314,10 @@ const skillsEl=$('#skills');
 function buildSkills(){for(const id of s.team)if(id)warmHero(id);const lr=[0,1,2,3].some(i=>EYS[s.team[i]]);skillsEl.classList.toggle('lr2',lr);$('#field').classList.toggle('lr2',lr);
   skillsEl.innerHTML=[0,1,2,3].map(i=>{const id=s.team[i];if(!id)return `<div class="skw"><button class="sk empty" disabled aria-label="Vacío"></button></div>`;const r=RD[id],P=ART[id]&&ART[id].P;
   return `<div class="skw"><button class="sk" data-i="${i}" style="--c:${r.c}" aria-label="${r.sk} · ${r.n}" title="${r.sk} · ${r.n}">${P?`<img src="${P}" alt="">`:`<b>${r.n[0]}</b>`}</button>${EYS[id]?`<button class="sk eye" data-e="${i}" style="--c:${r.c}" aria-label="${EYS[id].b} · ${r.n}"><b>ULT</b></button>`:''}</div>`}).join('')}
-skillsEl.addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;if(b.dataset.e)eyeCast(+b.dataset.e);else if(b.dataset.i)cast(+b.dataset.i)});
+skillsEl.addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b||tbOn())return;if(b.dataset.e)eyeCast(+b.dataset.e);else if(b.dataset.i)cast(+b.dataset.i)});
 /* solo tocar el texto/ancho si cambió: evita recalcular la pantalla 15 veces por segundo */
 function stx(e,v){if(e&&e.textContent!==v)e.textContent=v}function sty(e,w){if(e&&e._w!==w){e._w=w;e.style.width=w}}
-function hud(){pwTick();bbTick();flyChk();bstUI();
+function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
   stx($('#gold'),fmt(s.gold));stx($('#gems'),fmt(s.gems));{const sl=mode==='tower'?'Torre':mode==='dun'?'Mazmorra':mode==='vcore'?'Bóveda':mode==='horde'?'Horda':stLabel();const se=$('#stg');if(se.textContent!==sl)se.textContent=sl}
   const mh=maxHp();sty($('#hp i'),Math.max(0,hp/mh*100).toFixed(2)+'%');stx($('#hptxt'),`Escuadrón ${fmt(Math.max(0,hp))}/${fmt(mh)}`);
   {const pr=mode!=='farm'||s.kills>=NEED?1:Math.max(0,(wv.w-1+(wv.live?Math.min(1,wv.k/wv.tot):1))/wv.n);sty($('#prog i'),(pr*100).toFixed(2)+'%');$('#prog').style.setProperty('--wn',wv.n)}stx($('#ptxt'),mode==='farm'?(s.kills>=NEED?'Jefe listo':`Oleada ${Math.max(1,wv.w)}/${wv.n}`):mode==='boss'?'Jefe de etapa':mode==='tower'?'Piso '+s.tower:mode==='horde'?'+'+hordeG+' gemas':mode==='vcore'?'Bóveda · Nivel '+dunLv:'Mazmorra · Nivel '+dunLv);
