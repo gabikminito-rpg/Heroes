@@ -1787,7 +1787,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
   </header>
   <div id="field">
     <canvas id="cv"></canvas><div id="tbo" hidden></div><div id="tbmini" hidden></div>
-    <div id="lobby"><canvas id="lbcv"></canvas><button id="lbProf" class="pfx-cristal" aria-label="Tu perfil"><span class="pfa"><img alt=""><i class="pff"></i></span><span class="pft"><b>Comandante</b><small></small></span></button><button class="lbb" data-go="m_cal" style="--ic:var(--i-trophy)">Eventos</button><button class="lbb" data-go="m_shop" style="--ic:var(--i-bag)">Tienda</button><button class="lbb" data-lh="1" style="--ic:var(--i-heart)">Héroe</button></div>
+    <div id="lobby"><canvas id="lbcv"></canvas><button id="lbProf" class="pfx-cristal" aria-label="Tu perfil"><span class="pfa"><img alt=""><i class="pff"></i></span><span class="pft"><b>Comandante</b><small></small></span></button><button class="lbb" data-go="m_cal" style="--ic:var(--i-trophy)">Eventos</button><button class="lbb" data-go="m_shop" style="--ic:var(--i-bag)">Tienda</button><button class="lbb" data-go="m_rk">Ranking</button><button class="lbb" data-go="m_fr">Amigos</button><button class="lbb" data-lh="1" style="--ic:var(--i-heart)">Héroe</button></div>
     <button id="home" aria-label="Volver al cuarto"><i>🏠</i>Casa</button>
     <div id="top"><div id="pw"><span class="ico sw"></span><span id="pwv">0</span><small>poder</small><b id="pwg"></b></div><span id="ptxt">0/15</span><div class="bar" id="prog"><i></i></div><button id="boss" disabled>Jefe</button></div>
     <div id="timer"></div>
@@ -2614,7 +2614,7 @@ function extEnd(win){
   if(mode==='boss'&&win){addStat('bosses');addXP(10);const it=gainItem(rollItem(1));if(it)eqChest(it);toast(`¡Jefe vencido! +20 gemas${it?' y '+it.nm+' '+RAR[it.r].n:''}`);if((s.stage-1)%10===0)setTimeout(()=>toast('¡Región superada! Premio en Menú > Mapa'),2300)}
   if(mode==='dun'||mode==='vcore'||mode==='horde'){addStat('duns');addXP(10)}
   if(mode==='vcore')dunEnd('cores',win);
-  if(mode==='horde')resWin('Horda terminada',hordeG>=120?3:hordeG>=60?2:1,obC(obI('gm'),'+'+hordeG+' gemas'),resAgain('horde'),{again:()=>startDungeon('gems')});
+  if(mode==='horde')s.hdb=Math.max(s.hdb||0,hordeG);if(mode==='horde')resWin('Horda terminada',hordeG>=120?3:hordeG>=60?2:1,obC(obI('gm'),'+'+hordeG+' gemas'),resAgain('horde'),{again:()=>startDungeon('gems')});
   if(mode==='tower'){if(win){const f=s.tower;s.tower++;s.gems+=15;s.cores+=3;addXP(10);let x=obC(obI('gm'),'+15 gemas')+obC(obI('co'),'+3 núcleos');if(f%5===0){s.tix.n++;x+=obC(tkIco('n'),'+1 ticket')}if(f%10===0){s.tix.p++;x+=obC(tkIco('p'),'+1 dorado')}if(f%5===0){const it=gainItem(minR(rollItem(1),2));if(it)x+=obC(obI('sw'),itTxt(it))}
     resWin('Piso '+f+' superado',resStars(Math.max(0,hp)/maxHp()),x,[['Salir','close'],['Siguiente piso','next']],{next:()=>startTower()})}
     else resWin('La torre te ganó',0,'',[['Salir','close'],['Otra vez','again']],{again:()=>startTower()},'Piso '+s.tower+'. Mejora a tu escuadrón y vuelve a intentarlo.')}}
@@ -2659,6 +2659,7 @@ function screen(t){const back=n=>'';
   return ''}
 /* acciones de las pantallas nuevas */
 function extAct(a,b){const d=b.dataset;
+  if(NTA[a]){NTA[a](b);return 'keep'}
   if(a==='recv'){if(tab!=='rec')setTab('rec');recV=d.v||'';setTab('rec');$('#panel').scrollTop=0;return 'keep'}
   if(a==='phist'){phist();return 'keep'}
   if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note">LIMITED 2%: Mary y Rider (50/50). 1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir). Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:`<p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%.</p><p class="note">LR: Atena, Lubu y Kagura. UR: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa. SSR: Sora y Rin. UR seguro cada 100 (${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
@@ -2934,7 +2935,7 @@ function endMode(win){const dg=mode==='dun'||mode==='vcore'||mode==='horde';
   if(mode==='dun')dunEnd('gold',win);
   extEnd(win);
   if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}
-  mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;if(dg)fighting=false;save();setTab(tab)}
+  mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;if(dg)fighting=false;save();setTab(tab);if(typeof netSync==='function')netSync()}
 
 let hitC=null;
 let HSTOP=0,HSL=-9;
@@ -4549,6 +4550,74 @@ function vib(p){try{if(s.vib!==0&&vibOk())navigator.vibrate(p)}catch(e){}}
 function phist(){const L=(s.ph||[]),ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'ahora':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'};
   showModal(`<h2>Historial de reclutas</h2><p class="note">Las últimas ${L.length} de 50 · Garantía UR: ${s.pityN||0}/100</p><div class="phl">${L.length?L.map(q=>{const r=RD[q.i]||{n:q.i,r:q.r};return `<div class="phr">${ART[q.i]?`<img src="${ART[q.i].P}" alt="">`:'<i></i>'}<b class="r-${q.r}">${r.n}</b><span class="phk r-${q.r}">${q.r}</span><small>${q.L?'Limited':'Normal'} · ${ago(q.t)}</small></div>`}).join(''):'<p>Aún no reclutas a nadie.</p>'}</div>`,[['Cerrar','close']])}
 function pityH(){const n=s.pityN||0;return `<div class="pity"><span>UR garantizado en <b>${100-n}</b></span><div class="pb"><i style="width:${n}%"></i></div><button class="btn ghost sm" data-act="phist">Historial</button></div>`}
+
+/* ===== v76: amigos y ranking en línea (Supabase). Sin URL/clave queda apagado y solo muestra tus marcas ===== */
+const SB_URL='',SB_KEY='';
+const NETK='mochi_net',NET={st:null,ap:null,mine:null,sig:'',pp:null,ld:0,fr:null,rk:{},err:''};
+const netOn=()=>!!(SB_URL&&SB_KEY);
+const RKC=[['power','Poder',v=>fmt(v)],['stage','Campaña',v=>'Etapa '+stLabelOf(Math.max(1,v))],['tower','Torre',v=>'Piso '+v],['gold','Mazmorra de oro',v=>'Nv. '+v],['cores','Bóveda de núcleos',v=>'Nv. '+v],['horde','Horda de gemas',v=>v+' gemas']];
+const RKV={c:'power',f:0};
+function netRow(){const p=prof();return{name:String(p.n||'Comandante').slice(0,14),hero:p.a||null,power:Math.max(0,Math.round(pwr())),stage:Math.max(1,s.stage|0),tower:Math.max(0,(s.tower|0)-1),gold:Math.max(0,dlv('gold')-1),cores:Math.max(0,dlv('cores')-1),horde:Math.max(0,s.hdb|0)}}
+function netSt(){if(NET.st)return NET.st;try{NET.st=JSON.parse(localStorage.getItem(NETK)||'null')}catch(e){NET.st=null}return NET.st}
+function netTok(j){if(!j||!j.access_token)throw new Error('auth');NET.st={at:j.access_token,rt:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:j.user&&j.user.id||(NET.st&&NET.st.uid)};try{localStorage.setItem(NETK,JSON.stringify(NET.st))}catch(e){}return NET.st}
+async function netAuth(){const st=netSt(),now=Date.now()/1000;if(st&&st.at&&st.exp>now+60)return st;if(NET.ap)return NET.ap;
+  NET.ap=(async()=>{const H={apikey:SB_KEY,'Content-Type':'application/json'};
+    if(st&&st.rt){const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H,body:JSON.stringify({refresh_token:st.rt})});if(r.ok)return netTok(await r.json());if(r.status>=500||r.status===429)throw new Error('red')}
+    const r=await fetch(SB_URL+'/auth/v1/signup',{method:'POST',headers:H,body:JSON.stringify({data:{}})});if(!r.ok)throw new Error('alta '+r.status);NET.mine=null;return netTok(await r.json())})();
+  try{return await NET.ap}finally{NET.ap=null}}
+async function netReq(path,o){o=o||{};const st=await netAuth(),h={apikey:SB_KEY,Authorization:'Bearer '+st.at,'Content-Type':'application/json'};if(o.h)Object.assign(h,o.h);
+  const r=await fetch(SB_URL+path,{method:o.m||'GET',headers:h,body:o.b!==undefined?JSON.stringify(o.b):undefined});let j=null;const t=await r.text();try{j=t?JSON.parse(t):null}catch(e){j=null}
+  if(!r.ok){const e=new Error((j&&(j.message||j.msg))||('error '+r.status));e.status=r.status;e.code=j&&j.code;throw e}return{j,r}}
+async function netPush(force){if(!netOn())return null;const st=await netAuth(),row=netRow(),sig=JSON.stringify(row);if(!force&&NET.mine&&sig===NET.sig)return NET.mine;
+  if(!NET.mine){const{j}=await netReq('/rest/v1/players?id=eq.'+st.uid+'&select=*');NET.mine=j&&j[0]||null}
+  if(NET.mine){const{j}=await netReq('/rest/v1/players?id=eq.'+st.uid,{m:'PATCH',b:Object.assign({},row,{updated_at:new Date().toISOString()}),h:{Prefer:'return=representation'}});NET.mine=j&&j[0]||NET.mine}
+  else{for(let k=0;k<4&&!NET.mine;k++){try{const{j}=await netReq('/rest/v1/players',{m:'POST',b:Object.assign({id:st.uid,code:prof().id},row),h:{Prefer:'return=representation'}});NET.mine=j&&j[0]}catch(e){if(e.status===409&&/code/.test(e.message)){prof().id=String(Math.floor(10000000+Math.random()*89999999));save();continue}throw e}}}
+  if(NET.mine&&NET.mine.code&&prof().id!==NET.mine.code){prof().id=NET.mine.code;save()}NET.sig=sig;return NET.mine}
+function netSync(){if(!netOn()||NET.pp)return;NET.pp=netPush().catch(e=>{NET.err=e.message}).finally(()=>{NET.pp=null})}
+setInterval(()=>{if(netOn()&&document.visibilityState!=='hidden')netSync()},45000);
+async function netFriends(){const st=await netAuth();const{j}=await netReq('/rest/v1/friends?select=b&a=eq.'+st.uid);const ids=(j||[]).map(x=>x.b);if(!ids.length)return[];
+  const r=await netReq('/rest/v1/players?select=id,name,hero,code,power,stage,tower&id=in.('+ids.join(',')+')&order=power.desc');return r.j||[]}
+async function netTop(col,fr){const st=await netAuth();let q='/rest/v1/players?select=id,name,hero,'+col+'&order='+col+'.desc,updated_at.asc&limit=50';
+  if(fr){const f=await netFriends();q+='&id=in.('+[st.uid,...f.map(x=>x.id)].join(',')+')'}return(await netReq(q)).j||[]}
+async function netRank(col,v){const{r}=await netReq('/rest/v1/players?select=id&'+col+'=gt.'+Math.floor(v),{h:{Prefer:'count=exact',Range:'0-0'}});const m=/\/(\d+)/.exec(r.headers.get('content-range')||'');return m?+m[1]+1:null}
+const netErrTx=e=>/codigo/.test(e.message)?'No hay nadie con ese código':/propio/.test(e.message)?'Ese es tu propio código':/lleno/.test(e.message)?'Ya tienes 50 amigos':/Failed to fetch|NetworkError|red/.test(e.message)?'Sin conexión. Intenta otra vez':'No se pudo. Intenta otra vez';
+const netFace=h=>h&&ART[h]?`<img src="${ART[h].P}" alt="">`:'<i>?</i>';
+function netOff(){const r=netRow();return `<div class="row"><div class="t"><b>Aún sin conexión al servidor</b><span>Cuando quede conectado verás a jugadores reales. Por ahora, tus marcas:</span></div></div><div class="nrk">${RKC.map(([k,n,f])=>`<div class="nri me"><span class="nrp">${n}</span><b>${f(r[k])}</b></div>`).join('')}</div>`}
+function netFill(t,h){if(tab===t){const e=document.getElementById('netl');if(e)e.innerHTML=h}}
+function netRkLoad(){const c=RKV.c,f=RKV.f,K=RKC.find(x=>x[0]===c),t0=++NET.ld;
+  (async()=>{try{const me=await netPush();const rows=await netTop(c,f);if(t0!==NET.ld)return;let mine=rows.findIndex(x=>x.id===(NET.st&&NET.st.uid)),pos=null;if(mine<0&&!f&&me)pos=await netRank(c,me[c]||0);if(t0!==NET.ld)return;
+    netFill('m_rk',(rows.length?rows.map((x,i)=>`<div class="nri${x.id===NET.st.uid?' me':''}"><span class="nrn">${i+1}</span><span class="nrf">${netFace(x.hero)}</span><span class="nrp">${escH(x.name)}</span><b>${K[2](x[c]||0)}</b></div>`).join(''):'<p class="note">Todavía no hay jugadores aquí.</p>')+
+      (pos?`<div class="nri me"><span class="nrn">${pos}</span><span class="nrf">${netFace(prof().a)}</span><span class="nrp">${escH(prof().n)} (tú)</span><b>${K[2](me[c]||0)}</b></div>`:''))}
+   catch(e){if(t0===NET.ld)netFill('m_rk',`<p class="note">${netErrTx(e)}</p>`)}})()}
+function netFrLoad(){const t0=++NET.ld;(async()=>{try{await netPush();const f=await netFriends();if(t0!==NET.ld)return;NET.fr=f;
+    netFill('m_fr',f.length?f.map(x=>`<div class="nri"><span class="nrf">${netFace(x.hero)}</span><span class="nrp">${escH(x.name)}<small>Poder ${fmt(x.power||0)} · Etapa ${stLabelOf(Math.max(1,x.stage||1))}</small></span><button class="btn ghost sm" data-act="ntdel" data-id="${x.id}" data-n="${escH(x.name)}">Quitar</button></div>`).join(''):'<p class="note">Aún no tienes amigos. Pásales tu código para que te agreguen.</p>')}
+   catch(e){if(t0===NET.ld)netFill('m_fr',`<p class="note">${netErrTx(e)}</p>`)}})()}
+LAY.m_rk=()=>{const tb=`<div class="stabs">${[[0,'Todos'],[1,'Amigos']].map(([v,n])=>`<button class="tg ${RKV.f===v?'on':''}" data-act="ntscope" data-v="${v}">${n}</button>`).join('')}</div><div class="nrc">${RKC.map(([k,n])=>`<button class="chip ${RKV.c===k?'on':''}" data-act="ntcat" data-v="${k}">${n}</button>`).join('')}</div>`;
+  if(!netOn())return netOff();setTimeout(netRkLoad,0);return tb+`<div class="nrk" id="netl"><p class="note">Cargando…</p></div><p class="note">Tu nombre e ícono salen de tu perfil. <button class="btn ghost sm" data-act="ntprof">Cambiar</button></p>`};
+LAY.m_fr=()=>{const p=prof();const top=`<div class="nfc"><small>Tu código de amigo</small><b>${escH(p.id)}</b><button class="btn ghost sm" data-act="ntcopy">Copiar</button></div><div class="nfa"><input id="ntIn" inputmode="numeric" maxlength="12" placeholder="Código de tu amigo" autocomplete="off"><button class="btn" data-act="ntadd">Agregar</button></div>`;
+  if(!netOn())return top.replace('<button class="btn" data-act="ntadd">','<button class="btn" data-act="ntadd" disabled>')+netOff();setTimeout(netFrLoad,0);return top+`<div class="nrk" id="netl"><p class="note">Cargando…</p></div>`};
+SCRT.m_rk='Ranking';SCRT.m_fr='Amigos';
+const NTA={
+  ntscope:b=>{RKV.f=+b.dataset.v;setTab('m_rk')},
+  ntcat:b=>{RKV.c=b.dataset.v;setTab('m_rk')},
+  ntprof:()=>profOpen(),
+  ntcopy:()=>{const id=prof().id;try{navigator.clipboard.writeText(id).then(()=>toast('Código copiado'),()=>toast('Tu código: '+id))}catch(e){toast('Tu código: '+id)}},
+  ntadd:b=>{const i=document.getElementById('ntIn'),v=i?String(i.value||'').replace(/\D/g,''):'';if(!v){toast('Escribe el código de tu amigo');return}if(!netOn())return;if(b.disabled)return;b.disabled=true;
+    netPush().then(()=>netReq('/rest/v1/rpc/add_friend',{m:'POST',b:{fcode:v}})).then(()=>{toast('¡Amigo agregado!');setTab('m_fr')}).catch(e=>{toast(netErrTx(e));b.disabled=false})},
+  ntdel:b=>{const id=b.dataset.id,n=b.dataset.n||'';showModal(`<h2>¿Quitar a ${escH(n)}?</h2><p>Dejan de ser amigos los dos.</p>`,[['Cancelar','close'],['Quitar','ntdelok']],{ntdelok:()=>{netReq('/rest/v1/rpc/remove_friend',{m:'POST',b:{fid:id}}).then(()=>{toast('Amigo quitado');setTab('m_fr')}).catch(e=>toast(netErrTx(e)))}})}};
+{const css=document.createElement('style');css.textContent=`
+.nrc{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.nrc .chip{min-height:30px;font-size:12px;padding:0 9px}
+.nrk{display:flex;flex-direction:column;gap:5px;margin:6px 0}
+.nri{display:flex;align-items:center;gap:8px;padding:5px 9px;border:3px solid var(--k);border-radius:12px;background:linear-gradient(#fffefa,#f6e6bc);color:var(--tx);box-shadow:0 2px 0 var(--k)}
+.nri.me{background:linear-gradient(#ffe48f,#e6ae35)}
+.nri .nrn{flex:none;width:26px;text-align:center;font-weight:800;font-size:15px}
+.nri .nrf{flex:none;width:34px;height:34px;border-radius:9px;overflow:hidden;background:#17110a22;display:grid;place-items:center}.nri .nrf img{width:100%;height:100%;object-fit:cover}.nri .nrf i{font-style:normal;font-weight:800}
+.nri .nrp{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nri .nrp small{display:block;font-weight:600;font-size:11px;opacity:.8}
+.nri b{flex:none;font-weight:800}
+.nfc{display:flex;align-items:center;gap:8px;padding:8px 10px;border:3px solid var(--k);border-radius:13px;background:linear-gradient(#3a2e1a,#17110a);color:#fbe6a8}.nfc small{font-weight:700}.nfc b{flex:1;font-size:20px;letter-spacing:2px;color:#ffd668}
+.nfa{display:flex;gap:6px;margin:8px 0}.nfa input{flex:1;min-width:0;border:3px solid var(--k);border-radius:12px;padding:8px 10px;font:700 15px Fredoka,sans-serif;background:#fffefa;color:#17110a}
+#lobby .lbb[data-go=m_rk]{left:8px;right:auto;top:calc(22% + 80px);transform-origin:top left;--ic:var(--i-star)!important}
+#lobby .lbb[data-go=m_fr]{left:8px;right:auto;top:calc(22% + 160px);transform-origin:top left;--ic:var(--i-shield)!important}`;document.head.appendChild(css)}
 
 if(s.adm)admGrant();buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);
 {const TI={m_quest:'scroll',m_ach:'trophy',m_inv:'bag',m_lab:'flask',m_col:'book',m_pass:'ticket',m_guide:'star',m_fair:'coin',m_shop:'cart',m_cal:'cal',m_map:'map'};
