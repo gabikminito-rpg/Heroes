@@ -2938,7 +2938,7 @@ const nearest=()=>{let b=null;for(const e of foes)if(!e.dead&&e.x<W+5&&(!b||e.x<
 /* v71: combate 4 vs 4 por turnos en todos los modos. Orden por velocidad (barra de acción), 10 AP compartidos:
    Atacar da +1 AP, Habilidad cuesta 1 (las fuertes 2), Ultimate no gasta AP: solo su carga. Máximo 4 enemigos en el campo; los demás esperan. */
 var tbFX=0;
-const TB={ph:'wait',t:0,cur:null,ap:5,on:0,md:'',clk:0,rnd:1,av:{},uc:{},k:'',T0:0,R:0,fd:0},TBAP=10,TBA0=5,TBU=3,TBUC=5,TBQ=4,TBK=2.2;
+const TB={ph:'wait',t:0,cur:null,ap:5,on:0,md:'',clk:0,rnd:1,av:{},uc:{},k:'',T0:0,R:0,fd:0},TBAP=10,TBA0=5,TBU=3,TBUC=5,TBQ=4,TBK=1.9;
 const TBR={boss:12,tower:12,dun:8,vcore:8,horde:10};
 const TBKS={back:1,dazed:1,fall:1,lie:1,getup:1};
 const tbOn=()=>!!s.tb&&!ALB.on&&(mode!=='farm'||fighting);
