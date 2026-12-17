@@ -854,7 +854,7 @@ header .res{display:none}
 #skills .sk::after{inset:0;height:auto!important;border-radius:50%;background:conic-gradient(#000c calc(var(--p,0)*360deg),#0000 0)!important}
 #skills .sk.on{box-shadow:0 3px 0 #17110a,0 0 0 2px #17110a,0 0 10px var(--c)!important;filter:none!important}
 #skills .sk.empty{border-color:#4a4570!important;opacity:.45}
-#skills .sk.eye{inset:auto;left:50%;top:-11px;width:38px;height:17px;min-height:0!important;transform:translateX(-50%)!important;border:2px solid #17110a!important;border-radius:9px!important;background:#4a4570!important;z-index:2;box-shadow:none!important}
+#skills .sk.eye{inset:auto;left:50%;top:-11px;width:50px;height:17px;min-height:0!important;transform:translateX(-50%)!important;border:2px solid #17110a!important;border-radius:9px!important;background:#4a4570!important;z-index:2;box-shadow:none!important}
 #skills .sk.eye::after{display:none}
 #skills .sk.eye b{font:400 10px/13px "Lilita One",sans-serif!important;color:#fff;letter-spacing:.3px}
 #skills .sk.eye.on{background:linear-gradient(#ff7ad9,#a63bff)!important;filter:none!important;box-shadow:0 0 8px #ff7ad9!important}
@@ -2938,6 +2938,7 @@ const nearest=()=>{let b=null;for(const e of foes)if(!e.dead&&e.x<W+5&&(!b||e.x<
 /* v71: combate 4 vs 4 por turnos en todos los modos. Orden por velocidad (barra de acción), 10 AP compartidos:
    Atacar da +1 AP, Habilidad cuesta 1 (las fuertes 2), Ultimate no gasta AP: solo su carga. Máximo 4 enemigos en el campo; los demás esperan. */
 var tbFX=0;
+const ULTAP={atena:4,lubu:5,kagura:5,mary:6,rider:6},tbUA=id=>ULTAP[id]||5;
 const TB={ph:'wait',t:0,cur:null,ap:5,on:0,md:'',clk:0,rnd:1,av:{},uc:{},k:'',T0:0,R:0,fd:0},TBAP=10,TBA0=5,TBU=3,TBUC=5,TBQ=4,TBK=1.9;
 const TBR={boss:12,tower:12,dun:8,vcore:8,horde:10};
 const TBKS={back:1,dazed:1,fall:1,lie:1,getup:1};
@@ -2970,14 +2971,13 @@ function tbStart(){TB.t=0;if(!tbFoes().length){TB.ph='wait';TB.cur=null;tbUI(1);
   if(tbIsH(k))TB.ph='hero';else{TB.ph='foe';if(!tbSp(k)&&k.atk)tbLn(k)}tbUI(1)}
 function tbBusy(id){const S=hs(id);return S.m!==0||shots.some(b=>b.by===id)||ults.length||late.length||UXA.length||!!eyeA}
 function tbDo(k){if(!tbOn()||TB.ph!=='hero')return;const id=TB.cur,i=s.team.indexOf(id);if(i<0)return tbStart();
-  if(k==='sk'&&TB.ap<tbSc(id))return;if(k==='ult'&&!(EYS[id]&&(TB.uc[id]||0)>=TBU))return;
+  if(k==='sk'&&TB.ap<tbSc(id))return;if(k==='ult'&&!(EYS[id]&&TB.ap>=tbUA(id)))return;
   if(k==='atk'){const S=hs(id);S.m=1;S.t=0;S.f=0;TB.ap=Math.min(TBAP,TB.ap+1)}
   else if(k==='sk'){cds[id]=0;cast(i);TB.ap-=tbSc(id)}
-  else{ecd[id]=0;eyeCast(i);TB.uc[id]=0}
-  if(k!=='ult'&&EYS[id])TB.uc[id]=Math.min(TBU,(TB.uc[id]||0)+1);
+  else{ecd[id]=0;eyeCast(i);TB.ap-=tbUA(id)}
   TB.ph='act';TB.t=0;TB.k=k;tbUI(1)}
 function tbAuto(){const id=TB.cur,a=tbFoes(),r=RD[id],c=tbSc(id);
-  if(EYS[id]&&(TB.uc[id]||0)>=TBU)return tbDo('ult');
+  if(EYS[id]&&TB.ap>=tbUA(id)&&(a.length>=2||a.some(e=>e.boss||e.elite)))return tbDo('ult');
   if(TB.ap>=c){const ok=r.type==='heal'?hp<maxHp()*.6:(TB.ap>=c+2||TB.ap>=8)&&(r.type==='buff'||a.length>=2||a.some(e=>e.boss||e.elite));if(ok)return tbDo('sk')}
   tbDo('atk')}
 function tbTick(dt){const on=tbOn();
@@ -3021,8 +3021,7 @@ function tbUI(f){const on=tbOn(),o=$('#tbo'),m=$('#tbm'),mi=$('#tbmini');if(!o||
   mi.hidden=!hero;if(!hero)return;
   const r=RD[hero],c=tbSc(hero),ue=!!EYS[hero],uc=TB.uc[hero]||0;mi.style.setProperty('--c',r.c);
   mi.innerHTML=`<button data-tb="atk"><b>Atacar</b><i class="g">+1 AP</i></button>`+
-   `<button data-tb="sk" ${TB.ap<c?'disabled':''}><b>${r.sk||'Habilidad'}</b><i>${c} AP</i></button>`+
-   (ue?`<button data-tb="ult" ${uc<TBU?'disabled':''}><b>Ultimate</b><i class="${uc<TBU?'':'g'}">${uc<TBU?'Carga '+uc+'/'+TBU:'Lista'}</i></button>`:'')}
+   `<button data-tb="sk" ${TB.ap<c?'disabled':''}><b>${r.sk||'Habilidad'}</b><i>${c} AP</i></button>`}
 {const m=$('#tbmini');if(m&&m.addEventListener)m.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tb]');if(b&&!b.disabled&&!s.auto)tbDo(b.dataset.tb)})}
 
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
@@ -3377,7 +3376,7 @@ const skillsEl=$('#skills');
 function buildSkills(){for(const id of s.team)if(id)warmHero(id);const lr=[0,1,2,3].some(i=>EYS[s.team[i]]);skillsEl.classList.toggle('lr2',lr);$('#field').classList.toggle('lr2',lr);
   skillsEl.innerHTML=[0,1,2,3].map(i=>{const id=s.team[i];if(!id)return `<div class="skw"><button class="sk empty" disabled aria-label="Vacío"></button></div>`;const r=RD[id],P=ART[id]&&ART[id].P;
   return `<div class="skw"><button class="sk" data-i="${i}" style="--c:${r.c}" aria-label="${r.sk} · ${r.n}" title="${r.sk} · ${r.n}">${P?`<img src="${P}" alt="">`:`<b>${r.n[0]}</b>`}</button>${EYS[id]?`<button class="sk eye" data-e="${i}" style="--c:${r.c}" aria-label="${EYS[id].b} · ${r.n}"><b>ULT</b></button>`:''}</div>`}).join('')}
-skillsEl.addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b||tbOn())return;if(b.dataset.e)eyeCast(+b.dataset.e);else if(b.dataset.i)cast(+b.dataset.i)});
+skillsEl.addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;if(tbOn()){if(b.dataset.e&&!s.auto&&TB.ph==='hero'&&s.team[+b.dataset.e]===TB.cur)tbDo('ult');return}if(b.dataset.e)eyeCast(+b.dataset.e);else if(b.dataset.i)cast(+b.dataset.i)});
 /* solo tocar el texto/ancho si cambió: evita recalcular la pantalla 15 veces por segundo */
 function stx(e,v){if(e&&e.textContent!==v)e.textContent=v}function sty(e,w){if(e&&e._w!==w){e._w=w;e.style.width=w}}
 function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
@@ -3387,7 +3386,7 @@ function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
   const bb=$('#boss');{const d=!(mode==='farm'&&s.kills>=NEED);if(bb.disabled!==d)bb.disabled=d}bb.classList.toggle('ready',!bb.disabled);{const v=mode==='farm'?'':'hidden';if(bb.style.visibility!==v)bb.style.visibility=v}
   stx($('#timer'),mode==='farm'?'':(tbOn()&&TB.R?'Ronda '+Math.min(TB.rnd,TB.R)+'/'+TB.R:Math.ceil(timer)+'s')+(mode==='dun'||mode==='vcore'?' · '+(dunFoe?Math.ceil(100*Math.max(0,dunFoe.hp)/dunFoe.max):0)+'%':''));
   skillsEl.querySelectorAll('.sk[data-i]').forEach(b=>{const id=s.team[b.dataset.i];const p=id?(cds[id]||0)/RD[id].cd:0;b.style.setProperty('--p',p);b.classList.toggle('on',p===0)});
-  skillsEl.querySelectorAll('.sk[data-e]').forEach(b=>{const id=s.team[b.dataset.e],c=ecd[id]||0,p=c/(ECD*Math.max(.4,1-.03*s.lab.cd)),bt=b.firstChild,tx=c>0?Math.ceil(c)+'s':'ULT';b.style.setProperty('--p',p);b.classList.toggle('on',c<=0);if(bt.textContent!==tx)bt.textContent=tx});
+  skillsEl.querySelectorAll('.sk[data-e]').forEach(b=>{const id=s.team[b.dataset.e],c=ecd[id]||0,T=tbOn(),p=T?0:c/(ECD*Math.max(.4,1-.03*s.lab.cd)),bt=b.firstChild,tx=T?'ULT '+tbUA(id):c>0?Math.ceil(c)+'s':'ULT';b.style.setProperty('--p',p);b.classList.toggle('on',T?(TB.ph==='hero'&&TB.cur===id&&TB.ap>=tbUA(id)):c<=0);if(bt.textContent!==tx)bt.textContent=tx});
   document.querySelectorAll('#panel [data-cost]').forEach(b=>{const cur=b.dataset.cur==='tn'?s.tix.n:b.dataset.cur==='tp'?s.tix.p:b.dataset.cur==='gm'?s.gems:b.dataset.cur==='co'?s.cores:b.dataset.cur==='sc'?s.scrap:s.gold;const d=b.dataset.lock==='1'||cur<+b.dataset.cost||mode!=='farm'&&b.dataset.farm==='1';if((b.dataset.act==='pull'||b.dataset.act==='pullL')&&b.dataset.lock!=='1'){if(b.disabled)b.disabled=false;if(b.classList.contains('nof')!==d)b.classList.toggle('nof',d)}else if(b.disabled!==d)b.disabled=d});
   menuBadge()
 }
