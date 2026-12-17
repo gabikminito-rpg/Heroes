@@ -71,7 +71,7 @@ canvas{display:block;width:100%;height:clamp(240px,40vh,360px)}
 #tbm{position:absolute;left:8px;right:8px;bottom:8px!important;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:#0b0920d9;border:2px solid #ffffff22;font:700 13px "Fredoka",sans-serif;color:#fff;text-shadow:0 1px 0 #000}
 #tbm .tbt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #tbm .tbt b{color:#ffd23f}
-#bot{display:none!important}
+#bot{visibility:hidden!important;pointer-events:none!important}
 #field.tbf #timer,#field.tbf #bst{display:none!important}
 #field.bo #tbo{top:100px}
 #tbo .tbr{margin-left:auto;flex:none;padding:3px 8px;border-radius:10px;background:#0b0920cc;border:1px solid #ffffff2a;font:400 12px "Lilita One","Fredoka",sans-serif;color:#ffd23f;white-space:nowrap}
@@ -90,8 +90,8 @@ canvas{display:block;width:100%;height:clamp(240px,40vh,360px)}
 #tbmini{position:absolute;z-index:4;display:flex;flex-direction:column;gap:5px;transform:translateY(-50%);padding:6px;border-radius:14px;background:#0b0920e6;border:2px solid var(--c,#fff6);box-shadow:0 4px 14px #000a;animation:tbIn .16s ease-out}
 #tbmini::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--c,#fff6);border-left:0}
 @keyframes tbIn{from{opacity:0;transform:translate(-6px,-50%)}to{opacity:1;transform:translateY(-50%)}}
-#tbmini button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:112px;min-height:34px;border:0;border-radius:10px;padding:4px 6px 4px 9px;background:#2e2a5a;color:#fff;font:700 12px "Fredoka",sans-serif;text-align:left;box-shadow:inset 0 -3px 0 #0006;touch-action:manipulation}
-#tbmini button b{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tbmini button{display:flex;align-items:center;justify-content:space-between;gap:6px;width:auto;min-width:112px;max-width:156px;min-height:34px;border:0;border-radius:10px;padding:4px 6px 4px 9px;background:#2e2a5a;color:#fff;font:700 12px "Fredoka",sans-serif;text-align:left;box-shadow:inset 0 -3px 0 #0006;touch-action:manipulation}
+#tbmini button b{font-weight:800;white-space:normal;line-height:1.1;overflow-wrap:anywhere}
 #tbmini button i{font-style:normal;font-size:10px;padding:2px 5px;border-radius:8px;background:#38c8ff33;color:#bff6ff;white-space:nowrap;flex:none}
 #tbmini button i.g{background:#7ee08a33;color:#c9ffd0}
 #tbmini button:disabled{opacity:.45}
@@ -3039,7 +3039,8 @@ function tbUI(f){const on=tbOn(),o=$('#tbo'),m=$('#tbm'),mi=$('#tbmini');if(!o||
   mi.hidden=!hero;if(!hero)return;
   const r=RD[hero],c=(TB.cd||{})[hero]||0,ue=!!EYS[hero],uc=TB.uc[hero]||0;mi.style.setProperty('--c',r.c);
   mi.innerHTML=`<button data-tb="atk"><b>Atacar</b></button>`+
-   `<button data-tb="sk" ${c>0?'disabled':''}><b>${r.sk||'Habilidad'}</b><i class="${c>0?'':'g'}">${c>0?'Espera '+c:'Lista'}</i></button>`}
+   `<button data-tb="sk" ${c>0?'disabled':''}><b>${r.sk||'Habilidad'}</b><i class="${c>0?'':'g'}">${c>0?'Espera '+c:'Lista'}</i></button>`;
+  {const fw=$('#field').clientWidth||W,mw=mi.offsetWidth||0,L=parseFloat(mi.style.left)||0;if(mw&&L+mw>fw-6)mi.style.left=Math.max(6,Math.round(fw-6-mw))+'px'}}
 {const m=$('#tbmini');if(m&&m.addEventListener)m.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tb]');if(b&&!b.disabled&&!s.auto)tbDo(b.dataset.tb)})}
 
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
