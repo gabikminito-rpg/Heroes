@@ -2936,7 +2936,7 @@ function dmgRoll(id,m){hitC=RD[id]?RD[id].c:null;hitBy=id;const k=cpC(id),c=Math
 const alive=()=>foes.filter(e=>!e.dead);
 const nearest=()=>{let b=null;for(const e of foes)if(!e.dead&&e.x<W+5&&(!b||e.x<b.x))b=e;return b};
 /* v71: combate 4 vs 4 por turnos en todos los modos. Orden por velocidad (barra de acción), 10 AP compartidos:
-   Atacar da +1 AP, Habilidad cuesta 2 o 3, Ultimate cuesta 5 y su barra llena. Máximo 4 enemigos en el campo; los demás esperan. */
+   Atacar da +1 AP, Habilidad cuesta 1 (las fuertes 2), Ultimate no gasta AP: solo su carga. Máximo 4 enemigos en el campo; los demás esperan. */
 var tbFX=0;
 const TB={ph:'wait',t:0,cur:null,ap:5,on:0,md:'',clk:0,rnd:1,av:{},uc:{},k:'',T0:0,R:0,fd:0},TBAP=10,TBA0=5,TBU=3,TBUC=5,TBQ=4,TBK=2.2;
 const TBR={boss:12,tower:12,dun:8,vcore:8,horde:10};
@@ -2944,7 +2944,7 @@ const TBKS={back:1,dazed:1,fall:1,lie:1,getup:1};
 const tbOn=()=>!!s.tb&&!ALB.on&&(mode!=='farm'||fighting);
 const tbWait=()=>tbOn()&&TB.ph==='hero';
 const tbSp=e=>e.kb||e.rs||e.gj;
-const tbSc=id=>RD[id].cd>=14?3:2;
+const tbSc=id=>RD[id].cd>=14?2:1;
 const tbHs=id=>{const r=RD[id].role||'';let v=/Tanque|Puños del bosque/.test(r)?88:/Katana|Asalto|Puños de trueno|Rayo|Alabarda/.test(r)?112:/Francotiradora|Láser|Gravedad|Control|Sombrilla/.test(r)?104:/Apoyo|Encanto|Luz|Ángel|Lanza/.test(r)?96:100;return v+(s.team.indexOf(id)>=0?(3-s.team.indexOf(id))*.01:0)};
 const tbEs=e=>e.tsp||(e.tsp=tbSp(e)||e.boss?92:e.elite?98:mode==='horde'?104+Math.random()*6:94+Math.random()*10);
 const tbArr=e=>!!e.arr||(tbSp(e)&&e.x<=fStop(e,frontX())+3);
@@ -2970,14 +2970,14 @@ function tbStart(){TB.t=0;if(!tbFoes().length){TB.ph='wait';TB.cur=null;tbUI(1);
   if(tbIsH(k))TB.ph='hero';else{TB.ph='foe';if(!tbSp(k)&&k.atk)tbLn(k)}tbUI(1)}
 function tbBusy(id){const S=hs(id);return S.m!==0||shots.some(b=>b.by===id)||ults.length||late.length||UXA.length||!!eyeA}
 function tbDo(k){if(!tbOn()||TB.ph!=='hero')return;const id=TB.cur,i=s.team.indexOf(id);if(i<0)return tbStart();
-  if(k==='sk'&&TB.ap<tbSc(id))return;if(k==='ult'&&!(EYS[id]&&TB.ap>=TBUC&&(TB.uc[id]||0)>=TBU))return;
+  if(k==='sk'&&TB.ap<tbSc(id))return;if(k==='ult'&&!(EYS[id]&&(TB.uc[id]||0)>=TBU))return;
   if(k==='atk'){const S=hs(id);S.m=1;S.t=0;S.f=0;TB.ap=Math.min(TBAP,TB.ap+1)}
   else if(k==='sk'){cds[id]=0;cast(i);TB.ap-=tbSc(id)}
-  else{ecd[id]=0;eyeCast(i);TB.ap-=TBUC;TB.uc[id]=0}
+  else{ecd[id]=0;eyeCast(i);TB.uc[id]=0}
   if(k!=='ult'&&EYS[id])TB.uc[id]=Math.min(TBU,(TB.uc[id]||0)+1);
   TB.ph='act';TB.t=0;TB.k=k;tbUI(1)}
 function tbAuto(){const id=TB.cur,a=tbFoes(),r=RD[id],c=tbSc(id);
-  if(EYS[id]&&(TB.uc[id]||0)>=TBU&&TB.ap>=TBUC)return tbDo('ult');
+  if(EYS[id]&&(TB.uc[id]||0)>=TBU)return tbDo('ult');
   if(TB.ap>=c){const ok=r.type==='heal'?hp<maxHp()*.6:(TB.ap>=c+2||TB.ap>=8)&&(r.type==='buff'||a.length>=2||a.some(e=>e.boss||e.elite));if(ok)return tbDo('sk')}
   tbDo('atk')}
 function tbTick(dt){const on=tbOn();
@@ -3022,7 +3022,7 @@ function tbUI(f){const on=tbOn(),o=$('#tbo'),m=$('#tbm'),mi=$('#tbmini');if(!o||
   const r=RD[hero],c=tbSc(hero),ue=!!EYS[hero],uc=TB.uc[hero]||0;mi.style.setProperty('--c',r.c);
   mi.innerHTML=`<button data-tb="atk"><b>Atacar</b><i class="g">+1 AP</i></button>`+
    `<button data-tb="sk" ${TB.ap<c?'disabled':''}><b>${r.sk||'Habilidad'}</b><i>${c} AP</i></button>`+
-   (ue?`<button data-tb="ult" ${TB.ap<TBUC||uc<TBU?'disabled':''}><b>Ultimate</b><i>${uc<TBU?'Carga '+uc+'/'+TBU:TBUC+' AP'}</i></button>`:'')}
+   (ue?`<button data-tb="ult" ${uc<TBU?'disabled':''}><b>Ultimate</b><i class="${uc<TBU?'':'g'}">${uc<TBU?'Carga '+uc+'/'+TBU:'Lista'}</i></button>`:'')}
 {const m=$('#tbmini');if(m&&m.addEventListener)m.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tb]');if(b&&!b.disabled&&!s.auto)tbDo(b.dataset.tb)})}
 
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
