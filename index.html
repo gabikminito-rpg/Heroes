@@ -1777,7 +1777,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
   <div id="tbm" hidden></div>
   <div id="tog">
     <button class="tg" id="tAuto">Auto</button>
-    <button class="tg" id="tSpd">Velocidad x1</button>
+    <button class="tg" id="tSpd">Velocidad x1</button><button class="tg" id="tTb">Turnos</button>
   </div>
   <nav>
     <button data-tab="m_quest">Misiones</button>
@@ -3329,9 +3329,9 @@ function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
   menuBadge()
 }
 $('#boss').onclick=()=>{s.bossFail=false;startBoss();closeSheet()};
-const tAuto=$('#tAuto'),tSpd=$('#tSpd');
-const togs=()=>{tAuto.classList.toggle('on',s.auto);tAuto.textContent='AUTO';tAuto.title=tAuto.ariaLabel=s.auto?'Auto: sí':'Auto: no';tSpd.classList.toggle('on',s.spd>1);tSpd.textContent='x'+s.spd;tSpd.title=tSpd.ariaLabel='Velocidad x'+s.spd};
-tAuto.onclick=()=>{s.auto=!s.auto;togs()};tSpd.onclick=()=>{s.spd=s.spd>1?1:2;togs()};
+const tAuto=$('#tAuto'),tSpd=$('#tSpd'),tTb=$('#tTb');
+const togs=()=>{tAuto.classList.toggle('on',s.auto);tAuto.textContent='AUTO';tAuto.title=tAuto.ariaLabel=s.auto?'Auto: sí':'Auto: no';tSpd.classList.toggle('on',s.spd>1);tSpd.textContent='x'+s.spd;tSpd.title=tSpd.ariaLabel='Velocidad x'+s.spd;tTb.classList.toggle('on',!!s.tb);tTb.textContent=s.tb?'Turnos':'Tiempo real';tTb.title=tTb.ariaLabel=s.tb?'Combate por turnos':'Combate en tiempo real'};
+tAuto.onclick=()=>{s.auto=!s.auto;togs()};tSpd.onclick=()=>{s.spd=s.spd>1?1:2;togs()};tTb.onclick=()=>{s.tb=s.tb?0:1;TB.ph='wait';TB.q=[];for(const e of foes)e.go=0;for(const id of s.team)if(id&&hs(id).m===1&&!s.tb)hs(id).m=0;togs();tbUI(1);save()};
 
 function multiCost(st,lv,n){let c=0;for(let k=0;k<n;k++)c+=st.b*st.g**(lv+k);return c}
 function buyCount(st){const lv=s.lv[st.k],cap=st.max?st.max-lv:1e9;if(s.buy!=='max')return Math.max(1,Math.min(s.buy,cap));let n=0,c=0;while(n<cap&&n<1000){const nx=st.b*st.g**(lv+n);if(c+nx>s.gold)break;c+=nx;n++}return Math.max(1,n)}
