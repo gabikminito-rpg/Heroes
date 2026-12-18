@@ -2923,15 +2923,15 @@ function wvNext(){if(wv.st!==s.stage||wv.w>=wv.n){wv.w=0;wv.st=s.stage}wv.n=wvN(
 function wvClear(){wv.live=false;spawnT=1.6;const g=goldKill()*(2+wv.w);s.gold+=g;addStat('gold',g);
   if(wv.w>=wv.n){const first=s.kills<NEED;s.kills=NEED;if(first)banner('¡OLEADAS SUPERADAS!','#ffd23f',s.auto&&!s.bossFail?'Llega el jefe':'Toca Jefe cuando quieras');spawnT=2.2}}
 function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';if(s.stage===50||s.stage===10)dgUse(s.stage===50?'aurora':'caza');timer=s.stage===50||s.stage===10?DGX.t+DGX.dur.in:ENE.boss.t;foes=[];shots=[];hp=maxHp();
-  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===50||s.stage===10){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6,enemyAtk()*ENE.normal.atk);if(s.stage!==50&&s.stage!==10)banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():s.tb?'Derrótalo antes de la última ronda':'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
+  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===50||s.stage===10){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6,enemyAtk()*ENE.normal.atk);if(s.stage!==50&&s.stage!==10)banner(ch?'¡JEFE DEL CAPÍTULO!':stLabel().toUpperCase(),ch?'#ff9a4d':'#9ff1ff',ch?bossName():s.tb?'Gana antes de la última ronda':'Gana antes de que acabe el tiempo');SFX.play('boss')}}
 function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mode!=='farm'||(!paid&&s.dkeys[k]<1)){if(paid){s.dkeys[k]++;save()}return}trn();bstReset();mode=k==='gold'?'dun':k==='cores'?'vcore':'horde';hold={k:paid?null:k,paid:paid?k:null,txt:k==='gold'?'Mazmorra de oro':k==='cores'?'Bóveda de núcleos':'Horda de gemas'};timer=DUN_T;dunDmg=0;hordeG=0;foes=[];shots=[];hp=maxHp();spawnT=0;
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
   toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas: aguanta y derrota a todos')}
 function endMode(win){const dg=mode==='dun'||mode==='vcore'||mode==='horde';
   if(mode==='boss'&&APT){APT=null;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'&&KBT){const k=KBT;KBT=null;s.stage=k.st;s.kills=k.k;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
-  if(mode==='boss'){if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*30;s.gold+=bg;s.gems+=20;s.tix.n+=chap?6:1;if(chap)s.tix.p+=2;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+20 gemas · +'+fmt(bg)+' oro · +'+(chap?'6 tickets':'1 ticket'));if(chap)chapClear(cs);SFX.play('win');
-    if(!chap){const st=resStars(Math.max(0,hp)/maxHp()),rw=obC(obI(''),'+'+fmt(bg)+' oro')+obC(obI('gm'),'+20 gemas')+obC(tkIco('n'),'+1 ticket');setTimeout(()=>{if(mode!=='farm'||modal.classList.contains('show'))return;resWin('¡Jefe '+stLabelOf(cs)+' vencido!',st,rw,[['Seguir','close']],{})},1500)}}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón y toca ¡Batalla!');SFX.play('lose');setTimeout(defeatWin,1300)}}
+  if(mode==='boss'){fighting=false;if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*60;s.gold+=bg;s.gems+=20;s.tix.n+=chap?6:1;if(chap)s.tix.p+=2;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+20 gemas · +'+fmt(bg)+' oro · +'+(chap?'6 tickets':'1 ticket'));if(chap)chapClear(cs);SFX.play('win');
+    if(!chap){const st=resStars(Math.max(0,hp)/maxHp()),rw=obC(obI(''),'+'+fmt(bg)+' oro')+obC(obI('gm'),'+20 gemas')+obC(tkIco('n'),'+1 ticket');setTimeout(()=>{if(mode!=='farm'||modal.classList.contains('show'))return;resWin('¡Etapa '+stLabelOf(cs)+' superada!',st,rw,[['Seguir','close']],{})},1500)}}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón y toca ¡Batalla!');SFX.play('lose');setTimeout(defeatWin,1300)}}
   if(mode==='dun')dunEnd('gold',win);
   extEnd(win);
   if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}
@@ -3075,7 +3075,7 @@ function update(dt){dcTT(dt);fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);bar
   if(s.day!==today())newDay();if(s.wk!==weekId())newWeek();hhSync();
   if(mode==='horde'){if(tbOn()){if(alive().length<TBQ+2)hordeSpawn()}else{spawnT-=dt;if(spawnT<=0){spawnT=.55;hordeSpawn()}}}
   if(mode!=='farm')fighting=true;if(fighting)BST.t+=dt;
-  if(mode==='farm'){if(!fighting);else if(!alive().length){if(wv.live)wvClear();spawnT-=dt;if(spawnT<=0){if(s.auto&&s.kills>=NEED&&!s.bossFail)startBoss();else wvNext()}}}
+  if(mode==='farm'){if(fighting&&!alive().length)fighting=false}
   else{if(!tbOn())timer-=dt;if(timer<=0){endMode(false);return}}
   {const h0=hp;if(!tbOn()||TB.ph==='foe')hp=Math.min(maxHp(),hp+maxHp()*pkSum('reg')*dt*(tbOn()?3:1));if(fighting)BST.hl+=Math.max(0,hp-h0)}
   const fx0=frontX();
@@ -3510,8 +3510,8 @@ function stx(e,v){if(e&&e.textContent!==v)e.textContent=v}function sty(e,w){if(e
 function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
   stx($('#gold'),fmt(s.gold));stx($('#gems'),fmt(s.gems));{const sl=mode==='tower'?'Torre':mode==='dun'?'Mazmorra':mode==='vcore'?'Bóveda':mode==='horde'?'Horda':stLabel();const se=$('#stg');if(se.textContent!==sl)se.textContent=sl}
   const mh=maxHp();sty($('#hp i'),Math.max(0,hp/mh*100).toFixed(2)+'%');stx($('#hptxt'),`Escuadrón ${fmt(Math.max(0,hp))}/${fmt(mh)}`);
-  {const pr=mode!=='farm'||s.kills>=NEED?1:Math.max(0,(wv.w-1+(wv.live?Math.min(1,wv.k/wv.tot):1))/wv.n);sty($('#prog i'),(pr*100).toFixed(2)+'%');$('#prog').style.setProperty('--wn',wv.n)}stx($('#ptxt'),mode==='farm'?(s.kills>=NEED?'Jefe listo':`Oleada ${Math.max(1,wv.w)}/${wv.n}`):mode==='boss'?(APT?'Electrodomésticos '+(APT.ph+1)+'/3':'Jefe de etapa'):mode==='tower'?'Piso '+s.tower:mode==='horde'?'+'+hordeG+' gemas':mode==='vcore'?'Bóveda · Nivel '+dunLv:'Mazmorra · Nivel '+dunLv);
-  const bb=$('#boss');{const d=!(mode==='farm'&&s.kills>=NEED);if(bb.disabled!==d)bb.disabled=d}bb.classList.toggle('ready',!bb.disabled);{const v=mode==='farm'?'':'hidden';if(bb.style.visibility!==v)bb.style.visibility=v}
+  {const pr=mode!=='farm'||s.kills>=NEED?1:Math.max(0,(wv.w-1+(wv.live?Math.min(1,wv.k/wv.tot):1))/wv.n);sty($('#prog i'),(pr*100).toFixed(2)+'%');$('#prog').style.setProperty('--wn',wv.n)}{const v=mode==='farm'||mode==='boss'&&!APT?'hidden':'';if($('#prog').style.visibility!==v)$('#prog').style.visibility=v}stx($('#ptxt'),mode==='farm'?stLabel():mode==='boss'?(APT?'Electrodomésticos '+(APT.ph+1)+'/3':stLabel()):mode==='tower'?'Piso '+s.tower:mode==='horde'?'+'+hordeG+' gemas':mode==='vcore'?'Bóveda · Nivel '+dunLv:'Mazmorra · Nivel '+dunLv);
+  const bb=$('#boss');{const d=!(mode==='farm'&&s.kills>=NEED);if(bb.disabled!==d)bb.disabled=d}bb.classList.toggle('ready',!bb.disabled);{const v='hidden';if(bb.style.visibility!==v)bb.style.visibility=v}
   stx($('#timer'),mode==='farm'?'':(tbOn()&&TB.R?'Ronda '+Math.min(TB.rnd,TB.R)+'/'+TB.R:Math.ceil(timer)+'s')+(mode==='dun'||mode==='vcore'?' · '+(dunFoe?Math.ceil(100*Math.max(0,dunFoe.hp)/dunFoe.max):0)+'%':''));
   skillsEl.querySelectorAll('.sk[data-i]').forEach(b=>{const id=s.team[b.dataset.i];const p=!id?0:tbOn()?((TB.cd||{})[id]||0)/tbSc(id):(cds[id]||0)/RD[id].cd;b.style.setProperty('--p',p);b.classList.toggle('on',p===0)});
   skillsEl.querySelectorAll('.sk[data-e]').forEach(b=>{const id=s.team[b.dataset.e],c=ecd[id]||0,T=tbOn(),p=T?0:c/(ECD*Math.max(.4,1-.03*s.lab.cd)),bt=b.firstChild,u=(TB.uc||{})[id]||0,tx=T?(u>=TBU?'ULT':'ULT '+u+'/'+TBU):c>0?Math.ceil(c)+'s':'ULT';b.style.setProperty('--p',p);b.classList.toggle('on',T?(TB.ph==='hero'&&TB.cur===id&&u>=TBU):c<=0);if(bt.textContent!==tx)bt.textContent=tx});
@@ -4133,9 +4133,11 @@ let uiPrev=performance.now();
 function uiTick(){const now=performance.now(),dt=Math.min(.1,(now-uiPrev)/1000);uiPrev=now;if(sheetOpen())scCur();bnrTick(dt);passTick(dt);fairTick(dt);gTick(dt);htCheck(dt);lobbyTick();lobUI(dt)}
 /* lobby: el escuadrón espera hasta que tocas ¡Batalla! */
 const fwrap=$('#fight'),fgo=$('#fgo');
-fgo.onclick=()=>{if(hold){const h=hold;hold=null;if(h.k)s.dkeys[h.k]=Math.max(0,s.dkeys[h.k]-1);save();fwrap.classList.remove('show');return}if(s.tut.d&&mode==='farm'&&!fighting){prepOpen();return}fighting=true;bstReset();spawnT=.2;wvResume();fwrap.classList.remove('show')};
+fgo.onclick=()=>{if(hold){const h=hold;hold=null;if(h.k)s.dkeys[h.k]=Math.max(0,s.dkeys[h.k]-1);save();fwrap.classList.remove('show');return}if(s.tut.d&&mode==='farm'&&!fighting){prepOpen();return}stGo()};
 const PRP={on:false,t:0,el:null};
-function prepGo(){prepClose();if(mode!=='farm'||fighting)return;fighting=true;bstReset();spawnT=.2;wvResume();fwrap.classList.remove('show')}
+function prepGo(){prepClose();if(mode!=='farm'||fighting)return;stGo()}
+/* v79: sin oleadas: ¡BATALLA! empieza la pelea por turnos de la etapa, y al terminar vuelves al lobby */
+function stGo(){if(mode!=='farm')return;fwrap.classList.remove('show');s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true}
 function prepClose(){PRP.on=false;if(PRP.el){PRP.el.remove();PRP.el=null}}
 function prepOpen(){if(PRP.on)return;const P=pwr(),Rp=recPow(),el=document.createElement('div');el.id='prep';
   el.innerHTML=`<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>${s.kills>=NEED?'Jefe':'Enemigos'}</small><b>${s.kills>=NEED?escH(bossName()):Math.min(s.kills,NEED)+'/'+NEED}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`;
@@ -4149,7 +4151,7 @@ function prepDraw(dt){const c=document.getElementById('ppcv');if(!c||!c.getConte
   const T=s.team.filter(id=>ART[id]),n=Math.max(1,T.length),sw=w/n,by=h-14;
   T.forEach((id,i)=>{const cx=sw*(i+.5);g.save();g.translate(cx,by);g.scale(1,.3);g.globalAlpha=.55;g.fillStyle=RCOL[RD[id].r]||'#ffd23f';g.beginPath();g.arc(0,0,Math.min(sw*.38,34),0,7);g.fill();g.restore();g.globalAlpha=1;drawIdle(g,id,cx,by+2,sw*.95,h-18,PRP.t+i*.37)})}
 function lobbyTick(){{const fm=$('#fmap');if(fm){const v=!!s.tut.d&&!hold;if(fm.classList.contains('show')!==v)fm.classList.toggle('show',v);const d=v&&mapCan();if(fm.classList.contains('dot')!==d)fm.classList.toggle('dot',d)}}if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'){fr._h='h';fr.innerHTML=hold.k?'Gasta 1 llave al empezar':''}return}const on=mode==='farm'&&!fighting&&!bootOn;if(fwrap.classList.contains('show')!==on)fwrap.classList.toggle('show',on);
-  if(on){const tx=`${stLabel()} · ${s.kills>=NEED?'jefe listo':wvN()+' oleadas y jefe'}`;const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),Rp=recPow(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b> · Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
+  if(on){const tx=stLabel();const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),Rp=recPow(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b> · Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
 
 /* lobby: cuarto con Kiko (reposo / reaccion al tocarla), parallax suave e iconos alrededor */
 const LBA={bg:'a/lobby_fondo.webp',fr:'a/lobby_frente.webp',idle:'a/kiko_idle2.webp',tap:'a/kiko_tap2.webp'},LBK={w:360,h:498,cols:6,n:36,fps:12},LBI={};
@@ -4364,10 +4366,10 @@ const tutLockMsg=t=>t==='menu'?'El Menú se abre al terminar el capítulo 1':'Se
 const TUT=[
  {t:'¡Hola, comandante! Soy Pip. Te voy a enseñar a dirigir al Escuadrón Mochi en este primer capítulo.'},
  {t:'Toca ¡BATALLA! para empezar.',at:'#fgo',w:()=>fighting},
- {t:'Cada etapa tiene varias oleadas. Aquí arriba ves cuántas llevas.',at:'#top'},
+ {t:'Cada etapa es una sola pelea. Gánala y pasas a la siguiente.',at:'#top'},
  {t:'Peleas por turnos. Cuando le toca a un héroe, sale su menú a un lado: elige Atacar, su Habilidad o su Ultimate.'},
- {h:1,w:()=>s.kills>=NEED||s.stage>=2},
- {t:'¡Oleadas superadas! Toca Jefe. Tienes 12 rondas para vencerlo.',at:'#boss',w:()=>mode==='boss'||s.stage>=2},
+ {h:1,w:()=>s.stage>=2},
+ {h:1,w:()=>s.stage>=2},
  {h:1,w:()=>s.stage>=2},
  {t:'¡Primera etapa lista! Cada etapa te da gemas, oro y 1 ticket de reclutamiento. Te regalo 9 tickets más para tu primera tirada x10.',g:{tn:9,goldK:20}},
  {t:'Abre Reclutar.',at:'nav [data-tab="rec"]',w:()=>sheetOpen()&&tab==='rec'},
@@ -4408,7 +4410,7 @@ const TUT=[
  {t:'Toca una mejora que puedas pagar con tus núcleos.',at:'#panel .lbk.can .btn',w:()=>tutLab()>tutV,v:tutLab,opt:1},
  {t:'¡Listo! El oro de la Mazmorra lo gastas aquí en Héroes para subirlos de nivel, y las gemas de la Horda y la Torre en Reclutar.',at:'#evRail [data-ev="sq"]',look:1},
  {t:'Cierra y vamos por el jefe del capítulo, en la etapa 1-10.',at:'#scrBack',w:()=>!sheetOpen()},
- {h:1,w:()=>(s.stage>=10&&s.kills>=NEED)||s.stage>=11},
+ {h:1,w:()=>s.stage>=10},
  {t:'Este es el jefe del capítulo y es más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,w:()=>mode==='boss'||s.stage>=11},
  {h:1,w:()=>s.stage>=11,do:()=>{s.tut.mu=1}},
  {t:'¡Capítulo 1 completado! Ya se abrió el Menú. Antes de tu regalo te enseño los eventos. Toca Eventos.',at:'#lobby .lbb[data-go="m_cal"]',w:()=>sheetOpen()&&EVT.some(e=>e[0]===tab)},
@@ -4545,7 +4547,7 @@ var SFX=(()=>{let A=null,M=null;const last={};
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)SFX.play('btn')},true);
 const LPT={tab:{m_quest:'Misiones: tareas del día y de la semana con premios.',sq:'Escuadrón: sube de nivel, equipa y elige a tus héroes.',rec:'Reclutar: consigue héroes nuevos con gemas o tickets.',modes:'Modos: mazmorras, torre, bóveda y horda para ganar oro, núcleos y gemas.',menu:'Menú: ajustes, mapa, logros y más.'},
   go:{m_cal:'Eventos: premio de 7 días, feria, pase y guía del novato.',m_shop:'Tienda: gemas, ofertas y cosas útiles.'},
-  id:{lbProf:'Tu perfil: tu nombre, tu foto y tus números.',fgo:'¡Batalla!: empieza a pelear en tu etapa.',fmap:'Mapa: regiones y premios por avanzar.',home:'Casa: regresa al cuarto. Tu oleada se guarda.',boss:'Jefe: vence al jefe para pasar a la siguiente etapa.',gold:'Oro: sirve para subir de nivel y mejorar.',gems:'Gemas: sirven para reclutar y comprar.'},
+  id:{lbProf:'Tu perfil: tu nombre, tu foto y tus números.',fgo:'¡Batalla!: empieza a pelear en tu etapa.',fmap:'Mapa: regiones y premios por avanzar.',home:'Casa: regresa al cuarto.',boss:'Jefe: vence al jefe para pasar a la siguiente etapa.',gold:'Oro: sirve para subir de nivel y mejorar.',gems:'Gemas: sirven para reclutar y comprar.'},
   ev:{m_guide:'Novato: misiones de tus primeros días con premios.',m_cal:'7 días: entra cada día y reclama un premio.',m_fair:'Feria: gana boletos y gira la rueda.',m_pass:'Pase: sube de nivel jugando y reclama premios.'}};
 function lpText(b){if(!b)return '';const d=b.dataset||{};if(d.tab&&LPT.tab[d.tab])return LPT.tab[d.tab];if(d.lh)return 'Héroe: elige quién te espera en el cuarto.';if(d.go&&LPT.go[d.go])return LPT.go[d.go];if(d.ev&&LPT.ev[d.ev])return LPT.ev[d.ev];if(b.id&&LPT.id[b.id])return LPT.id[b.id];return ''}
 const LP={tm:0,el:null,sup:0,tip:null,x:0,y:0};
