@@ -2073,7 +2073,7 @@ const ENE={
  wave:{hpUp:.15},              /* cada oleada +15% de vida */
  reg:[1,1,1,1,1,1,1]           /* multiplicador por región, en orden del mapa */
 };
-const BOSSN=['Gran Refri','Gran Tele','Gran Estufa','Refri Rey','Dragón Aurora','Flor Carnívora','Sombra del Eclipse'];
+const BOSSN=['Rey Caza','Gran Tele','Gran Estufa','Refri Rey','Dragón Aurora','Flor Carnívora','Sombra del Eclipse'];
 const bossName=()=>BOSSN[Math.floor((s.stage-1)/10)%7];
 const KEY='mochiProto1',NEED=15,BOSS_T=30,DUN_T=30;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -2922,8 +2922,8 @@ function wvNext(){if(wv.st!==s.stage||wv.w>=wv.n){wv.w=0;wv.st=s.stage}wv.n=wvN(
   banner(`OLEADA ${wv.w}/${wv.n}`,last?'#ff9a4d':'#9ff1ff',last?'¡Élite!':'',1)}
 function wvClear(){wv.live=false;spawnT=1.6;const g=goldKill()*(2+wv.w);s.gold+=g;addStat('gold',g);
   if(wv.w>=wv.n){const first=s.kills<NEED;s.kills=NEED;if(first)banner('¡OLEADAS SUPERADAS!','#ffd23f',s.auto&&!s.bossFail?'Llega el jefe':'Toca Jefe cuando quieras');spawnT=2.2}}
-function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';timer=s.stage===50?DGX.t+DGX.dur.in:ENE.boss.t;foes=[];shots=[];hp=maxHp();
-  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===50){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl='DRAGÓN AURORA'}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6,enemyAtk()*ENE.normal.atk);if(s.stage!==50)banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():s.tb?'Derrótalo antes de la última ronda':'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
+function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';if(s.stage===50||s.stage===10)dgUse(s.stage===50?'aurora':'caza');timer=s.stage===50||s.stage===10?DGX.t+DGX.dur.in:ENE.boss.t;foes=[];shots=[];hp=maxHp();
+  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===50||s.stage===10){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6,enemyAtk()*ENE.normal.atk);if(s.stage!==50&&s.stage!==10)banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():s.tb?'Derrótalo antes de la última ronda':'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
 function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mode!=='farm'||(!paid&&s.dkeys[k]<1)){if(paid){s.dkeys[k]++;save()}return}trn();bstReset();mode=k==='gold'?'dun':k==='cores'?'vcore':'horde';hold={k:paid?null:k,paid:paid?k:null,txt:k==='gold'?'Mazmorra de oro':k==='cores'?'Bóveda de núcleos':'Horda de gemas'};timer=DUN_T;dunDmg=0;hordeG=0;foes=[];shots=[];hp=maxHp();spawnT=0;
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
   toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas: aguanta y derrota a todos')}
@@ -3080,7 +3080,7 @@ function update(dt){dcTT(dt);fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);bar
   {const h0=hp;if(!tbOn()||TB.ph==='foe')hp=Math.min(maxHp(),hp+maxHp()*pkSum('reg')*dt*(tbOn()?3:1));if(fighting)BST.hl+=Math.max(0,hp-h0)}
   const fx0=frontX();
   for(const id of s.team){const S=hs(id);if(S.hurt>0)S.hurt-=dt}
-  if(!SLPRE){SLPRE=1;for(const n of APK)for(const st of 'iwa')slImg(n,st)}
+  if(!SLPRE){SLPRE=1;for(const n of APK.concat(CHK))for(const st in SLM[n])if(st.length===1)slImg(n,st)}
   for(const e of foes)if(!e.dead&&e.sl===undefined)slInit(e);foeQueue(fx0,dt);tbTick(dt);const tbF=tbOn();
   for(const e of foes){if(e.dead)continue;if(e.sl===undefined)slInit(e);e.slow=Math.max(0,e.slow-dt);if(e.hitT>0)e.hitT-=dt;if(e.lg>0)e.lg-=dt;if(tbF&&e.tw)continue;if(e.ln){if(tbF&&TB.cur===e){tbLunge(e,dt);continue}tbLnEnd(e)}if(e.dg){dgTick(e,dt);continue}const stop=tbF&&e.sk!=null?tbStop(e,fx0):e.qx!=null&&!e.kb&&!e.gj&&!e.rs?Math.max(fStop(e,fx0),e.qx):fStop(e,fx0);e.tbi=tbF&&e.x<=stop+1&&!(TB.ph==='foe'&&TB.cur===e)&&!(e.kb&&TBKS[e.ks])?1:0;
     if(tbF&&tbSp(e)&&e.x<=stop+1&&!(TB.ph==='foe'&&TB.cur===e)&&!(e.kb&&TBKS[e.ks]))continue;
@@ -3200,7 +3200,7 @@ const SLI={};let SLPRE=0;
 function slImg(n,st){const k=n+st;let o=SLI[k];if(!o){o=SLI[k]={ok:false,m:SLM[n][st]};const im=new Image();im.onload=()=>{o.im=im;o.ok=true};im.src='a/sl_'+n+'_'+st+'.webp'}return o}
 const slZone=()=>{const c=Math.floor((s.stage-1)/10)+1;return c>=2&&c<=4?1:c>=5&&c<=6?.5:0};
 function slInit(e){e.sl=0;e.apk=1;if(e.kb||e.gj||e.rs||e.dg||e.vault||e.vk)return;
-  e.sl=e.boss?['refri','tele','estufa'][Math.floor((s.stage-1)/10)%3]:e.elite?'refri':APK[Math.floor((e.ph||0)*10)%3];e.apk=e.boss?1.6:e.elite?1.3:1;for(const st of 'iwa')slImg(e.sl,st)}
+  const c1=ch1();e.sl=e.boss?(c1?CHK[(s.stage-1)%3]:['refri','tele','estufa'][Math.floor((s.stage-1)/10)%3]):e.elite?(c1?'ropero':'refri'):(c1?CHK:APK)[Math.floor((e.ph||0)*10)%3];e.apk=e.boss?1.6:e.elite?1.3:1;for(const st in SLM[e.sl])if(st.length===1)slImg(e.sl,st)}
 /* golpe cada 1.6 s (élite y jefe 1.9) con el daño ajustado para que pegue lo mismo por segundo; entre golpe y golpe se ve su idle */
 const slL=e=>e.boss||e.elite?1.9:1.6,slA=e=>e.boss||e.elite?1.1:.9,slD=e=>e.sl?slL(e)/(e.boss||e.elite?1.5:1.2):1;
 const slQ=e=>slA(e)*SLM[e.sl].imp/SLM[e.sl].a.n;
@@ -3208,7 +3208,8 @@ function slmDraw(e){const n=e.sl,near=e.x<=fStop(e,frontX())+3||tbFX&&e.arr&&!e.
   if(e.tbi){st='i';f=Math.floor(T*15+e.ph*30)}else if(!near){st='w';f=Math.floor(T*20+e.ph*30)}
   else{const L=slL(e),A=slA(e),N=SLM[n].a.n,imp=SLM[n].imp,tn=Math.max(0,e.at),ts=L-tn;
     if(e.arr&&tn<=A*imp/N){st='a';f=Math.floor(imp-tn/A*N)}else if(e.sh&&ts<=A*(N-imp)/N){st='a';f=Math.floor(imp+ts/A*N)}else{st='i';f=Math.floor(T*15+e.ph*30)}}
-  const o=slImg(n,st),m=o.m;f=st==='a'?Math.max(0,Math.min(m.n-1,f)):f%m.n;
+  if(st==='a'){if(!e.inA){e.inA=1;if(SLM[n].b)e.sb=!e.sb}}else e.inA=0;
+  const o=slImg(n,st==='a'&&e.sb&&SLM[n].b?'b':st),m=o.m;f=st==='a'?Math.max(0,Math.min(m.n-1,f)):f%m.n;
   const q=e.apk||1,k=m.k*q,x=e.x+(e.kx||0),fy=e.y+30,I=SLM[n].i,bh=I.fy*I.k*q,bw0=I.fw*I.k*q;
   ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,fy-2,bw0*.3,e.boss||e.elite?7:4,0,0,7);ctx.fill();
   if(!o.ok){ctx.fillStyle='#5aa8ff';ctx.beginPath();ctx.arc(x,fy-bh*.4,e.r,0,7);ctx.fill();return}
@@ -3258,26 +3259,28 @@ function rsDraw(e){const[c,f]=rsFrame(e),o=RS[c],x=e.x+(e.kx||0),fy=e.y+39;
   if(!e.rsd&&!BOSSBAR()){const bw=60,by=fy-110;ctx.fillStyle='#0008';ctx.fillRect(x-bw/2,by,bw,5);ctx.fillStyle='#ff5a6e';ctx.fillRect(x-bw/2,by,bw*Math.max(0,e.hp/e.max),5)}
   ctx.fillStyle='#fff';ctx.font='800 12px "Fredoka",sans-serif';ctx.textAlign='center';ctx.fillText(e.lbl||'REY SLIME',x,fy+14)}
 /* Dragón Aurora (jefe de la etapa 50): entrada con portal, idle y 3 ataques; hojas a/dg_<in|idle|a1|a2|ult>.webp ya espejadas a la izquierda */
-const DGM={"in":{"fw":494,"fh":683,"cols":6,"n":60,"ax":269.0,"fy":345.0,"k":0.34},"idle":{"fw":476,"fh":616,"cols":6,"n":32,"ax":249.0,"fy":278.0,"k":0.34},"a1":{"fw":477,"fh":571,"cols":6,"n":36,"ax":250.0,"fy":256.0,"k":0.34},"a2":{"fw":463,"fh":573,"cols":6,"n":36,"ax":244.0,"fy":236.0,"k":0.34},"ult":{"fw":481,"fh":617,"cols":6,"n":30,"ax":252.0,"fy":308.0,"k":0.34}};
-const DG={};function dgLoad(){for(const k in DGM)if(!DG[k]){const o=DG[k]={ok:false,m:DGM[k]},im=new Image();im.onload=()=>{o.im=im;o.ok=true};im.src='a/dg_'+k+'.webp'}}
-const DGX={hp:6,dmg:1.3,res:.9,t:120,dd:1.6,dur:{in:6.2,a1:3,a2:3.4,ult:3.2},hit:{a1:.47,a2:.84,ult:.6},mul:{a1:1.2,a2:1.8,ult:3.2}};
+/* v78: el mismo motor sirve a dos jefes: Dragón Aurora (etapa 50) y Rey Caza (etapa 10); dgUse elige cuál */
+const DGS={aurora:{p:'dg',fo:-12,sh:66,lb:84,ifps:8,zm:.2,zy:0,M:{"in":{"fw":494,"fh":683,"cols":6,"n":60,"ax":269.0,"fy":345.0,"k":0.34},"idle":{"fw":476,"fh":616,"cols":6,"n":32,"ax":249.0,"fy":278.0,"k":0.34},"a1":{"fw":477,"fh":571,"cols":6,"n":36,"ax":250.0,"fy":256.0,"k":0.34},"a2":{"fw":463,"fh":573,"cols":6,"n":36,"ax":244.0,"fy":236.0,"k":0.34},"ult":{"fw":481,"fh":617,"cols":6,"n":30,"ax":252.0,"fy":308.0,"k":0.34}},X:{hp:6,dmg:1.3,res:.9,t:120,dd:1.6,tt:6.2*.52,dur:{in:6.2,a1:3,a2:3.4,ult:3.2},hit:{a1:.47,a2:.84,ult:.6},mul:{a1:1.2,a2:1.8,ult:3.2}},name:'DRAGÓN AURORA'},
+ caza:{p:'rc',fo:30,sh:30,lb:46,ifps:12,zm:.45,zy:-48,M:{"in":{"fw":523,"fh":300,"cols":6,"n":48,"ax":307.0,"fy":281.2,"k":0.5},"idle":{"fw":230,"fh":284,"cols":6,"n":36,"ax":104.3,"fy":281.2,"k":0.5},"a1":{"fw":357,"fh":310,"cols":6,"n":36,"ax":229.9,"fy":270.7,"k":0.5},"a2":{"fw":493,"fh":320,"cols":6,"n":36,"ax":276.9,"fy":281.2,"k":0.5}},X:{hp:6,dmg:1,res:1,t:120,dd:1.6,cin:6.2,tt:3.75,dur:{in:8,a1:3,a2:3},hit:{a1:12/36,a2:17/36},mul:{a1:1.3,a2:1.8}},name:'REY CAZA'}};
+let DGK='',DGM,DGX;const DG={};function dgUse(k){if(DGK===k)return;DGK=k;DGM=DGS[k].M;DGX=DGS[k].X;for(const q in DG)delete DG[q]}dgUse('aurora');
+function dgLoad(){const pf=DGS[DGK].p;for(const k in DGM)if(!DG[k]){const o=DG[k]={ok:false,m:DGM[k]},im=new Image();im.onload=()=>{o.im=im;o.ok=true};im.src='a/'+pf+'_'+k+'.webp'}}
 function dgGo(e,st){e.dgs=st;e.rt=0;e.dd=0}
-function dgPick(e){e.dn=(e.dn||0)+1;return e.dn%4===0?'ult':Math.random()<.4?'a2':'a1'}
+function dgPick(e){e.dn=(e.dn||0)+1;if(!DGM.ult)return Math.random()<.45?'a2':'a1';return e.dn%4===0?'ult':Math.random()<.4?'a2':'a1'}
 function dgTick(e,dt){const st=e.dgs;
   if(st==='in'){if(!DG.in||!DG.in.ok||!DG.idle||!DG.idle.ok)return;e.rt+=dt;if(e.rt>=DGX.dur.in){e.inv=0;e.arr=1;dgGo(e,'idle')}return}
   e.rt+=dt;
   if(e.dgd){if(e.rt>=DGX.dd){e.inv=0;e.dgdone=1;e.hp=0;kill(e)}return}
   if(st==='idle'){if(!tbOn()){e.at-=dt;if(e.at<=0){e.at=3.5;dgGo(e,dgPick(e))}}}
   else{if(!e.dd&&e.rt>=DGX.dur[st]*DGX.hit[st]){e.dd=1;barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);squadHit(foeDmg(e)*DGX.mul[st]*DGX.dmg)}if(e.rt>=DGX.dur[st])dgGo(e,'idle')}}
-function dgFrame(e){const st=e.dgs;if(st==='in')return['in',Math.min(DGM.in.n-1,Math.floor(e.rt/DGX.dur.in*DGM.in.n))];
-  if(st==='idle'||e.dgd)return['idle',Math.floor(T*8+(e.ph||0)*5)%DGM.idle.n];return[st,Math.min(DGM[st].n-1,Math.floor(e.rt/DGX.dur[st]*DGM[st].n))]}
+function dgFrame(e){const st=e.dgs,ci=DGX.cin||DGX.dur.in;if(st==='in'){if(e.rt<ci)return['in',Math.min(DGM.in.n-1,Math.floor(e.rt/ci*DGM.in.n))];return['idle',Math.floor((e.rt-ci)*DGS[DGK].ifps)%DGM.idle.n]}
+  if(st==='idle'||e.dgd)return['idle',Math.floor(T*DGS[DGK].ifps+(e.ph||0)*5)%DGM.idle.n];return[st,Math.min(DGM[st].n-1,Math.floor(e.rt/DGX.dur[st]*DGM[st].n))]}
 let DGC=null;
 function dgTint(o,f,px,py,dw,dh,col,al){const m=o.m;if(!DGC)DGC=document.createElement('canvas');const c=DGC,w=Math.ceil(dw*dpr),h=Math.ceil(dh*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
   const g=c.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.imageSmoothingQuality='high';g.drawImage(o.im,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,0,0,w,h);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,w,h);
   const a0=ctx.globalAlpha;ctx.globalAlpha=a0*al;ctx.drawImage(c,px,py,dw,dh);ctx.globalAlpha=a0}
-function dgDraw(e){const[c,f]=dgFrame(e),o=DG[c],x=e.x+(e.kx||0),p=e.dgd?Math.min(1,e.rt/DGX.dd):0,y=e.y-12-p*14;
-  if(c!=='in'){ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(x,e.y+66,34*(1-p*.5),8,0,0,7);ctx.fill()}
-  if(!o||!o.ok){ctx.fillStyle='#bff3ff55';ctx.beginPath();ctx.ellipse(x,e.y+66,40,11,0,0,7);ctx.fill();return}
+function dgDraw(e){const[c,f]=dgFrame(e),o=DG[c],G=DGS[DGK],x=e.x+(e.kx||0),p=e.dgd?Math.min(1,e.rt/DGX.dd):0,y=e.y+G.fo-p*14;
+  if(c!=='in'){ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(x,e.y+G.sh,34*(1-p*.5),8,0,0,7);ctx.fill()}
+  if(!o||!o.ok){ctx.fillStyle=DGK==='caza'?'#30202855':'#bff3ff55';ctx.beginPath();ctx.ellipse(x,e.y+G.sh,40,11,0,0,7);ctx.fill();return}
   const m=o.m,k=m.k,dw=m.fw*k,dh=m.fh*k,px=x-m.ax*k,py=y-m.fy*k,sm=ctx.imageSmoothingEnabled,a0=ctx.globalAlpha;
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   ctx.globalAlpha=a0*(1-p*p);ctx.drawImage(o.im,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,px,py,dw,dh);ctx.globalAlpha=a0;
@@ -3286,15 +3289,15 @@ function dgDraw(e){const[c,f]=dgFrame(e),o=DG[c],x=e.x+(e.kx||0),p=e.dgd?Math.mi
   if(e.fl>0)dgTint(o,f,px,py,dw,dh,'#ffffff',Math.min(1,e.fl*5));
   ctx.imageSmoothingEnabled=sm;
   if(!e.dgd&&!BOSSBAR()){const bw=60,by=y-m.fy*k-6;ctx.fillStyle='#0008';ctx.fillRect(x-bw/2,by,bw,5);ctx.fillStyle='#ff5a6e';ctx.fillRect(x-bw/2,by,bw*Math.max(0,e.hp/e.max),5)}
-  if(!e.dgd){ctx.fillStyle='#fff';ctx.font='800 12px "Fredoka",sans-serif';ctx.textAlign='center';ctx.fillText(e.lbl||'DRAGÓN AURORA',x,e.y+84)}}
+  if(!e.dgd){ctx.fillStyle='#fff';ctx.font='800 12px "Fredoka",sans-serif';ctx.textAlign='center';ctx.fillText(e.lbl||G.name,x,e.y+G.lb)}}
 /* cinemática del Dragón Aurora: congela la escena, oscurece, zoom, barras y título */
 const dcOn=()=>{for(const e of foes)if(e.dg&&e.dgs==='in'&&!e.dgd&&e.rt>0)return e;return null};
 const dcEnv=e=>{const D=DGX.dur.in,t=e.rt;return Math.max(0,Math.min(1,t/.9,(D-t)/1))};
 let DCT=null;
-function dcFx(e,dt){shk=Math.max(0,shk-dt*2);cflash=Math.max(0,cflash-dt*3);if(!DCT&&e.rt>=DGX.dur.in*.52){DCT={t:0};shk=1;cflash=.5}}
-function dcTT(dt){if(DCT){DCT.t+=dt;if(DCT.t>3.2)DCT=null}}
+function dcFx(e,dt){shk=Math.max(0,shk-dt*2);cflash=Math.max(0,cflash-dt*3);if(!DCT&&!e.dct&&e.rt>=DGX.tt){e.dct=1;DCT={t:0,k:DGK};shk=1;cflash=DGK==='caza'?.35:.5;if(DGK==='caza')SFX.play('boss')}}
+function dcTT(dt){if(DCT){DCT.t+=dt;if(DCT.t>(DCT.k==='caza'?3.4:3.2))DCT=null}}
 function dcDraw(){const d=dcOn();if(d){const a=dcEnv(d),h=FH*.085*a;ctx.fillStyle='#000';ctx.fillRect(0,0,W,h);ctx.fillRect(0,FH-h,W,h)}
-  if(!DCT)return;const t=DCT.t,D=3.2,a=Math.max(0,Math.min(1,t/.25,(D-t)/.5)),y=FH*.36,sc=t<.35?1.35-.35*(t/.35):1+.012*Math.sin(t*2);
+  if(!DCT)return;if(DCT.k==='caza'){rcTitle();return}const t=DCT.t,D=3.2,a=Math.max(0,Math.min(1,t/.25,(D-t)/.5)),y=FH*.36,sc=t<.35?1.35-.35*(t/.35):1+.012*Math.sin(t*2);
   ctx.save();ctx.translate(W/2,y);ctx.globalAlpha=a;
   const bw=W,bh=74,g=ctx.createLinearGradient(-bw/2,0,bw/2,0);g.addColorStop(0,'rgba(8,6,28,0)');g.addColorStop(.18,'rgba(8,6,28,.82)');g.addColorStop(.82,'rgba(8,6,28,.82)');g.addColorStop(1,'rgba(8,6,28,0)');ctx.fillStyle=g;ctx.fillRect(-bw/2,-bh/2,bw,bh);
   const lw=Math.min(W*.8,300)*Math.min(1,t/.5);ctx.strokeStyle='#e9c46a';ctx.lineWidth=2;for(const sy of[-1,1]){ctx.beginPath();ctx.moveTo(-lw/2,sy*bh/2);ctx.lineTo(lw/2,sy*bh/2);ctx.stroke();ctx.fillStyle='#ffe9a8';ctx.save();ctx.translate(0,sy*bh/2);ctx.rotate(Math.PI/4);ctx.fillRect(-4,-4,8,8);ctx.restore()}
@@ -3304,11 +3307,26 @@ function dcDraw(){const d=dcOn();if(d){const a=dcEnv(d),h=FH*.085*a;ctx.fillStyl
   const tw=ctx.measureText('DRAGÓN AURORA').width,gg=ctx.createLinearGradient(-tw/2,0,tw/2,0);gg.addColorStop(0,'#9ff7ff');gg.addColorStop(.5,'#ffffff');gg.addColorStop(1,'#d9b8ff');ctx.fillStyle=gg;ctx.fillText('DRAGÓN AURORA',0,6);
   const sx=(-tw/2-30)+(tw+60)*Math.min(1,Math.max(0,(t-.3)/.9));ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.5*(t<1.2?1:0);ctx.fillStyle='#fff';ctx.fillRect(sx-6,-20,10,48);
   ctx.restore()}
+/* v78: título de la entrada del Rey Caza, grande y en rojo */
+function rcTitle(){const t=DCT.t,D=3.4,a=Math.max(0,Math.min(1,t/.2,(D-t)/.5)),y=FH*.3,sc=t<.3?1.6-.6*(t/.3):1+.015*Math.sin(t*3),jit=t<.6?(1-t/.6)*3:0;
+  ctx.save();ctx.translate(W/2+(Math.random()-.5)*jit,y+(Math.random()-.5)*jit);ctx.globalAlpha=a;
+  const bw=W,bh=96,g=ctx.createLinearGradient(-bw/2,0,bw/2,0);g.addColorStop(0,'rgba(20,0,0,0)');g.addColorStop(.15,'rgba(20,0,0,.85)');g.addColorStop(.85,'rgba(20,0,0,.85)');g.addColorStop(1,'rgba(20,0,0,0)');ctx.fillStyle=g;ctx.fillRect(-bw/2,-bh/2,bw,bh);
+  const lw=Math.min(W*.86,340)*Math.min(1,t/.45);ctx.strokeStyle='#ff2a2a';ctx.lineWidth=2;for(const sy of[-1,1]){ctx.beginPath();ctx.moveTo(-lw/2,sy*bh/2);ctx.lineTo(lw/2,sy*bh/2);ctx.stroke()}
+  ctx.scale(sc,sc);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  ctx.font='700 11px "Fredoka",sans-serif';ctx.fillStyle='#ff8a8a';ctx.fillText('J E F E   D E L   C A P Í T U L O   1',0,-34);
+  const fs=Math.min(48,W*.13);ctx.font='400 '+fs+'px "Lilita One",sans-serif';ctx.shadowColor='#ff0000';ctx.shadowBlur=18;ctx.lineWidth=7;ctx.strokeStyle='#1a0000';ctx.strokeText('REY CAZA',0,0);
+  const tw=ctx.measureText('REY CAZA').width,gg=ctx.createLinearGradient(0,-fs/2,0,fs/2);gg.addColorStop(0,'#ff6a5a');gg.addColorStop(.55,'#e00000');gg.addColorStop(1,'#7a0000');ctx.fillStyle=gg;ctx.fillText('REY CAZA',0,0);ctx.shadowBlur=0;
+  ctx.font='400 15px "Lilita One",sans-serif';ctx.lineWidth=4;ctx.strokeStyle='#1a0000';ctx.strokeText('EL TERROR BAJO LA CAMA',0,fs*.62);ctx.fillStyle='#ff3b3b';ctx.fillText('EL TERROR BAJO LA CAMA',0,fs*.62);
+  const sx=(-tw/2-30)+(tw+60)*Math.min(1,Math.max(0,(t-.25)/.8));ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.45*(t<1.1?1:0);ctx.fillStyle='#ffb0a0';ctx.fillRect(sx-6,-fs/2,10,fs);
+  ctx.restore()}
 /* v61: cuánto ocupa cada enemigo (medido en sus animaciones idle y walk, px CSS: izq, der, alto) */
 const SLB={"redondo":[34,33,67],"arrastrado":[27,27,40],"patineta":[31,33,52],"mago":[45,27,68],"bandroja":[45,33,82],"ninja":[38,29,74],"silla":[39,50,62],"gorra":[33,70,64],"copa":[34,36,92],"grandote":[51,42,85]};
 /* Electrodomésticos (prueba): tele, refri y estufa son enemigos normales con hojas a/sl_<tipo>_<i|w|a>.webp. Ronda 1: refri · 2: estufa + refri · 3: los tres. Sin recompensas y sin tocar el avance. La estufa usa un ataque hecho por código (falta su clip) */
 const APM={"tele":{"imp":17,"i":{"fw":124,"fh":145,"cols":6,"n":30,"ax":60.4,"fy":141.7,"k":0.4167},"w":{"fw":125,"fh":148,"cols":6,"n":30,"ax":62.6,"fy":144.9,"k":0.4167},"a":{"fw":273,"fh":174,"cols":6,"n":30,"ax":149.8,"fy":168.9,"k":0.4167}},"refri":{"imp":7,"i":{"fw":106,"fh":179,"cols":6,"n":30,"ax":52.4,"fy":175.5,"k":0.4167},"w":{"fw":200,"fh":183,"cols":6,"n":30,"ax":99.9,"fy":177.3,"k":0.4167},"a":{"fw":331,"fh":246,"cols":6,"n":30,"ax":258.3,"fy":196.1,"k":0.4167}},"estufa":{"imp":13,"i":{"fw":130,"fh":181,"cols":6,"n":30,"ax":71.3,"fy":177.6,"k":0.4167},"w":{"fw":132,"fh":156,"cols":6,"n":30,"ax":70.6,"fy":150.3,"k":0.4167},"a":{"fw":317,"fh":151,"cols":6,"n":30,"ax":228.0,"fy":148.0,"k":0.4167}}},APB={tele:[27,27,60],refri:[23,23,74],estufa:[31,26,60]},APW=[['refri'],['estufa','refri'],['tele','estufa','refri']],APS={tele:{h:1,a:1.1},refri:{h:1.5,a:.9},estufa:{h:1,a:1.25}},APX=8,APN={tele:'Tele',refri:'Refri',estufa:'Estufa'};
 Object.assign(SLM,APM);Object.assign(SLB,APB);const APK=['tele','refri','estufa'];
+/* v78: capítulo 1 (etapas 1-1 a 1-10): ropero, cama y espejo; el espejo alterna dos ataques (hojas a y b) */
+const CHM={"ropero":{"i":{"fw":130,"fh":171,"cols":6,"n":36,"ax":65.2,"fy":169.4,"k":0.4167},"w":{"fw":132,"fh":177,"cols":6,"n":36,"ax":69.4,"fy":174.0,"k":0.4167},"a":{"fw":325,"fh":224,"cols":6,"n":36,"ax":173.7,"fy":196.8,"k":0.4167},"imp":16},"cama":{"i":{"fw":158,"fh":127,"cols":6,"n":36,"ax":59.3,"fy":125.8,"k":0.4167},"w":{"fw":166,"fh":133,"cols":6,"n":36,"ax":66.1,"fy":131.3,"k":0.4167},"a":{"fw":233,"fh":158,"cols":6,"n":36,"ax":134.2,"fy":138.1,"k":0.4167},"imp":18},"espejo":{"i":{"fw":98,"fh":157,"cols":6,"n":36,"ax":46.6,"fy":154.0,"k":0.4167},"w":{"fw":98,"fh":157,"cols":6,"n":36,"ax":46.6,"fy":154.0,"k":0.4167},"a":{"fw":291,"fh":198,"cols":6,"n":36,"ax":189.3,"fy":173.4,"k":0.4167},"b":{"fw":265,"fh":198,"cols":6,"n":36,"ax":189.3,"fy":173.4,"k":0.4167},"imp":13}},CHB={ropero:[25,25,70],cama:[33,32,52],espejo:[19,19,62]};Object.assign(SLM,CHM);Object.assign(SLB,CHB);const CHK=['ropero','cama','espejo'];
+const ch1=()=>(mode==='farm'||mode==='boss')&&!APT&&!KBT&&s.stage<=10;
 function apWave(n){const ids=APW[APT.ph],LN=laneYs(ids.length);foes=[];shots=[];WPJ.length=0;APT.pend=0;
   ids.forEach((id,i)=>{const S=APS[id],h=enemyHp()*ENE.normal.hp*S.h*APX;foes.push({x:W+20+i*52,y:LN[i],hp:h,max:h,atk:enemyAtk()*ENE.normal.atk*S.a,spd:ENE.normal.spd[0]+Math.random()*(ENE.normal.spd[1]-ENE.normal.spd[0]),slow:0,at:.6+Math.random()*.9,r:13,boss:false,ph:Math.random()*6,ng:1,sl:id});for(const st of 'iwa')slImg(id,st)});
   if(n){const a=TB.ap;tbReset();TB.ap=a}
@@ -3451,7 +3469,7 @@ function draw(){
   {const g0=ctx.createLinearGradient(0,Y0,0,Y0+H*.36);g0.addColorStop(0,rg.c1);g0.addColorStop(1,rg.c2);ctx.fillStyle=g0;ctx.fillRect(0,0,W,FH)}
   let ab=0;try{ab=ALB.on&&albEl.offsetHeight||0}catch(e){}const av=FH-ab-Y0-4,op=ab>0&&av<H,kt=op?Math.min(1,Math.max(.4,av/(H*.68))):1,ot=op?H*.3:0;vk+=(kt-vk)*.2;vo+=(ot-vo)*.2;if(Math.abs(kt-vk)<.002){vk=kt;vo=ot}
   vT.x=Math.round(W*(1-vk)/2);vT.y=Math.round(Y0-vo*vk);vT.k=vk;ctx.translate(vT.x,vT.y);ctx.scale(vk,vk);if(shk>0)ctx.translate((Math.random()-.5)*shk*7,(Math.random()-.5)*shk*7);
-  {const d=dcOn();if(d){const z=1+.2*dcEnv(d);ctx.translate(d.x,d.y);ctx.scale(z,z);ctx.translate(-d.x,-d.y)}}
+  {const d=dcOn();if(d){const G=DGS[DGK],z=1+G.zm*dcEnv(d),cy=d.y+G.zy;ctx.translate(d.x,cy);ctx.scale(z,z);ctx.translate(-d.x,-cy)}}
   bgBlit(BX,rg);
   tbDraw();
   if(s.drone){const dy=H*.24+Math.sin(T*3)*3;ctx.fillStyle='#6fd3ff';ctx.fillRect(58,dy-7,24,12);ctx.fillStyle='#fff';ctx.fillRect(56,dy-11,28,3)}
@@ -4304,7 +4322,7 @@ function preFirst(){const L=[],add=x=>{if(!x)return;const im=typeof x==='string'
   try{for(const id of s.team){if(!id||!ART[id])continue;warmHero(id);const a=ART[id];add(a.imI);add(a.imA);if(a.S)add(a.imS);if(a.P)add(a.P);const u=ULT[id];if(u){add(u.imA);add(u.imB);if(u.G)add(u.imG)}}}catch(e){}
   try{if(typeof MU!=='undefined'){add(MU.A);add(MU.B)}if(typeof RU!=='undefined')add(RU.A)}catch(e){}
   try{const BX=BGX[regIdx()%7];add(BX.s);add(BX.g);add(BGX[6].s);add(BGX[6].g)}catch(e){}
-  try{for(const n of APK)for(const st of 'iwa')add('a/sl_'+n+'_'+st+'.webp')}catch(e){}
+  try{for(const n of CHK.concat(APK))for(const st in SLM[n])if(st.length===1)add('a/sl_'+n+'_'+st+'.webp')}catch(e){}
   return L}
 function preRest(){try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
   const html=document.documentElement.innerHTML+[...document.scripts].map(x=>x.textContent).join('');const Q=[...new Set(html.match(/a\/[\w.\-]+\.(?:webp|png|jpg|gif)/g)||[])].filter(u=>!PREL.has(new URL(u,location.href).href));
