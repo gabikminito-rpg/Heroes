@@ -2099,7 +2099,7 @@ const STB={torre:{n:'Torre',act:'tower',sub:()=>'Piso '+s.tower},mazmorra:{n:'Ma
 /* tamaño de canvas/elementos guardado; solo se vuelve a medir cuando cambia (evita recalcular el diseño en cada cuadro) */
 const ELSZ=new WeakMap();let ELRO=null;try{ELRO=new ResizeObserver(es=>{for(const e of es){const t=e.target;if(!t.isConnected){ELRO.unobserve(t);ELSZ.delete(t);continue}ELSZ.set(t,{w:t.clientWidth,h:t.clientHeight})}})}catch(e){}
 function elSz(c){let z=ELSZ.get(c);if(!z||!ELRO){z={w:c.clientWidth,h:c.clientHeight};ELSZ.set(c,z);if(ELRO)ELRO.observe(c)}return z}
-let KBT=null;const save=()=>{if(ALB.on||KBT)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let KBT=null,APT=null;const save=()=>{if(ALB.on||KBT||APT)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 
 const fmt=n=>{n=Math.floor(n);if(n<1000)return String(n);const u=['K','M','B','T','aa','ab','ac'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return (n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u[i]};
 const atkMult=()=>(1+colBonus()+tBon('atk'));
@@ -2927,6 +2927,7 @@ function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mo
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
   toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas: aguanta y derrota a todos')}
 function endMode(win){const dg=mode==='dun'||mode==='vcore'||mode==='horde';
+  if(mode==='boss'&&APT){APT=null;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'&&KBT){const k=KBT;KBT=null;s.stage=k.st;s.kills=k.k;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'){if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*30;s.gold+=bg;s.gems+=20;s.tix.n+=chap?6:1;if(chap)s.tix.p+=2;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+20 gemas · +'+fmt(bg)+' oro · +'+(chap?'6 tickets':'1 ticket'));if(chap)chapClear(cs);SFX.play('win');
     if(!chap){const st=resStars(Math.max(0,hp)/maxHp()),rw=obC(obI(''),'+'+fmt(bg)+' oro')+obC(obI('gm'),'+20 gemas')+obC(tkIco('n'),'+1 ticket');setTimeout(()=>{if(mode!=='farm'||modal.classList.contains('show'))return;resWin('¡Jefe '+stLabelOf(cs)+' vencido!',st,rw,[['Seguir','close']],{})},1500)}}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón y toca ¡Batalla!');SFX.play('lose');setTimeout(defeatWin,1300)}}
@@ -2941,6 +2942,7 @@ function hit(e,d,crit){if(e.dead||e.inv||e.tw)return;if(tbOn())d*=TBK;if(e.boss&
   {const st=nums.filter(n=>n.e===e&&n.t>.5).length%4;nums.push({e,x:e.x+(Math.random()*12-6)+(st?(st%2?12:-12):0),y:e.y-e.r-6-st*15,t:.8,txt:crit?fmt(d)+'!':fmt(d),c:crit?'#ffb020':(hitC||'#fff'),big:crit,cr:crit?1:0,vx:(Math.random()-.5)*30});if(crit&&(e.boss||e.elite||d>=e.max*.18)&&T-HSL>.4){HSL=T;HSTOP=e.boss?.09:.06;shk=Math.max(shk,.25);vib(e.boss?40:25)}if(nums.length>70)nums.splice(0,nums.length-70)}hitC=null;hitBy=null;SFX.play(crit?'crit':'hit');
   if(e.hp<=0)kill(e)}
 function kill(e){if(e.gj){if(e.gjd)return;e.gjd=1;e.gt=0;e.inv=1;e.hp=1;return}if(e.rs&&!e.rsdone){if(e.rsd)return;e.rsd=1;rsGo(e,'death');e.inv=1;e.hp=1;timer=Math.max(timer,RSD.death+.5);return}if(e.dg&&!e.dgdone){if(e.dgd)return;e.dgd=1;e.inv=1;e.hp=1;dgGo(e,'idle');timer=Math.max(timer,DGX.dd+.5);return}e.dead=true;BST.k++;deathFx(e);if(e.elite){const g0=goldKill()*ENE.elite.gold;s.gold+=g0;addStat('gold',g0)}fx.push({k:'pop',x:e.x,y:e.y,r:e.r,t:.35,c:'#b28cff'});
+  if(APT&&mode==='boss'){apDead();return}
   if(e.vault){if(mode==='dun'||mode==='vcore')endMode(true);return}
   if(e.boss){if(mode==='boss'||mode==='tower')endMode(true);return}
   if(!e.ng){const g=goldKill();s.gold+=g;addStat('gold',g)}addStat('kills');if(mode==='farm'&&wv.live)wv.k++;
@@ -2985,7 +2987,7 @@ function tbBench(){const L=alive();let on=L.filter(e=>e.tw===0);
   while(on.length<TBQ){const e=L.find(e=>e.tw===1);if(!e)break;e.tw=0;e.x=W+24;e.arr=0;e.av=null;tbSlot(e);on.push(e)}}
 const tbStop=(e,fx0)=>{const big=alive().some(f=>!f.tw&&(f.boss||f.vault)&&f!==e);return Math.min(W-26,fx0+e.r+(e.sk%2)*34+(big?92:0)+(fRng(e)?46:0))};
 function tbMin(n,h,a){for(let k=0;k<n;k++)foes.push({x:W+30+k*44,y:H*.5,hp:h,max:h,atk:a,spd:42,slow:0,at:1,r:13,boss:false,ph:Math.random()*6,ng:1})}
-function tbReset(){TB.ap=TBA0;TB.av={};TB.uc={};TB.cd={};TB.clk=0;TB.rnd=1;TB.cur=null;TB.ph='wait';TB.t=0;TB.md=mode;TB.T0=timer;TB.R=TBR[mode]||0;for(const e of foes)e.av=null}
+function tbReset(){TB.ap=TBA0;TB.av={};TB.uc={};TB.cd={};TB.clk=0;TB.rnd=1;TB.cur=null;TB.ph='wait';TB.t=0;TB.md=mode;TB.T0=timer;TB.R=APT?0:TBR[mode]||0;for(const e of foes)e.av=null}
 function tbStart(){TB.t=0;if(!tbFoes().length){TB.ph='wait';TB.cur=null;tbUI(1);return}const k=tbPick();TB.cur=k;
   const r=TB.clk<150?1:2+Math.floor((TB.clk-150)/100);if(r!==TB.rnd){TB.rnd=r;if(TB.R){timer=TB.T0*Math.max(0,1-(r-1)/TB.R);if(r>TB.R)timer=0}}
   if(tbIsH(k)){TB.ph='hero';TB.cd=TB.cd||{};if(TB.cd[k]>0)TB.cd[k]--}else{TB.ph='foe';if(k.dg)dgGo(k,dgPick(k));if(k.kb)kbTurn(k);if(!tbSp(k)&&k.atk)tbLn(k)}tbUI(1)}
@@ -3303,6 +3305,15 @@ function dcDraw(){const d=dcOn();if(d){const a=dcEnv(d),h=FH*.085*a;ctx.fillStyl
   ctx.restore()}
 /* v61: cuánto ocupa cada enemigo (medido en sus animaciones idle y walk, px CSS: izq, der, alto) */
 const SLB={"redondo":[34,33,67],"arrastrado":[27,27,40],"patineta":[31,33,52],"mago":[45,27,68],"bandroja":[45,33,82],"ninja":[38,29,74],"silla":[39,50,62],"gorra":[33,70,64],"copa":[34,36,92],"grandote":[51,42,85]};
+/* Electrodomésticos (prueba): tele, refri y estufa son enemigos normales con hojas a/sl_<tipo>_<i|w|a>.webp. Ronda 1: refri · 2: estufa + refri · 3: los tres. Sin recompensas y sin tocar el avance. La estufa usa un ataque hecho por código (falta su clip) */
+const APM={"tele":{"imp":17,"i":{"fw":124,"fh":145,"cols":6,"n":30,"ax":60.4,"fy":141.7,"k":0.4167},"w":{"fw":125,"fh":148,"cols":6,"n":30,"ax":62.6,"fy":144.9,"k":0.4167},"a":{"fw":273,"fh":174,"cols":6,"n":30,"ax":149.8,"fy":168.9,"k":0.4167}},"refri":{"imp":7,"i":{"fw":106,"fh":179,"cols":6,"n":30,"ax":52.4,"fy":175.5,"k":0.4167},"w":{"fw":200,"fh":183,"cols":6,"n":30,"ax":99.9,"fy":177.3,"k":0.4167},"a":{"fw":331,"fh":246,"cols":6,"n":30,"ax":258.3,"fy":196.1,"k":0.4167}},"estufa":{"imp":13,"i":{"fw":130,"fh":181,"cols":6,"n":30,"ax":71.3,"fy":177.6,"k":0.4167},"w":{"fw":132,"fh":156,"cols":6,"n":30,"ax":70.6,"fy":150.3,"k":0.4167},"a":{"fw":317,"fh":151,"cols":6,"n":30,"ax":228.0,"fy":148.0,"k":0.4167}}},APB={tele:[27,27,60],refri:[23,23,74],estufa:[31,26,60]},APW=[['refri'],['estufa','refri'],['tele','estufa','refri']],APS={tele:{h:1,a:1.1},refri:{h:1.5,a:.9},estufa:{h:1,a:1.25}},APX=8,APN={tele:'Tele',refri:'Refri',estufa:'Estufa'};
+function apWave(n){const ids=APW[APT.ph],LN=laneYs(ids.length);foes=[];shots=[];WPJ.length=0;APT.pend=0;
+  ids.forEach((id,i)=>{const S=APS[id],h=enemyHp()*ENE.normal.hp*S.h*APX;foes.push({x:W+20+i*52,y:LN[i],hp:h,max:h,atk:enemyAtk()*ENE.normal.atk*S.a,spd:ENE.normal.spd[0]+Math.random()*(ENE.normal.spd[1]-ENE.normal.spd[0]),slow:0,at:.6+Math.random()*.9,r:13,boss:false,ph:Math.random()*6,ng:1,sl:id});for(const st of 'iwa')slImg(id,st)});
+  if(n){const a=TB.ap;tbReset();TB.ap=a}
+  banner('RONDA '+(APT.ph+1)+'/3','#9ff1ff',ids.map(i=>APN[i]).join(' + '),1.6)}
+function apTest(){if(mode!=='farm'||ALB.on||KBT||APT){toast('Termina la pelea actual primero');return}
+  Object.assign(SLM,APM);Object.assign(SLB,APB);APT={ph:0,pend:0};trn();bstReset();mode='boss';timer=900;hp=maxHp();apWave(0);try{closeSheet()}catch(e){}}
+function apDead(){if(!APT||APT.pend||alive().length)return;const k=APT;k.pend=1;setTimeout(()=>{if(APT!==k||mode!=='boss')return;if(++k.ph<APW.length)apWave(1);else endMode(true)},1500)}
 function laneYs(n){const a=[];for(let k=0;k<n;k++)a.push(H*(.38+(k+.2+.6*Math.random())/n*.46));for(let k=n-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function foeBox(e){if(e.sl&&SLB[e.sl])return SLB[e.sl];const m=GBM[gbId(e)]||{dh:52},w=m.dh*.42;return[w,w,m.dh]}
 function foeQueue(fx0,dt){if(mode==='horde'||tbOn()){for(const e of foes)e.qx=null;if(tbOn())return;if(mode==='horde')return}const L=foes.filter(e=>!e.dead&&!e.kb&&!e.gj&&!e.rs&&!e.dg&&!e.vault);L.sort((a,b)=>a.x-b.x);
@@ -3479,7 +3490,7 @@ function stx(e,v){if(e&&e.textContent!==v)e.textContent=v}function sty(e,w){if(e
 function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
   stx($('#gold'),fmt(s.gold));stx($('#gems'),fmt(s.gems));{const sl=mode==='tower'?'Torre':mode==='dun'?'Mazmorra':mode==='vcore'?'Bóveda':mode==='horde'?'Horda':stLabel();const se=$('#stg');if(se.textContent!==sl)se.textContent=sl}
   const mh=maxHp();sty($('#hp i'),Math.max(0,hp/mh*100).toFixed(2)+'%');stx($('#hptxt'),`Escuadrón ${fmt(Math.max(0,hp))}/${fmt(mh)}`);
-  {const pr=mode!=='farm'||s.kills>=NEED?1:Math.max(0,(wv.w-1+(wv.live?Math.min(1,wv.k/wv.tot):1))/wv.n);sty($('#prog i'),(pr*100).toFixed(2)+'%');$('#prog').style.setProperty('--wn',wv.n)}stx($('#ptxt'),mode==='farm'?(s.kills>=NEED?'Jefe listo':`Oleada ${Math.max(1,wv.w)}/${wv.n}`):mode==='boss'?'Jefe de etapa':mode==='tower'?'Piso '+s.tower:mode==='horde'?'+'+hordeG+' gemas':mode==='vcore'?'Bóveda · Nivel '+dunLv:'Mazmorra · Nivel '+dunLv);
+  {const pr=mode!=='farm'||s.kills>=NEED?1:Math.max(0,(wv.w-1+(wv.live?Math.min(1,wv.k/wv.tot):1))/wv.n);sty($('#prog i'),(pr*100).toFixed(2)+'%');$('#prog').style.setProperty('--wn',wv.n)}stx($('#ptxt'),mode==='farm'?(s.kills>=NEED?'Jefe listo':`Oleada ${Math.max(1,wv.w)}/${wv.n}`):mode==='boss'?(APT?'Electrodomésticos '+(APT.ph+1)+'/3':'Jefe de etapa'):mode==='tower'?'Piso '+s.tower:mode==='horde'?'+'+hordeG+' gemas':mode==='vcore'?'Bóveda · Nivel '+dunLv:'Mazmorra · Nivel '+dunLv);
   const bb=$('#boss');{const d=!(mode==='farm'&&s.kills>=NEED);if(bb.disabled!==d)bb.disabled=d}bb.classList.toggle('ready',!bb.disabled);{const v=mode==='farm'?'':'hidden';if(bb.style.visibility!==v)bb.style.visibility=v}
   stx($('#timer'),mode==='farm'?'':(tbOn()&&TB.R?'Ronda '+Math.min(TB.rnd,TB.R)+'/'+TB.R:Math.ceil(timer)+'s')+(mode==='dun'||mode==='vcore'?' · '+(dunFoe?Math.ceil(100*Math.max(0,dunFoe.hp)/dunFoe.max):0)+'%':''));
   skillsEl.querySelectorAll('.sk[data-i]').forEach(b=>{const id=s.team[b.dataset.i];const p=!id?0:tbOn()?((TB.cd||{})[id]||0)/tbSc(id):(cds[id]||0)/RD[id].cd;b.style.setProperty('--p',p);b.classList.toggle('on',p===0)});
@@ -3529,11 +3540,11 @@ function setOpen(){
   const acts={_keep:['snd','vib','admtg'],
     snd:()=>{s.snd=s.snd?0:1;save();setOpen()},
     vib:()=>{s.vib=s.vib!==0?0:1;if(s.vib)vib(40);save();setOpen()},
-    albopen:()=>albOpen(),kbtest:()=>kbTest(),tutrp:()=>tutReplay(),
+    albopen:()=>albOpen(),kbtest:()=>kbTest(),aptest:()=>apTest(),tutrp:()=>tutReplay(),
     admtg:()=>{if(s.adm){showModal('<h2>¿Apagar modo administrador?</h2><p>Tus gemas quedan en 0 y te quedas solo con los héroes que conseguiste jugando. Lo puedes volver a prender aquí.</p>',[['Cancelar','setback'],['Apagar','admoff']],{setback:()=>setOpen(),admoff:()=>{admSet(0);setOpen()}});return}admSet(1);setOpen()},
     reset:()=>showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','setback'],['Borrar','doreset']],{setback:()=>setOpen(),doreset:()=>{s=fresh();try{localStorage.removeItem(KEY)}catch(e){}hp=maxHp();foes=[];shots=[];mode='farm';buildSkills();togs();setTab('sq')}})};
   const b=(a,t,c)=>`<button class="setb${c?' '+c:''}" data-m="${a}">${t}</button>`;
-  showModal(`<div class="setp"><h2>Ajustes</h2><div class="setti">Título <b>${escH(curTit().n)}</b></div><div class="setg">${b('snd','Sonido: '+(s.snd?'sí':'no'))}${vibOk()?b('vib','Vibración: '+(s.vib!==0?'sí':'no')):''}${b('albopen','Laboratorio de ataques')}${b('kbtest','Probar Rey Goblin')}${b('admtg','Administrador: '+(s.adm?'sí':'no'))}${s.tut.d?b('tutrp','Repetir la guía'):''}${b('reset','Borrar progreso','dg')}</div><p class="note">Tu avance se guarda solo en este teléfono.</p></div>`,[['Cerrar','close']],acts)}
+  showModal(`<div class="setp"><h2>Ajustes</h2><div class="setti">Título <b>${escH(curTit().n)}</b></div><div class="setg">${b('snd','Sonido: '+(s.snd?'sí':'no'))}${vibOk()?b('vib','Vibración: '+(s.vib!==0?'sí':'no')):''}${b('albopen','Laboratorio de ataques')}${b('kbtest','Probar Rey Goblin')}${b('aptest','Probar electrodomésticos')}${b('admtg','Administrador: '+(s.adm?'sí':'no'))}${s.tut.d?b('tutrp','Repetir la guía'):''}${b('reset','Borrar progreso','dg')}</div><p class="note">Tu avance se guarda solo en este teléfono.</p></div>`,[['Cerrar','close']],acts)}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.tab;if(tutLock(t)){toast(tutLockMsg(t));return}
   if(t==='menu'){setOpen();return}
   if(sheetOpen()&&navK(tab)===t){closeSheet();return}sheet.classList.add('open');setTab(t);$('#panel').scrollTop=0});
@@ -3568,7 +3579,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   if(a==='adgems'){showAd(()=>{s.gems+=50;s.adGems++;setTab(tab)});return}
   if(a==='dun'){startDungeon();closeSheet();return}
   if(a==='drone'){const c=droneCost();if(s.gold>=c){s.gold-=c;s.drone++}}
-  if(a==='albopen'){albOpen();return}if(a==='kbtest'){kbTest();return}
+  if(a==='albopen'){albOpen();return}if(a==='kbtest'){kbTest();return}if(a==='aptest'){apTest();return}
   if(a==='admtg'){if(s.adm){showModal('<h2>¿Apagar modo administrador?</h2><p>Tus gemas quedan en 0 y te quedas solo con los héroes que conseguiste jugando. Lo puedes volver a prender aquí.</p>',[['Cancelar','close'],['Apagar','admoff']],{admoff:()=>{admSet(0);setTab(tab)}});return}admSet(1);setTab(tab);return}
   if(a==='tutrp'){tutReplay();return}
   if(a==='reset'){showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','close'],['Borrar','doreset']]);return}
@@ -3793,7 +3804,7 @@ const LAY={
   card('Torre','Piso '+s.tower,'Un jefe por piso · cada 5, equipo épico',en('tower',false))+
   card('Dron de apoyo','Nv '+s.drone,s.drone?`${fmt(droneDps())} daño/s`:'Dispara solo sobre el escuadrón',`<button class="btn" data-act="drone" data-cost="${dc}">${s.drone?'Mejorar':'Comprar'} ${cst(dc)}</button>`)+
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`},
- menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button>${vibOk()?`<button class="btn ghost" data-act="vib">Vibración: ${s.vib!==0?'sí':'no'}</button>`:''}<button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="kbtest">⚔️ Probar Rey Goblin</button><button class="btn ghost" data-act="admtg">Modo administrador: ${s.adm?'sí':'no'}</button>${s.tut.d?'<button class="btn ghost" data-act="tutrp">Repetir la guía</button>':''}<button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
+ menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button>${vibOk()?`<button class="btn ghost" data-act="vib">Vibración: ${s.vib!==0?'sí':'no'}</button>`:''}<button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="kbtest">⚔️ Probar Rey Goblin</button><button class="btn ghost" data-act="aptest">🔌 Probar electrodomésticos</button><button class="btn ghost" data-act="admtg">Modo administrador: ${s.adm?'sí':'no'}</button>${s.tut.d?'<button class="btn ghost" data-act="tutrp">Repetir la guía</button>':''}<button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
  m_quest:()=>{const ord=q=>{const v=s.dq[q.k]>=q.g,c=s.dqc.includes(q.k);return c?2:v?0:1};const nc=DQ.filter(q=>qOk(q)&&!s.dqc.includes(q.k)).length;
   return qTabs()+'<div class="gqsp"></div>'+gqHead('📜','Misiones diarias','Se reinician cada día · completa para ganar actividad')+qBar('Actividad diaria',`${dPts()}/100`,dPts(),DCH,s.dqb,'dqbox')+[...DQ].sort((a,b)=>ord(a)-ord(b)).map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
    return gqCard(q.k,q.n,v,q.g,[['<span class="ico gm"></span>','20'],['⭐','+'+q.p]],v>=q.g&&!c,c,'dq')}).join('')+`<div class="gqaw"><canvas class="gqm" data-r="btn" data-h="kiko" data-fy="6" data-cl="${s.dqc.length+s.dqb.length}" data-can="${nc?1:0}"></canvas><button class="gqall" data-act="dqclaim" ${nc?'':'disabled'}>Reclamar todo${nc?' ('+nc+')':''}</button></div>`},
