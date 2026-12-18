@@ -2147,7 +2147,7 @@ const critCh=()=>.05;
 const goldMult=()=>1+.05*s.lab.gd+tBon('gold')+pkSum('gold');
 const maxHp=()=>(100+s.team.reduce((a,id)=>a+12*(s.own[id]?.l||1)*(1+.04*(s.own[id]?.c||0)),0))*(1+accHp()+tBon('hp'));
 /* v87: dificultad de la Campaña. Fácil es el avance normal (s.stage); Normal y Difícil repiten los capítulos 1 y 2 con su propio avance (s.dst) */
-const DIFN=['Fácil','Normal','Difícil'],DFM=[{h:1,a:1,r:1},{h:2.4,a:1.6,r:1.5},{h:6,a:2.4,r:2}],DFX=20;let DFV=0;
+const DIFN=['Fácil','Normal','Difícil'],DFM=[{h:1,a:1,r:1},{h:1,a:1,r:1.5},{h:1,a:1,r:2}],DFO=[0,10,20],DFX=20;let DFV=0;
 const DFT=[null,['#9a84c4',.5,'#ddd0f2',.45],['#e01e24',.6,'#ff8a8a',.5]];
 const difOk=d=>d<2||s.stage>DFX&&(s.dst[1]||1)>DFX,difSt=d=>Math.min(DFX,s.dst[d]||1),difDone=d=>d>0&&(s.dst[d]||1)>DFX;
 function difWith(d,fn){if(!d)return fn();const h=s.stage,v=DFV;s.stage=difSt(d);DFV=d;try{return fn()}finally{s.stage=h;DFV=v}}
@@ -2160,8 +2160,10 @@ function tIm(o){const d=DFV,im=o&&o.im;if(!d||!im||typeof document==='undefined'
     g.globalCompositeOperation='color';g.globalAlpha=T[1];g.fillStyle=T[0];g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='multiply';g.globalAlpha=T[3];g.fillStyle=T[2];g.fillRect(0,0,c.width,c.height);
     g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);o[k]=c;return c}catch(e){return im}}
 const regMul=()=>ENE.reg[Math.floor((s.stage-1)/10)%7]||1;
-const enemyHp=()=>ENE.base.hp*ENE.base.hpG**(s.stage-1)*regMul()*DFM[DFV].h;
-const enemyAtk=()=>ENE.base.atk*ENE.base.atkG**(s.stage-1)*regMul()*DFM[DFV].a;
+/* en Normal y Difícil los enemigos pelean como si fueran 1 o 2 capítulos más adelante (DFO) */
+const stE=()=>s.stage+DFO[DFV],regE=()=>ENE.reg[Math.floor((stE()-1)/10)%7]||1;
+const enemyHp=()=>ENE.base.hp*ENE.base.hpG**(stE()-1)*regE()*DFM[DFV].h;
+const enemyAtk=()=>ENE.base.atk*ENE.base.atkG**(stE()-1)*regE()*DFM[DFV].a;
 /* v73: cada héroe tiene su vida; hp = la suma de las vidas de los héroes */
 const HH={};const hhW=id=>/Tanque|Puños del bosque/.test(RD[id].role||'')?1.4:1;
 function hhT(){return s.team.filter(x=>x&&RD[x])}
