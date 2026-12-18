@@ -3374,6 +3374,25 @@ function foe(e){if(e.gj){gjDraw(e);return}if(e.dg){dgDraw(e);return}if(e.vault&&
   if(!e.vault&&!(e.boss&&BOSSBAR())){const bw=e.elite?40:Math.max(r*2,28),by=y-hh-(e.elite?8:9),bh=e.elite?5:4;ctx.fillStyle='#0008';ctx.fillRect(x-bw/2,by,bw,bh);ctx.fillStyle=e.boss?'#ff5a6e':e.elite?'#ff9a4d':'#ffd23f';ctx.fillRect(x-bw/2,by,bw*Math.max(0,e.hp/e.max),bh)}
   if(e.boss){ctx.fillStyle='#fff';ctx.font='800 12px "Fredoka",sans-serif';ctx.textAlign='center';ctx.fillText(e.vault?'BÓVEDA':e.lbl||'JEFE',x,y+hh+14)}}
 const BGX=[{"s": "a/773f57256e.webp", "g": "a/55846b29e4.webp", "c1": "#535f61", "c2": "#566969", "gr": "#5e4931", "fog": "45,32,41"}, {"s": "a/fce50d4352.webp", "g": "a/e5c9edc570.webp", "c1": "#1d3442", "c2": "#65756c", "gr": "#5d544c", "fog": "52,75,89"}, {"s": "a/4c63233ff6.webp", "g": "a/61af83baea.webp", "c1": "#1f3a4f", "c2": "#627e89", "gr": "#bdd0d6", "fog": "56,79,95"}, {"s": "a/c9481bf8c9.webp", "g": "a/943789ff37.webp", "c1": "#332847", "c2": "#6f5864", "gr": "#a1968e", "fog": "35,22,40"}, {"s": "a/97c85c4c0b.webp", "g": "a/6b40860c88.webp", "c1": "#975d51", "c2": "#b37c5d", "gr": "#a38058", "fog": "45,28,20"}, {"s": "a/db2b862353.webp", "g": "a/4c1dce66f3.webp", "c1": "#2c3733", "c2": "#6e725b", "gr": "#554930", "fog": "33,35,22"}, {"s": "a/f3d8f6f1a0.webp", "g": "a/f08f0c2b33.webp", "c1": "#1e141d", "c2": "#3a1d24", "gr": "#624341", "fog": "79,33,43"}].map(o=>{const s=new Image(),g=new Image();s.src=o.s;g.src=o.g;return{s,g,c1:o.c1,c2:o.c2,gr:o.gr,fog:o.fog}});
+/* región 0 (Barrio Atardecer): fondo pixel nuevo de Gabriel + luces animadas (luna, ventanas, estrellas) */
+BGX[0].px=(()=>{const i=new Image();i.src='a/bgx_barrio.webp';return i})();
+const BGP={top:'#2c4758',bot:'#534039',hz:.45};
+const BGW=[[245,391,19,36],[289,412,12,16],[123,400,17,27],[173,405,13,25],[175,465,20,30],[128,470,17,33],[574,407,7,16],[564,441,7,21],[587,441,12,21],[645,445,10,11],[630,485,11,26]];
+const BGS=[[653,49],[65,50],[554,50],[218,71],[312,128],[680,144],[659,175],[165,202]];
+function bgMap(){const im=BGX[0].px,iw=im.naturalWidth||756,ih=im.naturalHeight||1344,yh=H*.36,sc=Math.max(W/iw,(yh+Y0)/(BGP.hz*ih),(FH-Y0-yh)/((1-BGP.hz)*ih));return{s:sc,ox:(W-iw*sc)/2,oy:yh-BGP.hz*ih*sc}}
+function bgPaintPx(g,BX){const im=BX.px,m=bgMap(),yh=H*.36;
+  g.fillStyle=BGP.top;g.fillRect(-W*2,-FH*3,W*5,yh+FH*3);g.fillStyle=BGP.bot;g.fillRect(-W*2,yh,W*5,FH*4);
+  const sm=g.imageSmoothingEnabled;g.imageSmoothingEnabled=m.s*g.getTransform().a<1;g.drawImage(im,m.ox,m.oy,im.naturalWidth*m.s,im.naturalHeight*m.s);g.imageSmoothingEnabled=sm;
+  const vg=g.createRadialGradient(W/2,H*.55,Math.min(W,H)*.35,W/2,H*.55,Math.max(W,H)*.95);vg.addColorStop(0,'rgba(8,4,20,0)');vg.addColorStop(1,'rgba(8,4,20,.42)');g.fillStyle=vg;g.fillRect(-W*2,-FH*3,W*5,FH*7)}
+function bgLight(BX){const im=BX.px;if(!im||!im.complete||!im.naturalWidth)return;const m=bgMap(),s=m.s,X=u=>m.ox+u*s,Y=v=>m.oy+v*s;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  const br=.5+.5*Math.sin(T*.9);
+  for(const[r,a]of[[60,.10],[74,.06],[90,.035],[110,.02]]){ctx.globalAlpha=a*(.7+.6*br);ctx.fillStyle='#a9ddd0';ctx.beginPath();ctx.arc(X(490.6),Y(157.6),r*s,0,7);ctx.fill()}
+  BGW.forEach((w,i)=>{const f=.5+.5*Math.sin(T*(1.1+i*.31)+i*2.3),q=.5+.5*Math.sin(T*(6.3+i*.7)+i*1.7),a=.14+.22*f+.1*q*f,x=X(w[0]-w[2]/2),y=Y(w[1]-w[3]/2),ww=w[2]*s,hh=w[3]*s,p=3*s;
+    ctx.fillStyle='#ffb347';ctx.globalAlpha=a;ctx.fillRect(x,y,ww,hh);ctx.globalAlpha=a*.22;ctx.fillRect(x-p,y-p,ww+2*p,hh+2*p);ctx.globalAlpha=a*.1;ctx.fillRect(x-2*p,y-2*p,ww+4*p,hh+4*p)});
+  const u=Math.max(1,Math.round(s*1.2));ctx.fillStyle='#e8f6ff';
+  BGS.forEach((p,i)=>{const a=Math.pow(Math.max(0,Math.sin(T*(1.3+i*.37)+i*2.1)),3);if(a<.05)return;ctx.globalAlpha=a*.9;const x=Math.round(X(p[0])),y=Math.round(Y(p[1]));ctx.fillRect(x-u,y,u*3,u);ctx.fillRect(x,y-u,u,u*3)});
+  ctx.restore()}
 /* barricada con escudo de energía en la línea del frente */
 let barHits=[],barP=[],barShk=0;
 function barHit(y){return;barHits.push({y,t:.4});barShk=.18;const x=frontX();for(let k=0;k<5;k++)barP.push({x:x+4,y:y-6-Math.random()*14,vx:40+Math.random()*90,vy:-60-Math.random()*90,t:.35+Math.random()*.25,c:Math.random()<.5?'#c9ced8':'#7fe8ff'});if(barP.length>60)barP.splice(0,barP.length-60)}
@@ -3401,10 +3420,11 @@ function barDraw(){const x0=frontX(),q=Math.max(0,Math.min(1,hp/maxHp())),k=q>=.
 /* fondo de la pelea (cielo, piso y niebla) dibujado una vez y luego solo copiado; se rehace si cambia la región o el tamaño */
 const BGC={k:'',c:null};
 function bgPaint(g,BX,rg){
+  if(BX.px&&BX.px.complete&&BX.px.naturalWidth){bgPaintPx(g,BX);return}
   if(BX.s.complete&&BX.s.naturalWidth){const sh=W*BX.s.naturalHeight/BX.s.naturalWidth;g.drawImage(BX.s,0,H*.36-sh,W,sh)}
   g.fillStyle=rg.gr;g.fillRect(-W*2,H*.36,W*5,FH*3);if(BX.g.complete&&BX.g.naturalWidth){const G=BX.g,gy=H*.36,gh=H-gy,k=Math.max(W/G.naturalWidth,gh/G.naturalHeight),dw=G.naturalWidth*k,dh=G.naturalHeight*k;g.save();g.beginPath();g.rect(0,gy,W,gh);g.clip();g.drawImage(G,(W-dw)/2,gy+(gh-dh)/2,dw,dh);g.restore();const fg=g.createLinearGradient(0,gy-2,0,gy+110),fc=BX.fog;fg.addColorStop(0,'rgba('+fc+',1)');fg.addColorStop(.3,'rgba('+fc+',.7)');fg.addColorStop(.65,'rgba('+fc+',.25)');fg.addColorStop(1,'rgba('+fc+',0)');g.fillStyle=fg;g.fillRect(0,gy-2,W,112)}}
 function bgBlit(BX,rg){const M=8,x0=Math.floor(-vT.x/vk)-M,y0=Math.floor(-vT.y/vk)-M,cw=Math.ceil(W/vk)+2*M,ch=Math.ceil(FH/vk)+2*M,sc=dpr*vk,
-    k=[BX.s.src,BX.g.src,+(BX.s.complete&&BX.s.naturalWidth>0),+(BX.g.complete&&BX.g.naturalWidth>0),rg.gr,W,H,FH,x0,y0,cw,ch,sc].join('|');
+    k=[BX.px?BX.px.src+(BX.px.complete&&BX.px.naturalWidth>0):'',Y0,BX.s.src,BX.g.src,+(BX.s.complete&&BX.s.naturalWidth>0),+(BX.g.complete&&BX.g.naturalWidth>0),rg.gr,W,H,FH,x0,y0,cw,ch,sc].join('|');
   if(BGC.k!==k){BGC.k=k;const c=BGC.c||(BGC.c=document.createElement('canvas')),PW=Math.round(cw*sc),PH=Math.round(ch*sc);if(c.width!==PW||c.height!==PH){c.width=PW;c.height=PH}
     const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,PW,PH);g.imageSmoothingEnabled=true;if('imageSmoothingQuality'in g)g.imageSmoothingQuality='high';g.setTransform(sc,0,0,sc,-x0*sc,-y0*sc);bgPaint(g,BX,rg)}
   ctx.drawImage(BGC.c,x0,y0,BGC.c.width/sc,BGC.c.height/sc)}
@@ -3414,7 +3434,7 @@ function draw(){
   let ab=0;try{ab=ALB.on&&albEl.offsetHeight||0}catch(e){}const av=FH-ab-Y0-4,op=ab>0&&av<H,kt=op?Math.min(1,Math.max(.4,av/(H*.68))):1,ot=op?H*.3:0;vk+=(kt-vk)*.2;vo+=(ot-vo)*.2;if(Math.abs(kt-vk)<.002){vk=kt;vo=ot}
   vT.x=Math.round(W*(1-vk)/2);vT.y=Math.round(Y0-vo*vk);vT.k=vk;ctx.translate(vT.x,vT.y);ctx.scale(vk,vk);if(shk>0)ctx.translate((Math.random()-.5)*shk*7,(Math.random()-.5)*shk*7);
   {const d=dcOn();if(d){const z=1+.2*dcEnv(d);ctx.translate(d.x,d.y);ctx.scale(z,z);ctx.translate(-d.x,-d.y)}}
-  bgBlit(BX,rg);
+  bgBlit(BX,rg);bgLight(BX);
   tbDraw();
   if(s.drone){const dy=H*.24+Math.sin(T*3)*3;ctx.fillStyle='#6fd3ff';ctx.fillRect(58,dy-7,24,12);ctx.fillStyle='#fff';ctx.fillRect(56,dy-11,28,3)}
   s.team.forEach((id,i)=>{eqAura(i);cpAura(i);htAura(i)});s.team.forEach((id,i)=>hero(i));s.team.forEach((id,i)=>htDraw(i));hhDraw();
@@ -4265,7 +4285,7 @@ function preFirst(){const L=[],add=x=>{if(!x)return;const im=typeof x==='string'
   try{for(const k in LBA)add(lbImg(k));const hid=lobHid();lbPre(hid);const H=LBH[hid];if(H)['bg','idle','tap','mid','fg'].forEach(k=>H[k]&&add(lbSrc(H[k])))}catch(e){}
   try{for(const id of s.team){if(!id||!ART[id])continue;warmHero(id);const a=ART[id];add(a.imI);add(a.imA);if(a.S)add(a.imS);if(a.P)add(a.P);const u=ULT[id];if(u){add(u.imA);add(u.imB);if(u.G)add(u.imG)}}}catch(e){}
   try{if(typeof MU!=='undefined'){add(MU.A);add(MU.B)}if(typeof RU!=='undefined')add(RU.A)}catch(e){}
-  try{const BX=BGX[regIdx()%7];add(BX.s);add(BX.g);add(BGX[6].s);add(BGX[6].g)}catch(e){}
+  try{const BX=BGX[regIdx()%7];if(BX.px)add(BX.px);else{add(BX.s);add(BX.g)}add(BGX[6].s);add(BGX[6].g)}catch(e){}
   try{for(const k in GBM)add('a/gb_'+k+'.webp');for(const k in GBWM)add('a/gw_'+k+'.webp');for(const k in GJM)add('a/gj_'+k+'.webp')}catch(e){}
   return L}
 function preRest(){try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
