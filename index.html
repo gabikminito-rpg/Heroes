@@ -2106,11 +2106,12 @@ const BOSSN=['Rey Caza','Gran Tele','Gran Estufa','Refri Rey','Dragón Aurora','
 const bossName=()=>BOSSN[Math.floor((s.stage-1)/10)%7];
 const KEY='mochiProto1',NEED=15,BOSS_T=30,DUN_T=30;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const fresh=()=>({gold:50,gems:TEST?99999:300,stage:1,kills:0,lv:{atk:0,hp:0,crit:0,gold:0},own:{pip:{l:1,c:0,p:0},nori:{l:1,c:0,p:0},kiko:{l:1,c:0,p:0}},team:['pip','nori','kiko'],drone:0,keys:2,adGems:0,day:today(),auto:false,spd:1,tb:1,buy:1,last:Date.now(),bossFail:false,st:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0,gold:0},dq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0},dqc:[],dqAll:false,dqb:[],wk:0,wq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0},wqc:[],wqb:[],ach:{},inv:[{u:1,sl:'w',r:1,l:0,nm:'Espada de práctica'},{u:2,sl:'a',r:0,l:0,nm:'Moño'}],eq:{},uid:3,scrap:0,cores:0,dkeys:{gold:2,gems:2,cores:2},tower:1,lab:{dp:0,dr:0,boss:0,cd:0,gd:0,off:0},title:'novata',pass:{xp:0,prem:false,cf:[],cp:[]},nv:{d0:today(),c:[],bx:[]},ch:{i:0,c:[]},fair:{tk:0,kf:0,spin:'',buy:{}},ht:{},hst:{},htu:{},tits:[],att:{n:0,last:''},reg:0,shop:{},got:{pip:1,nori:1,kiko:1},tix:{n:0,p:0},tut:{s:0,d:0,q:1,v:2},tf:0,pityN:0,ph:[],snd:1});
+const fresh=()=>({gold:50,gems:TEST?99999:300,stage:1,kills:0,lv:{atk:0,hp:0,crit:0,gold:0},own:{pip:{l:1,c:0,p:0},nori:{l:1,c:0,p:0},kiko:{l:1,c:0,p:0}},team:['pip','nori','kiko'],drone:0,keys:2,adGems:0,day:today(),auto:false,spd:1,tb:1,buy:1,last:Date.now(),bossFail:false,st:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0,gold:0},dq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0},dqc:[],dqAll:false,dqb:[],wk:0,wq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0},wqc:[],wqb:[],ach:{},inv:[{u:1,sl:'w',r:1,l:0,nm:'Espada de práctica'},{u:2,sl:'a',r:0,l:0,nm:'Moño'}],eq:{},uid:3,scrap:0,cores:0,dkeys:{gold:3,gems:3,cores:3},tower:1,lab:{dp:0,dr:0,boss:0,cd:0,gd:0,off:0},title:'novata',pass:{xp:0,prem:false,cf:[],cp:[]},nv:{d0:today(),c:[],bx:[]},ch:{i:0,c:[]},fair:{tk:0,kf:0,spin:'',buy:{}},ht:{},hst:{},htu:{},tits:[],att:{n:0,last:''},reg:0,shop:{},got:{pip:1,nori:1,kiko:1},tix:{n:0,p:0},tut:{s:0,d:0,q:1,v:2},tf:0,pityN:0,ph:[],snd:1});
 const TMX=3;let VIC=0,VST=null;let s=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)s=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 if(Array.isArray(s.team)&&s.team.length>TMX)s.team=s.team.slice(0,TMX);
 for(const[k,v]of Object.entries(fresh()))if(k!=='own'&&v&&typeof v==='object'&&!Array.isArray(v)&&s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k]))s[k]=Object.assign({},v,s[k]);
+if(!s.dk3){s.dk3=1;if(s.dkeys)for(const k in s.dkeys)s.dkeys[k]=Math.max(s.dkeys[k],3)}
 try{const r0=localStorage.getItem(KEY);if(r0){const o0=JSON.parse(r0);if(!o0.tut){s.tut={s:0,d:1};s.tf=1}else if(!o0.tut.q&&!o0.tut.d&&o0.tut.s>=16)s.tut.s+=7}}catch(e){}
 if(!s.tut.v){if(!s.tut.d){if(s.tut.s>=31)s.tut.s+=15;else if(s.tut.s>=28)s.tut.s=28}s.tut.v=2}
 if(s.adm===undefined)s.adm=TEST?1:0;TEST=!!s.adm;
@@ -2125,7 +2126,7 @@ const STV={mapAt:'torre',list:0,raf:0,imgs:null,cats:null,pl:null,cam:0,t0:0,pen
 const STM={"w": 5884, "h": 756, "base": 634, "b": [{"n": "torre", "x": 470, "w": 180, "h": 384}, {"n": "mazmorra", "x": 1328, "w": 324, "h": 240}, {"n": "boveda", "x": 2090, "w": 288, "h": 258}, {"n": "horda", "x": 3038, "w": 312, "h": 300}, {"n": "tienda", "x": 4080, "w": 300, "h": 264}, {"n": "mapa", "x": 4892, "w": 324, "h": 228}]};
 const STVS=.6;window.__stv=STV;
 const STC={kiko:{fw:109,fh:87},nori:{fw:127,fh:99},pip:{fw:122,fh:88}};
-const STB={torre:{n:'Torre',act:'tower',sub:()=>'Piso '+s.tower},mazmorra:{n:'Mazmorra de oro',act:'dun',k:'gold',sub:()=>'Nv. '+dlv('gold')+' · Llaves '+s.dkeys.gold},boveda:{n:'Bóveda de núcleos',act:'dvc',k:'cores',sub:()=>'Nv. '+dlv('cores')+' · Llaves '+s.dkeys.cores},horda:{n:'Horda de gemas',act:'dhd',k:'gems',sub:()=>'Llaves '+s.dkeys.gems},tienda:{n:'Tienda',act:'go',t:'m_shop',sub:()=>''},mapa:{n:'Mapa',act:'go',t:'m_map',sub:()=>regName(regIdx())}};
+const STB={torre:{n:'Torre',act:'tower',sub:()=>'Piso '+s.tower},mazmorra:{n:'Mazmorra de oro',act:'dun',k:'gold',sub:()=>'Nv. '+dlv('gold')+' · Llaves '+s.dkeys.gold},boveda:{n:'Bóveda de núcleos',act:'dvc',k:'cores',sub:()=>'Nv. '+dlv('cores')+' · Llaves '+s.dkeys.cores},horda:{n:'Horda de gemas',act:'dhd',k:'gems',sub:()=>'Nv. '+dlv('gems')+' · Llaves '+s.dkeys.gems},tienda:{n:'Tienda',act:'go',t:'m_shop',sub:()=>''},mapa:{n:'Mapa',act:'go',t:'m_map',sub:()=>regName(regIdx())}};
 /* tamaño de canvas/elementos guardado; solo se vuelve a medir cuando cambia (evita recalcular el diseño en cada cuadro) */
 const ELSZ=new WeakMap();let ELRO=null;try{ELRO=new ResizeObserver(es=>{for(const e of es){const t=e.target;if(!t.isConnected){ELRO.unobserve(t);ELSZ.delete(t);continue}ELSZ.set(t,{w:t.clientWidth,h:t.clientHeight})}})}catch(e){}
 function elSz(c){let z=ELSZ.get(c);if(!z||!ELRO){z={w:c.clientWidth,h:c.clientHeight};ELSZ.set(c,z);if(ELRO)ELRO.observe(c)}return z}
@@ -2679,22 +2680,24 @@ function grant(o){const t=[];
 const rewTxt=o=>{const x=[];if(o.hero||o.gm||o.goldK||o.co||o.sc||o.it!=null)x.push(rewTx0(o));if(o.tn)x.push(o.tn+' ticket'+(o.tn>1?'s':''));if(o.tp)x.push(o.tp+' ticket'+(o.tp>1?'s':'')+' dorado'+(o.tp>1?'s':''));return x.join(' + ')};
 const rewTx0=o=>o.hero?'Héroe '+(ROSTER.find(r=>r.id===o.hero)||{}).n:o.gm?o.gm+' gemas':o.goldK?'Oro x'+o.goldK:o.co?o.co+' núcleos':o.sc?o.sc+' piezas':'Equipo '+RAR[o.it].n+'+';
 /* mazmorras extra y torre */
-function hordeSpawn(){const h=enemyHp()*.6*12/28/(1.225/1.2)**(s.stage-1);foes.push({x:W+20,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*.5,spd:55+Math.random()*25,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
+const HDG=()=>2+Math.floor((dunLv-1)/2),HDC=()=>150+20*(dunLv-1);
+function hordeSpawn(){const h=enemyHp()*.6*12/28/(1.225/1.2)**(s.stage-1)*1.3**(dunLv-1);foes.push({x:W+20,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*.5*1.2**(dunLv-1),spd:55+Math.random()*25,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
 function startTower(){if(mode!=='farm')return;trn();bstReset();const f=s.tower,e=f*ENE.tower.step+2,h=ENE.base.hp*ENE.base.hpG**e*ENE.tower.hp;mode='tower';hold={txt:'Torre · Piso '+f};timer=BOSS_T;foes=[];shots=[];hp=maxHp();
   foes.push({x:W+30,y:H*.6,hp:h,max:h,atk:ENE.base.atk*ENE.base.atkG**e*ENE.tower.atk,spd:22,slow:0,at:1.5,r:30,boss:true,lbl:'PISO '+f,ph:0});if(s.tb)tbMin(3,h*.05,ENE.base.atk*ENE.base.atkG**e*ENE.tower.atk*.3);setTab(tab);banner('PISO '+f,'#c9a8ff','Torre de pesadilla')}
 function extEnd(win){
   if(mode==='boss'&&win){addStat('bosses');addXP(10);const it=gainItem(rollItem(1));if(it)eqChest(it);toast(`¡Jefe vencido! +20 gemas${it?' y '+it.nm+' '+RAR[it.r].n:''}`);if((s.stage-1)%10===0)setTimeout(()=>toast('¡Región superada! Premio en Menú > Mapa'),2300)}
   if(mode==='dun'||mode==='vcore'||mode==='horde'){addStat('duns');addXP(10)}
   if(mode==='vcore')dunEnd('cores',win);
-  if(mode==='horde')s.hdb=Math.max(s.hdb||0,hordeG);if(mode==='horde')resWin('Horda terminada',hordeG>=120?3:hordeG>=60?2:1,obC(obI('gm'),'+'+hordeG+' gemas'),resAgain('horde'),{again:()=>startDungeon('gems')});
+  if(mode==='horde'){s.hdb=Math.max(s.hdb||0,hordeG);const l=dunLv,top=win&&l>=dlv('gems');if(!s.dl)s.dl={gold:1,cores:1};if(top)s.dl.gems=l+1;const c=HDC();
+   resWin(win?'Horda superada':'Horda terminada',win?(l>=5?3:l>=3?2:1):(hordeG>=c*.6?1:0),obC(obI('gm'),'+'+hordeG+' gemas'),resAgain('horde',win),{again:()=>startDungeon('gems')},(win?'¡Aguantaste! ':'Te derrotaron. ')+'Nivel '+l+(top?' · ¡Desbloqueas el nivel '+(l+1)+'!':''))}
   if(mode==='tower'){if(win){const f=s.tower;s.tower++;s.gems+=15;s.cores+=3;addXP(10);let x=obC(obI('gm'),'+15 gemas')+obC(obI('co'),'+3 núcleos');if(f%5===0){s.tix.n++;x+=obC(tkIco('n'),'+1 ticket')}if(f%10===0){s.tix.p++;x+=obC(tkIco('p'),'+1 dorado')}if(f%5===0){const it=gainItem(minR(rollItem(1),2));if(it)x+=obC(obI('sw'),itTxt(it))}
     resWin('Piso '+f+' superado',resStars(Math.max(0,hp)/maxHp()),x,[['Salir','close'],['Siguiente piso','next']],{next:()=>startTower()})}
     else if(!QT)resWin('La torre te ganó',0,'',[['Salir','close'],['Otra vez','again']],{again:()=>startTower()},'Piso '+s.tower+'. Mejora a tu escuadrón y vuelve a intentarlo.')}}
 function modesHtml(){const row=(n,d,act,lock)=>`<div class="row"><div class="t"><b>${n}</b><span>${d}</span></div><button class="btn" data-act="${act}" data-cost="0" data-farm="1" data-lock="${lock?1:0}">Entrar</button></div>`;
-  return `<h3>Mazmorras (2 llaves de cada una por día)</h3>`+
+  return `<h3>Mazmorras (3 llaves de cada una por día)</h3>`+
   row('Mazmorra de oro',`Derrota al cofre en 30 s. Cada nivel es más difícil y da más oro. Nivel ${dlv('gold')} · Llaves: ${s.dkeys.gold}`,'dun',s.dkeys.gold<1)+
   row('Bóveda de núcleos',`Derrota a la caja fuerte en 30 s. Cada nivel es más difícil y da más núcleos. Nivel ${dlv('cores')} · Llaves: ${s.dkeys.cores}`,'dvc',s.dkeys.cores<1)+
-  row('Horda de gemas',`Aguanta 30 s. 2 gemas por enemigo (máx 150). Llaves: ${s.dkeys.gems}`,'dhd',s.dkeys.gems<1)+
+  row('Horda de gemas',`Aguanta 30 s. Cada nivel es más difícil y da más gemas. Nivel ${dlv('gems')} · Llaves: ${s.dkeys.gems}`,'dhd',s.dkeys.gems<1)+
   `<h3>Torre de pesadilla</h3>`+row(`Piso ${s.tower}`,'Un jefe por piso en 30 s. 15 gemas y 3 núcleos. Cada 5 pisos, equipo épico o mejor.','tower',false)+`<h3>Más</h3>`}
 /* pantallas del menú */
 function screen(t){const back=n=>'';
@@ -2998,7 +3001,7 @@ function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';if(s.s
   if(s.tb&&!KBT)stBuild();else{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1)*(s.tb?CMP.b:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===50||s.stage===10){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6*CMP.n,enemyAtk()*ENE.normal.atk);if(s.stage!==50&&s.stage!==10)banner(ch?'¡JEFE DEL CAPÍTULO!':stLabel().toUpperCase(),ch?'#ff9a4d':'#9ff1ff',ch?bossName():s.tb?'Gana antes de la última ronda':'Gana antes de que acabe el tiempo');SFX.play('boss')}}
 function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mode!=='farm'||(!paid&&s.dkeys[k]<1)){if(paid){s.dkeys[k]++;save()}return}trn();bstReset();mode=k==='gold'?'dun':k==='cores'?'vcore':'horde';hold={k:paid?null:k,paid:paid?k:null,txt:k==='gold'?'Mazmorra de oro':k==='cores'?'Bóveda de núcleos':'Horda de gemas'};timer=DUN_T;dunDmg=0;hordeG=0;foes=[];shots=[];hp=maxHp();spawnT=0;
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
-  toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas: aguanta y derrota a todos')}
+  toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas · Nivel '+dunLv+': aguanta 30 s')}
 /* v81: ventana de victoria en la batalla: estrellas, recompensas, estadísticas opcionales y Siguiente etapa (v82: más chica y con figuras) */
 function vicFace(id){const r=RD[id],P=ART[id]&&ART[id].P;return P?`<img src="${P}" alt="" style="--c:${r.c}">`:`<span class="vpf" style="--c:${r?r.c:'#6fd3ff'}">${r?escH(r.n[0]):'?'}</span>`}
 function vicList(o){const L=(o.tm||[]).filter(id=>RD[id]).map(id=>[id,o.h[id]||0]);for(const k in o.h)if(!L.some(x=>x[0]===k)&&o.h[k]>0)L.push([k,o.h[k]]);return L.sort((a,b)=>b[1]-a[1])}
@@ -3037,7 +3040,7 @@ function kill(e){if(e.gj){if(e.gjd)return;e.gjd=1;e.gt=0;e.inv=1;e.hp=1;return}i
   if(e.boss){if(mode==='boss'||mode==='tower')endMode(true);return}
   if(mode==='boss'&&!foes.some(f=>!f.dead)){endMode(true);return}
   if(!e.ng){const g=goldKill();s.gold+=g;addStat('gold',g)}addStat('kills');if(mode==='farm'&&wv.live)wv.k++;
-  if(mode==='horde'&&hordeG<150){hordeG+=2;s.gems+=2}
+  if(mode==='horde'&&hordeG<HDC()){const g=Math.min(HDG(),HDC()-hordeG);hordeG+=g;s.gems+=g}
   if(mode==='farm'&&Math.random()<.015){const it=gainItem(rollItem(0));if(it){toast(`¡Botín! ${it.nm} ${RAR[it.r].n}`);eqChest(it,e.x,e.y+(e.r||10)*.6)}}}
 let hitBy=null;const BST={t:0,d:0,tk:0,hl:0,cr:0,k:0,h:{},v:0,u:0};
 function bstReset(){BST.t=0;BST.d=0;BST.tk=0;BST.hl=0;BST.cr=0;BST.k=0;BST.h={};BST.u=0}
@@ -3055,7 +3058,7 @@ var tbFX=0;
 const TB={ph:'wait',t:0,cur:null,ap:5,on:0,md:'',clk:0,rnd:1,av:{},uc:{},k:'',T0:0,R:0,fd:0},TBAP=10,TBA0=5,TBU=3,TBUC=5,TBQ=4,TBK=1.9;
 const TBR={boss:12,tower:12,dun:8,vcore:8,horde:10};
 const TBKS={back:1,dazed:1,fall:1,lie:1,getup:1};
-const tbOn=()=>!!s.tb&&!ALB.on&&(mode!=='farm'||fighting);
+const tbOn=()=>!!s.tb&&!ALB.on&&mode!=='dun'&&mode!=='vcore'&&mode!=='horde'&&(mode!=='farm'||fighting);
 const tbWait=()=>tbOn()&&TB.ph==='hero';
 const tbSp=e=>e.kb||e.rs||e.gj||e.dg;
 const tbSc=id=>RD[id].cd>=14?3:2;/* v73: enfriamiento de la habilidad en turnos propios */
@@ -3178,7 +3181,7 @@ function update(dt){dcTT(dt);fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);bar
   if(mode==='horde'){if(tbOn()){if(alive().length<TBQ+2)hordeSpawn()}else{spawnT-=dt;if(spawnT<=0){spawnT=.55;hordeSpawn()}}}
   if(mode!=='farm')fighting=true;if(fighting)BST.t+=dt;
   if(mode==='farm'){if(fighting&&!alive().length)fighting=false}
-  else{if(!tbOn())timer-=dt;if(timer<=0){endMode(false);return}}
+  else{if(!tbOn())timer-=dt;if(timer<=0){endMode(mode==='horde');return}}
   {const h0=hp;if(!tbOn()||TB.ph==='foe')hp=Math.min(maxHp(),hp+maxHp()*pkSum('reg')*dt*(tbOn()?3:1));if(fighting)BST.hl+=Math.max(0,hp-h0)}
   const fx0=frontX();
   for(const id of s.team){const S=hs(id);if(S.hurt>0)S.hurt-=dt}
@@ -3924,10 +3927,10 @@ const LAY={
    <div class="pullbar rbt">${pbtn(L?1:0,1)}${pbtn(L?1:0,10)}</div>${L?`<p class="note lmn">${tkIco('p')} Solo con tickets dorados. Tienes <b>${s.tix.p}</b>. Salen de: el cofre diario (1 al llegar a 100 de actividad), el cofre semanal (3), jefes de capítulo (2), la Torre cada 10 pisos, el día 7 del evento, la guía Novato, Historia y el pase premium. Garantía cada ${PITYL}.</p>`:''}`}
   return tixBar()+`<div class="rcw">${rail}<div class="rmain">${main}</div></div>`},
  modes:()=>{if(!STV.list)return stvHtml();const dc=droneCost(),en=(act,lock)=>`<button class="btn" data-act="${act}" data-cost="0" data-farm="1" data-lock="${lock?1:0}">Entrar</button>`;
-  return sumb('Mazmorras: 2 llaves de cada una por día')+`<div class="seg"><button class="tg" data-act="stback">← Ver la calle</button></div><div class="cg">`+
+  return sumb('Mazmorras: 3 llaves de cada una por día')+`<div class="seg"><button class="tg" data-act="stback">← Ver la calle</button></div><div class="cg">`+
   card('Mazmorra de oro','Nv. '+dlv('gold')+' · Llaves '+s.dkeys.gold,'Derrota al cofre: más oro cada nivel',en('dun',s.dkeys.gold<1))+
   card('Bóveda de núcleos','Nv. '+dlv('cores')+' · Llaves '+s.dkeys.cores,'Derrota a la caja fuerte: más núcleos',en('dvc',s.dkeys.cores<1))+
-  card('Horda de gemas','Llaves '+s.dkeys.gems,'Aguanta 30 s · 2 gemas por enemigo',en('dhd',s.dkeys.gems<1))+
+  card('Horda de gemas','Nv. '+dlv('gems')+' · Llaves '+s.dkeys.gems,'Aguanta 30 s: cada nivel, enemigos más duros y más gemas',en('dhd',s.dkeys.gems<1))+
   card('Torre','Piso '+s.tower,'Un jefe por piso · cada 5, equipo épico',en('tower',false))+
   card('Dron de apoyo','Nv '+s.drone,s.drone?`${fmt(droneDps())} daño/s`:'Dispara solo sobre el escuadrón',`<button class="btn" data-act="drone" data-cost="${dc}">${s.drone?'Mejorar':'Comprar'} ${cst(dc)}</button>`)+
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`},
@@ -3972,7 +3975,7 @@ const STR={torre:'Un jefe por piso en 30 s. 15 gemas y 3 núcleos. Cada 5 pisos,
 function stvClose(){document.querySelectorAll('.stc,.stbg').forEach(e=>e.remove())}
 function stvOpen(n){const d=STB[n],v=$('.stv');if(!d||!v)return;stvClose();
   const lk=d.k&&s.dkeys[d.k]<1,sub=d.sub?d.sub():'',bg=document.createElement('button'),c=document.createElement('div');bg.className='stbg';bg.dataset.act='stx';bg.setAttribute('aria-label','Cerrar');c.className='stc';
-  const kh=d.k?`<div class="stkr"><div class="stkc"><i class="stki"></i><b id="stkn">${s.dkeys[d.k]}</b><small>Tienes</small></div><div class="stkx"><small>Cuesta</small><span><i class="stki sm"></i><b>1</b></span><small>Llegan 2 cada día</small></div></div>`:n==='torre'?`<div class="stkr"><div class="stkx"><small>Vas en el</small><b>Piso ${s.tower}</b><small>No gasta llaves</small></div></div>`:(sub?`<small class="stsb">${sub}</small>`:'');
+  const kh=d.k?`<div class="stkr"><div class="stkc"><i class="stki"></i><b id="stkn">${s.dkeys[d.k]}</b><small>Tienes</small></div><div class="stkx"><small>Cuesta</small><span><i class="stki sm"></i><b>1</b></span><small>Llegan 3 cada día</small></div></div>`:n==='torre'?`<div class="stkr"><div class="stkx"><small>Vas en el</small><b>Piso ${s.tower}</b><small>No gasta llaves</small></div></div>`:(sub?`<small class="stsb">${sub}</small>`:'');
   c.innerHTML=`<div class="stcg"></div><img src="a/ic_${n}.png" alt=""><b class="stcn">${d.n}</b>${STR[n]?`<p class="strw">${STR[n]}</p>`:''}${kh}${lk?'<small class="stlk">Sin llaves hoy. Vuelven mañana</small>':''}<div class="stcb"><button data-act="stx">Cerrar</button>${lk?'':`<button class="go" data-act="stgo" data-n="${n}">${d.act==='go'?'Entrar':'¡Iniciar!'}</button>`}</div>`;
   v.appendChild(bg);v.appendChild(c)}
 function stvGo(n){const d=STB[n],c=$('.stc');if(!d)return;if(!d.k||!c){stvRun(n);return}if(c.dataset.busy)return;
@@ -4271,11 +4274,11 @@ if(typeof addEventListener==='function')addEventListener('deviceorientation',e=>
 function calPopChk(dt){LOB.cpt=(LOB.cpt||0)+dt;if(LOB.cpt<1.2)return;if(!s.tut||!s.tut.d||!calCan()||s.calPop===today())return;
   if(modal.classList.contains('show')||(typeof gEl!=='undefined'&&gEl.classList.contains('show'))||sheetOpen())return;
   s.calPop=today();save();sheet.classList.add('open');setTab('m_cal');$('#panel').scrollTop=0;toast('¡Tu premio de hoy te espera!');SFX.play('reward')}
-function lobUI(dt){if(VIC===2&&!modal.classList.contains('show'))VIC=0;{const q=$('#qbt');if(q){const v=mode!=='farm'&&!VIC&&!bootOn;if(q.hidden!==!v)q.hidden=!v;if(QP&&!modal.classList.contains('show'))QP=0}}const app=$('#app'),on=mode==='farm'&&!fighting&&!bootOn&&!VIC&&!hold&&!sheetOpen()&&!(typeof ALB!=='undefined'&&ALB.on);
+function lobUI(dt){if(VIC===2&&!modal.classList.contains('show'))VIC=0;{const q=$('#qbt');if(q){const v=mode!=='farm'&&!VIC&&!bootOn&&!hold;if(q.hidden!==!v)q.hidden=!v;if(QP&&!modal.classList.contains('show'))QP=0}}const app=$('#app'),on=mode==='farm'&&!fighting&&!bootOn&&!VIC&&!hold&&!sheetOpen()&&!(typeof ALB!=='undefined'&&ALB.on);
   if(on!==LOB.on){LOB.on=on;app.classList.toggle('lob',on);if(!on&&LOB.tap>=0)LOB.tap=-1}
   if(on)lobDraw(dt||.016);
   if(on)calPopChk(dt||.016);else LOB.cpt=0;
-  const hm=(mode==='farm'&&fighting&&!hold||MQ.includes(mode))&&!bootOn&&!sheetOpen()&&(s.tut.d||s.stage>=2);if(app.classList.contains('hm')!==hm)app.classList.toggle('hm',hm);
+  const hm=(mode==='farm'&&fighting&&!hold||MQ.includes(mode)&&hold)&&!bootOn&&!sheetOpen()&&(s.tut.d||s.stage>=2);if(app.classList.contains('hm')!==hm)app.classList.toggle('hm',hm);
   if(on){const L=tutLock('menu');document.querySelectorAll('#lobby .lbb').forEach(b=>{if(b.classList.contains('lk')!==L)b.classList.toggle('lk',L)})}
   if(on&&!(++evDotN%20)){const eb=document.querySelector('#lobby .lbb[data-go="m_cal"]');if(eb){const d=!tutLock('menu')&&!!(nvDot()||calCan()||fairDot()||passClaimable()>0);if(eb.classList.contains('dot')!==d)eb.classList.toggle('dot',d)}const tb=document.querySelector('#lobby .lbb[data-go="m_shop"]');if(tb){const d=!tutLock('menu')&&s.adGems<5;if(tb.classList.contains('dot')!==d)tb.classList.toggle('dot',d)}}
   {const k=tab+'|'+sheetOpen()+'|'+evSig;evRT+=dt||.016;if(k!==evRK||evRT>=.2){evRK=k;evRT=0;evRail()}}evhTick(dt);if(on)pfBox();pfTick(dt)}
@@ -4607,7 +4610,7 @@ function dunEnd(k,win){const fr=win?1:Math.max(0,Math.min(1,1-(dunFoe?dunFoe.hp/
   if(k==='gold'){s.gold+=v;s.gems+=win?30:Math.round(30*fr);resWin(win?'Mazmorra superada':'Mazmorra terminada',st,obC(obI(''),'+'+fmt(v)+' oro')+obC(obI('gm'),'+'+(win?30:Math.round(30*fr))+' gemas'),resAgain('dun',win),{again:()=>startDungeon('gold')},note)}
   else{const c=Math.round(v);s.cores+=c;resWin(win?'Bóveda superada':'Bóveda terminada',st,obC(obI('co'),'+'+c+' núcleos'),resAgain('vcore',win),{again:()=>startDungeon('cores')},note)}}
 let dunFoe=null;
-function resAgain(md,win){const k=DKM[md];if(!k)return null;const n=s.dkeys[k]||0,nx=(md==='dun'||md==='vcore')&&win;return n>0?[['Salir','close'],[(nx?'Siguiente nivel':'Otra vez')+' · 🔑'+n,'again']]:[['Salir','close'],['Sin llaves hoy','close']]}
+function resAgain(md,win){const k=DKM[md];if(!k)return null;const n=s.dkeys[k]||0,nx=(md==='dun'||md==='vcore'||md==='horde')&&win;return n>0?[['Salir','close'],[(nx?'Siguiente nivel':'Otra vez')+' · 🔑'+n,'again']]:[['Salir','close'],['Sin llaves hoy','close']]}
 function obtWin(title,sub,fb,chest){const ch=obtQ.join('');obtQ=[];SFX.play(chest?'chest':'reward');if(chest)setTimeout(()=>SFX.play('reward'),950);
   showModal(`<div class="obt${chest?' obx':''}">${chest?'<div class="ochst"><i class="och"></i><i class="ocf"></i></div>':''}<div class="obh">¡Obtuviste!</div><h2>${title}</h2>${sub?`<p class="note">${sub}</p>`:''}${ch?`<div class="obg">${ch}</div>`:`<p>${fb||''}</p>`}</div>`,[['Aceptar','close']])}
 /* pantalla de derrota con consejos */
