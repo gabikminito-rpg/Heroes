@@ -2099,7 +2099,7 @@ const STB={torre:{n:'Torre',act:'tower',sub:()=>'Piso '+s.tower},mazmorra:{n:'Ma
 /* tamaño de canvas/elementos guardado; solo se vuelve a medir cuando cambia (evita recalcular el diseño en cada cuadro) */
 const ELSZ=new WeakMap();let ELRO=null;try{ELRO=new ResizeObserver(es=>{for(const e of es){const t=e.target;if(!t.isConnected){ELRO.unobserve(t);ELSZ.delete(t);continue}ELSZ.set(t,{w:t.clientWidth,h:t.clientHeight})}})}catch(e){}
 function elSz(c){let z=ELSZ.get(c);if(!z||!ELRO){z={w:c.clientWidth,h:c.clientHeight};ELSZ.set(c,z);if(ELRO)ELRO.observe(c)}return z}
-const save=()=>{if(ALB.on)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let KBT=null;const save=()=>{if(ALB.on||KBT)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 
 const fmt=n=>{n=Math.floor(n);if(n<1000)return String(n);const u=['K','M','B','T','aa','ab','ac'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return (n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u[i]};
 const atkMult=()=>(1+colBonus()+tBon('atk'));
@@ -2922,11 +2922,12 @@ function wvNext(){if(wv.st!==s.stage||wv.w>=wv.n){wv.w=0;wv.st=s.stage}wv.n=wvN(
 function wvClear(){wv.live=false;spawnT=1.6;const g=goldKill()*(2+wv.w);s.gold+=g;addStat('gold',g);
   if(wv.w>=wv.n){const first=s.kills<NEED;s.kills=NEED;if(first)banner('¡OLEADAS SUPERADAS!','#ffd23f',s.auto&&!s.bossFail?'Llega el jefe':'Toca Jefe cuando quieras');spawnT=2.2}}
 function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';timer=s.stage===50?DGX.t+DGX.dur.in:s.stage===20?KBX.t:s.stage===30||s.stage===40?RSX.t:ENE.boss.t;foes=[];shots=[];hp=maxHp();
-  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===20){const b=foes[0];b.kb=true;b.r=45;b.ks='walk';b.kt=0;b.ph3=0;b.cn=8;b.hp=b.max=b.hp*KBX.hp;b.lbl='REY GOBLIN'}if(s.stage===30||s.stage===40){const b=foes[0];rsLoad();b.rs=true;b.r=45;b.rss='run';b.rt=0;b.cn=7;b.gq=0;b.hp=b.max=b.hp*RSX.hp;b.lbl='REY SLIME'}if(s.stage===10){const b=foes[0];b.gj=true;b.gs='walk';b.gt=0;b.hp=b.max=b.hp*6;b.r=42;b.lbl='JEFA GOBLIN';b.sc=7;timer=60;if(!s.gjIntro)introStart(b)}if(s.stage===50){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl='DRAGÓN AURORA'}if(s.tb)tbMin(3,enemyHp()*ENE.normal.hp*1.6,enemyAtk()*ENE.normal.atk);if(s.stage!==50)banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():s.tb?'Derrótalo antes de la última ronda':'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
+  {const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(s.stage===20){const b=foes[0];b.kb=true;b.r=45;b.ks='walk';b.kt=0;b.ph3=0;b.cn=8;b.hp=b.max=b.hp*KBX.hp;b.lbl='REY GOBLIN'}if(s.stage===30||s.stage===40){const b=foes[0];rsLoad();b.rs=true;b.r=45;b.rss='run';b.rt=0;b.cn=7;b.gq=0;b.hp=b.max=b.hp*RSX.hp;b.lbl='REY SLIME'}if(s.stage===10){const b=foes[0];b.gj=true;b.gs='walk';b.gt=0;b.hp=b.max=b.hp*6;b.r=42;b.lbl='JEFA GOBLIN';b.sc=7;timer=60;if(!s.gjIntro)introStart(b)}if(s.stage===50){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl='DRAGÓN AURORA'}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6,enemyAtk()*ENE.normal.atk);if(s.stage!==50)banner(ch?'¡JEFE DEL CAPÍTULO!':'¡JEFE!',ch?'#ff9a4d':'#ff5a6e',ch?bossName():s.tb?'Derrótalo antes de la última ronda':'Derrótalo antes de que acabe el tiempo');SFX.play('boss')}}
 function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mode!=='farm'||(!paid&&s.dkeys[k]<1)){if(paid){s.dkeys[k]++;save()}return}trn();bstReset();mode=k==='gold'?'dun':k==='cores'?'vcore':'horde';hold={k:paid?null:k,paid:paid?k:null,txt:k==='gold'?'Mazmorra de oro':k==='cores'?'Bóveda de núcleos':'Horda de gemas'};timer=DUN_T;dunDmg=0;hordeG=0;foes=[];shots=[];hp=maxHp();spawnT=0;
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
   toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas: aguanta y derrota a todos')}
 function endMode(win){const dg=mode==='dun'||mode==='vcore'||mode==='horde';
+  if(mode==='boss'&&KBT){const k=KBT;KBT=null;s.stage=k.st;s.kills=k.k;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'){if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*30;s.gold+=bg;s.gems+=20;s.tix.n+=chap?6:1;if(chap)s.tix.p+=2;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+20 gemas · +'+fmt(bg)+' oro · +'+(chap?'6 tickets':'1 ticket'));if(chap)chapClear(cs);SFX.play('win');
     if(!chap){const st=resStars(Math.max(0,hp)/maxHp()),rw=obC(obI(''),'+'+fmt(bg)+' oro')+obC(obI('gm'),'+20 gemas')+obC(tkIco('n'),'+1 ticket');setTimeout(()=>{if(mode!=='farm'||modal.classList.contains('show'))return;resWin('¡Jefe '+stLabelOf(cs)+' vencido!',st,rw,[['Seguir','close']],{})},1500)}}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón y toca ¡Batalla!');SFX.play('lose');setTimeout(defeatWin,1300)}}
   if(mode==='dun')dunEnd('gold',win);
@@ -3330,6 +3331,8 @@ function kbTick(e,dt,stop){e.kt+=dt;const hf=e.hp/e.max,st=e.ks;
   else if(st==='lie'){if(e.kt>=KBX.lie){e.hp=Math.min(e.max,e.hp+e.max*.03);kbGo(e,'getup')}}
   else if(st==='getup'){if(e.kt>=KBD.getup){e.rage=1+.18*Math.min(3,e.ph3||0);kbGo(e,'idle')}}}
 /* turno del jefe (combate por turnos): 2 golpes; cada 3er turno embestida (avisa y se puede parar); ulti al 12% de vida; aturdido = pierde el turno */
+/* prueba: pelea directa contra el Rey Goblin (2-10) con tu escuadrón, sin esbirros, sin recompensas y sin tocar tu avance */
+function kbTest(){if(mode!=='farm'||ALB.on||KBT){toast('Termina la pelea actual primero');return}KBT={st:s.stage,k:s.kills};s.stage=20;s.bossFail=false;startBoss();try{closeSheet()}catch(e){}}
 function kbTurn(e){e.tdone=0;e.sw=0;e.tw2=0;const st=e.ks;
   if(TBKS[st]){e.tdone=1;return}
   if(st!=='idle'&&st!=='atk')return;
@@ -3526,7 +3529,7 @@ function setOpen(){
   const acts={_keep:['snd','vib','admtg'],
     snd:()=>{s.snd=s.snd?0:1;save();setOpen()},
     vib:()=>{s.vib=s.vib!==0?0:1;if(s.vib)vib(40);save();setOpen()},
-    albopen:()=>albOpen(),tutrp:()=>tutReplay(),
+    albopen:()=>albOpen(),kbtest:()=>kbTest(),tutrp:()=>tutReplay(),
     admtg:()=>{if(s.adm){showModal('<h2>¿Apagar modo administrador?</h2><p>Tus gemas quedan en 0 y te quedas solo con los héroes que conseguiste jugando. Lo puedes volver a prender aquí.</p>',[['Cancelar','setback'],['Apagar','admoff']],{setback:()=>setOpen(),admoff:()=>{admSet(0);setOpen()}});return}admSet(1);setOpen()},
     reset:()=>showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','setback'],['Borrar','doreset']],{setback:()=>setOpen(),doreset:()=>{s=fresh();try{localStorage.removeItem(KEY)}catch(e){}hp=maxHp();foes=[];shots=[];mode='farm';buildSkills();togs();setTab('sq')}})};
   const b=(a,t,c)=>`<button class="setb${c?' '+c:''}" data-m="${a}">${t}</button>`;
@@ -3565,7 +3568,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   if(a==='adgems'){showAd(()=>{s.gems+=50;s.adGems++;setTab(tab)});return}
   if(a==='dun'){startDungeon();closeSheet();return}
   if(a==='drone'){const c=droneCost();if(s.gold>=c){s.gold-=c;s.drone++}}
-  if(a==='albopen'){albOpen();return}
+  if(a==='albopen'){albOpen();return}if(a==='kbtest'){kbTest();return}
   if(a==='admtg'){if(s.adm){showModal('<h2>¿Apagar modo administrador?</h2><p>Tus gemas quedan en 0 y te quedas solo con los héroes que conseguiste jugando. Lo puedes volver a prender aquí.</p>',[['Cancelar','close'],['Apagar','admoff']],{admoff:()=>{admSet(0);setTab(tab)}});return}admSet(1);setTab(tab);return}
   if(a==='tutrp'){tutReplay();return}
   if(a==='reset'){showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','close'],['Borrar','doreset']]);return}
@@ -3790,7 +3793,7 @@ const LAY={
   card('Torre','Piso '+s.tower,'Un jefe por piso · cada 5, equipo épico',en('tower',false))+
   card('Dron de apoyo','Nv '+s.drone,s.drone?`${fmt(droneDps())} daño/s`:'Dispara solo sobre el escuadrón',`<button class="btn" data-act="drone" data-cost="${dc}">${s.drone?'Mejorar':'Comprar'} ${cst(dc)}</button>`)+
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`},
- menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button>${vibOk()?`<button class="btn ghost" data-act="vib">Vibración: ${s.vib!==0?'sí':'no'}</button>`:''}<button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="admtg">Modo administrador: ${s.adm?'sí':'no'}</button>${s.tut.d?'<button class="btn ghost" data-act="tutrp">Repetir la guía</button>':''}<button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
+ menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button>${vibOk()?`<button class="btn ghost" data-act="vib">Vibración: ${s.vib!==0?'sí':'no'}</button>`:''}<button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="kbtest">⚔️ Probar Rey Goblin</button><button class="btn ghost" data-act="admtg">Modo administrador: ${s.adm?'sí':'no'}</button>${s.tut.d?'<button class="btn ghost" data-act="tutrp">Repetir la guía</button>':''}<button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
  m_quest:()=>{const ord=q=>{const v=s.dq[q.k]>=q.g,c=s.dqc.includes(q.k);return c?2:v?0:1};const nc=DQ.filter(q=>qOk(q)&&!s.dqc.includes(q.k)).length;
   return qTabs()+'<div class="gqsp"></div>'+gqHead('📜','Misiones diarias','Se reinician cada día · completa para ganar actividad')+qBar('Actividad diaria',`${dPts()}/100`,dPts(),DCH,s.dqb,'dqbox')+[...DQ].sort((a,b)=>ord(a)-ord(b)).map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
    return gqCard(q.k,q.n,v,q.g,[['<span class="ico gm"></span>','20'],['⭐','+'+q.p]],v>=q.g&&!c,c,'dq')}).join('')+`<div class="gqaw"><canvas class="gqm" data-r="btn" data-h="kiko" data-fy="6" data-cl="${s.dqc.length+s.dqb.length}" data-can="${nc?1:0}"></canvas><button class="gqall" data-act="dqclaim" ${nc?'':'disabled'}>Reclamar todo${nc?' ('+nc+')':''}</button></div>`},
