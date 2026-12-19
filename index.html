@@ -2111,7 +2111,7 @@ const STATS=[
  {k:'gold',n:'Bono de oro',b:40,g:1.16}
 ];
 /* ===== MODO PRUEBA: true = 99,999 gemas y todos los héroes. Ponlo en false para un inicio real ===== */
-let TEST=true;
+let TEST=false;
 /* ===== ENEMIGOS: edita aquí vida, ataque, velocidad y tope de daño (placeholders) =====
    base: vida y ataque en la etapa 1 y cuánto crecen por etapa (1.2 = +20%)
    hp/atk de cada tipo multiplican la base · cap = máximo de daño por golpe en % de la vida del escuadrón */
@@ -2256,7 +2256,7 @@ function bnDraw(){if(!bn)return;const t=bn.t,inn=Math.min(1,t/.18),out=t>bn.d-.3
   if(bn.sub){ctx.font='700 11px "Fredoka",sans-serif';ctx.fillStyle='#fbe6a8';ctx.fillText(bn.sub,0,14)}ctx.restore()}
 const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M;return e.atk/(1+e.atk/c)};
 const goldKill=()=>.48*1.2**(s.stage-1)*goldMult()*DFM[DFV].r;
-const stDmg=id=>{const r=RD[id],o=s.own[id];return r.atk*1.15**(o.l-1)*(1+.08*o.c)*atkMult()*(1+wpnB(id)+pkSum('atk',id))};
+const stDmg=id=>{const r=RD[id],o=s.own[id]||{l:1,c:0};return r.atk*1.15**(o.l-1)*(1+.08*o.c)*atkMult()*(1+wpnB(id)+pkSum('atk',id))};
 const lvCost=id=>40*1.2**(s.own[id].l-1)*(RD[id].r==='LIM'?4:RD[id].r==='LR'?3:RD[id].r==='UR'?2:RD[id].r==='SSR'?1.5:RD[id].r==='SR'?1.2:1);
 const droneDps=()=>s.drone?3*1.25**s.drone*atkMult()*(1+.2*s.lab.dp):0;
 const droneCost=()=>200*1.3**s.drone;
