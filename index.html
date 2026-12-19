@@ -3235,7 +3235,7 @@ function tbTick(dt){const on=tbOn();
   tbBench();TB.t+=dt;
   if(TB.ph==='wait'){const a=alive().filter(e=>!e.tw&&!e.vault&&(e.atk||tbSp(e)));if(a.length&&(a.every(tbArr)||TB.t>4))tbStart();return}
   if(TB.ph==='hero'){if(!s.team.includes(TB.cur)||!hhAlive(TB.cur))return tbStart();if(!tbFoes().length&&!alive().some(e=>e.vault)){TB.ph='wait';TB.cur=null;tbUI(1);return}if(s.auto&&TB.t>=.35)tbAuto();return}
-  if(TB.ph==='act'){if((TB.t>=.45&&!tbBusy(TB.cur))||TB.t>11)tbStart();return}
+  if(TB.ph==='act'){if((TB.t>=.45&&!tbBusy(TB.cur))||TB.t>15)tbStart();return}
   if(TB.ph==='foe'){const e=TB.cur;if(!e||e.dead){if(TB.t>.2)tbStart();return}
     if(e.kb){if((e.tdone&&TB.t>=.5)||TB.t>16)tbStart();return}if(tbSp(e)){if(TB.t>=(e.dg?(DGX.dur[e.dgs]||0)+.4:2.4))tbStart();return}
     if(TB.t>=.2&&!e.go&&!e.ln&&!WPJ.length){e.at=e.sl?slQ(e):gbQ(e);tbStart()}else if(TB.t>6){tbLnEnd(e);tbStart()}}}
@@ -3293,9 +3293,9 @@ function nsCast(i,id){const q=nsk(id),r=RD[id],p=posOf(i);cds[id]=0;if(HTN[id])h
     if(q.stun&&fz(e)){e.stun=1;ring(e,'#ffe14a')}};
   skRun(id,go)}
 function skUlt(i,id){const S=hs(id);if(!tbFoes().length&&!alive().length)return;S.m=3;S.t=0;S.f=0;
-  ovU=i;cutStart(i,id,'¡Regalo invocador!');S.cb=()=>{const cx=W*.36,cy=H*.72;shk=Math.max(shk,.6);ovAdd('gift',cx,cy,{sc:1.8,rate:.8,ev:[[1.1,()=>{shk=1;cflash=.45;ovAdd('snow',cx,cy,{sc:2.1,rate:R,ev:T})}]]});
+  ovU=i;cutStart(i,id,'¡Regalo invocador!');S.cb=()=>{const cx=W*.36,cy=H*.72;shk=Math.max(shk,.6);ovAdd('gift',cx,cy,{sc:1.44,rate:.64,ev:[[1.1,()=>{shk=1;cflash=.45;ovAdd('snow',cx,cy,{sc:1.68,rate:R,ev:T})}]]});
     const hitAll=()=>{shk=Math.max(shk,.5);for(const e of tbFoes()){const[d,c]=dmgRoll(id,1.8*skB(id));fx.push({k:'ring',x:e.x,y:e.y,r:12,t:.5,c:'#bfeaff'});skHit(id,e,d,c)}};
-    var R=1.12,T=[1.4,2.7,3.4,5.4,7.0,8.0].map(t=>[t/1.4,hitAll])}}
+    var R=.896,T=[1.4,2.7,3.4,5.4,7.0,8.0].map(t=>[t/1.4,hitAll])}}
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
   if(skinOn(id)&&nsk(id)&&!tbOn()){nsCast(i,id);cds[id]=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id);return}
   if(r.type!=='heal'&&r.type!=='buff'&&!a.length)return;cds[id]=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id);if(HTN[id])htSt(id).sk++;
