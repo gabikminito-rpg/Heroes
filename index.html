@@ -852,7 +852,7 @@ header .res{display:none}
 #bot{left:10px;right:100px;bottom:136px!important;height:16px;transform:none!important}
 #bot #hp{height:16px}
 #hptxt{position:absolute;left:0;right:0;top:0;height:16px;line-height:16px;text-align:center;font:700 10.5px "Fredoka",sans-serif;z-index:1;pointer-events:none}
-#tog{right:8px;bottom:131px!important;width:86px;gap:6px;transform:none!important}
+#tog{right:8px;bottom:131px!important;width:auto;min-width:86px;gap:6px;transform:none!important}#tog .tg{min-width:80px}#tAuto.on{background:linear-gradient(#7ad86a,#3a9a3a)!important;color:#fff}
 #tog .tg{flex:1;min-height:28px!important;font:400 12px "Lilita One","Fredoka",sans-serif!important;padding:0!important;letter-spacing:.3px}
 #skills,#skills.lr2{display:flex;justify-content:space-around;align-items:flex-end;grid-template-rows:none;bottom:54px;padding:12px 10px 6px}
 #skills .skw{position:relative;width:56px;height:56px}
@@ -933,6 +933,7 @@ header{pointer-events:none}
 .stn2 .sts{position:absolute;right:6px;top:6px;padding:2px 7px;font:400 15px/1.1 JE,Fredoka,sans-serif;color:#ffd23f;background:#17110acc;border:2px solid #17110a;display:flex;align-items:center;gap:3px}
 .stn2.lk .sts{color:#c9c2dd;background:#3a2030}.stn2 .sts i{width:10px;height:16px;background:url(a/mi_lock.png) 0 0/100% 100%;image-rendering:pixelated}
 .stn2:active{transform:translateY(2px)}
+.stn2.nl img{filter:grayscale(1) brightness(.45)}.stn2.nl canvas{filter:grayscale(.85) brightness(.6)}.stn2.nl b{filter:grayscale(.8)}
 .stmap{position:absolute;inset:0;padding:92px 8px 8px;display:grid;gap:8px;grid-template-columns:1fr 1fr;grid-template-rows:1.15fr 1.15fr .85fr .8fr;grid-template-areas:"t m" "t b" "h h" "s p";background:linear-gradient(#2a1f4a,#17102a);overflow:hidden}
 .stn{position:relative;overflow:hidden;text-align:left;border:3px solid #17110a;border-radius:18px;padding:8px 10px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset 0 0 0 2px #fff4,0 3px 0 #0006;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:0}
 .stn b{display:block;font:400 16px/1.1 "Lilita One",Fredoka,sans-serif;text-shadow:0 2px 0 #0008}
@@ -1449,7 +1450,10 @@ header{pointer-events:none}
 #panel .lmn .ico{flex:none}
 
 
-#tut .thand{position:fixed;display:none;font-size:42px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 0 #17110a) drop-shadow(0 0 6px #fff8);z-index:2}
+#tut .thand{position:fixed;display:none;width:30px;height:40px;font-size:0;line-height:1;pointer-events:none;filter:drop-shadow(2px 0 0 #17110a) drop-shadow(-2px 0 0 #17110a) drop-shadow(0 2px 0 #17110a) drop-shadow(0 -2px 0 #17110a) drop-shadow(0 0 8px #ffd23fcc);z-index:2}
+#tut .thand::before{content:"";position:absolute;inset:0;background:linear-gradient(#fff6b0,#ffd23f 45%,#f29a20)}
+#tut .thand.dn::before{clip-path:polygon(30% 0,70% 0,70% 52%,100% 52%,50% 100%,0 52%,30% 52%)}
+#tut .thand.upp::before{clip-path:polygon(50% 0,100% 48%,70% 48%,70% 100%,30% 100%,30% 48%,0 48%)}
 #tut.ring .thand{display:block}
 #tut .thand.upp{animation:thup .75s ease-in-out infinite}
 #tut .thand.dn{animation:thdn .75s ease-in-out infinite}
@@ -1461,6 +1465,7 @@ header{pointer-events:none}
 @keyframes tutz{0%,100%{scale:1}50%{scale:1.1}}
 #tut #tutSk{position:absolute;right:8px;top:-17px;z-index:3;pointer-events:auto;padding:3px 10px;border-radius:11px;border:2px solid #17110a;background:linear-gradient(#fffefa,#e8d7a8);color:#3a2108;font:700 12px Fredoka,sans-serif;box-shadow:0 2px 0 #17110a}
 #tut .tbx.up #tutSk{top:auto;bottom:-17px}
+#tutSk:not(.on){display:none!important}
 
 #lobby .lbb[data-lh]{left:8px;right:auto;top:calc(22% + 240px)}
 .lhg{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:52vh;overflow:auto;padding:4px}
@@ -1482,7 +1487,7 @@ header{pointer-events:none}
 .flyp{animation:flyp .3s ease-out}
 @keyframes flyp{40%{transform:scale(1.35)}}
 #app.lob nav button.dot::after,#lobby .lbb.dot::after,#fmap.dot::after{content:''!important;position:absolute!important;top:-5px!important;right:-5px!important;left:auto!important;width:13px!important;height:13px!important;border-radius:50%!important;background:var(--red)!important;border:0!important;box-shadow:0 0 0 2px #17110a!important;animation:rdot 1.6s ease-in-out infinite}
-#app.lob nav button.lk.dot::after,#lobby .lbb.lk.dot::after{display:none!important}
+#app nav button.lk::after,#lobby .lbb.lk::after{content:attr(data-lk)!important;display:block!important;position:absolute;top:2px!important;right:3px!important;left:auto!important;width:auto!important;height:auto!important;border-radius:6px!important;background:#17110a!important;color:#fff3d2!important;font:800 10px/1.2 Fredoka,sans-serif!important;padding:1px 4px!important;box-shadow:none!important;border:0!important}
 @keyframes rdot{50%{transform:scale(1.18)}}
 /* v42 transiciones */
 #trn{position:fixed;inset:0;z-index:8;background:#07051a;opacity:0;pointer-events:none}
@@ -2021,7 +2026,7 @@ const uxIm=k=>{const d=UXD[k];if(!d)return null;if(!d.im&&typeof Image!=='undefi
 const uxGy=e=>{try{if(e.sl&&SLB[e.sl])return e.y+30-SLB[e.sl][2]*(e.apk||1)/2;const o=GB[gbId(e)];return e.y+(o&&o.m?o.m.dh/2:(e.r||13))}catch(_){return e.y+(e.r||13)}};
 const uxOn=()=>alive().filter(e=>e.x<W+5&&e.x>-20);
 /* el grupo de enemigos más junto (empate: el más cercano); x/y = centro, gy = suelo */
-function uxSpot(rad,id){const a=uxOn(),P=fxG(id),nr=(x,y)=>a.reduce((m,e)=>!m||Math.hypot(e.x-x,e.y-y)<Math.hypot(m.x-x,m.y-y)?e:m,null);
+function uxSpot(rad,id){const a=uxOn(),P0=fxG(id),P=tbOn()&&(P0.pos==='centro'||P0.pos==='punto')?Object.assign({},P0,{pos:'grupo'}):P0,nr=(x,y)=>a.reduce((m,e)=>!m||Math.hypot(e.x-x,e.y-y)<Math.hypot(m.x-x,m.y-y)?e:m,null);
   if(P.pos==='centro'){const x=W*.62,y=H*.56;return{x,y,gy:y+22,e:nr(x,y),n:a.length,g:[],fix:1}}
   if(P.pos==='punto'&&P.px!=null){const x=W*P.px,gy=H*P.py;return{x,y:gy-22,gy,e:nr(x,gy-22),n:a.length,g:[],fix:1}}
   if(P.pos==='cerca'&&a.length){const e=a.reduce((m,o)=>o.x<m.x?o:m,a[0]);return{x:e.x,y:e.y,gy:uxGy(e),e,n:1,g:[e]}}
@@ -2051,7 +2056,9 @@ function uxDraw(){for(const z of UXA){if(z.t<0)continue;const d=UXD[z.k],im=d.im
 const uxNear=(x,y,r)=>uxOn().filter(e=>Math.hypot(e.x-x,(uxGy(e)-y)*1.2)<r);
 /* rayo amarillo de Mary: 3 rayos en zonas distintas con enemigos */
 function uxBolts(i,id,dl0){const r=RD[id],col=r.c,a=uxOn();if(!a.length)return;const so=a.slice().sort((p,q)=>p.x-q.x),n=so.length,pts=[],P=fxG(id);
-    if(P.pos!=='grupo'){const sp=uxSpot(60,id);[0,-70,70].forEach((dx,k)=>{const x=Math.max(8,Math.min(W-8,sp.x+dx));pts.push(!sp.fix&&k===0&&sp.e?sp.e:{x,y:sp.gy-13+(k?(k===1?-18:18):0),fake:1,r:13})})}
+    /* v90: por turnos los rayos caen sobre enemigos de verdad: primero jefe o élite, luego el de menos vida */
+    if(tbOn()){const L=a.slice().sort((p,q)=>((q.boss||q.elite)?1:0)-((p.boss||p.elite)?1:0)||p.hp-q.hp);for(let k=0;k<3;k++)pts.push(L[k%L.length])}
+    else if(P.pos!=='grupo'){const sp=uxSpot(60,id);[0,-70,70].forEach((dx,k)=>{const x=Math.max(8,Math.min(W-8,sp.x+dx));pts.push(!sp.fix&&k===0&&sp.e?sp.e:{x,y:sp.gy-13+(k?(k===1?-18:18):0),fake:1,r:13})})}
     else if(n>=3){for(let k=0;k<3;k++){const gr=so.slice(Math.floor(k*n/3),Math.floor((k+1)*n/3));pts.push(gr[Math.floor(gr.length/2)])}}
     else{for(const e of so)pts.push(e);const b=so[0],dx=[70,-70,140,-140];for(let k=0;pts.length<3;k++){const x=Math.max(frontX()+20,Math.min(W-24,b.x+dx[k%4]));pts.push({x,y:b.y+(k%2?-24:24),fake:1,r:b.r})}}
     pts.forEach((t,k)=>{uxAdd('rayo',t.x,uxGy(t),{id,sc:.42,fy:1,dl:dl0+k*.3,hit:.5,g:t.fake?null:[t],gk:'gy',fn:z=>{shk=Math.max(shk,.8);cflash=Math.max(cflash,.18);const T=uxNear(z.x,z.y,62*(fxG(id).usc||1));if(!t.fake&&!t.dead&&!T.includes(t))T.push(t);for(const e of T){const[d,c]=dmgRoll(id,skB(id)*4);ultHit(e,d,c,col,Math.random()*.08,0)}}})})}
@@ -2126,10 +2133,10 @@ const fresh=()=>({gold:50,gems:TEST?99999:300,stage:1,kills:0,lv:{atk:0,hp:0,cri
 const TMX=3;let VIC=0,VST=null;let s=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)s=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
 if(Array.isArray(s.team)&&s.team.length>TMX)s.team=s.team.slice(0,TMX);
-if(s.dfz){s.stage=s.dfz.h;s.kills=s.dfz.k;s.dfz=null}s.dif=s.dif||0;s.dst=Object.assign({1:1,2:1},s.dst||{});
+if(s.dfz){s.stage=s.dfz.h;s.kills=s.dfz.k;s.dfz=null}if(s.tut&&!s.tut.d&&(s.tut.v||0)<3){if(s.stage>=2)s.tut.d=1;else s.tut.s=0}if(s.tut)s.tut.v=3;s.dif=s.dif||0;s.dst=Object.assign({1:1,2:1},s.dst||{});
 for(const[k,v]of Object.entries(fresh()))if(k!=='own'&&v&&typeof v==='object'&&!Array.isArray(v)&&s[k]&&typeof s[k]==='object'&&!Array.isArray(s[k]))s[k]=Object.assign({},v,s[k]);
 if(!s.dk3){s.dk3=1;if(s.dkeys)for(const k in s.dkeys)s.dkeys[k]=Math.max(s.dkeys[k],3)}
-try{const r0=localStorage.getItem(KEY);if(r0){const o0=JSON.parse(r0);if(!o0.tut){s.tut={s:0,d:1};s.tf=1}else if(!o0.tut.q&&!o0.tut.d&&o0.tut.s>=16)s.tut.s+=7}}catch(e){}
+try{const r0=localStorage.getItem(KEY);if(r0){const o0=JSON.parse(r0);if(!o0.tut){s.tut={s:0,d:1};s.tf=1}}}catch(e){}
 if(!s.tut.v){if(!s.tut.d){if(s.tut.s>=31)s.tut.s+=15;else if(s.tut.s>=28)s.tut.s=28}s.tut.v=2}
 if(s.adm===undefined)s.adm=TEST?1:0;TEST=!!s.adm;
 for(const r of ROSTER)if(TEST&&ART[r.id]&&!s.own[r.id]&&r.r!=='LIM')s.own[r.id]={l:1,c:0,p:0};s.ess=s.ess||0;
@@ -2958,7 +2965,7 @@ function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;
     if(nv)nv.textContent=`${r.role} · Nv ${o.l}/${lvCap(id)}${s.team.includes(id)?' · En el equipo':''}`;if(dm){dm.textContent=fmt(stDmg(id));dm.classList.remove('lvp');void dm.offsetWidth;dm.classList.add('lvp')}
     if(bt)bt.textContent=o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lvCost(id))} oro`};
   const inT=s.team.includes(id);
-  acts.team=()=>{const i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<TMX)s.team.push(id);else toast('El equipo ya tiene '+TMX);buildSkills();save();setTab(tab);heroCard(id)};
+  acts.team=()=>{const i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<TMX)s.team.push(id);else teamSwap(id);buildSkills();save();setTab(tab);heroCard(id)};
   showModal(`<div class="hc2"${r.r==='UR'?' data-bg="UR"':r.r==='LR'||r.r==='LIM'?' data-bg="'+r.id+'"':''}><div class="hcard"><canvas id="hcv" style="width:1px;height:1px"></canvas><div class="seg"><button class="tg on" data-hv="0">Reposo</button><button class="tg" data-hv="1">Ataque</button>${a.S?'<button class="tg" data-hv="2">Habilidad</button>':''}</div></div>
     <div class="hinf"><h2>${r.n} <small class="r-${r.r}">${r.r} ${cpTx(o)}</small></h2><p class="note" id="hcNv">${r.role} · Nv ${o.l}/${lvCap(id)}${inT?' · En el equipo':''}</p>
     <div class="hst2"><div>Daño<b id="hcDm">${fmt(stDmg(id))}</b></div><div>Por ataque<b>${Math.round(r.rate/cpSpd(id)*100)/100}s</b></div><div>Crítico<b>${Math.round((critCh()+.01*o.c+pkSum('crit',id))*100)}%</b></div></div>
@@ -2981,7 +2988,7 @@ function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;
   requestAnimationFrame(step)}
 function setHv(m){document.querySelectorAll('#mbox [data-hv]').forEach(x=>x.classList.toggle('on',+x.dataset.hv===m))}
 
-function menuBadge(){if(++badgeN%30)return;const nb=document.querySelector('nav [data-tab="menu"]');if(nb)nb.classList.toggle('dot',false);const mdb=document.querySelector('nav [data-tab="modes"]');if(mdb)mdb.classList.toggle('dot',s.stage>=2&&Object.values(s.dkeys||{}).some(v=>v>0));const mq=document.querySelector('nav [data-tab="m_quest"]');if(mq)mq.classList.toggle('dot',!!(qDot()||aDot()||chDot()||wDot()));const sb=document.querySelector('nav [data-tab="sq"]');if(sb)sb.classList.toggle('dot',Object.keys(s.own).some(cpCan)||eqDot());const rb=document.querySelector('nav [data-tab="rec"]');if(rb)rb.classList.toggle('dot',s.tix.n>0||s.tix.p>0)}
+function menuBadge(){if(++badgeN%30)return;const nb=document.querySelector('nav [data-tab="menu"]');if(nb)nb.classList.toggle('dot',false);const mdb=document.querySelector('nav [data-tab="modes"]');if(mdb)mdb.classList.toggle('dot',unlOk('modes')&&Object.values(s.dkeys||{}).some(v=>v>0));const mq=document.querySelector('nav [data-tab="m_quest"]');if(mq)mq.classList.toggle('dot',!!(qDot()||aDot()||chDot()||wDot()));const sb=document.querySelector('nav [data-tab="sq"]');if(sb)sb.classList.toggle('dot',Object.keys(s.own).some(cpCan)||eqDot());const rb=document.querySelector('nav [data-tab="rec"]');if(rb)rb.classList.toggle('dot',s.tix.n>0||s.tix.p>0)}
 
 
 /* ---------- campo de batalla ---------- */
@@ -3130,14 +3137,20 @@ function tbStart(){TB.t=0;if(!tbFoes().length){TB.ph='wait';TB.cur=null;tbUI(1);
 function tbBusy(id){const S=hs(id);return S.m!==0||shots.some(b=>b.by===id)||ults.length||late.length||UXA.length||!!eyeA}
 function tbDo(k){if(!tbOn()||TB.ph!=='hero')return;const id=TB.cur,i=s.team.indexOf(id);if(i<0)return tbStart();
   TB.cd=TB.cd||{};if(k==='sk'&&(TB.cd[id]||0)>0)return;if(k==='ult'&&!(EYS[id]&&(TB.uc[id]||0)>=TBU))return;
+  tutAc[k]=(tutAc[k]||0)+1;
   if(k==='atk'){const S=hs(id);S.m=1;S.t=0;S.f=0}
   else if(k==='sk'){cds[id]=0;cast(i);TB.cd[id]=tbSc(id)}
   else{ecd[id]=0;eyeCast(i);TB.uc[id]=0}
   if(k!=='ult'&&EYS[id])TB.uc[id]=Math.min(TBU,(TB.uc[id]||0)+1);
   TB.ph='act';TB.t=0;TB.k=k;tbUI(1)}
-function tbAuto(){const id=TB.cur,a=tbFoes(),r=RD[id];
-  if(EYS[id]&&(TB.uc[id]||0)>=TBU&&(a.length>=2||a.some(e=>e.boss||e.elite)))return tbDo('ult');
-  if(!((TB.cd||{})[id]>0)){const ok=r.type==='heal'?hp<maxHp()*.8:true;if(ok)return tbDo('sk')}
+/* v90: modo AUTO: cura solo si hace falta, no gasta habilidad ni ulti en rematar, guarda la ulti para grupos o jefes */
+function tbAuto(){const id=TB.cur,a=tbFoes(),r=RD[id];if(!a.length)return tbDo('atk');
+  const big=a.some(e=>e.boss||e.elite),tot=a.reduce((q,e)=>q+Math.max(0,e.hp),0),dm=Math.max(1,stDmg(id)),ultR=EYS[id]&&(TB.uc[id]||0)>=TBU,skR=!((TB.cd||{})[id]>0);
+  if(r.type==='heal'){if(skR&&hp<maxHp()*.7)return tbDo('sk')}
+  if(a.length===1&&!big&&a[0].hp<=dm*1.2)return tbDo('atk');
+  if(ultR&&(a.length>=2||big||tot>dm*6))return tbDo('ult');
+  if(skR&&r.type!=='heal'){const aoe=['burst','freeze','chain','nova','beam'].includes(r.type);
+    if(r.type==='buff'){if(a.length>=2||big||tot>dm*4)return tbDo('sk')}else if(!aoe||a.length>=2||big||tot>dm*3)return tbDo('sk')}
   tbDo('atk')}
 function tbTick(dt){const on=tbOn();
   if(!on){if(TB.on){TB.on=0;TB.ph='wait';TB.cur=null;for(const e of foes){e.go=0;if(e.tw){e.tw=0;e.x=W+24}}tbUI(1)}tbFX=0;return}
@@ -3194,7 +3207,7 @@ function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)
   if(r.type==='freeze'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);if(!ULT[id])fx.push({k:'flash',t:.3,c:'#a8d8ff'});for(const e of a){e.slow=4;const[d,c]=dmgRoll(id,skB(id)*1.5);skHit(id,e,d,c)}})}
   if(r.type==='chain'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5),mz=muz(i);let px=mz.x,py=mz.y;for(const e of a.slice(0,4)){if(!ULT[id])fx.push({k:'line',x:px,y:py,x2:e.x,y2:e.y,t:.3,c:r.c,w:3});px=e.x;py=e.y;const[d,c]=dmgRoll(id,skB(id)*3);skHit(id,e,d,c)}})}
   if(r.type==='buff'){skRun(id,()=>{buffT=6;fx.push({k:'ring',x:p.x,y:p.y,r:10,t:.6,c:'#ffb38a'})})}
-  if(r.type==='nova'){ultRun(i,id,u=>{const a=alive().filter(e=>e.x<W+5),cx=u&&u.cx!=null?u.cx:W*.68,cy=u&&u.cy!=null?u.cy:H*.6;if(id!=='apolonia'&&id!=='kagura')fx.push({k:'ring',x:cx,y:cy,r:20,t:.6,c:r.c});for(const e of a){if(!e.boss)e.x+=(cx-e.x)*.5;const[d,c]=dmgRoll(id,skB(id)*4);ultHit(e,d,c,r.c,Math.random()*.15,0)}})}
+  if(r.type==='nova'){ultRun(i,id,u=>{const a=alive().filter(e=>e.x<W+5),cx=u&&u.cx!=null?u.cx:W*.68,cy=u&&u.cy!=null?u.cy:H*.6;if(id!=='apolonia'&&id!=='kagura')fx.push({k:'ring',x:cx,y:cy,r:20,t:.6,c:r.c});for(const e of a){if(!e.boss&&!tbOn())e.x+=(cx-e.x)*.5;const[d,c]=dmgRoll(id,skB(id)*4);ultHit(e,d,c,r.c,Math.random()*.15,0)}})}
   if(r.type==='beam'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);for(const e of a){const[d,c]=dmgRoll(id,skB(id)*5);ultHit(e,d,c,'#ff7a2a',Math.max(0,(e.x-80)/(W-80))*.35,10)}})}
 }
 
@@ -3674,7 +3687,7 @@ function hud(){tbUI();pwTick();bbTick();flyChk();bstUI();
 }
 $('#boss').onclick=()=>{s.bossFail=false;startBoss();closeSheet()};
 const tAuto=$('#tAuto'),tSpd=$('#tSpd'),tTb=$('#tTb');
-const togs=()=>{s.auto=false;s.tb=1;tAuto.hidden=tTb.hidden=true;tAuto.classList.toggle('on',s.auto);tAuto.textContent='AUTO';tAuto.title=tAuto.ariaLabel=s.auto?'Auto: sí':'Auto: no';tSpd.classList.toggle('on',s.spd>1);tSpd.textContent='x'+s.spd;tSpd.title=tSpd.ariaLabel='Velocidad x'+s.spd;tTb.classList.toggle('on',!!s.tb);tTb.textContent=s.tb?'Turnos':'Tiempo real';tTb.title=tTb.ariaLabel=s.tb?'Combate por turnos':'Combate en tiempo real'};
+const togs=()=>{let ua=true,ux=true;try{ua=unlOk('auto');ux=unlOk('x2')}catch(e){}if(!ua)s.auto=false;if(!ux)s.spd=1;s.tb=1;tTb.hidden=true;if(tAuto.hidden!==!ua)tAuto.hidden=!ua;if(tSpd.hidden!==!ux)tSpd.hidden=!ux;tAuto.classList.toggle('on',!!s.auto);tAuto.textContent=s.auto?'AUTO ✓':'AUTO';tAuto.title=tAuto.ariaLabel=s.auto?'Auto: sí':'Auto: no';tSpd.classList.toggle('on',s.spd>1);tSpd.textContent='x'+s.spd;tSpd.title=tSpd.ariaLabel='Velocidad x'+s.spd;tTb.classList.toggle('on',!!s.tb);tTb.textContent=s.tb?'Turnos':'Tiempo real';tTb.title=tTb.ariaLabel=s.tb?'Combate por turnos':'Combate en tiempo real'};
 tAuto.onclick=()=>{s.auto=!s.auto;togs()};tSpd.onclick=()=>{s.spd=s.spd>1?1:2;togs()};tTb.onclick=()=>{s.tb=s.tb?0:1;togs();tbUI(1);save()};
 
 function multiCost(st,lv,n){let c=0;for(let k=0;k<n;k++)c+=st.b*st.g**(lv+k);return c}
@@ -3724,11 +3737,13 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
   if(sheetOpen()&&navK(tab)===t){closeSheet();return}sheet.classList.add('open');setTab(t);$('#panel').scrollTop=0});
 $('#shut').onclick=closeSheet;
 
+function teamSwap(id){let w=0;s.team.forEach((h,j)=>{if(stDmg(h)<stDmg(s.team[w]))w=j});const out=s.team[w];s.team[w]=id;toast((RD[id]?RD[id].n:'')+' entra al equipo en lugar de '+(RD[out]?RD[out].n:''))}
 function pull(n,L){const cost=L?(n===10?1350:150):n===10?900:100,tk=L?'p':'n';if(s.tix[tk]>=n)s.tix[tk]-=n;else{if(L){toast('Te faltan tickets dorados');return}if(s.gems<cost){toast('Te faltan gemas');return}s.gems-=cost}addStat('pulls',n);const res=[];
   for(let k=0;k<n;k++){let x=Math.random(),r=x<.005?'LR':x<.015?'UR':x<.065?'SSR':x<.315?'SR':'R';if(L){s.pityL=(s.pityL||0)+1;if(Math.random()<.02||s.pityL>=PITYL){r='LIM';s.pityL=0}}if(!s.tf&&!L&&k===n-1&&!res.some(q=>['SSR','UR','LR'].includes(q.r))&&!['SSR','UR','LR'].includes(r))r='SSR';if(n===10&&k===9&&!res.some(q=>q.r!=='R')&&r==='R')r='SR';if(!L){s.pityN=(s.pityN||0)+1;if(r==='UR'||r==='LR')s.pityN=0;else if(s.pityN>=100){r='UR';s.pityN=0}}
     let pool=ROSTER.filter(q=>q.r===r&&ART[q.id]);if(!pool.length)pool=ROSTER.filter(q=>q.r==='SR'&&ART[q.id]);const pick=pool[Math.floor(Math.random()*pool.length)];s.ph=s.ph||[];s.ph.unshift({i:pick.id,r:pick.r,L:L?1:0,t:Date.now()});if(s.ph.length>50)s.ph.length=50;let tag='Nuevo',dup=0;const nw=!s.got[pick.id];s.got[pick.id]=1;
     if(s.own[pick.id]){dup=1;tag=cpGain(pick.id).t}else{s.own[pick.id]={l:1,c:0,p:0};if(s.team.length<TMX){s.team.push(pick.id);buildSkills()}}
     res.push({...pick,tag,dup,nw})}
+  if(!L&&!s.tut.d){const rk={LR:5,UR:4,SSR:3,SR:2,R:1},b=res.filter(q=>!s.team.includes(q.id)).sort((x,y)=>(rk[y.r]||0)-(rk[x.r]||0))[0];if(b)s.tut.nh=b.id}
   if(!L)s.tf=1;gachaShow(res,n);G.L=L?1:0;save();setTab(tab)}
 
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;
@@ -3747,7 +3762,7 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-act]');
   if(a==='buy'){s.buy=b.dataset.v==='max'?'max':+b.dataset.v}
   if(a==='stat'){const st=STATS.find(q=>q.k===b.dataset.k),n=buyCount(st),c=multiCost(st,s.lv[st.k],n);if(s.gold>=c&&!(st.max&&s.lv[st.k]>=st.max)){s.gold-=c;s.lv[st.k]+=n;addStat('ups',n)}}
   if(a==='lvl'){const id=b.dataset.id,c=lvCost(id);if(s.own[id].l>=lvCap(id))toast('Sube sus copias para pasar del nivel '+lvCap(id));else if(s.gold>=c){const d0=stDmg(id);s.gold-=c;s.own[id].l++;addStat('ups');lvFx(b,s.own[id].l,stDmg(id)-d0)}}
-  if(a==='team'){const id=b.dataset.id,i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<TMX)s.team.push(id);else toast('El equipo ya tiene '+TMX);buildSkills()}
+  if(a==='team'){const id=b.dataset.id,i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<TMX)s.team.push(id);else teamSwap(id);buildSkills()}
   if(a==='pull'){pull(+b.dataset.n);return}
   if(a==='pullL'){pull(+b.dataset.n,1);return}
   if(a==='adgems'){showAd(()=>{s.gems+=50;s.adGems++;setTab(tab)});return}
@@ -4018,7 +4033,7 @@ const LAY={
 const STBC={torre:['#8aa0c8','t'],mazmorra:['#e8b030','m'],boveda:['#5ab8e8','b'],horda:['#b078e8','h'],tienda:['#e86a5a','s'],mapa:['#6ab86a','p']};
 /* v89: pantalla de Modos en vitrinas pixel (arte e íconos por código; Tienda y Mapa tienen su propio acceso) */
 const STMK=['torre','mazmorra','boveda','horda'],STMC={torre:['#7a90c0','#4a5a8a','#2e3a62'],mazmorra:['#e8b030','#b07a18','#6a4410'],boveda:['#5ab8e8','#2a7ab0','#164a6e'],horda:['#b078e8','#7a48b8','#4a2a7a']};
-function stmHtml(){return `<div class="stmap v2">${STMK.map(k=>{const b=STB[k],c=STMC[k],sub=b.sub?b.sub():'',lk=b.k&&s.dkeys[b.k]<1;return `<button class="stn2${lk?' lk':''}" data-n="${k}" style="--c0:${c[0]};--c1:${c[1]};--c2:${c[2]}"><canvas></canvas><img src="a/mi_${k}.png" alt=""><span class="sts">${lk?'<i></i>Sin llaves':escH(sub||'Entrar')}</span><b>${b.n}</b></button>`}).join('')}</div>`}
+function stmHtml(){return `<div class="stmap v2">${STMK.map(k=>{const b=STB[k],c=STMC[k],nl=!unlOk(k),sub=nl?unlMsg(k).replace('Se abre al llegar a la ','Desde la '):b.sub?b.sub():'',lk=nl||b.k&&s.dkeys[b.k]<1;return `<button class="stn2${lk?' lk':''}${nl?' nl':''}" data-n="${k}" style="--c0:${c[0]};--c1:${c[1]};--c2:${c[2]}"><canvas></canvas><img src="a/mi_${k}.png" alt=""><span class="sts">${nl?'<i></i>'+escH(sub):lk?'<i></i>Sin llaves':escH(sub||'Entrar')}</span><b>${b.n}</b></button>`}).join('')}</div>`}
 function stmDraw(b){const cv=b.querySelector('canvas'),im=b.querySelector('img');if(!cv)return;const W=Math.max(20,Math.round((b.offsetWidth||b.getBoundingClientRect().width)/2)),H=Math.max(20,Math.round((b.offsetHeight||b.getBoundingClientRect().height)/2));cv.width=W;cv.height=H;
   const g=cv.getContext('2d'),c=STMC[b.dataset.n],P=(x,y,col)=>{g.fillStyle=col;g.fillRect(x|0,y|0,1,1)},F=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x|0,y|0,w|0,h|0)};
   const hx=v=>[parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16)];const a=hx('#2a3a5e'),z=hx(c[2]);
@@ -4033,7 +4048,7 @@ function stmInit(){const m=$('.stmap');if(!m)return;m.parentElement.style.height
   m.querySelectorAll('.stn,.stn2').forEach(b=>{b.onclick=()=>{if(!s.stCat)return;stvOpen(b.dataset.n)};if(b.classList.contains('stn2'))stmDraw(b)})}
 const STR={torre:'Un jefe por piso en 30 s. 15 gemas y 3 núcleos. Cada 5 pisos, equipo épico o mejor.',mazmorra:'30 s contra la bóveda. Oro según tu daño y 30 gemas.',boveda:'30 s contra la bóveda. Núcleos para el laboratorio.',horda:'Aguanta 30 s. 2 gemas por enemigo (máx 150).'};
 function stvClose(){document.querySelectorAll('.stc,.stbg').forEach(e=>e.remove())}
-function stvOpen(n){const d=STB[n],v=$('.stv');if(!d||!v)return;stvClose();
+function stvOpen(n){const d=STB[n],v=$('.stv');if(!d||!v)return;if(!unlOk(n)){toast(unlMsg(n));return}stvClose();
   const lk=d.k&&s.dkeys[d.k]<1,sub=d.sub?d.sub():'',bg=document.createElement('button'),c=document.createElement('div');bg.className='stbg';bg.dataset.act='stx';bg.setAttribute('aria-label','Cerrar');c.className='stc';
   const kh=d.k?`<div class="stkr"><div class="stkc"><i class="stki"></i><b id="stkn">${s.dkeys[d.k]}</b><small>Tienes</small></div><div class="stkx"><small>Cuesta</small><span><i class="stki sm"></i><b>1</b></span><small>Llegan 3 cada día</small></div></div>`:n==='torre'?`<div class="stkr"><div class="stkx"><small>Vas en el</small><b>Piso ${s.tower}</b><small>No gasta llaves</small></div></div>`:(sub?`<small class="stsb">${sub}</small>`:'');
   c.innerHTML=`<div class="stcg"></div><img src="a/${STMC[n]?"mi_":"ic_"}${n}.png" alt=""><b class="stcn">${d.n}</b>${STR[n]?`<p class="strw">${STR[n]}</p>`:''}${kh}${lk?'<small class="stlk">Sin llaves hoy. Vuelven mañana</small>':''}<div class="stcb"><button data-act="stx">Cerrar</button>${lk?'':`<button class="go" data-act="stgo" data-n="${n}">${d.act==='go'?'Entrar':'¡Iniciar!'}</button>`}</div>`;
@@ -4303,11 +4318,11 @@ let uiPrev=performance.now();
 function uiTick(){const now=performance.now(),dt=Math.min(.1,(now-uiPrev)/1000);uiPrev=now;if(sheetOpen())scCur();bnrTick(dt);passTick(dt);fairTick(dt);gTick(dt);htCheck(dt);lobbyTick();lobUI(dt)}
 /* lobby: el escuadrón espera hasta que tocas ¡Batalla! */
 const fwrap=$('#fight'),fgo=$('#fgo');
-fgo.onclick=()=>{if(hold){const h=hold;hold=null;if(h.k)s.dkeys[h.k]=Math.max(0,s.dkeys[h.k]-1);save();fwrap.classList.remove('show');return}if(s.tut.d&&mode==='farm'&&!fighting){prepOpen();return}stGo()};
+fgo.onclick=()=>{if(hold){const h=hold;hold=null;if(h.k)s.dkeys[h.k]=Math.max(0,s.dkeys[h.k]-1);save();fwrap.classList.remove('show');return}if(mode==='farm'&&!fighting){prepOpen();return}stGo()};
 const PRP={on:false,t:0,el:null};
 function prepGo(){prepClose();if(mode!=='farm'||fighting)return;stGo()}
 /* v79: sin oleadas: ¡BATALLA! empieza la pelea por turnos de la etapa, y al terminar vuelves al lobby */
-function difUI(){const w=$('#fdif');if(!w)return;const v=!!s.tut.d;if(w.hidden===v)w.hidden=!v;const k=(s.dif||0)+'|'+difOk(2);if(w._k===k)return;w._k=k;
+function difUI(){const w=$('#fdif');if(!w)return;const v=unlOk('dif');if(w.hidden===v)w.hidden=!v;const k=(s.dif||0)+'|'+difOk(2);if(w._k===k)return;w._k=k;
   w.querySelectorAll('button').forEach(b=>{const d=+b.dataset.d;b.classList.toggle('on',d===(s.dif||0));b.classList.toggle('lk',!difOk(d));b.dataset.n=d})}
 {const w=$('#fdif');if(w)w.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||mode!=='farm'||fighting)return;const d=+b.dataset.d;
   if(!difOk(d)){toast('Difícil se abre al terminar el capítulo 2 en Fácil y en Normal');return}s.dif=d;w._k='';save();SFX.play('btn')})}
@@ -4324,7 +4339,7 @@ function prepDraw(dt){const c=document.getElementById('ppcv');if(!c||!c.getConte
   g.save();g.globalCompositeOperation='lighter';for(let k=0;k<10;k++){const x=(k*41.3+PRP.t*12*(k%3+1))%w,y=h-((PRP.t*16*(1+k%4)+k*23)%h);g.globalAlpha=.35+.3*Math.sin(PRP.t*3+k);g.fillStyle=k%2?'#ffe27a':'#9ff1ff';g.fillRect(x,y,2,2)}g.restore();g.globalAlpha=1;
   const T=s.team.filter(id=>ART[id]),n=Math.max(1,T.length),sw=w/n,by=h-14;
   T.forEach((id,i)=>{const cx=sw*(i+.5);g.save();g.translate(cx,by);g.scale(1,.3);g.globalAlpha=.55;g.fillStyle=RCOL[RD[id].r]||'#ffd23f';g.beginPath();g.arc(0,0,Math.min(sw*.38,34),0,7);g.fill();g.restore();g.globalAlpha=1;drawIdle(g,id,cx,by+2,sw*.95,h-18,PRP.t+i*.37)})}
-function lobbyTick(){{const fm=$('#fmap');if(fm){const v=!!s.tut.d&&!hold;if(fm.classList.contains('show')!==v)fm.classList.toggle('show',v);const d=v&&mapCan();if(fm.classList.contains('dot')!==d)fm.classList.toggle('dot',d)}}if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');{const w=$('#fdif');if(w&&!w.hidden)w.hidden=true;if(w)w._k=''}const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'){fr._h='h';fr.innerHTML=hold.k?'Gasta 1 llave al empezar':''}return}const on=mode==='farm'&&!fighting&&!bootOn&&!VIC;if(fwrap.classList.contains('show')!==on)fwrap.classList.toggle('show',on);
+function lobbyTick(){{const fm=$('#fmap');if(fm){const v=unlOk('map')&&!hold;if(fm.classList.contains('show')!==v)fm.classList.toggle('show',v);const d=v&&mapCan();if(fm.classList.contains('dot')!==d)fm.classList.toggle('dot',d)}}if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');{const w=$('#fdif');if(w&&!w.hidden)w.hidden=true;if(w)w._k=''}const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'){fr._h='h';fr.innerHTML=hold.k?'Gasta 1 llave al empezar':''}return}const on=mode==='farm'&&!fighting&&!bootOn&&!VIC;if(fwrap.classList.contains('show')!==on)fwrap.classList.toggle('show',on);
   if(on){difUI();const dd=s.dif&&difOk(s.dif)?s.dif:0,[tx,Rp]=difWith(dd,()=>{const c0=s.tb?stComp()[0]:'';return[(dd?DIFN[dd]+' · ':'')+stLabel()+(difDone(dd)?' · Completado':c0==='B'?' · Jefe del capítulo':c0==='b'?' · Jefe':''),recPow()]});const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b> · Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
 
 /* lobby: cuarto con Kiko (reposo / reaccion al tocarla), parallax suave e iconos alrededor */
@@ -4335,7 +4350,7 @@ function lbSrc(p){if(!LBI[p]){const i=new Image();i.src=p;LBI[p]=i}return LBI[p]
 function lbPre(id){const c=LBH[id];if(c){lbSrc(c.bg);lbSrc(c.idle);lbSrc(c.tap);if(c.mid)lbSrc(c.mid);if(c.fg)lbSrc(c.fg)}}
 const lbOk=i=>i&&i.complete&&i.naturalWidth>0;
 if(typeof addEventListener==='function')addEventListener('deviceorientation',e=>{if(e&&e.gamma!=null&&e.beta!=null){LOB.gx=Math.max(-1,Math.min(1,e.gamma/25));LOB.gy=Math.max(-1,Math.min(1,(e.beta-50)/25));LOB.gt=performance.now()}});
-function calPopChk(dt){LOB.cpt=(LOB.cpt||0)+dt;if(LOB.cpt<1.2)return;if(!s.tut||!s.tut.d||!calCan()||s.calPop===today())return;
+function calPopChk(dt){LOB.cpt=(LOB.cpt||0)+dt;if(LOB.cpt<1.2)return;if(!s.tut||!s.tut.d||!unlOk('m_cal')||!calCan()||s.calPop===today())return;
   if(modal.classList.contains('show')||(typeof gEl!=='undefined'&&gEl.classList.contains('show'))||sheetOpen())return;
   s.calPop=today();save();sheet.classList.add('open');setTab('m_cal');$('#panel').scrollTop=0;toast('¡Tu premio de hoy te espera!');SFX.play('reward')}
 function lobUI(dt){if(VIC===2&&!modal.classList.contains('show'))VIC=0;{const q=$('#qbt');if(q){const v=mode!=='farm'&&!VIC&&!bootOn&&!hold;if(q.hidden!==!v)q.hidden=!v;if(QP&&!modal.classList.contains('show'))QP=0}}const app=$('#app'),on=mode==='farm'&&!fighting&&!bootOn&&!VIC&&!hold&&!sheetOpen()&&!(typeof ALB!=='undefined'&&ALB.on);
@@ -4343,8 +4358,8 @@ function lobUI(dt){if(VIC===2&&!modal.classList.contains('show'))VIC=0;{const q=
   if(on)lobDraw(dt||.016);
   if(on)calPopChk(dt||.016);else LOB.cpt=0;
   const hm=(mode==='farm'&&fighting&&!hold||MQ.includes(mode)&&hold)&&!bootOn&&!sheetOpen()&&(s.tut.d||s.stage>=2);if(app.classList.contains('hm')!==hm)app.classList.toggle('hm',hm);
-  if(on){const L=tutLock('menu');document.querySelectorAll('#lobby .lbb').forEach(b=>{if(b.classList.contains('lk')!==L)b.classList.toggle('lk',L)})}
-  if(on&&!(++evDotN%20)){const eb=document.querySelector('#lobby .lbb[data-go="m_cal"]');if(eb){const d=!tutLock('menu')&&!!(nvDot()||calCan()||fairDot()||passClaimable()>0);if(eb.classList.contains('dot')!==d)eb.classList.toggle('dot',d)}const tb=document.querySelector('#lobby .lbb[data-go="m_shop"]');if(tb){const d=!tutLock('menu')&&s.adGems<5;if(tb.classList.contains('dot')!==d)tb.classList.toggle('dot',d)}}
+  
+  if(on&&!(++evDotN%20)){const eb=document.querySelector('#lobby .lbb[data-go="m_cal"]');if(eb){const d=unlOk('m_cal')&&!!(nvDot()||calCan()||fairDot()||passClaimable()>0);if(eb.classList.contains('dot')!==d)eb.classList.toggle('dot',d)}const tb=document.querySelector('#lobby .lbb[data-go="m_shop"]');if(tb){const d=unlOk('m_shop')&&s.adGems<5;if(tb.classList.contains('dot')!==d)tb.classList.toggle('dot',d)}}
   {const k=tab+'|'+sheetOpen()+'|'+evSig;evRT+=dt||.016;if(k!==evRK||evRT>=.2){evRK=k;evRT=0;evRail()}}evhTick(dt);if(on)pfBox();pfTick(dt)}
 let evDotN=0;
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4403,7 +4418,7 @@ function goHome(){if(MQ.includes(mode)){
 let WVK=null;
 function wvResume(){const k=WVK;WVK=null;if(!k||mode!=='farm'||k.st!==s.stage||!k.f.length)return false;foes=k.f;Object.assign(wv,k.w);wv.live=true;hp=Math.max(1,Math.min(maxHp(),Math.max(k.hp,hp)));toast('Sigues en la oleada '+wv.w+'/'+wv.n);return true}
 {const hb=$('#home');if(hb)hb.onclick=goHome}
-{const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(tutLock('menu')){toast(tutLockMsg('menu'));return}if(b.dataset.lh){lobPick();return}sheet.classList.add('open');setTab(b.dataset.go==='m_cal'&&nvPct()<100?'m_guide':b.dataset.go);$('#panel').scrollTop=0})}
+{const lb=$('#lobby');if(lb&&lb.addEventListener)lb.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('.lbb'):null;if(!b)return;if(!unlOk(lbKey(b))){toast(unlMsg(lbKey(b)));return}if(b.dataset.lh){lobPick();return}sheet.classList.add('open');setTab(b.dataset.go==='m_cal'&&nvPct()<100?'m_guide':b.dataset.go);$('#panel').scrollTop=0})}
 const EVT=[['m_guide','star','Novato'],['m_cal','cal','7 días'],['m_fair','coin','Feria'],['m_pass','ticket','Pase']];
 const EVH={m_guide:['sora','#5fd4ff','PARA NOVATOS','Guía del novato','7 días de misiones con premios'],m_cal:['rin','#ff4d5e','CADA DÍA','Regalos de 7 días','Entra cada día y reclama'],m_fair:['mary','#7ff3ff','EVENTO','Feria nocturna','Gira la rueda y gana premios']};
 const evHero=k=>{const e=EVH[k];if(!e)return '';return `<div class="evh" style="--ec:${e[1]}"><canvas class="evhc" data-ev="${k}"></canvas><div class="evt"><small>${e[2]}</small><b>${e[3]}</b><span>${e[4]}</span></div></div>`};
@@ -4533,121 +4548,140 @@ const tixBar=()=>sumb(`${tkIco('n')} <b>${fmt(s.tix.n)}</b> tickets · ${tkIco('
 function chapClear(cs){const n=Math.ceil(cs/10);setTimeout(()=>{if(mode!=='farm')return;
   SFX.play('coin');showModal(`<div class="obt"><div class="obh">¡Obtuviste!</div><h2>¡Capítulo ${n} completado!</h2><p>${regName(n-1)} quedó libre.</p><div class="obg">${obC(tkIco('n'),'+6 tickets')}${obC(tkIco('p'),'+1 dorado')}${obC(obI('gm'),'+20 gemas')}</div><p class="note">Siguiente región: <b>${regName(n)}</b></p></div>`,[['Seguir','close']])},1500)}
 
-/* ===== tutorial obligatorio del capítulo 1 (guía: Pip) ===== */
-const TUTL={rec:2,sq:2,m_quest:5,modes:7};
-function tutLock(t){if(s.tut.d||s.tut.mu||s.tut.rp)return false;if(t==='menu')return true;return !!TUTL[t]&&s.stage<TUTL[t]&&!(t==='sq'&&s.bossFail)}
-const tutLockMsg=t=>t==='menu'?'El Menú se abre al terminar el capítulo 1':'Se abre en la etapa 1-'+TUTL[t];
+/* ===== v90: desbloqueos por etapa y guía nueva (Pip) ===== */
+/* etapa de Fácil (s.stage) en la que se abre cada cosa */
+const UNL={rec:2,sq:2,lh:2,x2:3,auto:3,m_quest:4,m_shop:5,modes:6,torre:6,mazmorra:8,boveda:11,horda:14,m_cal:11,m_rk:11,m_fr:11,dif:11,map:11,m_lab:11,tienda:5,mapa:11};
+const unlOk=k=>!UNL[k]||s.stage>=UNL[k];
+const unlMsg=k=>'Se abre al llegar a la etapa '+stLabelOf(UNL[k]);
+function tutLock(t){return t!=='menu'&&!unlOk(t)}
+const tutLockMsg=t=>unlMsg(t);
+const lbKey=b=>b.dataset.lh?'lh':b.dataset.go;
+let unlK='';
+function unlUI(){const k=s.stage+'|'+LOB.on+'|'+tbOn()+'|'+sheetOpen();if(k===unlK)return;unlK=k;
+  document.querySelectorAll('nav button').forEach(b=>{const L=tutLock(b.dataset.tab);if(b.classList.contains('lk')!==L)b.classList.toggle('lk',L);if(L)b.dataset.lk=stLabelOf(UNL[b.dataset.tab])});
+  document.querySelectorAll('#lobby .lbb').forEach(b=>{const L=!unlOk(lbKey(b));if(b.classList.contains('lk')!==L)b.classList.toggle('lk',L);if(L)b.dataset.lk=stLabelOf(UNL[lbKey(b)])});
+  togs()}
+/* --- la guía --- */
+let tutAc={};const tutA=k=>tutAc[k]||0;
+const heroTurn=()=>tbOn()&&TB.ph==='hero'&&tbIsH(TB.cur)&&!s.auto;
+const inLob=()=>LOB.on&&!modal.classList.contains('show');
+const nhName=()=>RD[s.tut.nh]?RD[s.tut.nh].n:'tu héroe nuevo';
+const ultP=()=>`#skills .sk[data-i="${Math.max(0,s.team.indexOf(TB.cur))}"]`;
+function tutGold(){const id=s.tut.nh,o=s.own[id];if(!o)return;let c=0;for(let l=o.l;l<5;l++){const l0=o.l;o.l=l;c+=lvCost(id);o.l=l0}s.gold+=Math.ceil(c)+5;toast('Pip te regala oro para subirlo')}
 const TUT=[
- {t:'¡Hola, comandante! Soy Pip. Te voy a enseñar a dirigir al Escuadrón Mochi en este primer capítulo.'},
- {t:'Toca ¡BATALLA! para empezar.',at:'#fgo',w:()=>fighting},
- {t:'Cada etapa es una sola pelea. Gánala y pasas a la siguiente.',at:'#top'},
- {t:'Peleas por turnos. Cuando le toca a un héroe, sale su menú a un lado: elige Atacar, su Habilidad o su Ultimate.'},
+ {t:'¡Hola, comandante! Soy Pip, tu guía. Te voy a enseñar todo paso a paso.',on:inLob},
+ {t:'Toca ¡BATALLA! para empezar tu primera pelea.',at:'#fgo',w:()=>PRP.on||fighting},
+ {t:'Aquí ves tu poder y el recomendado. Si el tuyo sale en verde, vas bien. Toca ¡EMPEZAR!',at:'#prep .ppgo',w:()=>fighting,on:()=>PRP.on},
+ {t:'Peleas por turnos. Aquí arriba ves en qué orden le toca a cada quien.',at:'#tbo',on:()=>fighting&&tbOn(),skip:()=>s.stage>=2},
+ {t:'¡Le toca a tu héroe! Toca Atacar para pegarle al enemigo.',at:'#tbmini [data-tb="atk"]',on:heroTurn,v:()=>tutA('atk'),w:()=>tutA('atk')>tutV,skip:()=>s.stage>=2},
+ {t:'La habilidad pega mucho más fuerte, pero después espera unos turnos. Tócala.',at:'#tbmini [data-tb="sk"]',on:()=>heroTurn()&&!((TB.cd||{})[TB.cur]>0),v:()=>tutA('sk'),w:()=>tutA('sk')>tutV,skip:()=>s.stage>=2},
+ {t:'¡Muy bien! Termina la pelea: elige Atacar o Habilidad en cada turno.',on:()=>fighting,skip:()=>s.stage>=2},
  {h:1,w:()=>s.stage>=2},
- {h:1,w:()=>s.stage>=2},
- {h:1,w:()=>s.stage>=2},
- {t:'¡Primera etapa lista! Cada etapa te da gemas, oro y 1 ticket de reclutamiento. Te regalo 9 tickets más para tu primera tirada x10.',g:{tn:9,goldK:20}},
- {t:'Abre Reclutar.',at:'nav [data-tab="rec"]',w:()=>sheetOpen()&&tab==='rec'},
- {t:'Toca Reclutar x10. Tu primera tirada trae al menos un SSR.',at:'#panel [data-act="pull"][data-n="10"]',w:()=>s.tf&&!G},
- {t:'Las repetidas se vuelven copias y hacen más fuerte al héroe. Ahora abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq'},
- {t:'Aquí subes de nivel a tus héroes con oro. Toca un retrato para abrir su ficha y toca Subir.',at:'#panel [data-act="hero"]',w:()=>(s.st.ups||0)>tutV,v:()=>s.st.ups||0},
- {t:'¡Más fuerte! Con Poner y Quitar armas tu equipo de 4. Cierra la ventana para seguir peleando.',at:'#scrBack',w:()=>!sheetOpen()},
+ {t:'¡Ganaste tu primera etapa! Se abrió Reclutar. Te regalo 10 tickets para tu primera tirada.',g:{tn:10},on:inLob},
+ {t:'Toca Reclutar.',at:'nav [data-tab="rec"]',w:()=>sheetOpen()&&tab==='rec'},
+ {t:'Toca Reclutar x10. Tu primera tirada trae al menos un héroe SSR.',at:'#panel [data-act="pull"][data-n="10"]',w:()=>s.tf&&!G},
+ {t:()=>'¡Te salió '+nhName()+'! Es más fuerte que tus héroes de inicio. Vamos a ponerlo en tu equipo: abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq',skip:()=>!s.tut.nh},
+ {t:()=>'Toca a '+nhName()+' para abrir su ficha.',at:()=>`#panel [data-act="hero"][data-id="${s.tut.nh}"]`,w:()=>modal.classList.contains('show')&&!!document.querySelector('#mbox .hc2'),skip:()=>!s.tut.nh},
+ {t:()=>'Toca Al equipo. '+nhName()+' entra en lugar de tu héroe más débil.',at:'#mbox .acts [data-m="team"]',md:1,w:()=>s.team.includes(s.tut.nh),skip:()=>!s.tut.nh},
+ {t:()=>'Ahora súbelo de nivel con oro. Te regalé oro: toca Subir hasta que '+nhName()+' llegue a nivel 5.',at:'#mbox .acts [data-m="lvl"]',md:1,do0:tutGold,w:()=>(s.own[s.tut.nh]||{l:9}).l>=5,skip:()=>!s.tut.nh},
+ {t:'¡Mucho más fuerte! Cierra la ficha.',at:'#mbox .acts [data-m="close"]',md:1,w:()=>!modal.classList.contains('show')},
+ {t:'Regresa al cuarto y sigue peleando.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=3},
- {t:'Arriba ves el orden de los turnos y tus AP. Los AP son de todo el equipo: atacar te da 1 y las habilidades los gastan.',at:'#top'},
- {t:'Velocidad x2 hace la pelea más rápida. Úsala cuando quieras.',at:'#tSpd'},
+ {t:'¡Se abrieron la velocidad x2 y el modo AUTO! Los vas a ver en la batalla. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob},
+ {t:'Toca ¡EMPEZAR!',at:'#prep .ppgo',w:()=>fighting,on:()=>PRP.on},
+ {t:'x2 hace la pelea el doble de rápida. Tócalo cuando quieras.',at:'#tSpd',look:1,on:()=>fighting},
+ {t:'AUTO hace que tus héroes peleen solos de la forma más inteligente: usan habilidades y ultimates en el mejor momento. Tócalo para prenderlo o apagarlo.',at:'#tAuto',look:1,on:()=>fighting},
  {h:1,w:()=>s.stage>=4},
- {t:'¡Te encontré equipo! Una Guitarra eléctrica y unos Audífonos. Las armas suben el ataque de su chica y los accesorios la vida de todo el escuadrón.',do:tutEqGift,gift:1,norp:1},
- {t:'Abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq',norp:1},
- {t:'Toca el retrato de una chica para abrir su ficha. Toca Equipamiento: ahí están sus ranuras. Ponle la guitarra en Arma.',at:'#panel .hcd [data-act="hero"]',w:tutGW,norp:1},
- {t:'Ahora, en Equipamiento, ponle los Audífonos en Accesorio. Juntos forman el Set Rockera y dan oro extra.',at:()=>{const o=ownerOf(s.tut.gw);return o?`#panel .hcd .pbtn[data-id="${o}"]`:'#panel .hcd [data-act="hero"]'},w:tutGA,norp:1},
- {t:'¡Mira cómo brilla! Cada pieza trae un efecto propio, como más crítico o más oro. El punto rojo te avisa cuando tienes algo mejor para ponerle.',norp:1},
+ {t:'¡Se abrieron las Misiones! Te dan gemas y tickets. Toca Misiones.',at:'nav [data-tab="m_quest"]',w:()=>sheetOpen()&&navK(tab)==='m_quest'},
+ {t:'Cuando una misión está lista, toca Reclamar. Al juntar actividad abres cofres con tickets.',look:1},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=5},
- {t:'¡Se abrieron las Misiones! Las diarias, semanales y de historia te dan gemas y tickets. Ábrelas.',at:'nav [data-tab="m_quest"]',w:()=>sheetOpen()&&navK(tab)==='m_quest'},
- {t:'Cuando una misión está lista, toca Reclamar. El cofre de 100 de actividad diaria trae un ticket.'},
+ {t:'¡Se abrió la Tienda! Ahí cambias gemas por llaves, núcleos y oro, y cada día hay gemas gratis.',at:'#lobby .lbb[data-go="m_shop"]',look:1,on:inLob},
+ {h:1,w:()=>s.stage>=6},
+ {t:'¡Se abrieron los Modos! Ahí consigues recursos extra. Toca Modos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes',do:tutModes},
+ {t:'Primero elige tu gatito. Él te acompaña en los modos.',at:'#panel .stp .stg button',w:()=>!!s.stCat,skip:()=>!!s.stCat},
+ {t:'La Torre: un jefe por piso. Ganas gemas y núcleos y no gasta llaves. Las otras vitrinas se abren más adelante.',at:'#panel .stn2[data-n="torre"]',look:1},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
- {h:1,w:()=>s.stage>=7},
- {t:'¡Se abrieron los Modos! Aquí ganas oro, núcleos y gemas extra. Ábrelos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes',do:tutModes},
- {t:'Primero elige tu gatito. Él te lleva por el mapa de los modos.',at:'#panel .stp .stg button',w:()=>!!s.stCat},
- {t:'Torre: un jefe por piso y no gasta llaves. Ganas gemas y núcleos en cada piso, un ticket cada 5 pisos y un ticket dorado cada 10.',at:'#panel .stn[data-n="torre"]',look:1},
- {t:'Mazmorra de oro: 30 segundos para pegarle a la bóveda. Ganas oro según tu daño, y el oro sirve para subir de nivel a tus héroes.',at:'#panel .stn[data-n="mazmorra"]',look:1},
- {t:'Bóveda de núcleos: ganas núcleos, y los núcleos mejoran a todo tu escuadrón en el Laboratorio.',at:'#panel .stn[data-n="boveda"]',look:1},
- {t:'Horda de gemas: aguanta 30 segundos. Cada enemigo da 2 gemas, y con gemas reclutas héroes.',at:'#panel .stn[data-n="horda"]',look:1},
- {t:'Tienda: con gemas compras llaves extra, núcleos, oro y piezas.',at:'#panel .stn[data-n="tienda"]',look:1},
- {t:'Mapa: ves tus regiones. Cada región que superas te da 100 gemas.',at:'#panel .stn[data-n="mapa"]',look:1},
- {t:'Cada mazmorra gasta 1 llave y te llegan 2 de cada una al día. Vamos a probar la Bóveda de núcleos: tócala.',at:'#panel .stn[data-n="boveda"]',w:()=>!!document.querySelector('.stc')||mode==='vcore'},
- {t:'Aquí ves tus llaves. Toca ¡Iniciar! y se gasta una.',at:'.stc .go',w:()=>mode==='vcore',bk:1},
- {t:'¡Estás en la Bóveda! Toca ¡BATALLA! y pégale todo lo que puedas en 30 segundos.',at:'#fgo',w:()=>!hold||mode!=='vcore'},
- {h:1,w:()=>mode!=='vcore'&&!modal.classList.contains('show')},
- {t:'¡Ganaste núcleos! Ahora te llevo a donde se usan. Abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq'},
- {t:'Toca Lab, el Laboratorio.',at:'#evRail [data-ev="m_lab"]',w:()=>sheetOpen()&&tab==='m_lab'},
- {t:'Aquí gastas los núcleos. Cada mejora sube a todo tu escuadrón: más daño, más rapidez, más oro.',at:'#panel .lbg',look:1},
- {t:'Toca una mejora que puedas pagar con tus núcleos.',at:'#panel .lbk.can .btn',w:()=>tutLab()>tutV,v:tutLab,opt:1},
- {t:'¡Listo! El oro de la Mazmorra lo gastas aquí en Héroes para subirlos de nivel, y las gemas de la Horda y la Torre en Reclutar.',at:'#evRail [data-ev="sq"]',look:1},
- {t:'Cierra y vamos por el jefe del capítulo, en la etapa 1-10.',at:'#scrBack',w:()=>!sheetOpen()},
+ {h:1,w:()=>s.stage>=8},
+ {t:'¡Se abrió la Mazmorra de oro! Toca Modos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes',do:tutModes},
+ {t:'Mazmorra de oro: tienes 30 segundos para pegarle al cofre. El oro sirve para subir de nivel a tus héroes. Cada intento gasta 1 llave y te llegan 3 al día.',at:'#panel .stn2[data-n="mazmorra"]',look:1},
+ {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=10},
- {t:'Este es el jefe del capítulo y es más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,w:()=>mode==='boss'||s.stage>=11},
- {h:1,w:()=>s.stage>=11,do:()=>{s.tut.mu=1}},
- {t:'¡Capítulo 1 completado! Ya se abrió el Menú. Antes de tu regalo te enseño los eventos. Toca Eventos.',at:'#lobby .lbb[data-go="m_cal"]',w:()=>sheetOpen()&&EVT.some(e=>e[0]===tab)},
- {t:'Novato: tareas para empezar. Al llegar al 100% te da 2 tickets dorados.',at:'#evRail [data-ev="m_guide"]',look:1},
- {t:'7 días: entra cada día y reclama. El día 7 es el gran premio con 2 tickets dorados.',at:'#evRail [data-ev="m_cal"]',look:1},
- {t:'Feria: gira la rueda con boletos. Los boletos salen de pelear, de jefes, mazmorras y misiones.',at:'#evRail [data-ev="m_fair"]',look:1},
- {t:'Pase: jugar te da experiencia y subes de nivel para reclamar premios. La fila premium da tickets dorados.',at:'#evRail [data-ev="m_pass"]',look:1},
- {t:'Ojo con los tickets. Los normales sirven en Reclutar. Los dorados son la única forma de invocar la Limitada: te da 1 el cofre diario al llegar a 100 de actividad y 3 el semanal.'},
- {t:'Cierra y toma tu regalo de graduación.',at:'#scrBack',w:()=>!sheetOpen()},
- {t:'¡Guía terminada, comandante! Toma tu regalo. Si quieres repasarla, está en Ajustes.',g:{tn:10,tp:2,gm:500},end:1}
+ {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,w:()=>mode==='boss'||s.stage>=11},
+ {h:1,w:()=>s.stage>=11},
+ {t:'¡Capítulo 1 completado! Se abrieron los Eventos, la Bóveda de núcleos, el Laboratorio, el Mapa y la dificultad Normal.',on:inLob},
+ {t:'Toca Eventos.',at:'#lobby .lbb[data-go="m_cal"]',w:()=>sheetOpen()&&EVT.some(e=>e[0]===tab)},
+ {t:'Aquí están los premios de cada día, la Feria y el Pase. Entra diario por tus regalos.',look:1},
+ {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
+ {t:'La Bóveda de núcleos ya está en Modos. Los núcleos mejoran a todo tu escuadrón en el Laboratorio, que está en Escuadrón.',on:inLob},
+ {t:'Arriba de ¡BATALLA! ahora eliges la dificultad. Normal repite los capítulos con enemigos más fuertes.',at:'#fdif',look:1,on:inLob},
+ {t:'¡Guía terminada, comandante! Toma tu regalo. La Horda de gemas se abre en la etapa 2-4.',g:{tn:10,tp:2,gm:500},end:1,on:inLob}
 ];
+/* avisos sueltos que salen una sola vez */
+const TIPS=[
+ {k:'ult',on:()=>heroTurn()&&EYS[TB.cur]&&(TB.uc[TB.cur]||0)>=TBU,t:()=>'¡La Ultimate de '+RD[TB.cur].n+' está lista! Toca su retrato para lanzarla.',at:ultP,w:()=>tutA('ult')>0||!heroTurn()},
+ {k:'horda',on:()=>s.stage>=UNL.horda&&inLob(),t:'¡Se abrió la Horda de gemas en Modos! Aguanta 30 segundos: cada enemigo te da gemas.',at:'nav [data-tab="modes"]',look:1}
+];
+s.tut.tp=s.tut.tp||{};if(s.tut.d&&s.stage>=UNL.horda)s.tut.tp.horda=1;
 function tutLab(){return LAB.reduce((a,l)=>a+s.lab[l.k],0)}
-function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1;toast('Pip te regala 1 llave de la Bóveda')}if(s.stMode!=='map'||STV.list){s.stMode='map';STV.list=0;if(sheetOpen()&&tab==='modes')setTab('modes')}}
+function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1}if(s.stMode!=='map'||STV.list){s.stMode='map';STV.list=0;if(sheetOpen()&&tab==='modes')setTab('modes')}}
 function admGrant(){for(const r of ROSTER)if(ART[r.id]&&!s.own[r.id])s.own[r.id]={l:1,c:0,p:0};s.tix=s.tix||{};s.tix.p=Math.max(s.tix.p||0,99)}
 function admSet(on){s.adm=on?1:0;TEST=!!on;
   if(on){s.gems=Math.max(s.gems,99999);admGrant();toast('Modo administrador encendido')}
   else{s.gems=0;for(const id of Object.keys(s.own))if(!(s.got&&s.got[id])&&!['pip','nori','kiko'].includes(id)){delete s.own[id];if(s.eq)delete s.eq[id]}
     s.team=s.team.filter(id=>s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'].filter(id=>s.own[id]);toast('Modo administrador apagado')}
   buildSkills();save();hud()}
-function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=2;tutTxt='';closeSheet();save();toast('La guía empieza otra vez')}
-function tutSkipAsk(){showModal(`<h2>¿Saltar la guía?</h2><p>${s.tut.rp?'Terminas el repaso.':'Se abre todo el menú y te doy los regalos que faltaban.'} La puedes repetir en Ajustes.</p>`,[['Seguir la guía','close'],['Saltar','tskip']],{tskip:tutSkip})}
-function tutSkip(){if(s.tut.d)return;let tx=[];if(!s.tut.rp)for(let i=s.tut.s;i<TUT.length;i++){const st=TUT[i];if(st.gift&&st.do)st.do();if(st.g)tx.push(grant(st.g).replace(/<[^>]+>/g,''))}
-  s.tut.d=1;s.tut.rp=0;s.tut.mu=0;tutEl.className='';tutBlock=false;if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null;save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
-let tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0;
-function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!(rp&&st.gift))st.do();if(st&&st.g&&!rp){const tx=grant(st.g);toast('Regalo de Pip: '+tx.replace(/<[^>]+>/g,''))}
-  s.tut.s++;while(rp&&TUT[s.tut.s]&&TUT[s.tut.s].norp)s.tut.s++;tutN=0;tutTxt='';tutWait=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
-  if(!n||(st&&st.end)){s.tut.d=1;s.tut.mu=0;tutEl.className='';tutBlock=false;if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null;toast(rp?'Repaso terminado':'¡Menú desbloqueado!');s.tut.rp=0}save();hud()}
-function tutTick(){if(!tutEl)return;
-  document.querySelectorAll('nav button').forEach(b=>{const L=tutLock(b.dataset.tab);b.classList.toggle('lk',L);if(L)b.dataset.lk=b.dataset.tab==='menu'?'1-10':'1-'+TUTL[b.dataset.tab]});
-  const st=!s.tut.d&&!bootOn&&TUT[s.tut.s];tutBlock=false;tutTo=null;tutNext=false;
-  const busy=modal.classList.contains('show')||(G&&gEl.classList.contains('show'));{const sk=$('#tutSk');if(sk&&sk.classList)sk.classList.toggle('on',!!st&&!busy)}
+function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=3;tutTxt='';closeSheet();save();toast('La guía empieza otra vez')}
+function tutSkipAsk(){showModal(`<h2>¿Saltar la guía?</h2><p>${s.tut.rp?'Terminas el repaso.':'Te doy los regalos que faltaban. Lo que no se ha abierto se sigue abriendo al avanzar etapas.'} La puedes repetir en Ajustes.</p>`,[['Seguir la guía','close'],['Saltar','tskip']],{tskip:tutSkip})}
+function tutSkip(){if(s.tut.d)return;let tx=[];if(!s.tut.rp)for(let i=s.tut.s;i<TUT.length;i++){const st=TUT[i];if(st.g)tx.push(grant(st.g).replace(/<[^>]+>/g,''))}
+  s.tut.d=1;s.tut.rp=0;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
+let tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0,tutTip=null,tutD0=0;
+function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!rp)st.do();if(st&&st.g&&!rp){const tx=grant(st.g);toast('Regalo de Pip: '+tx.replace(/<[^>]+>/g,''))}
+  s.tut.s++;tutN=0;tutTxt='';tutWait=0;tutD0=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
+  if(!n||(st&&st.end)){s.tut.d=1;s.eqNews=1;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
+function tutTipEnd(){if(tutTip){s.tut.tp[tutTip.k]=1;tutTip=null;tutTxt='';save()}}
+function tutTick(){if(!tutEl)return;unlUI();
+  let st=!s.tut.d&&!bootOn&&TUT[s.tut.s];tutBlock=false;tutTo=null;tutNext=false;
+  const mdOpen=modal.classList.contains('show'),busy=mdOpen||(G&&gEl.classList.contains('show'));
+  if(st){if(st.skip&&st.skip()){tutGo();return}if(st.w&&st.w()){tutGo();return}}
+  /* avisos de una vez: cuando la guía no pide nada */
+  if(!bootOn&&(!st||st.h)&&!busy){if(tutTip&&(!tutTip.on()&&!tutTip.look||tutTip.w&&tutTip.w())){tutTipEnd()}if(!tutTip){const q=TIPS.find(q=>!s.tut.tp[q.k]&&q.on());if(q){tutTip=q;tutV=0}}if(tutTip)st=tutTip}
+  else if(tutTip&&busy){}
+  {const sk=$('#tutSk');if(sk&&sk.classList)sk.classList.toggle('on',!s.tut.d&&!!TUT[s.tut.s]&&!busy&&st!==tutTip)}
   if(!st){tutEl.className='';tutUnZ();return}
-  if(st.w&&st.w()){tutGo();return}
-  if(st.bk&&mode==='farm'&&!document.querySelector('.stc')&&sheetOpen()&&tab==='modes'){s.tut.s--;tutTxt='';return}
-  let show=!busy&&!st.h,tip=!!st.tip,txt=st.t,at=typeof st.at==='function'?st.at():st.at;
-  if(typeof at==='string'&&(at.startsWith('nav ')||at.startsWith('#lobby'))&&!LOB.on&&!(at.startsWith('nav ')&&st.look)){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al cuarto.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al cuarto.'}}
-  if(st.h&&!busy&&mode==='farm'&&!fighting){if(sheetOpen()){if(s.bossFail&&tab==='sq'&&document.querySelector('#panel .hcd.on .pbtn')){show=true;tip=true;at='#panel .hcd.on .pbtn';txt='Toca el retrato de un héroe para abrir su ficha y subirlo de nivel. Luego regresa y toca ¡BATALLA!'}else show=false}
+  if(st.do0&&!tutD0&&st!==tutTip){tutD0=1;if(!s.tut.rp)st.do0()}
+  const ok=!st.on||st.on();
+  let show=ok&&(!busy||st.md&&mdOpen&&!(G&&gEl.classList.contains('show')))&&!st.h,tip=!!st.tip,txt=typeof st.t==='function'?st.t():st.t,at=typeof st.at==='function'?st.at():st.at;
+  if(show&&typeof at==='string'&&(at.startsWith('nav ')||at.startsWith('#lobby'))&&!LOB.on&&!st.look){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al cuarto.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al cuarto.'}}
+  if(st.h&&!busy&&mode==='farm'&&!fighting&&!PRP.on){if(sheetOpen()){if(s.bossFail&&tab==='sq'&&document.querySelector('#panel .hcd.on .pbtn')){show=true;tip=true;at='#panel .hcd.on .pbtn';txt='Toca el retrato de un héroe para abrir su ficha y subirlo de nivel. Luego regresa y toca ¡BATALLA!'}else show=false}
     else{show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}}
   if(!show){tutEl.className='';tutUnZ();return}
   let el=at?document.querySelector(at):null;if(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)el=null}
   const miss=!!(at&&!el);if(miss&&!st.h)at=null;
-  if(miss&&(st.opt||st.look)&&sheetOpen()){tutTV++;if(tutTV>14){tutTV=0;tutGo();return}}else tutTV=0;
+  if(miss&&st.look){tutTV++;if(tutTV>20){tutTV=0;if(st===tutTip)tutTipEnd();else tutGo();return}}else tutTV=0;
   if(txt!==tutTxt){tutTxt=txt;tutN=0;tutWait=0}
   tutN=Math.min(txt.length,tutN+3);tutEl.querySelector('.ttx p').textContent=txt.slice(0,tutN);
-  if(st.w&&el&&el.disabled)tutWait++;else if(st.w&&miss)tutWait++;
-  tutNext=!st.h&&(!st.w||tutWait>50||!!s.tut.rp);
+  if(st.w&&(miss||el&&el.disabled))tutWait++;
+  tutNext=!st.h&&(!st.w||tutWait>60||!!s.tut.rp);
   const tnx=tutEl.querySelector('.tnx');tnx.style.visibility=tutNext&&tutN>=txt.length?'visible':'hidden';
   const ring=tutEl.querySelector('.tring'),bx=tutEl.querySelector('.tbx');
   if(el){const r=el.getBoundingClientRect(),p=5;ring.style.left=(r.left-p)+'px';ring.style.top=(r.top-p)+'px';ring.style.width=(r.width+p*2)+'px';ring.style.height=(r.height+p*2)+'px';
     const dn=r.top+r.height/2>window.innerHeight*.55;bx.classList.toggle('up',dn);tutTo=el;
-    const hd=tutEl.querySelector('.thand');if(hd&&hd.style){hd.textContent=dn?'👇':'👆';hd.className='thand '+(dn?'dn':'upp');hd.style.left=(r.left+r.width/2)+'px';hd.style.top=(dn?r.top-4:r.bottom+4)+'px'}
+    const hd=tutEl.querySelector('.thand');if(hd&&hd.style){hd.textContent='';hd.className='thand '+(dn?'dn':'upp');hd.style.left=(r.left+r.width/2)+'px';hd.style.top=(dn?r.top-8:r.bottom+8)+'px'}
     if(el!==tutPrev){tutUnZ();tutPrev=el;if(el.classList)el.classList.add('tutZ');if(ring.classList){ring.classList.remove('zin');void ring.offsetWidth;ring.classList.add('zin')}
       if((r.bottom>window.innerHeight-60||r.top<40)&&el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'smooth'})}}else{bx.classList.remove('up');tutUnZ()}
-  tutEl.className='on'+(el?' ring':' full')+(tip?' tip':'')+(tip&&sheetOpen()?' sm':'');tutBlock=!tip}
+  tutEl.className='on'+(el?' ring':' full')+(tip?' tip':'')+(tip&&sheetOpen()?' sm':'')+(st.md?' md':'');tutBlock=!tip}
 function tutUnZ(){if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null}
 document.body.insertAdjacentHTML('beforeend',`<div id="tut"><div class="tring"></div><div class="thand"></div><div class="tbx"><button id="tutSk">Saltar guía ⏭</button><div class="tpf">${face(ROSTER.find(r=>r.id==='pip'))}</div><div class="ttx"><b>Pip</b><p></p><small class="tnx">Toca para seguir</small></div></div></div>`);
 tutEl=$('#tut');$('#tutSk').onclick=()=>{if(!s.tut.d)tutSkipAsk()};
-document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock||!tutEl.classList.contains('on'))return;const st=TUT[s.tut.s];
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
   if(tutTxt&&tutN<tutTxt.length){tutN=tutTxt.length;tutEl.querySelector('.ttx p').textContent=tutTxt;if(!(tutTo&&tutTo.contains(e.target))||(st&&st.look)){e.stopPropagation();e.preventDefault()}return}
-  if(tutTo&&tutTo.contains(e.target)){if(st&&st.look){e.stopPropagation();e.preventDefault();setTimeout(tutGo,0);return}if(st&&!st.w)setTimeout(tutGo,0);return}
-  e.stopPropagation();e.preventDefault();if(tutNext)tutGo()},true);
+  const adv=()=>{if(st===tutTip)tutTipEnd();else tutGo()};
+  if(tutTo&&tutTo.contains(e.target)){if(st&&st.look){e.stopPropagation();e.preventDefault();setTimeout(adv,0);return}if(st&&!st.w)setTimeout(adv,0);return}
+  e.stopPropagation();e.preventDefault();if(tutNext)adv()},true);
 if(!s.tut.d&&s.tut.s===0){s.auto=false;togs()}
 setInterval(tutTick,60);
+
 
 
 /* ===== v21: poder, ventana Obtuviste, derrota útil, barra del jefe, sonido, garantía UR e historial ===== */
