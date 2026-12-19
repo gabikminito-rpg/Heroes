@@ -2890,6 +2890,7 @@ function artBox(id){if(boxC[id])return boxC[id];const a=ART[id];let b=null;
     let x0=a.fw,y0=a.fh,x1=-1,y1=-1;const W2=c.width;
     for(let y=0;y<c.height;y++)for(let x=0;x<W2;x++)if(d[(y*W2+x)*4+3]>16){const fx=x%a.fw;if(fx<x0)x0=fx;if(fx>x1)x1=fx;if(y<y0)y0=y;if(y>y1)y1=y}
     if(x1>=0)b=b?{x0:Math.min(b.x0,x0),y0:Math.min(b.y0,y0),x1:Math.max(b.x1,x1+1),y1:Math.max(b.y1,y1+1)}:{x0,y0,x1:x1+1,y1:y1+1}}
+  if(b&&a.bxI){const h=Math.max(a.ax-b.x0,b.x1-a.ax);b.x0=Math.max(0,Math.floor(a.ax-h));b.x1=Math.min(a.fw,Math.ceil(a.ax+h))}
   return boxC[id]=b||{x0:0,y0:0,x1:a.fw,y1:a.fh}}
 let hv=null;
 /* ---------- copias (piezas de rompecabezas) ---------- */
