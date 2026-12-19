@@ -1466,6 +1466,25 @@ header{pointer-events:none}
 #tut #tutSk{position:absolute;right:8px;top:-17px;z-index:3;pointer-events:auto;padding:3px 10px;border-radius:11px;border:2px solid #17110a;background:linear-gradient(#fffefa,#e8d7a8);color:#3a2108;font:700 12px Fredoka,sans-serif;box-shadow:0 2px 0 #17110a}
 #tut .tbx.up #tutSk{top:auto;bottom:-17px}
 #tutSk:not(.on){display:none!important}
+/* v95: Laboratorio compacto */
+.lbx2{display:flex;align-items:center;gap:8px;margin:2px 2px 4px;padding:6px 10px;border-width:2px;border-radius:12px}
+.lbx2 .lbco{width:26px!important;height:26px!important}
+.lbx2 .lbxn{flex-direction:row;align-items:baseline;gap:5px}
+.lbx2 .lbxn b{font-size:20px}.lbx2 .lbxt{flex-direction:row;align-items:baseline;gap:5px}.lbx2 .lbxt b{font-size:17px}
+.lbnote{margin:0 4px 6px;font:500 10.5px/1.2 Fredoka,sans-serif;color:#cdb98f;text-shadow:0 1px 0 #0008}
+.lbg2{gap:5px;padding:0 2px 6px}
+.lbg2 .lbk{gap:8px;padding:5px 6px 5px 5px;border-width:2px;border-radius:11px;box-shadow:inset 0 0 0 1px #5a3e1a,0 2px 0 #17110a}
+.lbg2 .lbk.can{box-shadow:inset 0 0 0 1px var(--c),0 2px 0 #17110a,0 0 8px color-mix(in srgb,var(--c) 40%,transparent)}
+.lbg2 .lbk>canvas{flex:none;width:34px;height:34px;display:block}
+.lbg2 .lbt{gap:2px}
+.lbn{display:flex;align-items:baseline;gap:6px}
+.lbn b{font:400 13.5px/1.05 "Lilita One",Fredoka,sans-serif;color:#fff3d2;text-shadow:0 1px 0 #17110a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbn small{margin-left:auto;flex:none;font:700 10px Fredoka,sans-serif;color:#d9c7a0}
+.lbg2 .lbv{gap:5px;font:700 10.5px/1.1 Fredoka,sans-serif;white-space:nowrap}
+.lbg2 .lbv i{border-width:4px;border-left-width:6px}
+.lbg2 .lbp{height:5px;border:1px solid #17110a;border-radius:3px}
+.lbg2 .lbk>.btn{min-width:52px;padding:5px 6px;font-size:12px;border-radius:9px}
+
 body.eqlk [data-m="eqp"],body.eqlk [data-act="eqbest"],body.eqlk [data-t="m_inv"]{display:none!important}
 #evRail button.lk{filter:grayscale(1);opacity:.6;position:relative}#evRail button.lk::after{content:attr(data-lk);position:absolute;top:2px;right:2px;font:800 9px/1.2 Fredoka,sans-serif;background:#17110a;color:#ffd23f;border-radius:6px;padding:1px 4px}
 .stabs .tg.lk{filter:grayscale(1);opacity:.55}.stabs .tg.lk small{display:block;font-size:9px;line-height:1}
@@ -4048,8 +4067,8 @@ const LAY={
   stabs('inv',[['all','Todo'],['w','Armas'],['a','Accesorios']])+
   (s.inv.length?invGrid(subT.inv):'<p class="note">Aún no tienes equipo. Sale de enemigos, jefes, la torre y la caja de equipo en Reclutar.</p>'),
  m_lab:()=>{const tot=LAB.reduce((a,l)=>a+s.lab[l.k],0);
-  return `<div class="lbx"><div class="lbxh"><i class="lbco"></i><div class="lbxn"><b>${fmt(s.cores)}</b><small>núcleos</small></div><div class="lbxt"><small>Nivel del lab</small><b>${tot}</b></div></div><p>Los núcleos salen de la bóveda de núcleos, la torre y el pase.</p></div><div class="lbg">${LAB.map(l=>{const lv=s.lab[l.k],mx=l.max&&lv>=l.max,c=labC(l.k),fx=LABF[l.k],can=!mx&&s.cores>=c;
-   return `<div class="lbk${mx?' mx':''}${can?' can':''}" style="--c:${fx.c}"><div class="lbe"><canvas data-lab="${l.k}"></canvas><span>Nv ${lv}</span></div><div class="lbt"><b>${l.n}</b><div class="lbv"><span>${fx.v(lv)}</span>${mx?'<em class="mx">Máximo</em>':`<i></i><em>${fx.v(lv+1)}</em>`}</div>${l.max?`<div class="lbp"><i style="width:${Math.round(lv/l.max*100)}%"></i><small>${lv}/${l.max}</small></div>`:`<small class="lbd">${l.d}</small>`}</div><button class="btn" data-act="lab" data-k="${l.k}" data-cost="${c}" data-cur="co" data-lock="${mx?1:0}">${mx?'Listo':cst(c,'co')}</button></div>`}).join('')}</div>`},
+  return `<div class="lbx lbx2"><i class="lbco"></i><div class="lbxn"><b>${fmt(s.cores)}</b><small>núcleos</small></div><div class="lbxt"><small>Nivel del lab</small><b>${tot}</b></div></div><p class="lbnote">Núcleos: bóveda de núcleos, torre y pase.</p><div class="lbg lbg2">${LAB.map(l=>{const lv=s.lab[l.k],mx=l.max&&lv>=l.max,c=labC(l.k),fx=LABF[l.k],can=!mx&&s.cores>=c;
+   return `<div class="lbk${mx?' mx':''}${can?' can':''}" style="--c:${fx.c}"><canvas data-lab="${l.k}"></canvas><div class="lbt"><div class="lbn"><b>${l.n}</b><small>Nv ${lv}${l.max?'/'+l.max:''}</small></div><div class="lbv"><span>${fx.v(lv)}</span>${mx?'<em class="mx">Máximo</em>':`<i></i><em>${fx.v(lv+1)}</em>`}</div>${l.max?`<div class="lbp"><i style="width:${Math.round(lv/l.max*100)}%"></i></div>`:''}</div><button class="btn" data-act="lab" data-k="${l.k}" data-cost="${c}" data-cur="co" data-lock="${mx?1:0}">${mx?'Listo':cst(c,'co')}</button></div>`}).join('')}</div>`},
  m_col:()=>sumb(`Colección <b>+${Math.round(colBonus()*100)}%</b> de ataque · +2% por chica, +1% por copia`)+stabs('col',[['chicas','Chicas'],['tit','Títulos']])+
   (subT.col==='chicas'?`<div class="pg">${ROSTER.filter(r=>ART[r.id]).map(r=>{const o=s.own[r.id];return o?`<button class="pc" data-act="hero" data-id="${r.id}">${face(r)}<b>${r.n}</b><small class="r-${r.r}">${cpTx(o)}</small></button>`:`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small>Sin reclutar</small></div>`}).join('')}</div>`
   :[...TIT].sort((a,b)=>(curTit().id===b.id)-(curTit().id===a.id)||b.ok()-a.ok()).map(x=>{const ok=x.ok(),on=curTit().id===x.id;
