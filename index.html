@@ -2153,7 +2153,7 @@ const ENE={
  base:{hp:28,hpG:1.17,atk:3,atkG:1.15},
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
  elite:{hp:6,atk:2,spd:26,cap:.10,gold:4},
- boss:{hp:20,atk:3,spd:22,cap:.18,t:30},
+ boss:{hp:20,atk:3,spd:22,cap:.12,t:30},
  chap:{hp:1.3,atk:1.1},        /* extra del jefe de capítulo (etapa X-10) */
  tower:{hp:12,atk:3,step:1.6}, /* step = cuántas etapas sube cada piso */
  wave:{hpUp:.15},              /* cada oleada +15% de vida */
@@ -3487,7 +3487,7 @@ function dgTick(e,dt){const st=e.dgs;
   e.rt+=dt;
   if(e.dgd){if(e.rt>=DGX.dd){e.inv=0;e.dgdone=1;e.hp=0;kill(e)}return}
   if(st==='idle'){if(!tbOn()){e.at-=dt;if(e.at<=0){e.at=3.5;dgGo(e,dgPick(e))}}}
-  else{if(!e.dd&&e.rt>=DGX.dur[st]*DGX.hit[st]){e.dd=1;barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);squadHit(foeDmg(e)*DGX.mul[st]*DGX.dmg)}if(e.rt>=DGX.dur[st])dgGo(e,'idle')}}
+  else{if(!e.dd&&e.rt>=DGX.dur[st]*DGX.hit[st]){e.dd=1;barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);squadHit(foeDmg(e)*DGX.mul[st]*DGX.dmg*(st==='ult'?.7:1))}if(e.rt>=DGX.dur[st])dgGo(e,'idle')}}
 function dgFrame(e){const st=e.dgs,ci=DGX.cin||DGX.dur.in;if(st==='in'){if(e.rt<ci)return['in',Math.min(DGM.in.n-1,Math.floor(e.rt/ci*DGM.in.n))];return['idle',Math.floor((e.rt-ci)*DGS[DGK].ifps)%DGM.idle.n]}
   if(st==='idle'&&!e.dgd){const G=DGS[DGK],Z=G.sit;if(Z&&DG.sit&&DG.sit.ok){const a=Z.k[0],b=Z.k[1],N=DGM.sit.n,nd=a/12,nu=(N-b)/12,P=Z.i+nd+Z.h+nu,u=(T+(e.ph||0)*3)%P-Z.i;
     if(u>=0){if(u<nd)return['sit',Math.floor(u*12)];if(u<nd+Z.h){const L=b-a,q=Math.floor((u-nd)*8)%(2*L);return['sit',a+(q<L?q:2*L-q-1)]}return['sit',Math.min(N-1,b+Math.floor((u-nd-Z.h)*12))]}}}
