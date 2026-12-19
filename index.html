@@ -1466,6 +1466,17 @@ header{pointer-events:none}
 #tut #tutSk{position:absolute;right:8px;top:-17px;z-index:3;pointer-events:auto;padding:3px 10px;border-radius:11px;border:2px solid #17110a;background:linear-gradient(#fffefa,#e8d7a8);color:#3a2108;font:700 12px Fredoka,sans-serif;box-shadow:0 2px 0 #17110a}
 #tut .tbx.up #tutSk{top:auto;bottom:-17px}
 #tutSk:not(.on){display:none!important}
+
+/* v96: menú lateral fino pegado al borde (propuesta 3) */
+#evRail{left:0!important;top:56px;bottom:8px;width:46px;gap:0;padding-top:2px;background:linear-gradient(90deg,#120a05f2,#1e140af0);border-right:1.5px solid #8a6a2a;border-radius:0 10px 10px 0;box-shadow:2px 0 6px #0008}
+#evRail button{width:46px;min-height:56px;margin:0!important;padding:5px 0 4px;gap:3px;justify-content:center;border:0!important;border-bottom:1px solid #3a2a14!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#bfae88;font:600 9px/1.05 Fredoka,sans-serif;text-shadow:none}
+#evRail button.on{background:#3a280c!important;color:#ffd23f;box-shadow:inset 3px 0 0 #ffd23f,inset 4px 0 6px #ffd23f55!important}
+#evRail button.sep{margin-top:8px!important;border-top:1px solid #8a6a2a!important}
+#evRail button.sep::before{display:none}
+#evRail .ri{width:26px;height:26px;margin:0;image-rendering:pixelated}
+#evRail button.dot::after{top:5px;right:6px;width:7px;height:7px}
+#panel.evr{padding-left:52px!important}
+#sheet.evpop #evRail{left:0!important}
 /* v95: Laboratorio compacto */
 .lbx2{display:flex;align-items:center;gap:8px;margin:2px 2px 4px;padding:6px 10px;border-width:2px;border-radius:12px}
 .lbx2 .lbco{width:26px!important;height:26px!important}
@@ -4488,6 +4499,7 @@ function evhDraw(c,k,t){const e=EVH[k],r=elSz(c),w=r.w||300,h=r.h||170;if(c.widt
   g.save();g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(w*.3+px*3,h*.95,w*.17,7,0,0,Math.PI*2);g.fill();g.restore();
   if(ART[e[0]])drawIdle(g,e[0],w*.3+px*6,h*.96+py*2,w*.56,h*.92,t);
   for(let q=0;q<16;q++){const x=(q*61.7+t*12*(q%3+1)+px*10)%w,y=h-((t*18*(1+q%4)+q*29)%h);g.globalAlpha=.4+.4*Math.sin(t*3+q);g.fillStyle=q%2?e[1]:'#fff3c0';g.fillRect(x,y,2,2)}g.globalAlpha=1}
+const RIX=new Set(['shield','bag','book','flask','scroll','cal','trophy','star','coin','ticket']);
 const RAILS=[EVT.map(e=>[e[0],e[1],e[2],()=>e[0]==='m_guide'?nvDot():e[0]==='m_cal'?calCan():e[0]==='m_fair'?fairDot():passClaimable()>0,null,e[0]==='m_guide'?()=>nvPct()<100||tab==='m_guide':null]),
  [['m_quest','scroll','Diarias',()=>qDot()],['m_week','cal','Semana',()=>wDot()],['m_ach','trophy','Logros',()=>aDot()],['m_story','book','Historia',()=>chDot(),'sep']],
  [['sq','shield','Héroes',()=>0],['m_inv','bag','Equipo',()=>0],['m_col','book','Colección',()=>0],['m_lab','flask','Lab',()=>0]]];
@@ -4500,7 +4512,7 @@ function evRail(){const p=$('#panel');let G=sheetOpen()?RAILS.find(g=>g.some(e=>
     if(evEl.addEventListener)evEl.addEventListener('click',e=>{const b=e.target&&e.target.closest?e.target.closest('[data-ev]'):null;if(!b||rOn(b.dataset.ev))return;const[t,sb]=rKey(b.dataset.ev);if(tutLock(t)){toast(unlMsg(t));return}if(sb)subT[RSUB[t]]=sb;setTab(t);evSig='';$('#panel').scrollTop=0})}
   if(p.classList.contains('evr')!==on)p.classList.toggle('evr',on);{const ep=on&&EVT.some(e=>e[0]===tab);if(sheet.classList.contains('evpop')!==ep)sheet.classList.toggle('evpop',ep)}
   if(evEl){if(evEl.classList.contains('show')!==on)evEl.classList.toggle('show',on);if(on){const h=($('#scrHead').offsetHeight||50)+6;if(evEl._h!==h){evEl._h=h;evEl.style.top=h+'px'}
-    const GV=G.filter(e=>!e[5]||e[5]());const sig=s.stage+'#'+GV.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=GV.map(e=>{const lk=tutLock(rKey(e[0])[0]);return `<button data-ev="${e[0]}" ${lk?`data-lk="${stLabelOf(UNL[rKey(e[0])[0]])}" `:''}class="${rOn(e[0])?'on':''}${e[3]()&&!lk?' dot':''}${lk?' lk':''}${e[4]?' '+e[4]:''}"><i class="ri" style="--g:var(--i-${e[1]})"></i>${e[2]}</button>`}).join('')}}}}
+    const GV=G.filter(e=>!e[5]||e[5]());const sig=s.stage+'#'+GV.map(e=>e[0]+(rOn(e[0])?'*':'')+(e[3]()?'!':'')).join('|');if(sig!==evSig){evSig=sig;evEl.innerHTML=GV.map(e=>{const lk=tutLock(rKey(e[0])[0]);return `<button data-ev="${e[0]}" ${lk?`data-lk="${stLabelOf(UNL[rKey(e[0])[0]])}" `:''}class="${rOn(e[0])?'on':''}${e[3]()&&!lk?' dot':''}${lk?' lk':''}${e[4]?' '+e[4]:''}"><i class="ri" style="--g:${RIX.has(e[1])?`url(a/ri_${e[1]}.png)`:`var(--i-${e[1]})`}"></i>${e[2]}</button>`}).join('')}}}}
 const LBC=new Map();
 /* capas del cuarto pre-escaladas una sola vez: cada cuadro solo se copian (mismo resultado, mucho menos trabajo) */
 function lbLay(im,w,h,dp){const W=Math.round(w*dp),H=Math.round(h*dp),k=im.src+'|'+W+'x'+H;let c=LBC.get(k);if(c)return c;
