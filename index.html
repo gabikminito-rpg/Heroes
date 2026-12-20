@@ -3075,17 +3075,19 @@ function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;
     <div class="hsk">${skList(id).map((k,i)=>`<button class="hsb ${k.cl}" data-m="sk${i}"><i class="c"><canvas data-sk="${k.ic}"></canvas></i><small>${k.n}</small></button>`).join('')}</div>${HTN[id]?`<button class="chip ttl" data-m="tit" style="--tc:${htOf(id)?htOf(id).c:'#cfe3ff'}">${htOf(id)?htPlate(id,htOf(id).k):'<b>Sin título</b>'}<small>Títulos ${htCnt(id)}/5 · ver</small></button>`:''}`,
     [['Cerrar','close'],[inT?'Quitar':'Al equipo','team'],[o.l>=lvCap(id)?`Tope Nv ${lvCap(id)}`:`Subir · ${fmt(lc)} oro`,'lvl']].concat(SKINA[id]?[[skinOn(id)?'Skin: Navidad ✓':'Skin: Original','skin']]:[]),acts);
   mbox.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico));mbox.querySelectorAll('canvas[data-sk]').forEach(c=>skIco(c,c.dataset.sk));
-  hv={id,m:0,t:0,tok:{}};const tok=hv.tok;let last=performance.now();
+  hv={id,m:0,t:0,tok:{}};const tok=hv.tok;try{warmHero(id)}catch(e){}let last=performance.now();
   const step=now=>{const c=document.getElementById('hcv');if(!hv||hv.tok!==tok||!c||!modal.classList.contains('show'))return;
     const dt=Math.min(.1,(now-last)/1000);last=now;hv.t+=dt;const b=artBox(id);
     if(b){const bw=b.x1-b.x0,bh=b.y1-b.y0,sc=Math.min(1,128/bw,150/bh),cw=Math.round(bw*sc),ch=Math.round(bh*sc),dp=Math.min(3,window.devicePixelRatio||1);
       if(c.width!==Math.round(cw*dp)){c.width=Math.round(cw*dp);c.height=Math.round(ch*dp);c.style.width=cw+'px';c.style.height=ch+'px'}
       const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.imageSmoothingQuality='high';g.clearRect(0,0,cw,ch);
       let im=a.imI,fr;
-      if(hv.m===1){fr=Math.floor(hv.t*a.fpsA);if(fr>=a.na){hv.m=0;hv.t=0;setHv(0)}else im=a.imA}
+      const rdy=q=>q&&q.complete&&q.naturalWidth;let wt=0;
+      if(hv.m===1){if(!rdy(a.imA)){hv.t=0;wt=1}else{fr=Math.floor(hv.t*a.fpsA);if(fr>=a.na){hv.m=0;hv.t=0;setHv(0)}else im=a.imA}}
       if(hv.m===2){fr=Math.floor(hv.t*a.fpsS);if(fr>=a.ns){hv.m=0;hv.t=0;setHv(0)}else im=a.imS}
-      if(hv.m===0)fr=Math.floor(hv.t*a.fpsI)%a.ni;
-      g.drawImage(im,fr*a.fw+b.x0,b.y0,bw,bh,0,0,cw,ch)}
+      if(hv.m===0||wt)fr=Math.floor((wt?performance.now()/1000:hv.t)*a.fpsI)%a.ni;
+      const mm=wt?0:hv.m;
+      const co=Math.max(1,(mm===1?a.cA:mm===2?a.cS:a.cI)||1e9);g.drawImage(im,(fr%co)*a.fw+b.x0,Math.floor(fr/co)*a.fh+b.y0,bw,bh,0,0,cw,ch)}
     requestAnimationFrame(step)};
   requestAnimationFrame(step)}
 function setHv(m){document.querySelectorAll('#mbox [data-hv]').forEach(x=>x.classList.toggle('on',+x.dataset.hv===m))}
