@@ -1889,6 +1889,10 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #gcards .grid.pre{visibility:hidden}#gcards .grid.pre .gc{animation:none}
 .gc{--gm:#f2c14e}.gc.R{--gm:#cfe3ff}.gc.SR{--gm:#c9a8ff}.gc.SSR{--gm:#ffd23f}.gc.UR{--gm:#ff7a45}.gc.LR{--gm:#ff4fd0}.gc.LIM{--gm:#7ff3ff}
 .gc .bk{background:radial-gradient(circle at 50% 50%,var(--gm) 0 9%,#17110a 9% 12%,transparent 12%),radial-gradient(circle at 50% 50%,transparent 0 22%,#b98013 22% 25%,transparent 25%),repeating-linear-gradient(45deg,#2a1a30 0 6px,#20132a 6px 12px)!important}
+@keyframes limiri{to{background-position:0 0,400% 0}}
+#mbox[data-bg=mary],#mbox[data-bg=rider]{border:4px solid transparent!important;background-size:cover,400% 100%!important;animation:limiri 4s linear infinite!important;box-shadow:0 0 0 2px #17110a!important}
+#mbox[data-bg=mary]{background:url(a/lim_mary_bg.webp) padding-box center/cover no-repeat,linear-gradient(90deg,#ff5a7a,#ffd86b,#7dff9a,#5ad8ff,#b07dff,#ff5a7a) border-box!important;background-size:cover,400% 100%!important}
+#mbox[data-bg=rider]{background:url(a/lim_rider_bg.webp) padding-box center/cover no-repeat,linear-gradient(90deg,#ff5a7a,#ffd86b,#7dff9a,#5ad8ff,#b07dff,#ff5a7a) border-box!important;background-size:cover,400% 100%!important}
 </style>
 </head>
 <body>
@@ -4115,12 +4119,12 @@ function albClose(){if(!ALB.on)return;for(const id of ALB.tmp)delete s.own[id];A
 
 /* marco animado de los Limited */
 const LMFM={"mary": {"w": 712, "h": 1019, "bx0": 108, "bx1": 612, "by0": 141, "by1": 988}, "rider": {"w": 683, "h": 1104, "bx0": 23, "bx1": 659, "by0": 23, "by1": 1091}};const lmf=document.createElement('div');lmf.id='lmf';$('#modal').appendChild(lmf);let lmfK='';
-const DECM={"fire": [173, 278], "holly": [286, 322], "wings": [309, 178]};const DECE=[0,1,2,3].map(()=>{const d=document.createElement('div');d.style.cssText='display:none;position:fixed;pointer-events:none;z-index:10;image-rendering:pixelated;background-repeat:no-repeat';$('#modal').appendChild(d);return d});
+const DECM={"fire": [173, 278], "holly": [286, 322], "wings": [309, 178]};const DECE=[0,1,2,3].map(()=>{const d=document.createElement('div');d.style.cssText='display:none;position:fixed;pointer-events:none;z-index:60;image-rendering:pixelated;background-repeat:no-repeat';$('#modal').appendChild(d);return d});
 function lmfTick(){const k=mbox.dataset.bg,on=modal.classList.contains('show')&&(k==='mary'||k==='rider');lmf.style.display='none';
   if(!on){if(lmfK){for(const d of DECE)d.style.display='none';lmfK=''}return}
   const nv=k==='rider'&&s.skn&&s.skn.rider,key=k==='mary'?'wings':nv?'holly':'fire',[fw,fh]=DECM[key],R=mbox.getBoundingClientRect(),t=performance.now()/1000;
   const fps=key==='fire'?10:key==='holly'?6:8,f=Math.floor(t*fps)%8;
-  let L;if(key==='wings'){const w=130,h=w*fh/fw;L=[[R.left+R.width/2-w/2,R.top-h*.55,w,h,1]]}
+  let L;if(key==='wings'){const w=130,h=w*fh/fw;L=[[R.left+R.width/2-w/2,R.top-h*.82,w,h,1]]}
   else{const h=key==='fire'?58:66,w=h*fw/fh;L=[[R.left-w*.35,R.top-h*.35,w,h,1],[R.right-w*.65,R.top-h*.35,w,h,-1]];if(key==='fire')L.push([R.left-w*.3,R.bottom-h*.85,w,h,1],[R.right-w*.7,R.bottom-h*.85,w,h,-1])}
   lmfK=key;DECE.forEach((d,n)=>{const q=L[n];if(!q){d.style.display='none';return}const sc=q[2]/fw;
     d.style.display='block';d.style.left=q[0].toFixed(1)+'px';d.style.top=q[1].toFixed(1)+'px';d.style.width=q[2].toFixed(1)+'px';d.style.height=q[3].toFixed(1)+'px';
