@@ -1848,6 +1848,36 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 .hqw .cpk{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);z-index:2}
 .hqc .cpk{bottom:16px}
 .hqw .eqdt{position:absolute;top:1px;left:1px;right:auto;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid #17110a;z-index:2}
+
+.mpl{display:flex;flex-direction:column;gap:9px;padding:2px 2px 4px}
+.mps{position:relative;display:block;width:100%;height:96px;border:3px solid #17110a;border-radius:12px;background:#333 center 22%/cover no-repeat;overflow:hidden;text-align:left;padding:0;box-shadow:0 3px 0 #17110a;font:inherit;color:#fff}
+.mps::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.mps.on{border-color:#ff5a8a;box-shadow:0 0 0 2px #ffd23f,0 3px 0 #17110a}
+.mps.lk{filter:grayscale(.85) brightness(.55)}
+.mps.big{height:84px;margin:6px 0 8px}
+.mps .mpt{position:absolute;left:8px;top:7px;background:#5a1f2e;border:2px solid #17110a;border-radius:7px;padding:2px 8px;font:400 14px "Lilita One",sans-serif;color:#fff;text-shadow:0 1px 0 #17110a}
+.mps .mpr{position:absolute;right:7px;top:6px;padding:4px 9px;font-size:12px}
+.mps .mpe{position:absolute;left:9px;bottom:8px;font:400 13px "Lilita One",sans-serif;color:#ffe27a;text-shadow:0 1px 0 #17110a,0 0 3px #17110a}
+.mps .mpb{position:absolute;right:8px;bottom:9px;display:flex;gap:2px;background:#17110a;border-radius:5px;padding:2px}
+.mps .mpb i{width:9px;height:8px;border-radius:2px;background:#3a2e4a}
+.mps .mpb i.ok{background:#ffd23f}.mps .mpb i.cur{background:#ff5a8a}
+.mps .mpk{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%)}
+.mps .mpk::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;filter:grayscale(1)}
+.mpbk{margin:2px 0 0;padding:5px 12px}
+.mpw{position:relative;border:3px solid #17110a;border-radius:12px;background:#2a2030 center/cover no-repeat;overflow:hidden}
+.mpw::before{content:"";position:absolute;inset:0;background:rgba(20,12,30,.45)}
+.mpp{position:absolute;inset:0;width:100%;height:100%}
+.mpn{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:3px solid #17110a;background:#4a3d66;color:#fff;font:400 17px "Lilita One",sans-serif;box-shadow:0 3px 0 #17110a;padding:0}
+.mpn.ok{background:#ffd23f;color:#5a3a00}
+.mpn.cur{background:#ff5a8a;animation:mpnp 1.2s ease-in-out infinite}
+.mpn.lk{background:#2c2438;color:#776a8a}
+.mpn.bs{width:48px;height:48px}
+.mpn.bs::before{content:"♛";position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-size:15px;color:#ffe27a;text-shadow:0 1px 0 #17110a}
+.mpn.sel{outline:3px solid #fff;outline-offset:2px}
+@keyframes mpnp{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.mpg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 4px;background:#2a1f3e;border:3px solid #17110a;border-radius:12px;padding:8px 10px;color:#fff}
+.mpg small{display:block;color:#ffd6a0;font-size:12px}.mpg b{font:400 18px "Lilita One",sans-serif}
+.mpg .btn{min-width:110px}
 </style>
 </head>
 <body>
@@ -2210,7 +2240,7 @@ const STB={torre:{n:'Torre',act:'tower',sub:()=>'Piso '+s.tower},mazmorra:{n:'Ma
 /* tamaño de canvas/elementos guardado; solo se vuelve a medir cuando cambia (evita recalcular el diseño en cada cuadro) */
 const ELSZ=new WeakMap();let ELRO=null;try{ELRO=new ResizeObserver(es=>{for(const e of es){const t=e.target;if(!t.isConnected){ELRO.unobserve(t);ELSZ.delete(t);continue}ELSZ.set(t,{w:t.clientWidth,h:t.clientHeight})}})}catch(e){}
 function elSz(c){let z=ELSZ.get(c);if(!z||!ELRO){z={w:c.clientWidth,h:c.clientHeight};ELSZ.set(c,z);if(ELRO)ELRO.observe(c)}return z}
-let KBT=null,APT=null;const save=()=>{if(ALB.on||KBT||APT)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let KBT=null,APT=null,RPL=null;const save=()=>{if(ALB.on||KBT||APT||RPL)return;s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
 
 const fmt=n=>{n=Math.floor(n);if(n<1000)return String(n);const u=['K','M','B','T','aa','ab','ac'];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return (n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u[i]};
 const atkMult=()=>(1+colBonus()+tBon('atk'));
@@ -2863,6 +2893,9 @@ function extAct(a,b){const d=b.dataset;
   if(a==='cht'){const j=+d.j;if(chCan(j)){s.ch.c.push(j);s.gems+=20;addXP(10);toast('+20 gemas')}return 1}
   if(a==='chend'){const C=CH[s.ch.i];if(C&&s.ch.c.length>=4){const txt=grant(C.r);s.ch.i++;s.ch.c=[];obtWin('¡Capítulo completo!',C.n,txt,1)}return 1}
   if(a==='fspin'){fairSpin(+d.n||1);return 1}
+  if(a==='mapc'){subT.mapc=d.i;subT.maps='';$('#panel').scrollTop=0;return 1}
+  if(a==='maps'){const P=$('#panel'),sc=P.scrollTop;subT.maps=d.n;setTab(tab);P.scrollTop=sc;return 'keep'}
+  if(a==='mapgo'){mapGo(+d.n);return 'keep'}
   if(a==='fbuy'){const f=FS.find(x=>x.k===d.k),n=s.fair.buy[f.k]||0;if(n<f.lim&&s.fair.tk>=f.c){s.fair.tk-=f.c;s.fair.buy[f.k]=n+1;const txt=grant(f.r);obtWin('Premio de la feria','',txt)}return 1}
   if(a==='psel'){const r=document.querySelector('#panel .bpr');passSL=r?r.scrollTop:null;passSel={i:+d.i,p:+d.p};setTab(tab);return 'keep'}
   if(a==='pclaim'){const S=passSel;if(passCan(S.i,S.p)){(S.p?s.pass.cp:s.pass.cf).push(S.i);const txt=grant(passRew(S.i,S.p));save();obtWin('Premio del pase','',txt)}const r=document.querySelector('#panel .bpr');passSL=r?r.scrollTop:null;setTab(tab);return 'keep'}
@@ -3061,6 +3094,22 @@ function setHv(m){document.querySelectorAll('#mbox [data-hv]').forEach(x=>x.clas
 /* correo: se abre al pasar la etapa 1-9; el primero es el regalo de bienvenida */
 const MAILS={welcome:{t:'¡Bienvenido al Escuadrón Mochi!',f:'El equipo de Clemente Games',b:'¡Gracias por jugar! Ya pasaste tus primeras etapas y nos dio mucho gusto verte llegar hasta aquí. Para que tu escuadrón siga creciendo, te mandamos un regalo: 1,000 de oro, 1,000 gemas y a Cipria, la heroína de los pétalos, que se une a tu equipo. ¡Mucha suerte en tu aventura!',g:{gold:1000,gems:1000,hero:'cipria'}}};
 function mailSync(){s.mail=s.mail||{};if(s.stage>=10&&!s.mail.welcome)s.mail.welcome={c:0,t:Date.now()};const b=document.querySelector('nav [data-tab="mail"]');if(b){const on=Object.keys(s.mail).length>0;b.hidden=!on;b.classList.toggle('mon',on);b.classList.toggle('dot',Object.values(s.mail).some(m=>!m.c))}}
+/* mapa de capítulos (diseño C) */
+const mpBg=i=>{const f=BGX[i%6].f;return typeof f==='string'?f:(f&&f.src)||''};const MAPN=6,MPX=[50,74,46,24,52,78,58,30,46,66];
+function mapStrip(i,ci,big){const done=i<ci,lock=i>ci,can=done&&i===s.reg,c0=i*10;
+  const segs=Array.from({length:10},(_,k)=>{const n=c0+k+1;return `<i class="${n<s.stage?'ok':n===s.stage?'cur':''}"></i>`}).join('');
+  return `<${big?'div':'button'} class="mps${lock?' lk':''}${i===ci?' on':''}${big?' big':''}" ${big?'':`data-act="mapc" data-i="${i}" ${lock?'disabled':''}`} style="background-image:url(${mpBg(i)})"><b class="mpt">${i+1}. ${escH(regName(i))}</b>${can&&!big?'<span class="btn gm mpr" data-act="reg">Reclamar 100</span>':''}<span class="mpe">${done?'Completado':i===ci?'Etapa '+stLabelOf(s.stage):'Bloqueado'}</span><span class="mpb">${segs}</span>${lock?'<i class="mpk"></i>':''}</${big?'div':'button'}>`}
+function mapHtml(){const ci=regIdx(),c=subT.mapc;
+  if(c==null||c===''||+c>ci)return sumb('Toca un capítulo para elegir etapa')+`<div class="mpl">${Array.from({length:MAPN},(_,i)=>mapStrip(i,ci)).join('')}</div><p class="note">Repetir una etapa que ya pasaste no da recompensas: sirve para probar héroes.</p>`;
+  const C=+c,c0=C*10,top=Math.min(s.stage,c0+10);let sel=+subT.maps||0;if(sel<=c0||sel>c0+10||sel>s.stage)sel=Math.max(c0+1,Math.min(top,s.stage));
+  const H=10*54+30,pts=MPX.map((x,k)=>[x,H-26-k*54]);
+  const path=`<svg class="mpp" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#f3d9a0" stroke-width="2.4" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>`;
+  const nodes=pts.map((p,k)=>{const n=c0+k+1,ok=n<s.stage,cur=n===s.stage,lk=n>s.stage;return `<button class="mpn${ok?' ok':''}${cur?' cur':''}${lk?' lk':''}${n===sel?' sel':''}${(k+1)%5===0?' bs':''}" style="left:${p[0]}%;top:${p[1]}px" data-act="maps" data-n="${n}" ${lk?'disabled':''}>${k+1}</button>`}).join('');
+  const rp=sel<s.stage;
+  return `<button class="btn ghost mpbk" data-act="mapc" data-i="">‹ Capítulos</button>`+mapStrip(C,ci,1)+`<div class="mpw" style="height:${H}px;background-image:url(${mpBg(C)})">${path}${nodes}</div><div class="mpg"><div><small>${rp?'Repetición · sin recompensas':'Tu etapa actual'}</small><b>Etapa ${stLabelOf(sel)}</b></div><button class="btn ${rp?'pk':'gm'}" data-act="mapgo" data-n="${sel}">${rp?'Repetir':'¡Jugar!'}</button></div>`}
+function mapGo(n){if(mode!=='farm'||fighting||KBT||APT||RPL||ALB.on){toast('Termina la pelea actual primero');return}if(n>s.stage)return;
+  if(n<s.stage){RPL={st:s.stage,k:s.kills,bf:s.bossFail};s.stage=n;s.kills=NEED}
+  mapFromFight=0;closeSheet();prepOpen()}
 function mailOpen(){mailSync();const L=Object.entries(s.mail);if(!L.length){toast('Aún no tienes correo');return}
   const row=([k,m])=>{const M=MAILS[k];return `<button class="mlr${m.c?' rd':''}" data-m="ml_${k}"><b>${M.t}</b><small>${M.f}${m.c?' · reclamado':' · regalo sin reclamar'}</small></button>`};
   const acts={};L.forEach(([k])=>acts['ml_'+k]=()=>mailRead(k));
@@ -3143,9 +3192,10 @@ function vicStats(){const o=VST;if(!o)return;const L=vicList(o),mx=Math.max(1,..
     `<h3>Daño por héroe</h3><div class="vsh">${L.map(([k,v],i)=>{const r=RD[k],c=r?r.c:'#6fd3ff';return `<div class="vhr" style="--c:${c}">${r?vicFace(k):`<span class="vpf" style="--c:${c}">${k==='drone'?'🤖':'✦'}</span>`}<div class="vhm"><p><span>${i===0&&v>0?'👑 ':''}${r?escH(r.n):k==='drone'?'Dron':'Otros'}</span><b>${fmt(v)} <small>${Math.round(v/tot*100)}%</small></b></p><div class="vtr"><i style="width:${v>0?Math.max(4,v/mx*100):0}%"></i></div></div></div>`}).join('')}</div></div>`,
     [['Volver','vbk']],{vbk:()=>vicWin(0)})}
 let ULC={},ULK=0;
-function endMode(win){ovs=[];ovU=null;if(win&&mode==='boss'&&TB&&TB.uc)ULC=Object.assign({},TB.uc);const dg=mode==='dun'||mode==='vcore'||mode==='horde';
+function endMode(win){ovs=[];ovU=null;if(win&&mode==='boss'&&!RPL&&TB&&TB.uc)ULC=Object.assign({},TB.uc);const dg=mode==='dun'||mode==='vcore'||mode==='horde';
   if(mode==='boss'&&APT){APT=null;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'&&KBT){const k=KBT;KBT=null;s.stage=k.st;s.kills=k.k;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
+  if(mode==='boss'&&RPL){const k=RPL;RPL=null;const lb=stLabelOf(s.stage);s.stage=k.st;s.kills=k.k;s.bossFail=k.bf;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡ETAPA '+lb+' SUPERADA!':(QT?'SALISTE':'DERROTA'),win?'#ffd23f':'#ff5a6e','Repetición · sin recompensas');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;difOut();save();setTab(tab);return}
   if(mode==='boss'){fighting=false;if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*60;s.gold+=bg;const gw=gmW();s.gems+=gw;s.tix.n+=chap?6:1;if(chap)s.tix.p+=2;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+'+gw+' gemas · +'+fmt(bg)+' oro · +'+(chap?'6 tickets':'1 ticket'));SFX.play('win');{const rr=Math.max(1,TB.rnd||1),RR=TB.R||TBR.boss,hr=Math.max(0,hp)/maxHp(),lim=Math.floor(RR*2/3),c=[true,hr>=.5,rr<=lim];VST={cs,chap,dd:DFV,tm:s.team.slice(),st:c.filter(Boolean).length,c,lim,rr,RR,hr,d:BST.d,tk:BST.tk,hl:BST.hl,cr:BST.cr,k:BST.k,h:Object.assign({},BST.h),rw:obC(obI(''),'+'+fmt(bg)+' oro')+obC(obI('gm'),'+'+gw+' gemas')+obC(tkIco('n'),chap?'+6 tickets':'+1 ticket')+(chap?obC(tkIco('p'),'+2 dorados'):'')};VIC=1;setTimeout(()=>vicWin(1),1200)}}else if(QT){fighting=false}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón o reintenta');SFX.play('lose');VST={cs:s.stage,dd:DFV};VIC=1;setTimeout(defeatWin,1300)}difOut()}
   if(mode==='dun')dunEnd('gold',win);
   extEnd(win);
@@ -4041,7 +4091,7 @@ scrHead.innerHTML='<button class="btn gm" id="scrBack" aria-label="Regresar"></b
 sheet.insertBefore(scrHead,$('#panel'));{const hb=document.createElement('button');hb.id='scrHome';hb.className='btn gm';hb.setAttribute('aria-label','Volver al cuarto');hb.textContent='🏠';hb.onclick=()=>closeSheet();scrHead.appendChild(hb)}
 $('#scrBack').onclick=()=>{mapFromFight=0;closeSheet()};
 let lastScr='',mapFromFight=0;
-{const fm=$('#fmap');if(fm)fm.onclick=()=>{if(!s.tut.d)return;mapFromFight=1;sheet.classList.add('open');setTab('m_map');$('#panel').scrollTop=0}}
+{const fm=$('#fmap');if(fm)fm.onclick=()=>{if(!s.tut.d)return;mapFromFight=1;subT.mapc='';sheet.classList.add('open');setTab('m_map');$('#panel').scrollTop=0}}
 function scCur(){const a=$('#scGold'),b=$('#scGems'),g=fmt(s.gold),m=fmt(s.gems);if(a.textContent!==g)a.textContent=g;if(b.textContent!==m)b.textContent=m}
 /* ---------- inventario: iconos dibujados por código y texto flotante ---------- */
 const IDESC={'Espada de práctica':'Hoja de madera con filo de verdad. Ideal para empezar a repartir golpes.','Arco de goma':'Dispara flechas que rebotan. Nadie sabe por qué funciona tan bien.','Martillo de bolsillo':'Cabe en el bolsillo y pega como uno grande.','Cetro de neón':'Brilla en la oscuridad y espanta a lo que acecha en ella.','Guitarra eléctrica':'Cada acorde suelta chispas. Los aliens odian el rock.','Vaso cósmico':'Bebida estelar con popote. Da energía para seguir peleando.',
@@ -4170,8 +4220,7 @@ const LAY={
  m_cal:()=>{const d=calDone(),can=calCan();
   const cd=k=>{const g=k<d,n=can&&k===d,big=k===6;return `<div class="c7${g?' got':''}${n?' now':''}${big?' big':''}"><div class="c7h">${big?'Gran premio · ':''}Día ${k+1}</div><div class="c7i">${calIt(CAL[k])}</div>${g?'<div class="c7s"><span>✓</span></div>':''}${n?'<button class="c7b" data-act="cal">¡Reclamar!</button>':''}</div>`};
   return '<div class="gqsp"></div>'+gqHead('🎁','Evento de 7 días','Entra cada día y reclama tu premio')+`<div class="c7p"><i style="width:${Math.round(d/7*100)}%"></i><span>${d}/7 días</span></div><div class="c7g">${[0,1,2,3,4,5].map(cd).join('')}</div>${cd(6)}<p class="note">${can?'¡Hoy tienes un premio listo!':'Ya reclamaste hoy. Vuelve mañana.'} Al llegar al día 7 empieza otra vuelta.</p>`},
- m_map:()=>{const ci=regIdx(),N=Math.max(7,ci+2);return sumb('10 etapas por región · 100 gemas al superar una')+`<div class="cg">${Array.from({length:N},(_,i)=>{const done=i<ci,can=done&&i===s.reg,got=i<s.reg;
-   return card(`${i+1}. ${regName(i)}`,'',got?'Premio reclamado':done?'Superada':i===ci?'Estás aquí':'Bloqueada',done&&!got?`<button class="btn gm" data-act="reg" ${can?'':'disabled'}>100 gemas</button>`:'',(i>ci?'off ':'')+(i===ci?'on':''))}).join('')}</div>`}
+ m_map:()=>mapHtml()
 };
 
 /* ---------- calle de gatitos (Modos) ---------- */
@@ -4467,16 +4516,16 @@ function uiTick(){const now=performance.now(),dt=Math.min(.1,(now-uiPrev)/1000);
 const fwrap=$('#fight'),fgo=$('#fgo');
 fgo.onclick=()=>{if(hold){const h=hold;hold=null;if(h.k)s.dkeys[h.k]=Math.max(0,s.dkeys[h.k]-1);save();fwrap.classList.remove('show');return}if(mode==='farm'&&!fighting){prepOpen();return}stGo()};
 const PRP={on:false,t:0,el:null};
-function prepGo(){prepClose();if(mode!=='farm'||fighting)return;stGo()}
+function prepGo(){prepClose(1);if(mode!=='farm'||fighting)return;stGo()}
 /* v79: sin oleadas: ¡BATALLA! empieza la pelea por turnos de la etapa, y al terminar vuelves al lobby */
 function difUI(){const w=$('#fdif');if(!w)return;const v=unlOk('dif');if(w.hidden===v)w.hidden=!v;const k=(s.dif||0)+'|'+difOk(2);if(w._k===k)return;w._k=k;
   w.querySelectorAll('button').forEach(b=>{const d=+b.dataset.d;b.classList.toggle('on',d===(s.dif||0));b.classList.toggle('lk',!difOk(d));b.dataset.n=d})}
 {const w=$('#fdif');if(w)w.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||mode!=='farm'||fighting)return;const d=+b.dataset.d;
   if(!difOk(d)){toast('Difícil se abre al terminar el capítulo 2 en Fácil y en Normal');return}s.dif=d;w._k='';save();SFX.play('btn')})}
 function stGo(){if(mode!=='farm')return;fwrap.classList.remove('show');difIn();s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true;else difOut()}
-function prepClose(){PRP.on=false;if(PRP.el){PRP.el.remove();PRP.el=null}}
+function prepClose(go){PRP.on=false;if(PRP.el){PRP.el.remove();PRP.el=null}if(!go&&RPL&&mode==='farm'&&!fighting){s.stage=RPL.st;s.kills=RPL.k;s.bossFail=RPL.bf;RPL=null}}
 function prepOpen(){if(PRP.on)return;const P=pwr(),el=document.createElement('div');el.id='prep';
-  el.innerHTML=difWith(s.dif&&difOk(s.dif)?s.dif:0,()=>{const Rp=recPow();return `<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}${DFV?' · '+DIFN[DFV]:''}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>${s.kills>=NEED?'Jefe':'Enemigos'}</small><b>${s.kills>=NEED?escH(bossName()):Math.min(s.kills,NEED)+'/'+NEED}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`});
+  el.innerHTML=difWith(s.dif&&difOk(s.dif)?s.dif:0,()=>{const Rp=recPow();return `<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}${DFV?' · '+DIFN[DFV]:''}${RPL?' · Repetición sin premios':''}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>${s.kills>=NEED?'Jefe':'Enemigos'}</small><b>${s.kills>=NEED?escH(bossName()):Math.min(s.kills,NEED)+'/'+NEED}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`});
   el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest&&e.target.closest('[data-pp]');if(!b){if(e.target===el)prepClose();return}if(b.dataset.pp==='go')prepGo();else prepClose()});
   $('#app').appendChild(el);PRP.el=el;PRP.on=true;PRP.t=0;s.team.forEach(id=>{try{warmHero(id)}catch(e){}});
   let prev=performance.now();const step=now=>{if(!PRP.on)return;const dt=Math.min(.1,(now-prev)/1000);prev=now;prepDraw(dt);requestAnimationFrame(step)};requestAnimationFrame(step)}
