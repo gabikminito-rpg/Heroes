@@ -735,8 +735,8 @@ nav button[data-tab=m_quest]{--ic:var(--i-scroll)}
 #mbox[data-bg=atena]{--fa:#fff0a8;--fb:#ffc233;--fg:#ffc233aa;--fi:#ffc23355}
 #mbox[data-bg=kagura]{--fa:#ffd0f2;--fb:#ff6ad5;--fg:#ff6ad5aa;--fi:#ff6ad555}
 #mbox[data-bg=UR]{background:var(--o-c0_tl) left 2px top 2px/28px auto no-repeat,var(--o-c0_tr) right 2px top 2px/28px auto no-repeat,var(--o-c0_bl) left 2px bottom 2px/28px auto no-repeat,var(--o-c0_br) right 2px bottom 2px/28px auto no-repeat,url(a/0293c31c18.webp) center/cover no-repeat!important}
-#mbox[data-bg=mary]{background:url(a/lim_mary_bg.webp) center/cover no-repeat!important;zoom:.9;padding:46px 22px 36px!important;--fa:#d8fbff;--fb:#4fd8ff;--fg:#4fd8ffaa;--fi:#4fd8ff55}
-#mbox[data-bg=rider]{background:url(a/lim_rider_bg.webp) center/cover no-repeat!important;zoom:.9;padding:46px 30px 36px!important;--fa:#ffb347;--fb:#ff4d4d;--fg:#ff3b3baa;--fi:#ff3b3b55}
+#mbox[data-bg=mary]{background:url(a/lim_mary_bg.webp) center/cover no-repeat!important;--fa:#d8fbff;--fb:#4fd8ff;--fg:#4fd8ffaa;--fi:#4fd8ff55}
+#mbox[data-bg=rider]{background:url(a/lim_rider_bg.webp) center/cover no-repeat!important;--fa:#ffb347;--fb:#ff4d4d;--fg:#ff3b3baa;--fi:#ff3b3b55}
 #mbox[data-bg=mary] .hinf h2,#mbox[data-bg=rider] .hinf h2{color:#fff3d2!important;text-shadow:-2px -2px 0 #17110a,2px -2px 0 #17110a,-2px 2px 0 #17110a,2px 2px 0 #17110a,0 3px 0 #17110a}#mbox[data-bg=mary] .hinf h2 small,#mbox[data-bg=rider] .hinf h2 small{text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a}#mbox[data-bg=mary] .heb,#mbox[data-bg=rider] .heb{font-size:11px}
 #mbox[data-bg=mary] .hinf .note,#mbox[data-bg=rider] .hinf .note{color:#fff!important;font-weight:700;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a,0 2px 0 #17110a}
 #mbox[data-bg=mary] .hcard,#mbox[data-bg=rider] .hcard{position:relative;border-radius:12px!important;background:rgba(18,8,22,.5)!important;border:3px solid #17110a!important;box-shadow:0 0 0 2px var(--fa),inset 0 0 0 2px var(--fb),0 0 16px var(--fg),inset 0 0 18px var(--fi)!important}
@@ -3050,7 +3050,7 @@ function skList(id){if(nsk(id)){const q=nsk(id),r=RD[id],X=UXSK[id],cd=r.cd*Math
   const r=RD[id],cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),nu=!EYS[id],X=UXSK[id],L=[
   {ic:PJN[r.pj]?r.pj:'orb',cl:'b',n:'Básico',tag:'Ataque básico',d:`Lanza ${PJN[r.pj]||'un disparo'} al enemigo más cercano.`},
   {ic:X&&X[2]?X[2]:r.type,cl:nu?'u':'s',n:r.sk,tag:`${nu?'Ultimate':'Habilidad'} · ${Math.round(cd*10)/10} s`,d:X?X[1]:SKD[r.type]||''}];
-  if(EYS[id])L.push({ic:'ult',cl:'u',n:EYS[id].b,tag:`Ultimate · ${ECD} s`,d:'Pose especial a pantalla completa y un golpe enorme a todos los enemigos (10× de daño). Se usa con su botón aparte.'});
+  if(id==='rider')L.push({ic:'ult',cl:'u',n:'Corte del instante',tag:'Ultimate · 3 cargas',d:'Desenvaina en un destello carmesí: 8 cortes rápidos y un tajo gigante a todos los enemigos (12× de daño). Sangrado: daño extra durante 2 turnos. Se carga con cada turno y se usa con su botón.'});else if(EYS[id])L.push({ic:'ult',cl:'u',n:EYS[id].b,tag:`Ultimate · ${ECD} s`,d:'Pose especial a pantalla completa y un golpe enorme a todos los enemigos (10× de daño). Se usa con su botón aparte.'});
   return L}
 function skPop(id,i){const r=RD[id],it=skList(id)[i];if(!r||!it)return;
   showModal(`<div class="skp"><div class="skph"><div class="cpbig">${pzSvg(id,56)}</div><div class="skt"><b>${it.n}</b><small>${it.tag}</small></div><span class="skic ${it.cl}"><canvas data-sk="${it.ic}"></canvas></span></div><p class="skd">${it.d}</p></div>`,[['Volver','back']],{back:()=>heroCard(id)});
@@ -4115,9 +4115,16 @@ function albClose(){if(!ALB.on)return;for(const id of ALB.tmp)delete s.own[id];A
 
 /* marco animado de los Limited */
 const LMFM={"mary": {"w": 712, "h": 1019, "bx0": 108, "bx1": 612, "by0": 141, "by1": 988}, "rider": {"w": 683, "h": 1104, "bx0": 23, "bx1": 659, "by0": 23, "by1": 1091}};const lmf=document.createElement('div');lmf.id='lmf';$('#modal').appendChild(lmf);let lmfK='';
-function lmfTick(){const k=mbox.dataset.bg,m=LMFM[k];if(!(modal.classList.contains('show')&&m)){if(lmfK){lmf.style.display='none';lmfK=''}return}
-  const R=mbox.getBoundingClientRect(),e=5,sx=(R.width+2*e)/(m.bx1-m.bx0),sy=(R.height+2*e)/(m.by1-m.by0),c=`display:block;position:fixed;pointer-events:none;z-index:10;background:url(a/lim_${k}_g.webp) 0 0/100% 100% no-repeat;left:${(R.left-e-m.bx0*sx).toFixed(1)}px;top:${(R.top-e-m.by0*sy).toFixed(1)}px;width:${(m.w*sx).toFixed(1)}px;height:${(m.h*sy).toFixed(1)}px`;
-  if(c!==lmfK){lmfK=c;lmf.style.cssText=c}}
+const DECM={"fire": [173, 278], "holly": [286, 322], "wings": [309, 178]};const DECE=[0,1,2,3].map(()=>{const d=document.createElement('div');d.style.cssText='display:none;position:fixed;pointer-events:none;z-index:10;image-rendering:pixelated;background-repeat:no-repeat';$('#modal').appendChild(d);return d});
+function lmfTick(){const k=mbox.dataset.bg,on=modal.classList.contains('show')&&(k==='mary'||k==='rider');lmf.style.display='none';
+  if(!on){if(lmfK){for(const d of DECE)d.style.display='none';lmfK=''}return}
+  const nv=k==='rider'&&s.skn&&s.skn.rider,key=k==='mary'?'wings':nv?'holly':'fire',[fw,fh]=DECM[key],R=mbox.getBoundingClientRect(),t=performance.now()/1000;
+  const fps=key==='fire'?10:key==='holly'?6:8,f=Math.floor(t*fps)%8;
+  let L;if(key==='wings'){const w=130,h=w*fh/fw;L=[[R.left+R.width/2-w/2,R.top-h*.55,w,h,1]]}
+  else{const h=key==='fire'?58:66,w=h*fw/fh;L=[[R.left-w*.35,R.top-h*.35,w,h,1],[R.right-w*.65,R.top-h*.35,w,h,-1]];if(key==='fire')L.push([R.left-w*.3,R.bottom-h*.85,w,h,1],[R.right-w*.7,R.bottom-h*.85,w,h,-1])}
+  lmfK=key;DECE.forEach((d,n)=>{const q=L[n];if(!q){d.style.display='none';return}const sc=q[2]/fw;
+    d.style.display='block';d.style.left=q[0].toFixed(1)+'px';d.style.top=q[1].toFixed(1)+'px';d.style.width=q[2].toFixed(1)+'px';d.style.height=q[3].toFixed(1)+'px';
+    d.style.backgroundImage='url(a/dec_'+key+'.webp)';d.style.backgroundSize=(fw*8*sc).toFixed(1)+'px '+q[3].toFixed(1)+'px';d.style.backgroundPosition=(-f*fw*sc).toFixed(1)+'px 0';d.style.transform=q[4]<0?'scaleX(-1)':''})}
 
 let prev=performance.now(),hudT=99,hudL=performance.now();
 function loop(now){let dt=Math.min(.1,(now-prev)/1000);prev=now;const rd=dt;if(HSTOP>0){HSTOP-=dt;dt*=.04}if(USM>0){dt*=uSlowK();USM-=rd}dt*=eyeA?1:s.spd;
