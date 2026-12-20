@@ -2762,7 +2762,7 @@ const passClaimable=()=>{let n=0;for(let i=1;i<=passLv();i++){if(!s.pass.cf.incl
 const CAL=[{gm:100,tn:2},{goldK:200},{co:10},{it:1,tn:3},{gm:200,tn:2},{sc:100},{it:3,tp:2}];
 const calCan=()=>s.att.last!==today();
 const calDone=()=>!calCan()&&s.att.n>0&&s.att.n%7===0?7:s.att.n%7;
-const REG=[['Barrio Atardecer','#f3a06a','#ffd9a0','#a8703c','#7a4a3a'],['Puerto Niebla','#cdb79a','#f0e6d4','#9a8a72','#6e5a46'],['Distrito Escarcha','#f3e9d6','#fffaf0','#b8a98f','#9a8466'],['Torres de Cristal','#e8b4a0','#fbe3d0','#b07a68','#8a5448'],['Desierto de Chatarra','#f0b45a','#ffe3a0','#b98440','#8a5a2a'],['Jardín Ácido','#9fe08a','#e6f7b0','#6e9a46','#3f7a3a'],['Ciudad Eclipse','#8a4a6a','#d9847a','#6a3a3a','#4a2a3a']];
+const REG=[['La Casa','#f3a06a','#ffd9a0','#a8703c','#7a4a3a'],['La Oficina','#cdb79a','#f0e6d4','#9a8a72','#6e5a46'],['Oficina en Casa','#f3e9d6','#fffaf0','#b8a98f','#9a8466'],['Centro Comercial','#e8b4a0','#fbe3d0','#b07a68','#8a5448'],['La Ferretería','#f0b45a','#ffe3a0','#b98440','#8a5a2a'],['Gran Plaza','#9fe08a','#e6f7b0','#6e9a46','#3f7a3a'],['Ciudad Eclipse','#8a4a6a','#d9847a','#6a3a3a','#4a2a3a']];
 const regName=i=>REG[i%7][0]+(i>=7?' '+['','II','III','IV','V'][Math.min(4,Math.floor(i/7))]:'');
 const regIdx=()=>Math.floor((s.stage-1)/10);
 const region=()=>{if(mode==='tower')return{c1:'#9a4a3a',c2:'#e08a6a',gr:'#6a3a30',b:'#4a2424'};const r=REG[regIdx()%7];return{c1:r[1],c2:r[2],gr:r[3],b:r[4]}};
