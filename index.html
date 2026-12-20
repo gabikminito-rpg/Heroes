@@ -1864,20 +1864,28 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 .mps .mpk{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%)}
 .mps .mpk::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;filter:grayscale(1)}
 .mpbk{margin:2px 0 0;padding:5px 12px}
-.mpw{position:relative;border:3px solid #17110a;border-radius:12px;background:#2a2030 center/cover no-repeat;overflow:hidden}
-.mpw::before{content:"";position:absolute;inset:0;background:rgba(20,12,30,.45)}
-.mpp{position:absolute;inset:0;width:100%;height:100%}
-.mpn{position:absolute;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:3px solid #17110a;background:#4a3d66;color:#fff;font:400 17px "Lilita One",sans-serif;box-shadow:0 3px 0 #17110a;padding:0}
-.mpn.ok{background:#ffd23f;color:#5a3a00}
-.mpn.cur{background:#ff5a8a;animation:mpnp 1.2s ease-in-out infinite}
-.mpn.lk{background:#2c2438;color:#776a8a}
-.mpn.bs{width:48px;height:48px}
-.mpn.bs::before{content:"♛";position:absolute;left:50%;top:-17px;transform:translateX(-50%);font-size:15px;color:#ffe27a;text-shadow:0 1px 0 #17110a}
-.mpn.sel{outline:3px solid #fff;outline-offset:2px}
-@keyframes mpnp{50%{transform:translate(-50%,-50%) scale(1.1)}}
-.mpg{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 4px;background:#2a1f3e;border:3px solid #17110a;border-radius:12px;padding:8px 10px;color:#fff}
-.mpg small{display:block;color:#ffd6a0;font-size:12px}.mpg b{font:400 18px "Lilita One",sans-serif}
-.mpg .btn{min-width:110px}
+
+.mpcar{position:relative;height:330px;margin:4px 0 0}
+.mpsd{position:absolute;top:60px;width:40px;height:200px;border:3px solid #17110a;border-radius:12px;background:#333 center/cover;filter:brightness(.45)}
+.mpsd.l{left:-6px}.mpsd.r{right:-6px}
+.mpbig{position:absolute;left:30px;right:30px;top:0;height:320px;border:4px solid #17110a;border-radius:16px;background:#333 center 70%/cover no-repeat;overflow:hidden;box-shadow:0 5px 0 #17110a}
+.mpbig.cur{box-shadow:0 5px 0 #17110a,0 0 26px #ff5a8a88}
+.mpbig::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.75));pointer-events:none}
+.mpbig.lk .mpcv{filter:brightness(0) opacity(.55)}
+.mpcv{position:absolute;left:0;right:0;bottom:58px;width:100%;height:190px;z-index:1}
+.mptg{position:absolute;right:8px;top:8px;z-index:2;font:400 12px "Lilita One",sans-serif;padding:3px 8px;border:2px solid #17110a;border-radius:8px;color:#fff;text-shadow:0 1px 0 #17110a}
+.mptg.ok{background:#e0a020}.mptg.cur{background:#ff5a8a}.mptg.lk{background:#5a5068}
+.mplb{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;color:#fff}
+.mplb b{display:block;font:400 22px "Lilita One",sans-serif;text-shadow:0 2px 0 #17110a}
+.mplb small{font:600 12px "Fredoka",sans-serif;color:#ffd6a0;text-shadow:0 1px 0 #17110a}
+.mpar{position:absolute;top:140px;left:4px;width:38px;height:38px;border-radius:50%;border:3px solid #17110a;background:linear-gradient(#ffe27a,#f0b42a);color:#2a1600;font:400 22px "Lilita One",sans-serif;z-index:3;box-shadow:0 3px 0 #17110a;padding:0;line-height:1}
+.mpar.r{left:auto;right:4px}.mpar:disabled{opacity:.35}
+.mpdots{display:flex;justify-content:center;gap:4px;margin:6px 0 10px}
+.mpd{width:26px;height:26px;border-radius:50%;border:2px solid #17110a;background:#4a3d66;color:#fff;font:400 12px "Lilita One",sans-serif;padding:0}
+.mpd.ok{background:#ffd23f;color:#5a3a00}.mpd.cur{background:#ff5a8a}.mpd.bs{border-color:#c9a8ff}
+.mpd.sel{transform:scale(1.25);box-shadow:0 0 0 2px #fff}
+.mpgo{display:block;width:100%;font-size:20px;padding:11px}
+.mpnt{text-align:center}
 </style>
 </head>
 <body>
@@ -3097,18 +3105,32 @@ function setHv(m){document.querySelectorAll('#mbox [data-hv]').forEach(x=>x.clas
 const MAILS={welcome:{t:'¡Bienvenido al Escuadrón Mochi!',f:'El equipo de Clemente Games',b:'¡Gracias por jugar! Ya pasaste tus primeras etapas y nos dio mucho gusto verte llegar hasta aquí. Para que tu escuadrón siga creciendo, te mandamos un regalo: 1,000 de oro, 1,000 gemas y a Cipria, la heroína de los pétalos, que se une a tu equipo. ¡Mucha suerte en tu aventura!',g:{gold:1000,gems:1000,hero:'cipria'}}};
 function mailSync(){s.mail=s.mail||{};if(s.stage>=10&&!s.mail.welcome)s.mail.welcome={c:0,t:Date.now()};const b=document.querySelector('nav [data-tab="mail"]');if(b){const on=Object.keys(s.mail).length>0;b.hidden=!on;b.classList.toggle('mon',on);b.classList.toggle('dot',Object.values(s.mail).some(m=>!m.c))}}
 /* mapa de capítulos (diseño C) */
-const mpBg=i=>{const f=BGX[i%6].f;return typeof f==='string'?f:(f&&f.src)||''};const MAPN=6,MPX=[50,74,46,24,52,78,58,30,46,66];
+const mpBg=i=>{const f=BGX[i%6].f;return typeof f==='string'?f:(f&&f.src)||''};const MAPN=6;
 function mapStrip(i,ci,big){const done=i<ci,lock=i>ci,can=done&&i===s.reg,c0=i*10;
   const segs=Array.from({length:10},(_,k)=>{const n=c0+k+1;return `<i class="${n<s.stage?'ok':n===s.stage?'cur':''}"></i>`}).join('');
   return `<${big?'div':'button'} class="mps${lock?' lk':''}${i===ci?' on':''}${big?' big':''}" ${big?'':`data-act="mapc" data-i="${i}" ${lock?'disabled':''}`} style="background-image:url(${mpBg(i)})"><b class="mpt">${i+1}. ${escH(regName(i))}</b>${can&&!big?'<span class="btn gm mpr" data-act="reg">Reclamar 100</span>':''}<span class="mpe">${done?'Completado':i===ci?'Etapa '+stLabelOf(s.stage):'Bloqueado'}</span><span class="mpb">${segs}</span>${lock?'<i class="mpk"></i>':''}</${big?'div':'button'}>`}
+function mpFoe(n){const c=Math.ceil(n/10);if(DGST[n]){const D=DGS[DGST[n]],M=D.M.idle;return {src:'a/'+(M.src||D.p+'_idle')+'.webp',m:M,nm:D.name||BOSSN[c-1]||'Jefe'}}
+  const k=c===1?CHK[(n-1)%3]:c===2?'monitor':c===3?'espejo':c===4?'pan':c===5?'taladro':c===6?(n%2?'pan':'taladro'):'refri';const M=SLM[k]&&SLM[k].i;return M?{src:'a/sl_'+k+'_i'+((SLV[k]||{}).i||'')+'.webp',m:M}:null}
+const mpRec=n=>{const t=s.stage;try{s.stage=n;return recPow()}catch(e){return 0}finally{s.stage=t}};
+let mpIm={},mpRaf=0;
+function mpAnim(){if(mpRaf)return;const step=now=>{const c=document.querySelector('#panel .mpcv');if(!c){mpRaf=0;return}
+  const F=mpFoe(+c.dataset.n);if(F){let im=mpIm[F.src];if(!im){im=mpIm[F.src]=new Image();im.src=F.src}
+    if(im.complete&&im.naturalWidth){const m=F.m,dp=Math.min(3,window.devicePixelRatio||1),W=c.clientWidth||260,H=c.clientHeight||190;if(c.width!==Math.round(W*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp)}
+      const g=c.getContext('2d');g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,W,H);const f=Math.floor(now/1000*12)%m.n,cols=m.cols||6,sc=Math.min(W*.9/m.fw,H/m.fh);
+      const dw=m.fw*sc,dh=m.fh*sc;g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(W/2,H-6,dw*.32,7,0,0,7);g.fill();g.globalAlpha=1;
+      g.drawImage(im,(f%cols)*m.fw,Math.floor(f/cols)*m.fh,m.fw,m.fh,W/2-m.ax*sc,H-4-m.fy*sc,dw,dh)}}
+  mpRaf=requestAnimationFrame(step)};mpRaf=requestAnimationFrame(step);
+  const b=document.querySelector('#panel .mpbig');if(b&&!b.dataset.sw){b.dataset.sw=1;let x0=null;b.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});b.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){const a=document.querySelector('#panel .mpar[data-d="'+(dx<0?1:-1)+'"]');if(a&&!a.disabled)a.click()}},{passive:true})}}
 function mapHtml(){const ci=regIdx(),c=subT.mapc;
   if(c==null||c===''||+c>ci)return sumb('Toca un capítulo para elegir etapa')+`<div class="mpl">${Array.from({length:MAPN},(_,i)=>mapStrip(i,ci)).join('')}</div><p class="note">Repetir una etapa que ya pasaste no da recompensas: sirve para probar héroes.</p>`;
-  const C=+c,c0=C*10,top=Math.min(s.stage,c0+10);let sel=+subT.maps||0;if(sel<=c0||sel>c0+10||sel>s.stage)sel=Math.max(c0+1,Math.min(top,s.stage));
-  const H=10*54+30,pts=MPX.map((x,k)=>[x,H-26-k*54]);
-  const path=`<svg class="mpp" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#f3d9a0" stroke-width="2.4" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>`;
-  const nodes=pts.map((p,k)=>{const n=c0+k+1,ok=n<s.stage,cur=n===s.stage,lk=n>s.stage;return `<button class="mpn${ok?' ok':''}${cur?' cur':''}${lk?' lk':''}${n===sel?' sel':''}${(k+1)%5===0?' bs':''}" style="left:${p[0]}%;top:${p[1]}px" data-act="maps" data-n="${n}" ${lk?'disabled':''}>${k+1}</button>`}).join('');
-  const rp=sel<s.stage;
-  return `<button class="btn ghost mpbk" data-act="mapc" data-i="">‹ Capítulos</button>`+mapStrip(C,ci,1)+`<div class="mpw" style="height:${H}px;background-image:url(${mpBg(C)})">${path}${nodes}</div><div class="mpg"><div><small>${rp?'Repetición · sin recompensas':'Tu etapa actual'}</small><b>Etapa ${stLabelOf(sel)}</b></div><button class="btn ${rp?'pk':'gm'}" data-act="mapgo" data-n="${sel}">${rp?'Repetir':'¡Jugar!'}</button></div>`}
+  const C=+c,c0=C*10;let sel=+subT.maps||0;if(sel<=c0||sel>c0+10)sel=Math.max(c0+1,Math.min(c0+10,s.stage));
+  const ok=sel<s.stage,cur=sel===s.stage,lk=sel>s.stage,F=mpFoe(sel),bs=sel%10===0;
+  const dots=Array.from({length:10},(_,k)=>{const n=c0+k+1;return `<button class="mpd${n<s.stage?' ok':n===s.stage?' cur':''}${n===sel?' sel':''}${(k+1)%10===0?' bs':''}" data-act="maps" data-n="${n}">${k+1}</button>`}).join('');
+  setTimeout(mpAnim,0);
+  return `<button class="btn ghost mpbk" data-act="mapc" data-i="">‹ Capítulos</button>`+mapStrip(C,ci,1)+`<div class="mpcar"><div class="mpsd l" style="background-image:url(${mpBg(C)})"></div><div class="mpsd r" style="background-image:url(${mpBg(C)})"></div>
+  <div class="mpbig${lk?' lk':''}${cur?' cur':''}" style="background-image:url(${mpBg(C)})"><canvas class="mpcv" data-n="${sel}"></canvas><span class="mptg ${ok?'ok':cur?'cur':'lk'}">${ok?'COMPLETADA':cur?'ACTUAL':'BLOQUEADA'}</span><div class="mplb"><b>Etapa ${stLabelOf(sel)}</b><small>${bs?'Jefe del capítulo: '+escH(F&&F.nm||BOSSN[C]||''):'Jefe de la etapa'} · Poder recomendado ${fmt(mpRec(sel))}</small></div></div>
+  <button class="mpar" data-act="maps" data-d="-1" data-n="${sel-1}" ${sel<=c0+1?'disabled':''}>‹</button><button class="mpar r" data-act="maps" data-d="1" data-n="${sel+1}" ${sel>=c0+10?'disabled':''}>›</button></div>
+  <div class="mpdots">${dots}</div><button class="btn ${ok?'gm':'pk'} mpgo" data-act="mapgo" data-n="${sel}" ${lk?'disabled':''}>${ok?'Repetir':cur?'¡Jugar!':'Bloqueada'}</button><p class="note mpnt">${ok?'Repetición sin recompensas: sirve para probar héroes.':cur?'Tu etapa actual.':'Pasa las etapas anteriores para abrirla.'} Desliza o usa las flechas.</p>`}
 function mapGo(n){if(mode!=='farm'||fighting||KBT||APT||RPL||ALB.on){toast('Termina la pelea actual primero');return}if(n>s.stage)return;
   if(n<s.stage){RPL={st:s.stage,k:s.kills,bf:s.bossFail};s.stage=n;s.kills=NEED}
   mapFromFight=0;closeSheet();prepOpen()}
