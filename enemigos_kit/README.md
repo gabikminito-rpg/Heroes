@@ -20,3 +20,12 @@ Correr todo dentro de `enemigos_kit/cap21_40/`. No depende de los archivos de 7 
 - Exportar: `python3 exporta40.py [enem|jefes]` → hojas en `a/`, `enem.json` y `jefes.json`.
 - `integra40.py`: con esto se armó `index.html` (parte del commit 2c9be52). Solo de referencia: correrlo de nuevo borra lo que se haya cambiado después.
 - En `index.html`: `REG`, `BOSSN`, `BGN`, `C40M`/`C40B`, `CHD[21..40]`, `DGS.b_*` (`tl.c` = colores del título), `DGST`, `DGEL`, `MAPN=40`.
+
+# Capítulos 41 a 60 (`cap41_60/`)
+Correr todo dentro de `enemigos_kit/cap41_60/`. No depende de las carpetas anteriores.
+- Fondos: `fe.py` y `ut.py` (motor), `g41.py`, `g47.py`, `g53.py` (escenas). `python3 exf.py` → `a/bgc_41..60.webp` y `bgn.json`.
+- Enemigos: `motor.py`, `e41.py` (41 a 48) y `e50.py` (50 a 60), 56 en total. Ver: `python3 ver2.py salida.png e50`.
+- Jefes: `motorj.py` y `utj.py` (motor), `j41.py`, `j47.py`, `j51.py`, `j56.py`; `ent.py` = una entrada distinta por jefe. Ver: `python3 verj.py salida.png j56 j60` y `python3 vere.py salida.png j60`.
+- Exportar: `python3 exporta60.py [enem|jefes]` → hojas en `a/`, `enem.json` y `jefes.json`.
+- `integra60.py`: con esto se armó `index.html` (parte del commit 9c072d8). Solo de referencia: correrlo de nuevo borra lo que se haya cambiado después.
+- Mezclas: 43, 46, 49, 52, 55 y 58. En `index.html`: `C60M`/`C60B`, `CHD[41..60]`, `MAPN=60`; `fmt` llega hasta `an`.
