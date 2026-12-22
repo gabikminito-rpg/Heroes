@@ -33,7 +33,7 @@ Paletas: `P('fuego')`, vacio, rayo, hielo, agua, sangre, luz, hoja, rosa. Orden:
 Los tajos y estocadas de llama están en `tajo.py` (`tajo`, `punta`).
 
 ## Archivos
-- `nuevas.py`: Solenne, Astra (alas), Renata (`chispa`), Marea, Yuzu, Tama, Thordis y Centella.
+- `nuevas.py`: Solenne, Astra (alas), Renata (`chispa`), Marea, Yuzu, Tama, Thordis, Centella y Zenobia.
 - `s_susanoa.py`, `rayo_tama.py`: ulti de Susanoa y básico de Tama.
 - `mr.py`: Mary y Rider. `lr*.py`, `ur*.py`, `sr*.py`: las demás. Para las heroínas de `nuevas.py` usa ese archivo, no los viejos.
 

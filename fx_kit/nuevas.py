@@ -2,7 +2,7 @@
 import os,sys
 id=sys.argv[1];SZ_={'alas_solenne':'200,150','alas_astra':'200,150'}.get(id,'224,160');os.environ['SZ']=SZ_
 D='./';corta=lambda f:open(D+f).read().split('\ndef gen(')[0]
-BASE={'marea':'lr2.py','solenne':'lr2.py','centella':'lr1.py','yuzu':'sr1.py','tama':'sr1.py','chispa':'sr3.py','thordis':'ur1.py'}.get(id)
+BASE={'marea':'lr2.py','solenne':'lr2.py','centella':'lr1.py','yuzu':'sr1.py','tama':'sr1.py','chispa':'sr3.py','thordis':'ur1.py','zenobia':'ur1.py'}.get(id)
 _a=sys.argv;sys.argv=[_a[0],'nada']
 exec(open(D+'srlib.py').read())
 if BASE:
@@ -124,8 +124,41 @@ def fin(p):
 def tama_as():proj('tama',tam_h,tam_t,fin(VIO));make('tama','s',144,144,24,con(tam_s,nh_r(VIO)),4)
 def thor_as():proj('thordis',th_h,th_t,fin(RAY));make('thordis','s',144,144,38,con(th_s,nh_r(RAY)),5)
 def cent_as():make('centella','a',128,104,34,con(ce_a,nh_r(RAY,.8)),6);make('centella','s',144,144,20,con(ce_s,nh_r(RAY)),5)
+# ---- ZENOBIA: la jueza del Olimpo, trueno blanco dorado con celeste
+ZEU=[(150,84,10),(238,168,30),(255,240,150),WH,(96,214,255),(90,90,120)]
+def zen_h(im,f,S,cx,cy):   # jabalina de rayo
+    v=f//2;a=(cx-46,cy+2);b=(cx+10,cy);M=tinta(trazo(a,b,8,v*5+2,15),3.4,.5);pinta(im,M,WH,ZEU[1])
+    M=tinta(trazo((cx-40,cy-3),(cx+4,cy),11,v*5+3,12),1.8,.3);pinta(im,M,ZEU[2],ZEU[1]);m=pm([(cx+15,cy),(cx-3,cy-6),(cx+2,cy),(cx-3,cy+6)]);pinta(im,m,WH,ZEU[1])
+    zap(im,(cx-6,cy-3),(cx-20,cy-19),v*3+1,5,ZEU);zap(im,(cx-12,cy+3),(cx-28,cy+18),v*3+2,5,ZEU)
+def zen_t(im,f,S,cx,cy):
+    for y in(-7,6):zap(im,(cx-44,cy+y*.4),(cx-78,cy+y*1.7),f//2*3+y,7,ZEU)
+def zen_s(im,f,S):   # el mazo cae y truena el cielo
+    global beam;bb=beam;beam=lambda *a,**k:None;usa(nh_r(ZEU,1.05))
+    try:ze_s(im,f,S)
+    finally:beam=bb;usa()
+    if 0<=f-13<16:rayo(im,(86,0),(78,122),f-13,ZEU,12,5,4)
+    if 2<f<13:chispazo(im,44+58*sin(-.62),104-58*cos(-.62),(f-3)%8,ZEU,13,f//8+3,4)
+def zen_u(im,f,S):
+    global beam;bb=beam;beam=lambda *a,**k:None;B=[]
+    usa(lambda im,x,y,j,p=None,s=1,*r:B.append((x,y,j,s)),lambda im,a,b,*r:None if a[1]==0 else _zap(im,a,b,*r))
+    try:ze_u(im,f,S)
+    finally:beam=bb;usa()
+    if 14<f<66:chispazo(im,112,30,f%11,ZEU,15,f//11+2,5)
+    for x,y,j,s in B:
+        j=j+1   # el hilo sale un cuadro antes y el cuerpo cae justo con el dano
+        if s<2:
+            if 0<=j<16:rayo(im,(x+(14 if x<112 else -14),0),(x,y),j,ZEU,13,4.3,int(x))
+            if 1<=j<20:impacto(im,x,y-5,13,j-1,ZEU,sem(x,y),19)
+        else:
+            if 1<=j<21:corona(im,x,y+2,62,j-1,ZEU,.22,.8,5,20)
+            for d in(-1,1):
+                if 0<=j-1<16:rayo(im,(x+d*62,0),(x+d*48,y),j-1,ZEU,11,3.2,21+d)
+            if 0<=j<16:rayo(im,(x+6,0),(x,y),j,ZEU,16,7.5,9)
+            if 1<=j<23:impacto(im,x,y-22,36,j-1,ZEU,4)
+def zen_as():proj('zenobia',zen_h,zen_t,fin(ZEU));make('zenobia','s',144,144,36,zen_s,5)
 def ala(p):return lambda im,f,S:alas(im,100,92,66,f,p,74)
 A=dict(solenne=lambda:make('solenne','u',224,212,82,sol_u),chispa=lambda:make('chispa','u',224,160,82,chi_u),marea=lambda:make('marea','u',224,160,84,mar2_u),yuzu=lambda:make('yuzu','u',224,160,80,yu2_u),
  tama=lambda:make('tama','u',224,160,78,tam2_u,4),thordis=lambda:make('thordis','u',224,160,72,tho2_u,5),centella=lambda:make('centella','u',224,160,78,cen2_u,4),
+ zenobia=lambda:make('zenobia','u',224,160,80,zen_u,5),
  alas_solenne=lambda:make('alas','solenne',200,150,74,ala(SOL),2),alas_astra=lambda:make('alas','astra',200,150,74,ala(AUR),2))
-A[id]();dict(tama=tama_as,thordis=thor_as,centella=cent_as).get(id,lambda:0)()
+A[id]();dict(tama=tama_as,thordis=thor_as,centella=cent_as,zenobia=zen_as).get(id,lambda:0)()
