@@ -29,3 +29,8 @@ Correr todo dentro de `enemigos_kit/cap41_60/`. No depende de las carpetas anter
 - Exportar: `python3 exporta60.py [enem|jefes]` → hojas en `a/`, `enem.json` y `jefes.json`.
 - `integra60.py`: con esto se armó `index.html` (parte del commit 9c072d8). Solo de referencia: correrlo de nuevo borra lo que se haya cambiado después.
 - Mezclas: 43, 46, 49, 52, 55 y 58. En `index.html`: `C60M`/`C60B`, `CHD[41..60]`, `MAPN=60`; `fmt` llega hasta `an`.
+
+# Torre Hardcore (`hardcore/`)
+- `jtorre.py`: LA TORRE VIVA, jefe final del piso 30 (idle, a1, a2, ult y entrada). Usa el motor de `cap41_60`. Ver: `python3 jtorre.py salida.png idle|ult|in`. Exportar: `python3 exporta.py` → `a/b_viva_*.webp` y `jefe.json`.
+- Ojo: `b_torre` es otro jefe (capítulo 17); este es `b_viva`.
+- En `index.html`: `HCF` (jefes, mecánicas y vida de cada piso), `HCM` (textos e íconos de las mecánicas), `HCX` (fuerza de cada mecánica, ronda de la fusión, rondas máximas).
