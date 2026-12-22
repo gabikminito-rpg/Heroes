@@ -2222,7 +2222,7 @@ function ruTick(dt){const R=RUa;if(!R)return;R.t+=dt;const tt=R.t/RU.ts,nb=RU.se
 function ruDraw(){const R=RUa;if(!R||!RU.A||!RU.A.complete||!RU.A.naturalWidth)return;const rt=R.t/RU.ts,f=Math.min(RU.n-1,Math.floor(rt*RU.fps)),sc=RU.sc,sm=ctx.imageSmoothingEnabled;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   const fa=rt>RU.end-.5?Math.max(0,(RU.end-rt)/.5):1;ctx.save();ctx.globalAlpha=fa;ctx.drawImage(RU.A,(f%RU.cols)*RU.cw,Math.floor(f/RU.cols)*RU.ch,RU.cw,RU.ch,R.tx-RU.cw*sc/2,R.ty-RU.gy*sc,RU.cw*sc,RU.ch*sc);ctx.restore();ctx.imageSmoothingEnabled=sm}
 function eyeCast(i){const id=s.team[i];if(!id||!EYS[id]||(ecd[id]||0)>0||eyeA||cineFrozen()||mode==='farm'&&!fighting)return;
-  if(!alive().some(e=>e.x<W+5))return;ecd[id]=ECD*Math.max(.4,1-.03*s.lab.cd);if(id==='rider'){riderUlt(i,id);return}eyeA={id,i,t:0,hit:false,shown:false};if(id==='mary')muStart();else if(id==='rider')ruStart();else if(EYS[id].q){const S=hs(id);S.m=ART[id].U?3:1;S.t=0;S.f=1;S.cb=null}else eyeShow(id);if(eyeA)cutStart(i,id,EYS[id].n||'Ultimate')}
+  if(!alive().some(e=>e.x<W+5))return;ecd[id]=ECD*Math.max(.4,1-.03*s.lab.cd);if(id==='rider'){riderUlt(i,id);return}if(LMX[id]){RTC[id]=1;LMX[id].u(i,id);return}eyeA={id,i,t:0,hit:false,shown:false};if(id==='mary')muStart();else if(id==='rider')ruStart();else if(EYS[id].q){const S=hs(id);S.m=ART[id].U?3:1;S.t=0;S.f=1;S.cb=null}else eyeShow(id);if(eyeA)cutStart(i,id,EYS[id].n||'Ultimate')}
 function eyeShow(id){eyeEnd(true);const o=document.createElement('div');o.id='lreye';o.innerHTML='<div class="bd"></div>';
   $('#field').appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
   setTimeout(()=>{if(!eyeA||eyeA.id!==id)return;if(ULT[id]){eyeA.shown=true;return}const d=EYS[id],A=ART[id],i=eyeA.i,f=feet(i),K=EK,Wf=d.W||720,Hf=d.H||1280,r=A.fh*SK*.8*K/(d.ch||830),fy=d.fy||{atena:998,lubu:998,kagura:1029}[id]||1000,
@@ -3105,8 +3105,8 @@ const UXSK={pip:['Remolino de viento','Un remolino de viento cae sobre el grupo 
  yuzu:['Dragón de hielo','Un dragón de hielo hace 150% de daño a todos los enemigos y los vuelve lentos 4 s.','udragon'],
  tama:['Esfera eléctrica','Una esfera eléctrica lanza un rayo que salta entre 4 enemigos con 300% de daño a cada uno.','uorb'],
  mika:['Cometa','Un cometa cae sobre el grupo con 300% de daño y el escuadrón hace 50% más de daño durante 6 s.','ucomet'],
- adama:['Bola oscura','Lanza una bola oscura: 150% de daño a todos los enemigos y los vuelve lentos 4 s.','udark'],
- susanoa:['Galaxia','Una galaxia se abre sobre el grupo y reparte 6 golpes de 130% de daño entre los enemigos.','ugal'],
+ adama:['Raíces primordiales','Tres puños gigantes de piedra brotan de la tierra: 3 golpes de 50% de daño a todos los enemigos y los atrapa.','udark'],
+ susanoa:['Hoyo negro','Un hoyo negro jala a los enemigos y reparte 6 golpes de 130% de daño entre los enemigos.','ugal'],
  mary:['Tres rayos','Caen 3 rayos amarillos en zonas distintas; cada uno hace 400% de daño a los enemigos cercanos.','ubolts'],
  lana:["Rebaño de nubes", "Una estampida de ovejas-nube cruza el campo: 3 golpes de 120% a todos y cura 20% de la vida del escuadrón."],
  brisa:["Huracán", "Un tornado cruza todo el campo: 6 golpes de 95% a todos los enemigos y los retrasa."],
@@ -3505,7 +3505,7 @@ const tbSc=id=>nsk(id)?nsk(id).c:RD[id].cd/2>=12?3:2;/* v73: enfriamiento de la 
 const tbHs=id=>{const r=RD[id].role||'';let v=/Tanque|Puños del bosque/.test(r)?88:/Katana|Asalto|Puños de trueno|Rayo|Alabarda/.test(r)?112:/Francotiradora|Láser|Gravedad|Control|Sombrilla/.test(r)?104:/Apoyo|Encanto|Luz|Ángel|Lanza/.test(r)?96:100;return v+3*(s.lab.spd||0)+(s.team.indexOf(id)>=0?(3-s.team.indexOf(id))*.01:0)};
 const tbEs=e=>e.tsp||(e.tsp=tbSp(e)||e.boss?92:e.elite?98:mode==='horde'?104+Math.random()*6:94+Math.random()*10);
 const tbArr=e=>!!e.arr||(tbSp(e)&&!e.dg&&e.x<=fStop(e,frontX())+3);
-const tbFoes=()=>alive().filter(e=>!e.tw&&!e.vault&&e.x<W+5&&(e.atk||tbSp(e))&&tbArr(e));
+const tbFoes=()=>!tbOn()?alive().filter(e=>e.x<W+5):alive().filter(e=>!e.tw&&!e.vault&&e.x<W+5&&(e.atk||tbSp(e))&&tbArr(e));
 const tbIsH=k=>typeof k==='string';
 const tbSpd=k=>tbIsH(k)?tbHs(k):tbEs(k);
 const tbGet=k=>tbIsH(k)?TB.av[k]:k.av;
@@ -3626,7 +3626,7 @@ const UXS={burst:'6 golpes a los enemigos',heal:'Cura al equipo',snipe:'Golpe en
 let LXQ=[];const LX=(t,fn)=>LXQ.push({t,fn});
 function lxTick(dt){if(!LXQ.length)return;for(const q of LXQ)q.t-=dt;const r=LXQ.filter(q=>q.t<=0);LXQ=LXQ.filter(q=>q.t>0);for(const q of r){try{q.fn()}catch(e){}}}
 const LIMG={};const limg=s=>{let im=LIMG[s];if(!im&&typeof Image!=='undefined'){im=LIMG[s]=new Image();im.src=s}return im};
-function lHit(id,e,m,cc){if(!e||e.dead)return null;let[d,c]=dmgRoll(id,m*skB(id));if(cc&&!c&&Math.random()<cc){c=true;d*=2}hitBy=id;hitC=RD[id].c;hit(e,d,c);return[d,c]}
+const RTC={};function lHit(id,e,m,cc){if(!e||e.dead)return null;let[d,c]=dmgRoll(id,m*skB(id)*(tbOn()?1:RTC[id]||1));if(cc&&!c&&Math.random()<cc){c=true;d*=2}hitBy=id;hitC=RD[id].c;hit(e,d,c);return[d,c]}
 const lLab=(e,txt,c)=>nums.push({x:e.x+(e.pl||0),y:e.y-62,t:1.1,txt,c,big:2});
 const lOk=e=>!e.boss&&!e.dg&&!e.vault;
 function lAnim(id,m,fn){const S=hs(id);S.m=m;S.t=0;S.f=0;S.cb=fn}
@@ -3689,7 +3689,7 @@ function pxHeal(id,p){const h0=hp;hp=Math.min(maxHp(),hp+maxHp()*p*skB(id));BST.
 /* ulti comun: pose, luego efecto sobre los enemigos; H = segundos de cada golpe segun el dibujo */
 function pxUlt(i,id,o){const al=tbFoes();if(!al.length)return;if(ART[id].mel)hs(id).tg=lNear();ovU=i;cutStart(i,id);lAnim(id,3,()=>{const w=o.w||0;LX(w,()=>{const c=pxMid(al);pxFx('px_'+id+'_u',c.x,o.mid?c.cy:id==='astra'?(c.y+c.cy)/2+6:c.y+6,{sc:pxSc(),fps:o.fps||20});if(o.go)o.go(al,c)});
   o.H.forEach((t,k)=>LX(w+t,()=>{const L=k===o.H.length-1;shk=Math.max(shk,L?.8:.4);const af=tbFoes();for(const e of o.one&&!L&&af.length?[af[k%af.length]]:af){const r=lHit(id,e,o.m(k));pxImp(e,o.c,L?6:4);if(L&&o.end&&r&&!e.dead)o.end(e,r,id)}}));if(o.fin)LX(w+o.fin[0],o.fin[1])})}
-const lStun=(e,t,c)=>{if(lOk(e)){e.stun=1;lLab(e,t,c)}else lLab(e,'RESISTE','#cfd6e6')};
+const lStun=(e,t,c)=>{if(lOk(e)){if(tbOn())e.stun=1;else e.slow=4;lLab(e,t,c)}else lLab(e,'RESISTE','#cfd6e6')};
 Object.assign(LMX.garra,{sk:(i,id)=>{const t=lNear();if(!t)return;hs(id).tg=t;lAnim(id,2,()=>{pxFx('px_garra_s',()=>t.x+(t.pl||0),footY(t)+4,{sc:1});
    LX(.2,()=>{lHit(id,t,1.8);shk=Math.max(shk,.6);pxImp(t,'#ffd36a')});for(const e of tbFoes())if(e!==t&&Math.abs(e.x-t.x)<170)LX(.65,()=>{lHit(id,e,1.8);pxImp(e,'#ffd36a');fxFire(e.x+(e.pl||0),e.y,.6)});
    [.65,1.05].forEach((dt,k)=>LX(dt,()=>{const r=lHit(id,t,.9);pxImp(t,'#ffd36a');shk=Math.max(shk,.4);if(k===1&&r&&!t.dead){t.brn=2;t.bnd=Math.round(r[0]*.25);t.bnby=id;lLab(t,'¡QUEMADURA!','#ff8a3d')}}))})},
@@ -3725,13 +3725,14 @@ const LR_C={atena:'#ffe27a',lubu:'#ff6a5a',kagura:'#f29ae0',lienza:'#ffd81e',cen
 /* golpes en tiempos H: rr = uno por enemigo (como la ulti rafaga); one = solo al mas fuerte; si no, a todos */
 function lrHits(id,o,al){const one=o.one?al.reduce((m,e)=>e.hp>m.hp?e:m,al[0]):null;o.H.forEach((t,k)=>LX(t,()=>{const L=k===o.H.length-1,af=tbFoes(),T=one?(one.dead?[]:[one]):o.rr&&af.length?[af[k%af.length]]:af;shk=Math.max(shk,L?.8:.4);for(const e of T){const r=lHit(id,e,o.m[Math.min(k,o.m.length-1)]);pxImp(e,LR_C[id],L?6:4);if(L&&r&&!e.dead&&o.end)o.end(e,r)}if(L&&o.rr&&o.end)0}));return one}
 function lrUlt(i,id,o){const al=tbFoes();if(!al.length)return;ovU=i;cutStart(i,id,EYS[id]?EYS[id].n:undefined);lrPose(id,3,()=>LX(o.w||.01,()=>{const af=tbFoes();if(!af.length)return;const one=lrHits(id,o,af),c=pxMid(af),k='px_'+id+'_u',xs=af.map(e=>e.x),x=one?one.x:(Math.min(...xs)+Math.max(...xs))/2;pxFx(k,lrX(k,x),one?one.y:o.mid?c.cy:c.y+4,{sc:pxSc()});lrHold(k);if(o.pull)lPull(af,c.x,o.pull)}))}
-function lrTeam(i,id,back,at,fn){ovU=i;cutStart(i,id);lrPose(id,3,()=>{const k='px_'+id+'_u',m=VX[k],c=pxSc(),F=s.team.map((h,j)=>h?feet(j):null).filter(Boolean),x=Math.max(F.reduce((v,f)=>v+f.x,0)/F.length,m.ax*c-24);(back?pxBk:pxFx)(k,x,Math.max(...F.map(f=>f.y))+6,{sc:c});lrHold(k);LX(at,fn)},ART[id].mel)}
+function lrTeam(i,id,back,at,fn){ovU=i;cutStart(i,id);lrPose(id,3,()=>{pxTeam(id,back);LX(at,fn)},ART[id].mel)}
+function pxTeam(id,back){{const k='px_'+id+'_u',m=VX[k],c=pxSc(),F=s.team.map((h,j)=>h?feet(j):null).filter(Boolean),x=Math.max(F.reduce((v,f)=>v+f.x,0)/F.length,m.ax*c-24);(back?pxBk:pxFx)(k,x,Math.max(...F.map(f=>f.y))+6,{sc:c});lrHold(k)}}
 function lrAlly(i,id,back,at){lrPose(id,2,()=>{s.team.forEach((h,j)=>{if(!h||tbOn()&&!hhAlive(h))return;const f=feet(j);(back?pxBk:pxFx)('px_'+id+'_s',f.x,f.y+2,{sc:1})});lrHold('px_'+id+'_s');LX(at,()=>nsCast(i,id))},ART[id].mel)}
 /* habilidad a un enemigo */
-function lrOne(id,o){const a=tbFoes();if(!a.length)return;const q=nsk(id);lrPose(id,2,()=>{const S=hs(id),e=ART[id].mel&&S.tg&&!S.tg.dead?S.tg:tbFoes().reduce((m,e)=>!m||e.hp>m.hp?e:m,null);if(!e)return;pxFx('px_'+id+'_s',()=>e.x+(e.pl||0),o.mid?e.y:footY(e)+3,{sc:1});lrHold('px_'+id+'_s');
-  o.H.forEach((t,k)=>LX(t,()=>{shk=Math.max(shk,.5);lHit(id,e,q.m,q.cc);pxImp(e,LR_C[id],4)}));if(o.fin)LX(o.H[o.H.length-1]+(o.d||.02),()=>{if(!e.dead)o.fin(e)})})}
+function lrOne(id,o){const a=tbFoes();if(!a.length)return;const q=nsk(id);lrPose(id,2,()=>{const S=hs(id),e=ART[id].mel&&S.tg&&!S.tg.dead?S.tg:q.full&&tbFoes().find(e=>e.hp>=e.max*.99)||tbFoes().reduce((m,e)=>!m||e.hp>m.hp?e:m,null);if(!e)return;const fm=q.full&&e.hp>=e.max*.99?q.full:1;pxFx('px_'+id+'_s',()=>e.x+(e.pl||0),o.mid?e.y:footY(e)+3,{sc:1});lrHold('px_'+id+'_s');
+  o.H.forEach((t,k)=>LX(t,()=>{shk=Math.max(shk,.5);lHit(id,e,q.m*fm,q.cc);pxImp(e,LR_C[id],4)}));if(o.fin)LX(o.H[o.H.length-1]+(o.d||.02),()=>{if(!e.dead)o.fin(e)})})}
 const lrFrz=e=>{if(lOk(e))e.slow=4;lStun(e,'¡CONGELADO!','#a8d8ff')},lrBind=e=>{if(lOk(e))e.slow=4;lStun(e,'¡ATRAPADO!','#a8e070')},lrMark=e=>{e.mk=2;lLab(e,'¡MARCADO! +30%','#ffd23f')},lrDelay=e=>{tbSet(e,tbGet(e)+.6*1e4/tbSpd(e));lLab(e,'¡RETRASADO!','#a8c8ff')};
-const lrUltPose=(i,id,H,m,rr)=>{const al=tbFoes();if(!al.length)return;ultRun(i,id,()=>{});const u=ults[ults.length-1];if(u&&u.id===id)u.px=1;LX(1.3,()=>{const af=tbFoes();if(!af.length)return;const k='px_'+id+'_s',c=pxMid(af),xs=af.map(e=>e.x);lrHits(id,{H,m,rr},af);pxFx(k,lrX(k,(Math.min(...xs)+Math.max(...xs))/2),c.y+4,{sc:pxSc()})})};
+const lrUltPose=(i,id,H,m,rr,O)=>{O=O||{};const al=tbFoes();if(!al.length)return;ultRun(i,id,()=>{});const u=ults[ults.length-1];if(u&&u.id===id)u.px=u.uxs=1;if(O.team){LX(O.at,()=>pxTeam(id,1));LX(O.at+O.team,O.fn);return}LX(O.at||1.3,()=>{const af=tbFoes();if(!af.length)return;const k='px_'+id+(O.at?'_u':'_s'),c=pxMid(af),xs=af.map(e=>e.x);lrHits(id,{H,m,rr,end:O.end},af);pxFx(k,lrX(k,(Math.min(...xs)+Math.max(...xs))/2),O.mid?c.cy:c.y+4,{sc:pxSc()});lrHold(k);if(O.pull)lPull(af,c.x,O.pull)})};
 Object.assign(LMX,{
  atena:{sk:(i,id)=>lrUltPose(i,id,[.3,.55,.8,1.05,1.3],[1]),u:(i,id)=>lrUlt(i,id,{w:.3,H:[1.3,1.6,1.9,2.2,2.8],m:[1.5,1.5,1.5,1.5,4]})},
  lubu:{sk:(i,id)=>lrUltPose(i,id,[.2,.4,.6,.8,1,1.5],[1.3],1),u:(i,id)=>lrUlt(i,id,{w:.3,H:[.4,.75,1.1,1.45,1.8,2.45],m:[1,1,1,1,1,5]})},
@@ -3752,6 +3753,45 @@ Object.assign(LMX,{
 Object.assign(ULB,{atena:'5 golpes de luz a todos',lubu:'6 golpes a todos',kagura:'6 golpes a todos',lienza:'Jala + 4 golpes a todos',centella:'7 golpes a todos',dakota:'6 tiros al más fuerte',solenne:'Cura 30% al equipo',hiedra:'5 golpes a todos + atrapa',perla:'+50% daño al equipo',aramis:'6 estocadas repartidas',sakura:'4 golpes a todos',marea:'6 cañonazos repartidos',pixie:'Cura 30% al equipo',patina:'3 golpes a todos + congela',lupa:'3 golpes al más fuerte',hoplita:'5 golpes a todos'});
 /* basicos cuerpo a cuerpo y rafaga de Centella */
 {const t0=lxTick;lxTick=function(dt){for(const id of ['aramis','marea','hoplita','centella']){const S=hst[id];if(!S)continue;const go=id==='centella'?S.m===1&&S.t>=.78:S.m===1&&S.f;if(go){if(!S.pxb){S.pxb=1;const t=S.tg&&!S.tg.dead?S.tg:nearest();if(t)pxFx('px_'+id+'_a',()=>t.x+(t.pl||0),t.y-4,{sc:1})}}else if(S.m!==1||S.t<.1)S.pxb=S.m===1&&S.pxb&&S.hk===99?1:0}t0(dt)}}
+/* v-ur: arte pixel por codigo de las 21 UR (basico, habilidad y ulti) */
+for(const[q,cw,ch,ax,ay,fn,cols]of [["thordis_s",144,144,88,70,38,10],["thordis_u",224,160,112,90,72,10],["zenobia_s",144,144,78,124,36,10],["zenobia_u",224,160,112,144,80,10],["cipria_s",96,120,48,112,50,10],["cipria_u",224,160,112,148,84,10],["apolonia_s",144,144,68,122,42,10],["apolonia_u",224,160,112,144,80,10],["adama_s",144,144,72,126,54,10],["adama_u",224,160,112,148,78,10],["susanoa_s",144,144,72,72,26,10],["susanoa_u",224,160,112,80,80,10],["merengue_s",96,120,48,112,50,10],["merengue_u",224,160,112,148,84,10],["cosmo_s",144,144,72,126,50,10],["cosmo_u",224,160,112,142,84,10],["morgana_s",144,144,72,124,52,10],["morgana_u",224,160,112,146,80,10],["nova_s",144,144,82,78,40,10],["nova_u",224,160,166,80,82,10],["mei_s",144,144,72,72,32,10],["mei_u",224,160,112,84,80,10],["carmin_s",144,144,72,70,40,10],["carmin_u",224,160,112,112,84,10],["miel_s",144,144,80,72,26,10],["miel_u",224,160,112,94,82,10],["melodia_s",96,120,48,112,50,10],["melodia_u",224,160,112,130,82,10],["ancla_s",144,144,84,66,52,10],["ancla_u",224,160,160,140,84,10],["chilena_s",144,144,78,68,46,10],["chilena_u",224,160,150,84,84,10],["ola_s",144,144,72,124,52,10],["ola_u",224,160,138,140,80,10],["tala_s",144,144,72,126,48,10],["tala_u",224,160,112,92,78,10],["bigotes_s",96,120,48,112,50,10],["bigotes_u",224,160,112,148,84,10],["zumbi_s",144,144,78,72,34,10],["zumbi_u",224,160,112,80,80,10],["estoque_a",128,88,94,44,16,10],["estoque_s",144,144,100,70,32,10],["estoque_u",224,160,112,80,78,10]])VX['px_'+q]={src:'a/px_'+q+'.webp',cw,ch,ax,ay,fn,cols};
+for(const id of ["thordis", "zenobia", "cipria", "apolonia", "adama", "susanoa", "merengue", "cosmo", "morgana", "nova", "mei", "carmin", "miel", "melodia", "ancla", "chilena", "ola", "tala", "bigotes", "zumbi"]){const k='px_'+id+'_a';SLX[k]={src:'a/'+k+'.webp',cw:264,ch:176,ax:190,fn:16,en:10,cols:9,ar:1};let im=null;Object.defineProperty(SLX[k],'im',{get(){if(!im){im=new Image();im.src='a/'+k+'.webp'}return im}});SZ[k]=1;PFX[id]=k}
+PXI.push(...["thordis", "zenobia", "cipria", "apolonia", "adama", "susanoa", "merengue", "cosmo", "morgana", "nova", "mei", "carmin", "miel", "melodia", "ancla", "chilena", "ola", "tala", "bigotes", "zumbi", "estoque"]);
+Object.assign(LR_C,{thordis:'#ffec6a',zenobia:'#ffe27a',apolonia:'#ffd060',adama:'#a8e070',susanoa:'#b0a4ff',cosmo:'#8ae0ff',morgana:'#8ff0c0',nova:'#8ae0ff',mei:'#ff8a6a',carmin:'#ff6a7a',miel:'#ffd860',ancla:'#8ad8f0',chilena:'#ff8a7a',ola:'#7adcf4',tala:'#a4f4e8',zumbi:'#ffd860',estoque:'#e4e9ff'});
+const urStun=e=>lStun(e,'¡ATURDIDO!','#ffd23f');
+/* habilidad a varios enemigos: el efecto sale en cada uno; rnd = al azar, si no, enemigos distintos */
+function lrMany(id,o){if(!tbFoes().length)return;const q=nsk(id);lrPose(id,2,()=>{const L=tbFoes().slice().sort(()=>Math.random()-.5);for(let k=0;k<q.h;k++)LX(.01+k*(o.gap||.3),()=>{const a=tbFoes();if(!a.length)return;const e=o.rnd?a[Math.floor(Math.random()*a.length)]:L[k]&&!L[k].dead?L[k]:a[k%a.length];pxFx('px_'+id+'_s',()=>e.x+(e.pl||0),o.mid?e.y:footY(e)+3,{sc:1});LX(o.at,()=>{lHit(id,e,q.m,q.cc);pxImp(e,LR_C[id],4);shk=Math.max(shk,.4)})});LX((q.h-1)*(o.gap||.3)+VX['px_'+id+'_s'].fn/20-.5,()=>{})})}
+const urBuff=()=>{setBuff();s.team.forEach((h,j)=>{if(!h)return;const f=feet(j);nums.push({x:f.x,y:f.y-70,t:1.1,txt:'+50% DAÑO',c:'#ffd23f',big:1})})};
+Object.assign(LMX,{
+ thordis:{sk:(i,id)=>lrOne(id,{mid:1,H:[.36],fin:urStun}),u:(i,id)=>lrUltPose(i,id,[1.3,1.9,2.5],[1],0,{at:.4,mid:1})},
+ zenobia:{sk:(i,id)=>lrOne(id,{H:[.7]}),u:(i,id)=>lrUltPose(i,id,[1.4,1.8,2.2,2.6,3.1],[.8,.8,.8,.8,1.8],0,{at:.6})},
+ cipria:{sk:(i,id)=>lrAlly(i,id,0,.6),u:(i,id)=>lrUltPose(i,id,[],[],0,{at:.5,team:1.2,fn:()=>pxHeal(id,RD[id].hl||.3)})},
+ apolonia:{sk:(i,id)=>lrMany(id,{at:.52}),u:(i,id)=>lrUltPose(i,id,[1,1.5,2,2.6],[.8,.8,.8,1.6],0,{at:.7})},
+ adama:{sk:(i,id)=>lrOne(id,{H:[.6],fin:lrBind}),u:(i,id)=>lrUltPose(i,id,[.6,1.1,1.7],[.5],0,{at:1,end:lrBind})},
+ susanoa:{sk:(i,id)=>lrOne(id,{mid:1,H:[.12,.47]}),u:(i,id)=>lrUltPose(i,id,[.9,1.25,1.6,1.95,2.3,2.9],[1.3],1,{at:.8,mid:1,pull:2.8})},
+ merengue:{sk:(i,id)=>lrAlly(i,id,0,.5),u:(i,id)=>lrTeam(i,id,1,1.3,()=>pxHeal(id,RD[id].hl||.3))},
+ cosmo:{sk:(i,id)=>lrOne(id,{H:[.7],fin:lrDelay}),u:(i,id)=>lrUlt(i,id,{H:[1.4,1.8,2.2,2.6,3.2],m:[.8,.8,.8,.8,1.8]})},
+ morgana:{sk:(i,id)=>lrOne(id,{H:[.9],fin:lrMark}),u:(i,id)=>lrUlt(i,id,{H:[1.45,2.15,2.9],m:[1]})},
+ nova:{sk:(i,id)=>lrOne(id,{mid:1,H:[.62]}),u:(i,id)=>lrUlt(i,id,{mid:1,H:[1.4,1.8,2.2,2.6,3],m:[.8,.8,.8,.8,1.8]})},
+ mei:{sk:(i,id)=>lrMany(id,{mid:1,at:.42}),u:(i,id)=>lrUlt(i,id,{mid:1,rr:1,H:[1,1.4,1.8,2.2,2.6,3.1],m:[1.3]})},
+ carmin:{sk:(i,id)=>lrOne(id,{mid:1,H:[.8]}),u:(i,id)=>lrUlt(i,id,{one:1,H:[1.1,1.5,1.9,2.9],m:[1,1,1,5]})},
+ miel:{sk:(i,id)=>lrMany(id,{mid:1,rnd:1,at:.42}),u:(i,id)=>lrUlt(i,id,{mid:1,H:[1.5,2.2,3],m:[1]})},
+ melodia:{sk:(i,id)=>lrAlly(i,id,1,.5),u:(i,id)=>lrTeam(i,id,1,1.3,urBuff)},
+ ancla:{sk:(i,id)=>lrOne(id,{mid:1,H:[.9],fin:lrMark}),u:(i,id)=>lrUlt(i,id,{H:[1.3,1.8,2.3,3.2],m:[1,1,1,2]})},
+ chilena:{sk:(i,id)=>lrOne(id,{mid:1,H:[.6],fin:urStun}),u:(i,id)=>lrUlt(i,id,{one:1,H:[2.3],m:[8]})},
+ ola:{sk:(i,id)=>lrOne(id,{H:[.7],fin:lrFrz}),u:(i,id)=>lrUlt(i,id,{H:[1.5,2.1,2.8],m:[.5],end:lrFrz})},
+ tala:{sk:(i,id)=>lrOne(id,{H:[.45],fin:urStun}),u:(i,id)=>lrUlt(i,id,{mid:1,H:[1.3,1.7,2.1,2.8],m:[.8,.8,.8,1.6]})},
+ bigotes:{sk:(i,id)=>lrAlly(i,id,0,.7),u:(i,id)=>lrTeam(i,id,1,1.1,()=>pxHeal(id,RD[id].hl||.3))},
+ zumbi:{sk:(i,id)=>lrMany(id,{mid:1,at:.46}),u:(i,id)=>lrUlt(i,id,{mid:1,H:[1.5,2.2,3],m:[1]})},
+ estoque:{sk:(i,id)=>lrOne(id,{mid:1,H:[.2,.55]}),u:(i,id)=>lrUlt(i,id,{one:1,H:[1.2,2.5],m:[1,7]})}});
+Object.assign(ULB,{thordis:'3 descargas a todos',zenobia:'5 golpes a todos',cipria:'Cura 45% al equipo',apolonia:'4 golpes a todos',adama:'3 golpes a todos + atrapa',susanoa:'Jala + 6 golpes repartidos',merengue:'Cura 30% al equipo',cosmo:'5 golpes a todos',morgana:'3 golpes a todos',nova:'5 golpes a todos',mei:'6 golpes repartidos',carmin:'4 golpes al más fuerte',miel:'3 golpes a todos',melodia:'+50% daño al equipo',ancla:'4 golpes a todos',chilena:'Golazo de 800% al más fuerte',ola:'3 golpes a todos + congela',tala:'4 golpes a todos',bigotes:'Cura 30% al equipo',zumbi:'3 golpes a todos',estoque:'2 golpes al más fuerte'});
+{const t0=lxTick;lxTick=function(dt){const S=hst.estoque;if(S){if(S.m===1&&S.f){if(!S.pxb){S.pxb=1;const t=S.tg&&!S.tg.dead?S.tg:nearest();if(t)pxFx('px_estoque_a',()=>t.x+(t.pl||0),t.y-4,{sc:1})}}else S.pxb=0}
+  /* sangrado y quemadura en modos sin turnos: un tic por segundo */
+  if(!tbOn())for(const e of foes){if(e.dead||!(e.bld>0||e.brn>0))continue;e.dot=(e.dot||0)+dt;if(e.dot<1)continue;e.dot=0;if(e.bld>0){e.bld--;hitBy=e.bby;hit(e,Math.max(1,e.bdd||1),false)}if(e.brn>0&&!e.dead){e.brn--;hitBy=e.bnby;hit(e,Math.max(1,e.bnd||1),false)}}
+  t0(dt)}}
+/* Horda, Mazmorra y Boveda (sin turnos): misma ulti con el dano que ya tenia cada tipo en esos modos */
+const LRT={garra:4.8,brigid:11,brisa:5.7,lana:3.6,astra:4.8,ovillo:2.5,lienza:10,centella:10,thordis:3,morgana:3,miel:3,zumbi:3};
+function lrRT(i,id,n){const T=RD[id].type,t=LRT[id];n=Math.max(1,n);RTC[id]=t?Math.min(1,({burst:7.8/n,chain:3*Math.min(4,n)/n,nova:4,beam:5,freeze:1.5}[T]||t*.5)/t):1;const q=['atena','lubu','kagura'].includes(id)?'sk':'u';LMX[id][q](i,id)}
 function skCall(i,id,k){try{const r=RD[id],f=feet(i);let n,d;
   if(k==='sk'){const q=nsk(id);n=q?q.n:r.sk;d=q&&q.lb?q.lb:q?(SKS[q.t]||SKS.one)(q):(UXS[r.type]||'')}
   else{n=EYS[id]&&EYS[id].b||r.sk;d=ULB[id]&&LMX[id]?ULB[id]:EYS[id]?'Golpe masivo a todos':id==='rider'?'Cortes a todos':UXS[r.type]||''}
@@ -3789,6 +3829,7 @@ function skUlt(i,id){const S=hs(id);if(!tbFoes().length&&!alive().length)return;
 function cast(i){const id=s.team[i];if(!id||cds[id]>0||mode==='farm'&&!fighting)return;const a=alive().filter(e=>e.x<W+5);const r=RD[id],p=posOf(i),mz=muz(i);
   if(skinOn(id)&&nsk(id)&&!tbOn()){nsCast(i,id);cds[id]=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id);return}
   if(r.type!=='heal'&&r.type!=='buff'&&!a.length)return;cds[id]=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id);if(HTN[id])htSt(id).sk++;
+  if(!tbOn()&&LMX[id]){lrRT(i,id,a.length);return}
   if(!ULT[id])cutStart(i,id);
   if(uxCast(i,id,r))return;
   if(r.type==='burst'){ultRun(i,id,()=>{const a=alive().filter(e=>e.x<W+5);if(!a.length)return;const mz=muz(i);for(let k=0;k<6;k++){const t=a[k%a.length];const[d,c]=dmgRoll(id,skB(id)*1.3);if(ULT[id])ultHit(t,d,c,r.c,k*.06,0);else shots.push({by:id,x:mz.x,y:mz.y+(k-3)*3,e:t,d,c,col:r.c,w:k*.06,k:r.pj})}})}
