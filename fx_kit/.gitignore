@@ -1,0 +1,7 @@
+game/
+lr/
+__pycache__/
+*.npz
+*.png
+*.npy
+px_*.webp
