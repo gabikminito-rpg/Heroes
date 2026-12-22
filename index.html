@@ -2679,6 +2679,9 @@ let TEST=false;
    hp/atk de cada tipo multiplican la base · cap = máximo de daño por golpe en % de la vida del escuadrón */
 const ENE={
  base:{hp:28,hpG:1.17,atk:3,atkG:1.15},
+ cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
+ ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
+ lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
  elite:{hp:6,atk:2,spd:26,cap:.10,gold:4},
  boss:{hp:20,atk:3,spd:22,cap:.12,t:30},
@@ -2742,8 +2745,11 @@ function tIm(o){const d=DFV,im=o&&o.im;if(!d||!im||typeof document==='undefined'
 const regMul=()=>ENE.reg[Math.floor((s.stage-1)/10)%7]||1;
 /* en Normal y Difícil los enemigos pelean como si fueran 1 o 2 capítulos más adelante (DFO) */
 const stE=()=>s.stage+DFO[DFV],regE=()=>ENE.reg[Math.floor((stE()-1)/10)%7]||1;
-const enemyHp=()=>ENE.base.hp*ENE.base.hpG**(stE()-1)*regE()*DFM[DFV].h;
-const enemyAtk=()=>ENE.base.atk*ENE.base.atkG**(stE()-1)*regE()*DFM[DFV].a;
+/* v-bal: hasta la etapa ENE.cv.n (capítulo 3) todo sube como siempre; de ahí en adelante sigue al mismo paso pero cada vez más despacio, para que los 60 capítulos se puedan pasar. h vida, a daño, g oro, d vida de mazmorras y horda: entre más alto el número, más sube. Normal y Difícil no cambian. Si se agregan tomos u otra fuerza nueva, basta con volver a medir y subir h */
+const stCv=(n,g,k)=>{const c=ENE.cv.n;return DFV||n<=c?g**(n-1):g**(c-1)*(1+(n-c)*Math.log(g)/k)**k};
+const enemyHp=()=>ENE.base.hp*stCv(stE(),ENE.base.hpG,ENE.cv.h)*regE()*DFM[DFV].h;
+const enemyAtk=()=>ENE.base.atk*stCv(stE(),ENE.base.atkG,ENE.cv.a)*regE()*DFM[DFV].a;
+const goldCv=()=>stCv(s.stage,1.2,ENE.cv.g),dunCv=()=>stCv(s.stage,1.2,ENE.cv.d);
 /* v73: cada héroe tiene su vida; hp = la suma de las vidas de los héroes */
 const HH={};const hhW=id=>/Tanque|Puños del bosque/.test(RD[id].role||'')?1.4:1;
 function hhT(){return s.team.filter(x=>x&&RD[x])}
@@ -2820,9 +2826,9 @@ function bnDraw(){if(!bn)return;const t=bn.t,inn=Math.min(1,t/.18),out=t>bn.d-.3
   ctx.translate(W/2,y);ctx.scale(sc,sc);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='400 26px "Lilita One",sans-serif';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#17110a';ctx.strokeText(bn.txt,0,bn.sub?-5:0);ctx.fillStyle=bn.col;ctx.fillText(bn.txt,0,bn.sub?-5:0);
   if(bn.sub){ctx.font='700 11px "Fredoka",sans-serif';ctx.fillStyle='#fbe6a8';ctx.fillText(bn.sub,0,14)}ctx.restore()}
 const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M;return e.atk/(1+e.atk/c)};
-const goldKill=()=>.48*1.2**(s.stage-1)*goldMult()*DFM[DFV].r;
+const goldKill=()=>.48*goldCv()*goldMult()*DFM[DFV].r;
 const stDmg=id=>{const r=RD[id],o=s.own[id]||{l:1,c:0};return r.atk*1.15**(Math.min(o.l,40)-1)*1.05**Math.max(0,o.l-40)*(1+.05*o.c)*atkMult()*(1+wpnB(id)+pkSum('atk',id))};
-const lvCost=id=>40*1.2**(s.own[id].l-1)*(RD[id].r==='LIM'?4:RD[id].r==='LR'?3:RD[id].r==='UR'?2:RD[id].r==='SSR'?1.5:RD[id].r==='SR'?1.2:1);
+const lvCost=id=>40*1.2**(s.own[id].l-1)*Math.min(ENE.lv.m,ENE.lv.x**Math.max(0,s.own[id].l-ENE.lv.n))*(RD[id].r==='LIM'?4:RD[id].r==='LR'?3:RD[id].r==='UR'?2:RD[id].r==='SSR'?1.5:RD[id].r==='SR'?1.2:1);
 const droneDps=()=>s.drone?3*1.25**s.drone*atkMult()*(1+.2*s.lab.dp):0;
 const droneCost=()=>200*1.3**s.drone;
 const teamDps=()=>s.team.reduce((a,id)=>a+stDmg(id)*cpSpd(id)/RD[id].rate,0)+droneDps();
@@ -3329,7 +3335,7 @@ const rewTxt=o=>{const x=[];if(o.hero||o.gm||o.goldK||o.co||o.sc||o.it!=null)x.p
 const rewTx0=o=>o.hero?'Héroe '+(ROSTER.find(r=>r.id===o.hero)||{}).n:o.gm?o.gm+' gemas':o.goldK?'Oro x'+o.goldK:o.co?o.co+' núcleos':o.sc?o.sc+' piezas':'Equipo '+RAR[o.it].n+'+';
 /* mazmorras extra y torre */
 const HDG=()=>2+Math.floor((dunLv-1)/2),HDC=()=>150+20*(dunLv-1);
-function hordeSpawn(){const h=enemyHp()*.6*12/28/(ENE.base.hpG/1.2)**(s.stage-1)*1.3**(dunLv-1);foes.push({x:W+20,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*.5*1.2**(dunLv-1),spd:55+Math.random()*25,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
+function hordeSpawn(){const h=.6*12*dunCv()*1.3**(dunLv-1);foes.push({x:W+20,y:H*(.38+Math.random()*.46),hp:h,max:h,atk:enemyAtk()*.5*1.2**(dunLv-1),spd:55+Math.random()*25,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
 function extEnd(win){
   if(mode==='boss'&&win){addStat('bosses');addXP(10);const it=gainItem(rollItem(1));if(it)eqChest(it);toast(`¡Jefe vencido! +20 gemas${it?' y '+it.nm+' '+RAR[it.r].n:''}`);if((s.stage-1)%10===0)setTimeout(()=>toast('¡Región superada! Premio en Menú > Mapa'),2300)}
   if(mode==='dun'||mode==='vcore'||mode==='horde'){addStat('duns');addXP(10)}
@@ -3520,7 +3526,7 @@ const cpR=id=>RD[id]&&CPN[RD[id].r]?RD[id].r:'R';
 const cpC=id=>(s.own[id]&&s.own[id].c)||0;
 const cpNeed=id=>{const c=cpC(id);return c>=10?0:CPN[cpR(id)][c]};
 const cpLeft=id=>CPN[cpR(id)].slice(cpC(id)).reduce((a,b)=>a+b,0);
-const lvCap=id=>40+2*Math.min(10,cpC(id));
+const lvCap=id=>ENE.lv.cap+Math.min(10,cpC(id));
 const skB=id=>cpC(id)>=3?1.25:1;
 const cdB=id=>(cpC(id)>=5?.85:1)/(1+pkSum('cd',id));
 const cpSpd=id=>1+.03*cpC(id);
@@ -3548,7 +3554,7 @@ function cpPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const c=o.c,need=
    <div class="cphd"><div class="cpbig">${pzSvg(id,68)}<span class="cpn">×${o.p}</span></div>
     <div class="cpinf"><b class="cplv">Copias +${c}<small> /10</small></b><div class="cppips">${Array.from({length:10},(_,k)=>`<i class="${k<c?'on':''}${[2,4,9].includes(k)?' ms':''}"></i>`).join('')}</div>
     <div class="cpbar"><i style="width:${mx?100:Math.min(100,o.p/need*100)}%"></i></div><small class="cpnx">${mx?'Al máximo':`${Math.min(o.p,need)}/${need} ${need>1?'copias':'copia'} para +${c+1}`}</small>${FN&&!mx?`<div class="cpbar cpfr"><i style="width:${Math.min(100,(o.f||0)/FN*100)}%"></i></div><small class="cpnx">Fragmentos ${o.f||0}/${FN} para 1 copia</small>`:''}</div></div>
-   <div class="cpst">${row('Ataque',k=>pct(8*k))}${row('Daño crítico',k=>pct(5*k))}${row('Velocidad',k=>pct(3*k))}${row('Prob. crítica',k=>pct(k))}${row('Vida',k=>pct(4*k))}${row('Tope de nivel',k=>40+2*k)}</div>
+   <div class="cpst">${row('Ataque',k=>pct(8*k))}${row('Daño crítico',k=>pct(5*k))}${row('Velocidad',k=>pct(3*k))}${row('Prob. crítica',k=>pct(k))}${row('Vida',k=>pct(4*k))}${row('Tope de nivel',k=>ENE.lv.cap+k)}</div>
    <div class="cpms">${CPMS.map(([k,t])=>`<div class="${c>=k?'on':''}"><b>+${k}</b><span>${t}</span><i>${c>=k?'✓':''}</i></div>`).join('')}</div>
    <div class="cpes"><span><i class="ess"></i>Esencia <b>${fmt(s.ess)}</b><small> · compras ${s.ebuy||0}/${EBW} esta semana</small></span><button class="btn ghost sm" data-m="buy" ${mx?'disabled':''}>${FN?`Comprar ${FRG} fragmentos`:'Comprar copia'} · ${ec}</button></div>
    <p class="note">${FN?`Cada repetida da ${FRG} fragmentos; con ${FN} se forma una copia.`:'Cada repetida llega como una copia con su cara.'} Si ya no la necesita, se vuelve esencia.</p></div>`,[['Volver','back'],[mx?'Al máximo':'Subir copia','up']],acts)}
@@ -4568,7 +4574,7 @@ const EVD={
       a4:{n:'Prisma',d:'Arcoíris que quema a cada heroína 2 turnos. 3 golpes.',tg:'each',h:[14,18,22],m:.7,st:'brn',sn:2,ic:'prism',c:'#9ff1ff'},
       ult:{n:'Telescopio cañón',d:'Ulti: carga y dispara un rayo enorme a una heroína. 3 golpes.',tg:'one',h:[27,30,33],m:.9,ic:'scope',c:'#e0b050'}}}};
 const EVTC={einstein:['#c8f6ff','#4ad8ff','#3a2a9a','#6fdcff','#7a4dff','#9ff1ff','#c9a8ff'],zeus:['#fff4b0','#ffc21f','#9a5a00','#ffd23f','#ffd23f','#ffe27a','#9fc4ff'],newton:['#f0dcff','#b07aff','#5a1a8a','#c79bff','#ff4d5e','#ffb0c0','#ff7a8a']};
-const EVTR=[2e4,1.5e5,8e5,4e6,1.5e7],EVES=[1,2,2,3,4];/* tramos de daño fijos, iguales para todos, y esencia por tramo; cada tramo se cobra una vez al día por jefe */
+const EVTR=[2e4,2e5,2e6,1.5e7,1e8],EVES=[1,2,2,3,4];/* tramos de daño fijos, iguales para todos, y esencia por tramo; cada tramo se cobra una vez al día por jefe */
 const EVTRY=3,EVSEQ=['a1','a2','a3','a1','a4','ult'];
 let EVB=null;const EVS={};const EVBXC={};const EVBXP={einstein:['#2a1d55','#6a4dd0','#2c2060','60,40,120'],zeus:['#3a3a66','#d8c890','#cec8bc','206,200,192'],newton:['#30225a','#5a9a5a','#468046','70,120,70']};
 function evBX(k){if(!EVBXC[k]){const f=new Image();f.src=EVD[k].bg;const P=EVBXP[k];EVBXC[k]={s:f,g:f,f,c1:P[0],c2:P[1],gr:P[2],fog:P[3],px:1}}return EVBXC[k]}
@@ -5331,7 +5337,7 @@ function showAd(cb){let n=3;mbox.innerHTML=`<h2>Anuncio</h2><p class="note">Marc
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 
 function offline(){const secs=Math.min((8+s.lab.off)*3600,(Date.now()-s.last)/1000);if(secs<60)return;
-  const kps=Math.min(1,teamDps()/enemyHp()),g=secs*kps*goldKill()*.2;if(g<1)return;
+  const kps=Math.min(1,teamDps()/enemyHp()),g=secs*kps*goldKill()*ENE.ofl;if(g<1)return;
   const h=Math.floor(secs/3600),m=Math.floor(secs%3600/60);
   showModal(`<h2>Mientras no estabas</h2><p>Tu escuadrón peleó ${h?h+' h ':''}${m} min.</p><p><span class="ico"></span> +${fmt(g)} oro</p><p class="note">Máximo ${8+s.lab.off} horas.</p>`,[['Recoger','take'],['x2 con anuncio','take2']],
     {take:()=>{s.gold+=g;save()},take2:()=>showAd(()=>{s.gold+=g*2})})}
@@ -6420,7 +6426,8 @@ function chapClear(cs){const n=Math.ceil(cs/10);setTimeout(()=>{if(mode!=='farm'
 /* ===== v90: desbloqueos por etapa y guía nueva (Pip) ===== */
 /* etapa de Fácil (s.stage) en la que se abre cada cosa */
 const UNL={rec:2,sq:2,lh:2,x2:3,auto:3,m_quest:4,m_shop:5,modes:6,torre:6,eq:7,m_inv:7,mazmorra:8,boveda:11,horda:21,m_story:11,m_week:21,m_ach:21,m_cal:11,m_rk:11,m_fr:11,dif:11,map:11,m_lab:11,tienda:5,mapa:11,titanes:91};
-const unlOk=k=>!UNL[k]||s.stage>=UNL[k]||k==='titanes'&&!!s.adm;/* en modo administrador los Titanes están abiertos para probarlos */
+const unlSt=()=>s.dfz?s.dfz.h:RPL?RPL.st:s.stage;/* en Normal, Difícil o al repetir una etapa vieja no se vuelve a bloquear lo ya desbloqueado (AUTO, x2...) */
+const unlOk=k=>!UNL[k]||unlSt()>=UNL[k]||k==='titanes'&&!!s.adm;/* en modo administrador los Titanes están abiertos para probarlos */
 const unlMsg=k=>'Se abre al llegar a la etapa '+stLabelOf(UNL[k]);
 function tutLock(t){return t!=='menu'&&!unlOk(t)}
 const tutLockMsg=t=>unlMsg(t);
@@ -6603,7 +6610,7 @@ setInterval(tutTick,60);
 
 /* ===== v21: poder, ventana Obtuviste, derrota útil, barra del jefe, sonido, garantía UR e historial ===== */
 var pwr=()=>Math.round(teamDps()*10);
-var recPow=()=>{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);return Math.round(bh/(ENE.boss.t*.6)*10)};
+var recPow=()=>{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);return Math.round(bh/(ENE.boss.t*.6)*10*Math.min(1,(40/s.stage)**.5))};/* v-bal: del capítulo 5 en adelante los equipos ya traen equipo, reliquias y laboratorio y pegan más de lo que dice su poder */
 var pwCol=(p,r)=>p>=r?'#7fe08a':p>=r*.7?'#ffd23f':'#ff6a6a';
 var pwD=0,pwT=0,pwUpT=0;
 function pwTick(){const pwEl=document.getElementById('pwv'),pwBox=document.getElementById('pw');if(!pwEl||!pwBox)return;const p=pwr();if(!pwD)pwD=p;
@@ -6619,7 +6626,7 @@ function resStars(r){return r>=.66?3:r>=.33?2:1}
 function resWin(title,st,rw,btns,acts,note){obtQ=[];SFX.play('reward');for(let i=0;i<st;i++)setTimeout(()=>SFX.play('star'),350+i*230);
   showModal(`<div class="rsw">${st?`<div class="rsst">${[0,1,2].map(i=>`<i class="${i<st?'on':''}" style="--d:${.3+i*.23}s">★</i>`).join('')}</div>`:''}<h2>${title}</h2>${note?`<p class="note">${note}</p>`:''}<div class="obg">${rw}</div></div>`,btns,acts)}
 const DKM={dun:'gold',vcore:'cores',horde:'gems'};
-const dlv=k=>(s.dl&&s.dl[k])||1,dunHp=l=>enemyHp()*(22*12/28/(ENE.base.hpG/1.2)**(s.stage-1))*1.45**(l-1),dunRew=(k,l)=>k==='gold'?goldKill()*20*1.25**(l-1):Math.round(8+2*(l-1));
+const dlv=k=>(s.dl&&s.dl[k])||1,dunHp=l=>22*12*dunCv()*1.45**(l-1),dunRew=(k,l)=>k==='gold'?goldKill()*20*1.25**(l-1):Math.round(8+2*(l-1));
 let dunLv=1,dunWin=null;
 function dunEnd(k,win){const fr=win?1:Math.max(0,Math.min(1,1-(dunFoe?dunFoe.hp/dunFoe.max:1))),l=dunLv,v=dunRew(k,l)*fr,top=win&&l>=dlv(k);if(!s.dl)s.dl={gold:1,cores:1};if(top)s.dl[k]=l+1;const st=win?(l>=5?3:l>=3?2:1):1,note=(win?'¡Monstruo derrotado! ':'Se acabó el tiempo. ')+'Nivel '+l+(top?' · ¡Desbloqueas el nivel '+(l+1)+'!':'')+(win?'':' · Daño: '+Math.round(fr*100)+'% de su vida');
   if(k==='gold'){s.gold+=v;s.gems+=win?30:Math.round(30*fr);resWin(win?'Mazmorra superada':'Mazmorra terminada',st,obC(obI(''),'+'+fmt(v)+' oro')+obC(obI('gm'),'+'+(win?30:Math.round(30*fr))+' gemas'),resAgain('dun',win),{again:()=>startDungeon('gold')},note)}

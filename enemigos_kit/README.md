@@ -34,3 +34,19 @@ Correr todo dentro de `enemigos_kit/cap41_60/`. No depende de las carpetas anter
 - `jtorre.py`: LA TORRE VIVA, jefe final del piso 30 (idle, a1, a2, ult y entrada). Usa el motor de `cap41_60`. Ver: `python3 jtorre.py salida.png idle|ult|in`. Exportar: `python3 exporta.py` → `a/b_viva_*.webp` y `jefe.json`.
 - Ojo: `b_torre` es otro jefe (capítulo 17); este es `b_viva`.
 - En `index.html`: `HCF` (jefes, mecánicas y vida de cada piso), `HCM` (textos e íconos de las mecánicas), `HCX` (fuerza de cada mecánica, ronda de la fusión, rondas máximas).
+
+## Balance
+
+Todo se mueve con los números de `ENE` en `index.html`:
+
+- `cv`: capítulos 1 a 3 (etapas 1 a 30) suben como siempre; de la 31 a la 600 cada vez más despacio. `h` vida, `a` daño, `g` oro, `d` vida de mazmorras y horda: más alto = sube más.
+- `lv`: todas las heroínas llegan a nivel 60 con oro (+1 de tope por copia, hasta 70). Del nivel 36 en adelante cada nivel cuesta bastante más, para que el 60 llegue ya cerca del final de la campaña.
+- `ofl`: cuánto oro se gana sin estar conectado.
+- Tramos del evento de jefes: `EVTR`.
+
+Para medir:
+
+- `python3 enemigos_kit/balance/medir.py`: hasta qué etapa llega cada equipo.
+- `python3 enemigos_kit/balance/jugador.py casual 60 12`: un jugador de prueba juega 60 días a 12 peleas por día, con todos los modos.
+
+Al agregar algo que dé fuerza (tomos, etc.), correr los dos y, si queda fácil, subir `h`.
