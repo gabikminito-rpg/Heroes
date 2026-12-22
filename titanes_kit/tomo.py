@@ -1,0 +1,18 @@
+# el tomo de cada heroina: libro flotando
+from lib2 import *
+def tomo(id):
+    p=T(64,72,10,8); C=dict(rider=(('#ff6a5e','#b81e34','#7a1024','#4a0a18'),'#ffd0b8'),centella=(('#ffe88a','#e8a21c','#a8650e','#5e3408'),'#fffbd6'),mary=(('#e6fbff','#8fdcf0','#4a9cc4','#1f5a80'),'#ffffff'))[id]; GO=('#fff0b0','#f2bd45','#b8792a','#6e4218')
+    m=p.poly([(6,8,c),(38,3,c),(42,6,c),(42,50,c),(10,56,c),(6,53,c)]); p.vol(m,('#fff8e6','#f0e0bc','#c9b083','#8a7048'),2)
+    for k in range(4): p.put(p.line([(9,53.5-k*1.0),(41,48-k*1.0)]),'#c9b083',m)
+    m=p.poly([(3,6,c),(36,0,c),(36,44,c),(3,51,c)]); p.vol(m,C[0],2); m2=p.poly([(3,6,c),(8,5,c),(8,50,c),(3,51,c)]); p.put(m2,C[0][2]); p.put(m2&~sh(m2,1,0),C[0][3])
+    for P in ([(28,1.5,c),(36,0,c),(36,8,c)],[(28,45.8,c),(36,44,c),(36,36,c)]): q=p.poly(P); p.vol(q,GO,1)
+    for y in (13,40): q=p.poly([(2,y,c),(9,y-1.3,c),(9,y+3,c),(2,y+4.3,c)]); p.vol(q,GO,1)
+    q=p.disc(22,24,10.5); p.vol(q,GO,1); q=p.disc(22,24,8); p.part(q,C[0][3])
+    if id=='rider': a=p.disc(22,24,6)&~p.disc(24.4,22,5); p.put(a,C[1])
+    elif id=='centella': p.put(p.poly([(24,17,c),(17,25,c),(21,25,c),(19,31,c),(27,22.5,c),(23,22.5,c),(26,17,c)],.4),C[1])
+    else:
+        for s_ in (1,-1): p.put(p.poly([(22,29,c),(22+8*s_,18,c),(22+7*s_,24,c),(22+4*s_,28,c)],.4),C[1])
+        p.put(p.poly([(21,16,c),(23,16,c),(23,31,c),(21,31,c)]),'#f2bd45')
+    return np.array(p.img())
+if __name__=='__main__':
+    o=Image.new('RGB',(64*3,72),(70,64,86)); [o.paste(Image.fromarray(tomo(k)),(i*64,0),Image.fromarray(tomo(k))) for i,k in enumerate(('rider','centella','mary'))]; o.resize((64*3*6,72*6),0).save('/tmp/v/tomos.png')
