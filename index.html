@@ -3522,7 +3522,7 @@ const WR=120,fRng=e=>!e.boss&&!e.elite&&!e.vault&&!e.kb&&!e.gj&&!e.rs&&!e.dg&&(e
 function wpTick(dt){for(let k=WPJ.length-1;k>=0;k--){const p=WPJ[k];p.t+=dt;const u=Math.min(1,p.t/p.d);p.x=p.x0+(p.tx-p.x0)*u;p.y=p.y0+(p.ty-p.y0)*u-Math.sin(u*Math.PI)*18;if(u>=1){WPJ.splice(k,1);barHit(p.ty);squadHit(p.dm,p.ti)}}if(!foes.length)WPJ.length=0}
 function wpDraw(){for(const p of WPJ){ctx.save();ctx.globalCompositeOperation='lighter';for(let q=3;q>=1;q--){const u=Math.max(0,p.t/p.d-q*.06),tx=p.x0+(p.tx-p.x0)*u,ty=p.y0+(p.ty-p.y0)*u-Math.sin(u*Math.PI)*18;ctx.globalAlpha=.18*(4-q);ctx.fillStyle='#b46aff';ctx.beginPath();ctx.arc(tx,ty,4-q*.6,0,7);ctx.fill()}
   ctx.globalAlpha=1;const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,9);g.addColorStop(0,'#fff4ff');g.addColorStop(.35,'#d79bff');g.addColorStop(1,'rgba(150,70,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,9,0,7);ctx.fill();ctx.restore()}}
-const feet=i=>({x:44+(i%2?30:0),y:H*(.5+.14*i)});
+const feet=i=>{const x=44+(i%2?30:0),y=H*(.5+.14*i),p=evPull(i,x,y);return p?{x:x+p[0],y:y+p[1]}:{x,y}};
 const posOf=i=>{const f=feet(i);return{x:f.x,y:f.y-30}};
 const muz=i=>{const a=ART[s.team[i]],f=feet(i);return{x:f.x+a.mx*SK,y:f.y+a.my*SK}};
 const hst={};const hs=id=>hst[id]||(hst[id]={m:0,t:0,f:0,it:Math.random()*3});
@@ -4299,7 +4299,7 @@ const EVD={
   at:{a1:{n:'Átomo lanzado',d:'Lanza un átomo a una heroína. 1 golpe.',tg:'one',h:[13],m:1.2,ic:'atom',c:'#7fe8ff'},
       a2:{n:'E=mc²',d:'Lanza una letra a cada heroína. 3 golpes.',tg:'each',h:[25,26,27],m:.75,ic:'emc',c:'#ffe066'},
       a3:{n:'Relatividad',d:'Golpea a todas y las alenta 2 turnos. 1 golpe.',tg:'all',h:[16],m:.55,st:'slow',sn:2,ic:'clock',c:'#ffd23f'},
-      a4:{n:'Agujero de gusano',d:'Jala a todas hacia el hoyo. 4 golpes.',tg:'rand',h:[11,14,17,20],m:.5,ic:'hole',c:'#b07aff'},
+      a4:{n:'Agujero de gusano',d:'Jala a todas hacia el hoyo y las suelta. 4 golpes.',tg:'rand',pull:1,h:[11,14,17,20],m:.5,ic:'hole',c:'#b07aff'},
       ult:{n:'Big Bang',d:'Ulti: explosión a todas. 5 golpes.',tg:'all',h:[30,32,34,36,38],m:.36,ic:'star',c:'#ff9a3d'}}},
  zeus:{n:'ZEUS',t:'Señor de la tormenta',c:'#ffd23f',c2:'#4a6dff',bg:'a/bgev_zeus.webp',ax:126,ic:'bolt',
   sub:'EL REY DEL OLIMPO',ult:'¡IRA DEL OLIMPO!',
@@ -4316,7 +4316,7 @@ const EVD={
       a4:{n:'Prisma',d:'Arcoíris que quema a cada heroína 2 turnos. 3 golpes.',tg:'each',h:[14,18,22],m:.7,st:'brn',sn:2,ic:'prism',c:'#9ff1ff'},
       ult:{n:'Telescopio cañón',d:'Ulti: carga y dispara un rayo enorme a una heroína. 3 golpes.',tg:'one',h:[27,30,33],m:.9,ic:'scope',c:'#e0b050'}}}};
 const EVTC={einstein:['#c8f6ff','#4ad8ff','#3a2a9a','#6fdcff','#7a4dff','#9ff1ff','#c9a8ff'],zeus:['#fff4b0','#ffc21f','#9a5a00','#ffd23f','#ffd23f','#ffe27a','#9fc4ff'],newton:['#f0dcff','#b07aff','#5a1a8a','#c79bff','#ff4d5e','#ffb0c0','#ff7a8a']};
-const EVTR=[15,35,60,100,140],EVES=[1,2,2,3,4];/* tramos (veces el daño por segundo de tu equipo) y esencia por tramo; cada tramo se cobra una vez al día por jefe */
+const EVTR=[2e4,1.5e5,8e5,4e6,1.5e7],EVES=[1,2,2,3,4];/* tramos de daño fijos, iguales para todos, y esencia por tramo; cada tramo se cobra una vez al día por jefe */
 const EVTRY=3,EVSEQ=['a1','a2','a3','a1','a4','ult'];
 let EVB=null;const EVS={};const EVBXC={};const EVBXP={einstein:['#2a1d55','#6a4dd0','#2c2060','60,40,120'],zeus:['#3a3a66','#d8c890','#cec8bc','206,200,192'],newton:['#30225a','#5a9a5a','#468046','70,120,70']};
 function evBX(k){if(!EVBXC[k]){const f=new Image();f.src=EVD[k].bg;const P=EVBXP[k];EVBXC[k]={s:f,g:f,f,c1:P[0],c2:P[1],gr:P[2],fog:P[3],px:1}}return EVBXC[k]}
@@ -4330,14 +4330,14 @@ const evWk=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.get
 const evWkN=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return Math.floor(m.getTime()/6048e5)};
 const evStar=()=>EVK[((evWkN()%3)+3)%3];/* jefe de la semana: paga doble */
 function evSt(){const w=evWk(),t=today();if(!s.evb||s.evb.wk!==w)s.evb={wk:w,day:'',tr:{},best:{},es:0};if(s.evb.day!==t){s.evb.day=t;s.evb.tr={};s.evb.dt={}}if(!s.evb.dt)s.evb.dt={};for(const k of EVK)if(s.evb.tr[k]==null)s.evb.tr[k]=EVTRY;return s.evb}
-const evRef=()=>Math.max(1,EVB&&EVB.ref?EVB.ref:teamDps());/* daño por segundo del equipo (poder/10), fijo al empezar la pelea */
+const evRef=()=>1;
 const evTier=(d,R)=>{let n=0;R=R||evRef();for(const t of EVTR)if(d>=t*R)n++;return n};
 const evEss=(n,k)=>EVES.slice(0,n).reduce((a,b)=>a+b,0)*(k===evStar()?2:1);
 function evLeft(){const d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(7-((d.getDay()+6)%7)));const h=Math.max(0,Math.floor((n-d)/36e5));return h>=24?Math.floor(h/24)+' d '+(h%24)+' h':h+' h'}
 /* ---- pelea ---- */
 function evStart(k){const S=evSt();if(mode!=='farm'){toast('Termina la pelea actual primero');return}if(S.tr[k]<=0){toast('Ya no te quedan intentos hoy con este jefe');return}
   if(!s.tb){toast('El evento se juega por turnos');s.tb=1}
-  S.tr[k]--;save();TB.on=0;EVB={k,dmg:0,tier:0,done:0,t0:Date.now(),ref:Math.max(1,teamDps()),dt:S.dt[k]||0};for(const q in EVS)delete EVS[q];
+  S.tr[k]--;save();TB.on=0;EVB={k,dmg:0,tier:0,done:0,t0:Date.now(),ref:1,dt:S.dt[k]||0};for(const q in EVS)delete EVS[q];
   try{closeSheet()}catch(e){}trn();bstReset();mode='boss';dgUse('ev_'+k);timer=DGX.t+DGX.dur.in;foes=[];shots=[];hp=maxHp();
   const R=evRef(),b={x:W+30,y:H*.6,hp:1e15,max:1e15,atk:enemyAtk()*ENE.boss.atk*ENE.chap.atk,spd:ENE.boss.spd,slow:0,at:1.5,r:48,boss:true,lbl:EVD[k].n,ph:0,evb:1,dg:true};
   foes.push(b);dgLoad();const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY();b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;
@@ -4345,6 +4345,7 @@ function evStart(k){const S=evSt();if(mode!=='farm'){toast('Termina la pelea act
 function evHitHeroes(e,st,i){const A=EVD[EVB.k].at[st];if(!A)return;const tm=s.team,lv=tm.map((x,j)=>j).filter(j=>tm[j]&&RD[tm[j]]&&hhAlive(tm[j]));if(!lv.length)return;
   const base=foeDmg(e)*DGX.dmg*A.m;let T=[];
   if(A.tg==='all')T=lv;else if(A.tg==='each')T=[lv[i%lv.length]];else if(A.tg==='rand')T=[lv[Math.floor(Math.random()*lv.length)]];else{if(e.evT==null||!lv.includes(e.evT))e.evT=lv[Math.floor(Math.random()*lv.length)];T=[e.evT]}
+  if(A.pull&&i===0)lv.forEach(j=>{const f=feet(j);nums.push({x:Math.max(f.x+34,84),y:f.y-44,t:1,txt:'¡JALADA!',c:'#b07aff'})});
   for(const j of T){squadHit(base,j);const id=tm[j];if(A.st&&id){const o=EVS[id]||(EVS[id]={});o[A.st]=Math.max(o[A.st]||0,A.sn);const f=feet(j);nums.push({x:Math.max(f.x+34,84),y:f.y-44,t:1,txt:{slow:'¡LENTA!',vul:'¡VULNERABLE!',stun:'¡ATURDIDA!',brn:'¡QUEMADA!'}[A.st],c:{slow:'#8fe0ff',vul:'#ff5a6e',stun:'#b07aff',brn:'#ff8a3d'}[A.st]})}}}
 /* turno de una heroína con estados del jefe: quemadura, aturdida; lenta y vulnerable bajan un turno */
 function evHT(id){const o=EVS[id];if(!o)return false;const j=s.team.indexOf(id),f=j>=0?feet(j):{x:60,y:H*.6};
@@ -4352,6 +4353,9 @@ function evHT(id){const o=EVS[id];if(!o)return false;const j=s.team.indexOf(id),
   if(o.slow>0)o.slow--;if(o.vul>0)o.vul--;
   if(o.stun>0){o.stun--;nums.push({x:Math.max(f.x+34,84),y:f.y-44,t:.9,txt:'¡ATURDIDA!',c:'#b07aff'});TB.ph='act';TB.t=0;TB.cur=id;tbStart();return true}
   return false}
+function evPull(i,x,y){if(!EVB||EVB.k!=='einstein')return 0;const e=foes[0];if(!e||!e.evb||e.dgs!=='a4')return 0;const r=e.rt,ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+  const p=ss(.8,1.25,r)*(1-ss(1.85,2.55,r));if(p<=0)return 0;const hx=e.x-205,hy=e.y-44,w=Math.sin(r*30+i*2)*3*p;/* hacia el centro del agujero de gusano */
+  return[(hx-x)*.55*p+w,(hy-y)*.55*p]}
 const evSpd=id=>EVB&&EVS[id]&&EVS[id].slow>0?.72:1;
 const evVul=id=>EVB&&EVS[id]&&EVS[id].vul>0?1.35:1;
 function evDmg(e,d){if(!EVB||EVB.done)return;EVB.dmg+=d;const n=evTier(EVB.dmg);if(n>EVB.tier){EVB.tier=n;const es=evEss(n,EVB.k)-evEss(n-1,EVB.k);banner('¡TRAMO '+n+'!','#ffd23f',n>EVB.dt?'+'+es+' esencia':'ya cobrado hoy');SFX.play('reward');if(e.dgs==='idle'||e.dgs==='hit')dgGo(e,'ko')}
@@ -4746,7 +4750,7 @@ function stHud(){const on=tbOn();skillsEl.classList.toggle('tbh',on);for(const q
   const bb=$('#bbs');if(bb){const e=foes.find(x=>x.boss&&!x.dead),L=e?stOf(e):[],k=L.map(a=>a.join(':')).join(',');if(bb.dataset.k!==k){bb.dataset.k=k;bb.innerHTML=L.map(([g])=>'<img src="'+stU(g)+'" alt="'+STI[g].n+'">').join('')}}}
 
 function hud(){stHud();tbUI();pwTick();bbTick();flyChk();bstUI();
-  stx($('#gold'),fmt(s.gold));stx($('#gems'),fmt(s.gems));{const sl=mode==='tower'?'Torre':mode==='dun'?'Mazmorra':mode==='vcore'?'Bóveda':mode==='horde'?'Horda':stLabel();const se=$('#stg');if(se.textContent!==sl)se.textContent=sl}
+  stx($('#gold'),fmt(s.gold));stx($('#gems'),fmt(s.gems));{const sl=EVB?'Evento':mode==='tower'?'Torre':mode==='dun'?'Mazmorra':mode==='vcore'?'Bóveda':mode==='horde'?'Horda':stLabel();const se=$('#stg');if(se.textContent!==sl)se.textContent=sl}
   const mh=maxHp();sty($('#hp i'),Math.max(0,hp/mh*100).toFixed(2)+'%');stx($('#hptxt'),`Escuadrón ${fmt(Math.max(0,hp))}/${fmt(mh)}`);
   {const pr=mode!=='farm'||s.kills>=NEED?1:Math.max(0,(wv.w-1+(wv.live?Math.min(1,wv.k/wv.tot):1))/wv.n);sty($('#prog i'),(pr*100).toFixed(2)+'%');$('#prog').style.setProperty('--wn',wv.n)}{const v=mode==='farm'||mode==='boss'&&!APT?'hidden':'';if($('#prog').style.visibility!==v)$('#prog').style.visibility=v}stx($('#ptxt'),mode==='farm'?stLabel():mode==='boss'?(APT?'Electrodomésticos '+(APT.ph+1)+'/3':stLabel()):mode==='tower'?'Piso '+s.tower:mode==='horde'?'+'+hordeG+' gemas':mode==='vcore'?'Bóveda · Nivel '+dunLv:'Mazmorra · Nivel '+dunLv);
   const bb=$('#boss');{const d=!(mode==='farm'&&s.kills>=NEED);if(bb.disabled!==d)bb.disabled=d}bb.classList.toggle('ready',!bb.disabled);{const v='hidden';if(bb.style.visibility!==v)bb.style.visibility=v}
