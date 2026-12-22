@@ -6,6 +6,40 @@ from functools import lru_cache
 from PIL import Image,ImageDraw
 W,H=180,280;OUT=(52,38,42)
 sin,cos,pi=math.sin,math.cos,math.pi
+class _U:u=0.   # fase de la animacion (0..1, da la vuelta)
+def on(k=1,f=0.):return sin(2*pi*(_U.u*k)+f)      # onda que se repite sin salto
+def paso(n,k=1):return int(_U.u*n*k+1e-6)%n        # 0..n-1
+def flota(a=1,f=0.,k=1,ax=0):   # sube y baja completo
+    def m(q):return np.roll(np.roll(q,round(a*on(k,f)),0),round(ax*on(k,f+1.57)),1)
+    return m
+def mece(y0,a=2,f=0.,h=30,arriba=0,k=1):   # se inclina: y0 = punto fijo (abajo, o arriba si cuelga)
+    def m(q):
+        o=np.zeros_like(q)
+        for y in range(q.shape[0]):
+            d=(y-y0 if arriba else y0-y)/h
+            s=round(a*on(k,f)*min(1.6,d)) if d>0 else 0
+            o[y]=np.roll(q[y],s,0) if s else q[y]
+        return o
+    return m
+def ondea(x0,a=1.4,w=16,f=0.,k=1,d=1):   # tela: x0 = asta, crece hacia la punta
+    def m(q):
+        o=np.zeros_like(q)
+        for x in range(q.shape[1]):
+            e=(x-x0)*d;s=round(a*min(1,e/w)*on(k,f-e*.42)) if e>0 else 0
+            o[:,x]=np.roll(q[:,x],s,0) if s else q[:,x]
+        return o
+    return m
+def aletea(cx,a=3,w=36,k=1):   # alas: las puntas suben y bajan
+    def m(q):
+        o=np.zeros_like(q)
+        for x in range(q.shape[1]):o[:,x]=np.roll(q[:,x],round(a*on(k)*min(1.2,abs(x-cx)/w)),0)
+        return o
+    return m
+def respira(y0,f=0.,k=1):   # animalitos: la parte de arriba baja un pixel
+    def m(q):
+        if on(k,f)<=0:return q
+        o=q.copy();o[1:y0]=q[:y0-1];o[0]=0;return o
+    return m
 @lru_cache(None)
 def _hx(s):s=s.lstrip('#');s=''.join(q*2 for q in s) if len(s)==3 else s;return tuple(int(s[i:i+2],16) for i in(0,2,4))
 def K(c):return _hx(c) if isinstance(c,str) else c
@@ -34,7 +68,8 @@ class C:
         ry=ry or r;q=s._m(x,y,r,ry)
         if q:
             x0,y0,x1,y1,xx,yy=q;m=(((xx-x)/r)**2+((yy-y)/ry)**2<=1)&~(((xx-x)/max(.3,r-w))**2+((yy-y)/max(.3,ry-w))**2<=1)
-            if a0 is not None:g=np.degrees(np.arctan2(y-yy,xx-x))%360;m&=(g>=a0%360)&(g<=a1) if a0%360<=a1 else ((g>=a0%360)|(g<=a1))
+            if a0 is not None:
+                a0%=360;a1%=360;g=np.degrees(np.arctan2(y-yy,xx-x))%360;m&=(g>=a0%360)&(g<=a1) if a0%360<=a1 else ((g>=a0%360)|(g<=a1))
             s._put(x0,y0,m,c)
     def ln(s,q,c,w=1):s.d.line([(round(x),round(y)) for x,y in q],fill=(*K(c),255),width=w)
     def px(s,x,y,c):
@@ -50,14 +85,15 @@ YY,XX=np.mgrid[0:H,0:W]
 class F:
     def __init__(s,seed=1,hy=66,out=OUT):s.a=np.zeros((H,W,3),np.uint8);s.R=random.Random(seed);s.hy=hy;s.out=out;s.seed=seed
     def r(s,x0,y0,x1,y1,c):s.a[max(0,round(y0)):max(0,round(y1)+1),max(0,round(x0)):max(0,round(x1)+1)]=K(c)
-    def pon(s,l,o=1,som=None):
+    def pon(s,l,o=1,som=None,mov=None):
         a=np.array(l.i);o=s.out if o==1 else o
+        if mov:a=mov(a)
         if o:a=borde(a,o)
         m=a[...,3]>0
         if som:
             dx,dy,k=som;z=np.zeros_like(m);z[dy:,dx:]=m[:H-dy,:W-dx];z&=~m;s.a[z]=(s.a[z]*k).astype(np.uint8)
         s.a[m]=a[m][:,:3]
-    def __call__(s,fn,*a,o=1,som=None,**k):l=C();fn(l,*a,**k);s.pon(l,o,som);return s   # f(objeto,x,y,...) lo dibuja con orilla
+    def __call__(s,fn,*a,o=1,som=None,mov=None,**k):l=C();fn(l,*a,**k);s.pon(l,o,som,mov or getattr(fn,'mov',lambda *z,**y:None)(*a,**k));return s   # f(objeto,x,y,...) lo dibuja con orilla
     def cielo(s,cs,y0=0,y1=None):
         y1=s.hy+4 if y1 is None else y1;cs=[K(c) for c in cs];n=len(cs);h=(y1-y0)/n
         for i,c in enumerate(cs):s.r(0,y0+i*h,W,y0+(i+1)*h,c)
@@ -171,7 +207,7 @@ def pasto(c,seed=5,flores=()):   # pasto con matitas
     return f
 def agua(c,b,per=14,seed=1):   # agua con brillos en el piso
     def f(X,Z,x,y,t):
-        o=col(X.shape,c);v=np.sin(X*.09+np.sin(Z*9+seed)*1.5)+np.sin(Z*per*1.4+np.sin(X*.06)*1.8);m=(v>1.35);o[m]=K(b);m2=(v<-1.4);o[m2]=dk(c,.88);return o
+        o=col(X.shape,c);v=np.sin(X*.09+np.sin(Z*9+seed+2*pi*_U.u)*1.5)+np.sin(Z*per*1.4+np.sin(X*.06+2*pi*_U.u)*1.8);m=(v>1.35);o[m]=K(b);m2=(v<-1.4);o[m2]=dk(c,.88);return o
     return f
 # ---- letras
 _F="""A 010 101 111 101 101|B 110 101 110 101 110|C 011 100 100 100 011|D 110 101 101 101 110|E 111 100 110 100 111|F 111 100 110 100 100|G 011 100 101 101 011|H 101 101 111 101 101|I 111 010 010 010 111|J 001 001 001 101 010|K 101 101 110 101 101|L 100 100 100 100 111|M 10001 11011 10101 10001 10001|N 1001 1101 1011 1001 1001|O 010 101 101 101 010|P 110 101 110 100 100|Q 010 101 101 111 011|R 110 101 110 101 101|S 011 100 010 001 110|T 111 010 010 010 010|U 101 101 101 101 111|V 101 101 101 101 010|W 10001 10001 10101 11011 10001|X 101 101 010 101 101|Y 101 101 010 010 010|Z 111 001 010 100 111|0 111 101 101 101 111|1 010 110 010 010 111|2 110 001 010 100 111|3 110 001 010 001 110|4 101 101 111 001 001|5 111 100 110 001 110|6 011 100 110 101 010|7 111 001 010 010 010|8 010 101 010 101 010|9 010 101 011 001 110|! 010 010 010 000 010|- 000 000 111 000 000"""

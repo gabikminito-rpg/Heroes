@@ -1,5 +1,6 @@
 """cosas que se repiten en los fondos de ficha. Todas: fn(l,x,y,...) con x al centro, y en la base"""
 from fk import *
+from fk import _U
 import random as _r
 # ---------- cielo
 def nube(f,x,y,s=1,c='#fff',o=None,som=.9):
@@ -46,22 +47,22 @@ def pino(l,x,y,h,c='#2f7a55',nieve=0):
         else:l.ln([(x-w+1,a-1),(x-w*.4,a-h*.16)],lt(c,.25))
 def palmera(l,x,y,h,dx=8,s=1,c='#4aa054'):
     for i in range(int(h)):u=i/h;xx=x+dx*u*u;l.r(xx-1.6+u*.6,y-i,xx+1.4-u*.4,y-i,'#b07c4c' if (i//3)%2 else '#96643c')
-    tx,ty=x+dx,y-h
+    tx,ty=x+dx,y-h;sw=on(1)*1.8
     for a,q in((200,1),(160,.95),(230,.9),(130,.8),(340,1),(20,.95),(310,.9),(50,.7)):
         L=17*s*q;P=[];Q=[];ca,sa=cos(math.radians(a)),sin(math.radians(a))
-        for k in range(8):u=k/7;px=tx+ca*L*u;py=ty+sa*L*.55*u*(1-u)*1.6+L*.72*u*u-3*u*(1-u)*4;w=2.8*s*(1-abs(u-.35));P.append((px,py-w));Q.append((px,py+w*.6))
+        for k in range(8):u=k/7;px=tx+ca*L*u+sw*u;py=ty+sw*u*ca*.8+sa*L*.55*u*(1-u)*1.6+L*.72*u*u-3*u*(1-u)*4;w=2.8*s*(1-abs(u-.35));P.append((px,py-w));Q.append((px,py+w*.6))
         cc=c if a<180 else dk(c,.82);l.p(P+Q[::-1],cc);l.ln([((a1+c1)/2,(b1+d1)/2) for (a1,b1),(c1,d1) in zip(P,Q)],lt(cc,.3))
     for d in(-2,2):l.e(tx+d,ty+2,1.8*s,1.8*s,'#825432')
 def arbusto(l,x,y,r,c='#4f9a4e'):l.e(x-r*.55,y-r*.35,r*.55,r*.45,dk(c,.86));l.e(x+r*.55,y-r*.35,r*.55,r*.45,dk(c,.86));l.e(x,y-r*.55,r*.62,r*.55,c);l.r(x-r,y-r*.35,x+r,y,dk(c,.86));l.e(x-r*.2,y-r*.75,r*.3,r*.2,lt(c,.3))
 def flor(l,x,y,c,r=2,tallo=6,hoja='#4f9a4e',cen='#ffe27a'):
-    if tallo:l.ln([(x,y),(x,y-tallo)],hoja);l.px(x+1,y-tallo*.4,hoja);l.px(x-1,y-tallo*.6,hoja)
+    if tallo:x0=x;x=x+round(on(1,x*.1)*min(1.4,tallo/6));l.ln([(x0,y),(x,y-tallo)],hoja);l.px(x+1,y-tallo*.4,hoja);l.px(x-1,y-tallo*.6,hoja)
     b=y-tallo
     if r<1.6:[l.px(x+u,b+v,c) for u,v in((-1,0),(1,0),(0,-1),(0,1))];l.px(x,b,cen)
     else:
         for i in range(5):a=i*2*pi/5-1.57;l.e(x+cos(a)*r*.8,b+sin(a)*r*.8,r*.62,r*.62,c)
         l.e(x,b,r*.42,r*.42,cen)
 def girasol(l,x,y,h,r=6,c='#ffc93a'):
-    l.r(x-.6,y-h,x+.6,y,'#4f8f3e');l.p([(x,y-h*.35),(x+r,y-h*.5),(x+r*.7,y-h*.28)],'#63a94c');l.p([(x,y-h*.2),(x-r,y-h*.38),(x-r*.7,y-h*.13)],'#558f40');b=y-h
+    x0=x;x=x+round(on(1,x*.09)*(1 if h<20 else 1.5));l.p([(x0-.6,y),(x0+.6,y),(x+.6,y-h),(x-.6,y-h)],'#4f8f3e');l.p([(x,y-h*.35),(x+r,y-h*.5),(x+r*.7,y-h*.28)],'#63a94c');l.p([(x,y-h*.2),(x-r,y-h*.38),(x-r*.7,y-h*.13)],'#558f40');b=y-h
     for i in range(12):a=i*pi/6;l.p([(x+cos(a-.28)*r*.5,b+sin(a-.28)*r*.5),(x+cos(a)*r,b+sin(a)*r),(x+cos(a+.28)*r*.5,b+sin(a+.28)*r*.5)],c if i%2 else dk(c,.88))
     l.e(x,b,r*.55,r*.55,'#7a4a24');l.e(x-r*.12,b-r*.12,r*.3,r*.3,'#96602f')
 def hongo(l,x,y,s,c='#e5484d',p='#fff4e0',tallo='#f2e2c4'):
@@ -71,7 +72,7 @@ def nenufar(l,x,y,r,c='#58a860',fl=None):
     l.e(x,y,r,r*.45,c);l.p([(x,y),(x+r,y-r*.5),(x+r*1.1,y+r*.05)],dk(c,.7))
     if fl:flor(l,x-r*.2,y-1,fl,r*.42,0)
 def enredadera(l,x,y0,y1,c='#4f9a4e',fl=None,s=0):   # cuelga de arriba
-    P=[(x+sin(q*.35+s)*1.6,y0+q) for q in range(int(y1-y0))]
+    P=[(x+sin(q*.35+s)*1.6+on(1,x*.3)*q/max(14,y1-y0)*2,y0+q) for q in range(int(y1-y0))]
     if len(P)>1:l.ln(P,dk(c,.7))
     for q in range(2,len(P),4):d=1 if (q//4)%2 else -1;l.p([P[q],(P[q][0]+d*3.4,P[q][1]-1),(P[q][0]+d*3,P[q][1]+2)],c if d>0 else lt(c,.18))
     if fl:
@@ -97,7 +98,7 @@ def torre(l,x,y,w,h,c='#c9cede',t='#4f74c9',pico=1,vent='#3a3350',alm=0):
     if alm:l.r(a-1,y-h-1,a+w+1,y-h+2,c);[l.r(a-1+q,y-h-3,a-1+q+1,y-h-1,c) for q in range(0,int(w)+2,4)]
     if pico:l.p([(a-2,y-h),(x,y-h-w*1.25*pico),(a+w+2,y-h)],t);l.p([(x+w*.12,y-h),(x,y-h-w*1.25*pico),(a+w+2,y-h)],dk(t,.76));l.ln([(a-1,y-h-1),(x,y-h-w*1.25*pico)],lt(t,.35))
     if vent and h>14:l.r(x-1,y-h*.72,x+1,y-h*.72+4,vent);l.r(x-.5,y-h*.72-1,x+.5,y-h*.72-1,vent)
-def banderin(l,x,y,c,d=1,h=8):l.r(x,y-h,x,y,'#5a4636');l.p([(x+d,y-h),(x+d*8,y-h+2.4),(x+d,y-h+5)],c)
+def banderin(l,x,y,c,d=1,h=8):a=on(1,x*.5)*1.4;l.r(x,y-h,x,y,'#5a4636');l.p([(x+d,y-h),(x+d*4.5,y-h+1.2-a*.7),(x+d*8,y-h+2.4+a),(x+d*4.5,y-h+3.7-a*.7),(x+d,y-h+5)],c)
 def edificio(l,x,y,w,h,c,luz=('#ffd76a',),p=.5,seed=1,paso=(4,5)):   # x = izquierda
     R=_r.Random(seed);l.r(x,y-h,x+w,y,c);l.r(x+w-1,y-h,x+w,y,dk(c,.8));l.r(x,y-h,x+w,y-h,lt(c,.2))
     for b in range(int(y-h+3),int(y-3),paso[1]):
@@ -123,7 +124,7 @@ def cortina(f,x0,x1,y0,y1,c,lado=1,o=1):   # cortinon recogido
     l.p([(x0 if lado>0 else x1,y0)]+P+[(x0 if lado>0 else x1,y1)],c)
     for j in range(1,5):
         l.ln([((x0+(a-x0)*j/5) if lado>0 else (x1-(x1-a)*j/5),b) for a,b in P],dk(c,.78) if j%2 else lt(c,.16))
-    a,b=P[int(len(P)*.68)];l.r(min(a,x0 if lado>0 else x1),b-1,max(a,x0 if lado>0 else x1),b+1,'#f0c24a');f.pon(l,o)
+    a,b=P[int(len(P)*.68)];l.r(min(a,x0 if lado>0 else x1),b-1,max(a,x0 if lado>0 else x1),b+1,'#f0c24a');f.pon(l,o,mov=mece(y0+5,1.3,x0*.1,y1-y0,1))
 def cenefa(f,y,c,h=8,w=15,fl='#f0c24a'):   # ondas de tela arriba
     l=C()
     for i in range(-1,W//w+1):l.e(i*w+w/2,y,w/2+.5,h,c,(y,H));l.e(i*w+w/2,y,w/2-2,h-3,lt(c,.14),(y,H));l.ln([(i*w+q,y+h*(1-((q-w/2)/(w/2))**2)**.5) for q in range(1,w)],fl) if fl else None
@@ -138,7 +139,7 @@ def picado(f,y,cs,w=14,h=12,caida=4,seed=1,hilo='#46363e',o=None):
         for u,v in P:
             a,b=round(cx+u),round(yy+v)
             if 0<=a<W and 0<=b<H:m[b,a]=1
-        l.borra(m);f.pon(l,o);f.r(x-2,yy,x+w,yy,hilo)
+        l.borra(m);f.pon(l,o,mov=mece(yy+1,1.3,x*.09,h,1));f.r(x-2,yy,x+w,yy,hilo)
 def banderines(f,x0,y0,x1,y1,cs,n=9,ca=8,hilo='#46363e',o=None):
     P=[(x0+(x1-x0)*i/40,y0+(y1-y0)*i/40+4*ca*(i/40)*(1-i/40)) for i in range(41)];l=C()
     for i in range(1,n):q=P[round(i*40/n)];k=cs[i%len(cs)];l.p([(q[0]-3,q[1]),(q[0]+3,q[1]),(q[0],q[1]+6)],k);l.ln([(q[0]-2,q[1]+1),(q[0],q[1]+5)],lt(k,.35))
@@ -148,15 +149,18 @@ def foquitos(f,x0,y0,x1,y1,ca=8,n=9,cs=('#ffd65a','#ff7878','#78dca0','#82beff')
     for i in range(1,n):
         q=P[round(i*40/n)];k=cs[i%len(cs)]
         if luz:f.halo(q[0],q[1]+2,9,9,k,.35)
+        if (i+paso(4))%2:k=lt(k,.55)
         l.r(q[0]-1,q[1]+1,q[0]+1,q[1]+3,k);l.px(q[0]-1,q[1]+1,'#fffff0')
     f.pon(l,None)
 # ---------- luz
 def fuego(l,x,y,s=1):
-    for w,h,c in((5,13,'#ff6a2c'),(3.6,9.5,'#ffa93a'),(2,5.6,'#ffe98a')):
-        l.p([(x-w*s,y-1*s),(x-w*.9*s,y-h*.42*s),(x-w*.45*s,y-h*.3*s),(x-w*.2*s,y-h*s),(x+w*.35*s,y-h*.5*s),(x+w*.7*s,y-h*.66*s),(x+w*s,y-h*.3*s),(x+w*.8*s,y),(x-w*.7*s,y)],c)
+    q=x*.7
+    for i,(w,h,c) in enumerate(((5,13,'#ff6a2c'),(3.6,9.5,'#ffa93a'),(2,5.6,'#ffe98a'))):
+        a,b,d=on(2,q+i*.5),on(4,q+i),on(6,q*1.3+i)
+        l.p([(x-w*s,y-1*s),(x-w*.9*s+a*.6*s,y-h*(.42+.12*b)*s),(x-w*.45*s,y-h*.3*s),(x-w*.2*s+a*1.8*s,y-h*(1+.14*d)*s),(x+w*.35*s+b*.5*s,y-h*.5*s),(x+w*.7*s+a*1.1*s,y-h*(.66-.16*b)*s),(x+w*s,y-h*.3*s),(x+w*.8*s,y),(x-w*.7*s,y)],c)
 def fogata(l,x,y,s=1):l.p([(x-8*s,y),(x+6*s,y-4*s),(x+8*s,y-2*s),(x-6*s,y+2*s)],'#7a5034');l.p([(x+8*s,y),(x-6*s,y-4*s),(x-8*s,y-2*s),(x+6*s,y+2*s)],'#93623e');fuego(l,x,y-2*s,s)
 def antorcha(l,x,y,h=14,s=.6):l.r(x-1,y-h,x+1,y,'#7a5034');l.r(x-2,y-h-1,x+2,y-h+2,'#4a3a3a');fuego(l,x,y-h,s)
-def vela(l,x,y,h=6,c='#fff2d6'):l.r(x-1,y-h,x+1,y,c);l.r(x+1,y-h+1,x+1,y,dk(c,.82));l.r(x,y-h-3,x,y-h-1,'#ffb43a');l.px(x,y-h-2,'#fff2a8')
+def vela(l,x,y,h=6,c='#fff2d6'):l.r(x-1,y-h,x+1,y,c);l.r(x+1,y-h+1,x+1,y,dk(c,.82));a=round(on(3,x*1.7)*.7);l.r(x,y-h-2-(on(4,x)>0),x,y-h-1,'#ffb43a');l.px(x+a,y-h-3,'#ffb43a');l.px(x,y-h-2,'#fff2a8')
 def farol(l,x,y,h=36,c='#3a3f52',luz='#ffe08a'):l.r(x-.6,y-h+8,x+.6,y,c);l.r(x-2,y-2,x+2,y,c);l.r(x-1.6,y-5,x+1.6,y-3,c);l.r(x-3,y-h+8,x+3,y-h+8,c);l.p([(x-2.6,y-h+7),(x-3.4,y-h+1),(x+3.4,y-h+1),(x+2.6,y-h+7)],luz);l.r(x-1,y-h+2,x,y-h+6,'#fffbe0');l.p([(x-4.4,y-h),(x,y-h-4),(x+4.4,y-h)],c)
 def linterna(l,x,y,s=1,c='#e8413c',y0=None):   # farolito chino colgando, y = centro
     if y0 is not None:l.r(x,y0,x,y-5*s,'#4a3030')
@@ -203,8 +207,9 @@ def mesa(l,x,y,w,h,c='#a8703e',mantel=None):
 def ladrillitos(l,x,y,w,h,c,li):
     l.r(x,y,x+w,y+h,c)
     for j in range(0,int(h)+1,4):l.r(x,y+j,x+w,y+j,li);[l.r(x+q,y+j,x+q,min(y+h,y+j+3),li) for q in range((j//4%2)*4+3,int(w),8)]
-def bocina(l,x,y,w=14,h=24,c='#33303f',k='#8a86a0'):a=x-w/2;l.caja(a,y-h+1,w,h,c);l.e(x,y-h*.28,w*.36,w*.36,'#1d1a26');l.e(x,y-h*.28,w*.24,w*.24,k);l.e(x,y-h*.28,w*.1,w*.1,'#1d1a26');l.e(x,y-h*.75,w*.22,w*.22,'#1d1a26');l.e(x,y-h*.75,w*.12,w*.12,k)
-def globo(l,x,y,c,r=5,hilo=14):l.ln([(x,y+r+1),(x+1,y+r+hilo*.5),(x,y+r+hilo)],'#8a7a80');l.e(x,y,r,r*1.15,c);l.e(x-r*.35,y-r*.4,r*.3,r*.35,lt(c,.6));l.p([(x-1,y+r+1),(x+1,y+r+1),(x,y+r)],dk(c,.8))
+def bocina(l,x,y,w=14,h=24,c='#33303f',k='#8a86a0'):a=x-w/2;z=1.16 if on(4)>0 else 1;l.caja(a,y-h+1,w,h,c);l.e(x,y-h*.28,w*.36,w*.36,'#1d1a26');l.e(x,y-h*.28,w*.24*z,w*.24*z,k);l.e(x,y-h*.28,w*.1,w*.1,'#1d1a26');l.e(x,y-h*.75,w*.22,w*.22,'#1d1a26');l.e(x,y-h*.75,w*.12,w*.12,k)
+def globo(l,x,y,c,r=5,hilo=14):
+    y0=y;y=y+round(on(1,x*.4)*1.6);x=x+round(on(1,x*.4+1.3));hilo=hilo+y0-y;l.ln([(x,y+r+1),(x+1,y+r+hilo*.5),(x,y+r+hilo)],'#8a7a80');l.e(x,y,r,r*1.15,c);l.e(x-r*.35,y-r*.4,r*.3,r*.35,lt(c,.6));l.p([(x-1,y+r+1),(x+1,y+r+1),(x,y+r)],dk(c,.8))
 def rayo(l,x0,y0,x1,y1,c='#ffe14d',w=2,n=7,seed=1,ramas=1):
     R=_r.Random(seed);P=[(x0,y0)]+[(x0+(x1-x0)*i/n+R.uniform(-1,1)*(5 if n>5 else 3),y0+(y1-y0)*i/n) for i in range(1,n)]+[(x1,y1)]
     l.ln(P,c,w+1);l.ln(P,'#fffbe0',max(1,w-1))
@@ -216,6 +221,7 @@ def estrella(l,x,y,r,c='#ffd84a',giro=0):l.p([(x+cos(i*pi/5-1.571+giro)*(r if i%
 def brillo(l,x,y,s=2,c='#fff'):l.r(x-s,y,x+s,y,c);l.r(x,y-s,x,y+s,c)
 def corazon(l,x,y,s,c='#ff4d6a'):l.e(x-1.5*s,y-s*.6,1.7*s,1.6*s,c);l.e(x+1.5*s,y-s*.6,1.7*s,1.6*s,c);l.p([(x-3.1*s,y),(x+3.1*s,y),(x,y+3.2*s)],c);l.px(x-1.8*s,y-1.2*s,lt(c,.6))
 def engrane(l,x,y,r,c='#c9a24a',n=8,giro=0,hoyo=None):
+    giro+=(1 if int(x+y)%2 else -1)*_U.u*2*pi/n
     for i in range(n):a=i*2*pi/n+giro;l.p([(x+cos(a-.2)*r*.8,y+sin(a-.2)*r*.8),(x+cos(a-.14)*r*1.16,y+sin(a-.14)*r*1.16),(x+cos(a+.14)*r*1.16,y+sin(a+.14)*r*1.16),(x+cos(a+.2)*r*.8,y+sin(a+.2)*r*.8)],c)
     l.e(x,y,r*.92,r*.92,c);l.aro(x,y,r*.92,1,lt(c,.35),a0=60,a1=220);l.e(x,y,r*.55,r*.55,dk(c,.8));l.e(x,y,r*.28,r*.28,hoyo or dk(c,.45))
 def reloj(l,x,y,r,m='#c9a24a',c='#fff6df',hr=10,mi=2,num=1):
@@ -230,8 +236,8 @@ def monitor(l,x,y,w,h,c='#0f2030',fn=None,pie=1):   # y = base
     l.r(a,b,a+w,b+h,'#2c2e3a');l.r(a,b,a+w,b,'#5a5e70');l.r(a+1,b+1,a+w-1,b+h-1,c);fn(l,a+2,b+2,w-4,h-4) if fn else None
 def codigo(cs=('#ff9a3d','#5fe0c0','#e8e8f0'),seed=1):
     def g(l,x,y,w,h):
-        R=_r.Random(seed)
         for j in range(0,int(h)+1,2):
+            R=_r.Random(seed*50+(j//2+paso(8))%8)
             a=x+R.randint(0,3)
             while a<x+w-2:q=R.randint(2,5);l.r(a,y+j,min(x+w,a+q),y+j,R.choice(cs));a+=q+2;a=a if R.random()<.6 else x+w
     return g
@@ -246,9 +252,9 @@ def gato(l,x,y,s=1,c='#f2a65a',d=1,o='#2a2026'):   # sentado
 def perro(l,x,y,s=1,c='#fff6ea',m='#2f2a33',d=1):   # sentado, manchado
     l.e(x,y-4.4*s,3.8*s,4.6*s,c);l.r(x-3*s,y-2*s,x+3.4*s,y,c);l.e(x+d*1.4*s,y-10.6*s,3.8*s,3.4*s,c);l.e(x+d*4.4*s,y-9.4*s,2.2*s,1.7*s,c);l.r(x+d*6*s,y-10.4*s,x+d*6.4*s,y-9.6*s,'#2a2026');l.e(x-d*1.6*s,y-10*s,1.4*s,3*s,m);l.r(x+d*2.6*s,y-11.6*s,x+d*3*s,y-10.6*s,'#2a2026');l.e(x-1.4*s,y-5*s,1.1*s,1.2*s,m);l.e(x+1.8*s,y-2.6*s,.9*s,.9*s,m);l.e(x-2*s,y-1.4*s,.8*s,.7*s,m);l.r(x-2.6*s,y-7.6*s,x+3*s,y-6.8*s,'#e0453a');l.ln([(x-d*3*s,y-1*s),(x-d*7*s,y-4*s)],c,2)
 def buho(l,x,y,s=1,c='#b98a5a'):l.e(x,y-5*s,4*s,5.2*s,c);l.e(x,y-3.6*s,2.6*s,3.4*s,lt(c,.45));l.p([(x-4*s,y-8*s),(x-3.4*s,y-12*s),(x-1*s,y-9.4*s)],c);l.p([(x+4*s,y-8*s),(x+3.4*s,y-12*s),(x+1*s,y-9.4*s)],c);l.e(x-1.8*s,y-7.6*s,1.7*s,1.7*s,'#fff6df');l.e(x+1.8*s,y-7.6*s,1.7*s,1.7*s,'#fff6df');l.r(x-2*s,y-8*s,x-1.4*s,y-7.2*s,'#2a2026');l.r(x+1.4*s,y-8*s,x+2*s,y-7.2*s,'#2a2026');l.p([(x-.8*s,y-6.4*s),(x+.8*s,y-6.4*s),(x,y-5*s)],'#f0a83a');l.r(x-2*s,y,x-1*s,y+1,'#f0a83a');l.r(x+1*s,y,x+2*s,y+1,'#f0a83a')
-def abeja(l,x,y,s=1,d=1):l.e(x-d*.6*s,y-2.4*s,1.6*s,2*s,'#dff2fa');l.e(x+d*1.4*s,y-2.4*s,1.3*s,1.8*s,'#f4fbff');l.e(x,y,3.2*s,2.2*s,'#ffc93a');l.r(x-1.6*s,y-2*s,x-.8*s,y+2*s,'#3a2a26');l.r(x+.6*s,y-2*s,x+1.4*s,y+2*s,'#3a2a26');l.px(x+d*2.6*s,y-.6*s,'#2a2026')
-def mariposa(l,x,y,s=1,c='#ff9ac8',c2=None):c2=c2 or lt(c,.45);l.p([(x,y),(x-4*s,y-4*s),(x-5*s,y-1*s),(x-1*s,y+.6*s)],c);l.p([(x,y),(x+4*s,y-4*s),(x+5*s,y-1*s),(x+1*s,y+.6*s)],c);l.p([(x,y),(x-3.4*s,y+3*s),(x-1*s,y+3*s)],c2);l.p([(x,y),(x+3.4*s,y+3*s),(x+1*s,y+3*s)],c2);l.px(x-3*s,y-2*s,c2);l.px(x+3*s,y-2*s,c2);l.r(x,y-2*s,x,y+2*s,'#3a2a36')
-def pez(l,x,y,s,c,d=1):l.e(x,y,5*s,3*s,c);l.p([(x+d*4*s,y),(x+d*8*s,y-3*s),(x+d*8*s,y+3*s)],dk(c,.8));l.px(x-d*3*s,y-s*.6,OUT);l.ln([(x-2*s,y-2*s),(x+2*s,y-2*s)],lt(c,.4))
+def abeja(l,x,y,s=1,d=1):x+=round(on(1,x)*1.6);y+=round(on(2,x)*1.6);a=1 if paso(16)%2 else .5;l.e(x-d*.6*s,y-2.4*s*(1.4-a*.4),1.6*s,2*s*a,'#dff2fa');l.e(x+d*1.4*s,y-2.4*s,1.3*s,1.8*s,'#f4fbff');l.e(x,y,3.2*s,2.2*s,'#ffc93a');l.r(x-1.6*s,y-2*s,x-.8*s,y+2*s,'#3a2a26');l.r(x+.6*s,y-2*s,x+1.4*s,y+2*s,'#3a2a26');l.px(x+d*2.6*s,y-.6*s,'#2a2026')
+def mariposa(l,x,y,s=1,c='#ff9ac8',c2=None):c2=c2 or lt(c,.45);x+=round(on(1,y)*2);y+=round(on(2,x)*1.5);w=(1,.72,.35,.72)[paso(16)%4];l.p([(x,y),(x-4*s*w,y-4*s),(x-5*s*w,y-1*s),(x-1*s,y+.6*s)],c);l.p([(x,y),(x+4*s*w,y-4*s),(x+5*s*w,y-1*s),(x+1*s,y+.6*s)],c);l.p([(x,y),(x-3.4*s*w,y+3*s),(x-1*s*w,y+3*s)],c2);l.p([(x,y),(x+3.4*s*w,y+3*s),(x+1*s*w,y+3*s)],c2);l.px(x-3*s*w,y-2*s,c2);l.px(x+3*s*w,y-2*s,c2);l.r(x,y-2*s,x,y+2*s,'#3a2a36')
+def pez(l,x,y,s,c,d=1):x+=round(on(1,y)*2.4);y+=round(on(1,x*.2+1));a=on(4)*1.4*s;l.e(x,y,5*s,3*s,c);l.p([(x+d*4*s,y),(x+d*8*s,y-3*s+a),(x+d*8*s,y+3*s+a)],dk(c,.8));l.px(x-d*3*s,y-s*.6,OUT);l.ln([(x-2*s,y-2*s),(x+2*s,y-2*s)],lt(c,.4))
 def ave(l,x,y,s=1,c='#fff'):l.ln([(x-4*s,y-2*s),(x-1.6*s,y-3*s),(x,y),(x+1.6*s,y-3*s),(x+4*s,y-2*s)],c)
 def paloma(l,x,y,s=1,d=1,c='#fff'):l.e(x,y-3*s,4.6*s,2.8*s,c);l.e(x+d*3.6*s,y-6*s,2*s,1.9*s,c);l.r(x+d*5.4*s,y-6*s,x+d*6.6*s,y-5.4*s,'#f0a83a');l.px(x+d*4*s,y-6.4*s,'#2a2026');l.p([(x-d*3*s,y-4*s),(x-d*9*s,y-3*s),(x-d*8*s,y-1*s),(x-d*3*s,y-1*s)],c);l.e(x-d*.6*s,y-3.6*s,3*s,1.6*s,dk(c,.88));l.r(x-.6*s,y-.4*s,x-.6*s,y,'#e08a4a');l.r(x+1*s,y-.4*s,x+1*s,y,'#e08a4a')
 def flamenco(l,x,y,s=1,d=1,c='#ff8fb4'):l.r(x,y-10*s,x,y,'#e8708f');l.ln([(x+2*s,y-10*s),(x+3*s,y-6*s),(x,y-5*s)],'#e8708f');l.e(x,y-12*s,5*s,3.2*s,c);l.p([(x-d*4*s,y-13*s),(x-d*8*s,y-11*s),(x-d*3*s,y-10*s)],dk(c,.85));l.ln([(x+d*4*s,y-13*s),(x+d*6.4*s,y-16*s),(x+d*4.4*s,y-19*s),(x+d*5.6*s,y-22*s)],c,2);l.e(x+d*6*s,y-22.4*s,1.9*s,1.6*s,c);l.r(x+d*7.6*s,y-22*s,x+d*8.4*s,y-20.6*s,'#3a2a36')
@@ -258,8 +264,19 @@ def venado(l,x,y,s=1,d=1,c='#c98a52'):
     for k in(0,1.6):l.ln([(x+d*(7.6+k)*s,y-20*s),(x+d*(7+k*2)*s,y-24*s),(x+d*(8.4+k*2)*s,y-27*s)],'#efe0c0');l.ln([(x+d*(7+k*2)*s,y-24*s),(x+d*(4.8+k*3.4)*s,y-26*s)],'#efe0c0')
     l.e(x-d*6.4*s,y-11*s,1.4*s,1.4*s,'#fff4e0');[l.px(x+u*s,y+v*s,'#fff0d8') for u,v in((-3,-11.6),(0,-12),(-1,-10),(2,-11),(-4,-10))]
 def calaca(l,x,y,s,c='#f4efe0',o='#1a1620'):l.e(x,y,5*s,4.4*s,c);l.r(x-2.8*s,y+3*s,x+2.8*s,y+5.6*s,c);l.e(x-2*s,y+.4*s,1.5*s,1.5*s,o);l.e(x+2*s,y+.4*s,1.5*s,1.5*s,o);l.px(x,y+2.4*s,o);[l.r(x+q*s,y+4*s,x+q*s,y+5.6*s,o) for q in(-1.4,0,1.4)]
-def murcielago(l,x,y,s=1,c='#241a2c'):l.p([(x-7*s,y-3*s),(x-3*s,y-2*s),(x-1*s,y-1*s),(x-1*s,y-3*s),(x,y-2*s),(x+1*s,y-3*s),(x+1*s,y-1*s),(x+3*s,y-2*s),(x+7*s,y-3*s),(x+5*s,y+1*s),(x+3*s,y),(x,y+2.4*s),(x-3*s,y),(x-5*s,y+1*s)],c)
+def murcielago(l,x,y,s=1,c='#241a2c'):a=(0,2,4,2)[paso(16)%4]*s;x+=round(on(1,x)*2);l.p([(x-7*s,y-3*s+a),(x-3*s,y-2*s),(x-1*s,y-1*s),(x-1*s,y-3*s),(x,y-2*s),(x+1*s,y-3*s),(x+1*s,y-1*s),(x+3*s,y-2*s),(x+7*s,y-3*s+a),(x+5*s,y+1*s),(x+3*s,y),(x,y+2.4*s),(x-3*s,y),(x-5*s,y+1*s)],c)
 # ---------- orillas: asoman a los lados de la ficha de y 100 para abajo
 def orilla(f,fn,y0=112,paso=24,y1=H,des=11,o=1):
     for i,y in enumerate(range(y0,y1,paso)):
         for d,x in((1,3),(-1,W-4)):l=C();fn(l,x,y+(des if d<0 else 0),d,i);f.pon(l,o)
+
+# ---------- movimiento propio de cada cosa (lo usa F al dibujarla)
+for _f in(oveja,gato,perro,buho,venado,paloma,flamenco):
+    _f.mov=lambda l_x,y=0,s=1,*z,_n=_f.__name__,**k:respira(round(y-(5 if _n in('oveja','venado') else 3)*(s if isinstance(s,(int,float)) else 1)),l_x*.3)
+linterna.mov=lambda x,y,s=1,*z,**k:mece(-2,2.4 if s>.9 else 1.6,x*.09,26,1) if (len(z)>1 or 'y0' in k) else None
+isla.mov=lambda x,*z,**k:flota(1.4,x*.05)
+estandarte.mov=lambda x,y0,w,h,*z,**k:mece(y0+3,1.6,x*.08,h,1)
+nenufar.mov=lambda x,*z,**k:flota(1,x*.1)
+arbol.mov=lambda x,y,h,*z,**k:mece(y-h*.4,1.2,x*.07,h*.6)
+pino.mov=lambda x,y,h,*z,**k:mece(y-h*.3,.9,x*.07,h*.7)
+lampara.mov=lambda x,y0,y,*z,**k:mece(y0-1,1.5,x*.05,24,1)
