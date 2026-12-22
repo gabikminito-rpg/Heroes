@@ -11,3 +11,12 @@
 2. Enemigos: medidas con `Object.assign(SLM,…)` y `Object.assign(SLB,…)`, y qué sale en `CHD[21]={k:[…],m:'…',e:'…'}` (sin `e` = mezcla).
 3. Jefe: `DGS.b_nombre={…}`, `DGST[210]='b_nombre'`; élites de mezcla en `DGEL`. Nombre en `BOSSN`.
 4. Mapa: subir `MAPN`.
+
+# Capítulos 21 a 40 (`cap21_40/`)
+Correr todo dentro de `enemigos_kit/cap21_40/`. No depende de los archivos de 7 a 20.
+- Fondos: `fe.py` (motor), `f21.py`, `f27.py`, `f31.py`, `f36.py` (escenas). `python3 exf.py` → `a/bgc_21..40.webp` y `bgn.json`.
+- Enemigos: `motor.py`, `e21.py` (21 a 28) y `e30.py` (30 a 40), 56 en total. Ver: `python3 ver2.py salida.png e30`.
+- Jefes: `motorj.py` (motor), `j21.py` (21 a 30), `j31.py` (31 a 40) con idle, a1, a2 y ult; `ent.py` = una entrada distinta por jefe (72 cuadros). Ver: `python3 verj.py salida.png j31 j40` y `python3 vere.py salida.png j40`.
+- Exportar: `python3 exporta40.py [enem|jefes]` → hojas en `a/`, `enem.json` y `jefes.json`.
+- `integra40.py`: con esto se armó `index.html` (parte del commit 2c9be52). Solo de referencia: correrlo de nuevo borra lo que se haya cambiado después.
+- En `index.html`: `REG`, `BOSSN`, `BGN`, `C40M`/`C40B`, `CHD[21..40]`, `DGS.b_*` (`tl.c` = colores del título), `DGST`, `DGEL`, `MAPN=40`.
