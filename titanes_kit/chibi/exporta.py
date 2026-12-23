@@ -4,16 +4,20 @@ from multiprocessing import Pool
 from PIL import Image
 OUT='/home/claude/titan/juego/a/'
 # parte que se hornea en cada animacion (lo demas lo pinta el juego: katanas, tambores y alas del frente)
-def parte(h,k): return 'todo' if h in('mary','garra') or k=='ent' or k=='ko' and h!='lana' else 'cuerpo'
-NV=('lana','garra','astra')
+def parte(h,k):
+    if h in NV2: return 'todo'
+    return 'todo' if h in('mary','garra') or k=='ent' or k=='ko' and h!='lana' else 'cuerpo'
+NV=('lana','garra','astra'); NV2=('brisa','ovillo','brigid')
 def tabla(h):
+    if h in NV2: from an_nuevas2 import ANN2; return ANN2[h]
     if h in NV: from an_nuevas import ANN; return ANN[h]
     from animc import anims; return anims(h)
 def f(a):
     h,k,i=a
     from rigc import chibi,SU,ESC; import math
     q=tabla(h)[k][0](i)
-    if h in NV: from nuevas import NU; p=NU[h](parte(h,k),**q)
+    if h in NV2: from nuevas2 import NU; p=NU[h](parte(h,k),**q)
+    elif h in NV: from nuevas import NU; p=NU[h](parte(h,k),**q)
     else: p=chibi(h,parte(h,k),**q)
     if h=='mary' and k=='cub': pass
     p.a[p.oy+SU:]=False
@@ -29,7 +33,7 @@ if __name__=='__main__':
     R=json.load(open(OUT+'../meta.json')) if os.path.exists(OUT+'../meta.json') else {}
     for h in sys.argv[1].split(','):
         A=tabla(h); K=sys.argv[2].split(',') if len(sys.argv)>2 else list(A); J=[(h,k,i) for k in K for i in range(A[k][1])]; D={k:[None]*A[k][1] for k in K}; OF={k:[None]*A[k][1] for k in K}
-        with Pool(2) as P:
+        with Pool(4) as P:
             for k,i,a,ax,fy,of in P.imap_unordered(f,J,6): D[k][i]=a; OF[k][i]=of
         R.setdefault(h,{'M':{},'O':{}})
         for k in K:

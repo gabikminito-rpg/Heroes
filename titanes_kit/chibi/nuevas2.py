@@ -214,21 +214,16 @@ def florete(p,gt,L=1):
     m=p.taper([(140,86),(140,30),(140,-40*L)],(4.6,3.6,1)); p.vol(m,AG,1); p.put(p.line([(141,84),(141,-30*L)]),'#ffffff',m)
     if gt('brillo'):
         for k in (0,1): p.put(p.taper([(140-6,-10+k*30),(140,-14+k*30),(140+6,-10+k*30)],(.4,2,.4)),'#ffffff')
+LO=('#a88ad8','#5a3ca0','#3a2470','#1c1038')            # morado oscuro de Bridget
 def medalla(p,gt):
-    """medallon de esgrima detras: aro de plata con laureles y dos floretes cruzados"""
-    cx,cy,R=80,52,80; w=gt('w')
-    a=p.disc(cx,cy,R)&~p.disc(cx,cy,R-7); p.vol(a,AG,2)
-    a=p.disc(cx,cy,R-9)&~p.disc(cx,cy,R-12); p.part(a,LA[1],LA[3])
+    """dos floretes gigantes cruzados detras, con cazoleta de plata y borla morada"""
+    cx,cy=80,62; w=gt('w')
     for f in (-1,1):
-        for k in range(9):
-            t=math.radians(200+k*16) if f<0 else math.radians(-20-k*16); x,y=cx+math.cos(t)*(R+5),cy-math.sin(t)*(R+5)
-            with p.tf((x,y),math.degrees(-t)+90*f): q=p.poly([(x-3,y,c),(x,y-7,c),(x+3,y,c),(x,y+3,c)]); p.vol(q,GO,1)
-    for a_ in (-38,38):
-        with p.tf((cx,cy+10),a_):
-            q=p.taper([(cx,cy+60),(cx,cy-60)],(4,1.2)); p.vol(q,AG,1); q=p.poly([(cx-9,cy+44,c),(cx+9,cy+44,c),(cx+7,cy+38),(cx,cy+35,c),(cx-7,cy+38)]); p.vol(q,AG,1)
-    for k in range(12):
-        t=k*.5236+w*.4; x,y=cx+math.cos(t)*(R-24),cy+math.sin(t)*(R-24)
-        if k%3==0: estrella(p,x,y,3.6,('#ffffff','#ece4ff','#a88aff','#33226e'),.3)
+        with p.tf((cx,cy),180+f*36+math.sin(w)*.6,(0,-4),1.12):
+            q=p.taper([(cx,cy+86),(cx,cy+30),(cx,cy-40),(cx,cy-104)],(5,5,4,1.2)); p.vol(q,AG,1); p.put(p.line([(cx+1,cy+26),(cx+1,cy-96)]),'#ffffff',q)
+            q=p.taper([(cx,cy+112),(cx,cy+92)],(6,6)); p.vol(q,LO,1); q=p.disc(cx,cy+114,4.6); p.vol(q,AG,1)
+            q=p.poly([(cx-15,cy+92,c),(cx+15,cy+92,c),(cx+13,cy+84),(cx,cy+79,c),(cx-13,cy+84)]); p.vol(q,AG,2); q=p.disc(cx,cy+86,3); p.vol(q,LO,1)
+            b=p.taper([(cx+4,cy+114),(cx+10,cy+124),(cx+8,cy+134)],(4,5,2)); p.vol(b,LO,1)
 def careta(p,x,y,k=1):
     """careta de esgrima de malla con la cruz de lila"""
     with p.tf((x,y),-14,(0,0),k):
@@ -265,8 +260,8 @@ def brigid(parte='todo',**Q):
             # piernas: calzon blanco, medias largas y zapatillas
             for x in (66,94):
                 m=p.poly([(x-9,116,c),(x+9,116,c),(x+8,128,c),(x-8,128,c)]); p.vol(m,BLA,2)
-                m=p.poly([(x-7.5,127,c),(x+7.5,127,c),(x+7,140,c),(x-7,140,c)]); p.vol(m,BLA,1); p.put(p.line([(x-7,129),(x+7,129)]),LA[2],m)
-                m=p.poly([(x-9,139,c),(x+9,139,c),(x+11,146.5,c),(x-10,146.5,c)]); p.vol(m,LA,2); p.put(m&(p.yy>144.4),LA[3])
+                m=p.poly([(x-7.5,127,c),(x+7.5,127,c),(x+7,140,c),(x-7,140,c)]); p.vol(m,BLA,1); q=p.poly([(x-7.5,127,c),(x+7.5,127,c),(x+7.5,131,c),(x-7.5,131,c)]); p.vol(q,LO,1)
+                m=p.poly([(x-9,139,c),(x+9,139,c),(x+11,146.5,c),(x-10,146.5,c)]); p.vol(m,LO,2); p.put(m&(p.yy>144.4),LO[3])
             # chaqueta de esgrima: cuerpo blanco, cierre en diagonal y peto de plata
             m=p.poly([(60,104,c),(100,104,c),(104,118,c),(56,118,c)]); p.vol(m,BLA,3)
             with p.tf((56,100),gt('la')):
@@ -274,11 +269,11 @@ def brigid(parte='todo',**Q):
                 careta(p,34,120+math.sin(w)*1,1); mano(p,40,124,SKL,6)
             m=p.poly([(60,90,c),(100,90,c),(102,106),(98,110,c),(62,110,c),(58,106)]); p.vol(m,BLA,2)
             p.put(p.line([(70,90),(92,108)]),BLA[3],m); [p.put(p.disc(x,y,1),LA[2],m) for x,y in ((76,95),(82,100),(88,105))]
-            m=p.poly([(62,96,c),(74,92),(78,104),(72,110,c),(62,108)]); p.vol(m,AG,2); estrella(p,69,101,4,('#ffffff','#ece4ff','#a88aff','#33226e'),.36)
-            m=p.poly([(57,108,c),(103,108,c),(103,113,c),(57,113,c)]); p.vol(m,LA,1); q=p.disc(80,110.5,3.4); p.vol(q,AG,1)
-            m=p.poly([(66,88,c),(94,88,c),(92,95,c),(68,95,c)]); p.vol(m,BLA,1); p.put(p.line([(68,92),(92,92)]),LA[1],m)
+            m=p.poly([(62,96,c),(74,92),(78,104),(72,110,c),(62,108)]); p.vol(m,LO,2); estrella(p,69,101,4,('#ffffff','#ece4ff','#a88aff','#33226e'),.36)
+            m=p.poly([(57,108,c),(103,108,c),(103,113,c),(57,113,c)]); p.vol(m,LO,1); q=p.disc(80,110.5,3.4); p.vol(q,AG,1)
+            m=p.poly([(66,88,c),(94,88,c),(92,95,c),(68,95,c)]); p.vol(m,BLA,1); p.put(p.line([(68,92),(92,92)]),LO[1],m)
             # hombros con capa corta lila
-            m=p.poly([(60,90,c),(46,96),(40,110),(52,108),(60,100)]); p.vol(m,LA,2)
+            m=p.poly([(60,90,c),(44,96),(36,114),(46,112),(52,118),(60,100)]); p.vol(m,LO,2); p.put(m&~sh(m,1,1),LO[0])
             with p.tf((80,78),gt('hr'),(0,14.5+gt('hy')),1.5): cab_brigid(p,ojos_t('brigid',Q),**Q); (llamas(p,'brigid',Q) if gt('furia')>.5 else None)
             with p.tf((104,100),gt('ra'),(-gt('ral')*.42,gt('ral'))):
                 with p.tf((140,112),gt('hh'),(0,0)): florete(p,gt)
