@@ -122,7 +122,7 @@ def lz_u(im,f,S):
     # manchas de fondo que entran primero
     fo=eo((f-4)/8)*(1-cl((f-60)/7))
     if fo>.05:
-        for i,(dx,dy,r,c) in enumerate(((-62,-20,30,1),(64,-26,30,2),(-60,38,26,2),(62,36,28,1),(0,-54,24,1))):mancha(im,cx+dx,cy+dy,r*fo,c,i+3,.9,cl((f-14)/20))
+        for i,(dx,dy,r,c) in enumerate(((-62,-20,30,1),(64,-26,30,2),(-60,32,22,2),(62,30,23,1),(0,-54,24,1))):mancha(im,cx+dx,cy+dy,r*fo,c,i+3,.9,cl((f-14)/20)*(1 if dy<0 else .35))
     if f<12:monstruo(im,cx,cy,R,0,f,1,cl((f+1)/11));return
     if f<58:
         ab=.18+.16*sin(f*.5)
@@ -134,14 +134,14 @@ def lz_u(im,f,S):
         z=1+.30*max(0,1-abs(f-12)/3)*.5
         for h in MB:
             if 0<=f-h<4:z=1.16-.04*(f-h)
-        if f>=43:ab=eo((f-43)/6);z=1+.34*eo((f-43)/8)
+        if f>=43:ab=eo((f-43)/6);z=1+.20*eo((f-43)/8)
         ojo=.1 if f in(22,23,34) else 1;tem=2*sin(f*2.4) if f>=46 else 0
         if f>=43:   # jala pintura hacia la boca
             for i in range(9):
                 pts=[]
                 for q in range(24):u=q/23;rr=(150-118*u);a=i*TAU/9+u*2.0+f*.23;pts.append((cx+rr*cos(a),cy+12+rr*.62*sin(a)))
                 k=eo((f-43)/5);m=path(pts,.8,4.2*k+.4);im[grow(m)]=TIN;im[m]=NEO[i%3];im[m&~sft(m,1,1)]=NEOL[i%3]
-        monstruo(im,cx+tem,cy-(4 if f<16 else 0),R*z,ab,f,ojo,1,(sin(f*.4),.7))
+        monstruo(im,cx+tem,cy+(5 if f>=43 else 0),R*z,ab,f,ojo,1,(sin(f*.4),.7))
         for h in MB:
             j=f-h
             if 0<=j<12:
@@ -152,9 +152,9 @@ def lz_u(im,f,S):
         return
     j=f-58
     if j<9:   # cierra de golpe, se infla y revienta
-        z=1.34+.05*j if j<5 else 1.55;fl=j<2
+        z=1.20+.025*j;fl=j<2
         if j<2:im[star(cx,cy,(110,96)[j])]=WH
-        if j<6:monstruo(im,cx+3*sin(j*3),cy,R*z,.0,f,.12,1)
+        if j<6:monstruo(im,cx+3*sin(j*3),cy+5,R*z,.0,f,.12,1)
     if j>=5:
         e=j-5;v=1-cl((e-9)/8)
         if e<2:im[star(cx,cy,(110,90)[e])]=WH;im[star(cx,cy,(84,70)[e],1)]=NEO[2]

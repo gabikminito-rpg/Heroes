@@ -52,10 +52,10 @@ def at_a(im,f,S):
 # --- habilidad: buho en picada, pasa por cada punto que pega
 XS=[70,152,112,44,180];HS=[6,11,16,21,26]
 def pos(f):
-    K=[(-3,14,-26)]+[(h,x,104-(i%2)*10) for i,(h,x) in enumerate(zip(HS,XS))]+[(40,250,-60)]
+    K=[(-1,112,30)]+[(h,x,104-(i%2)*10) for i,(h,x) in enumerate(zip(HS,XS))]+[(38,214,46)]
     for a,b in zip(K,K[1:]):
         if a[0]<=f<b[0]:
-            k=(f-a[0])/(b[0]-a[0]);kk=k*k*(3-2*k) if a[0]>=6 and b[0]<=26 else (k**1.35 if a[0]<6 else k**1.2);y=lerp(a[2],b[2],kk)-(52*sin(pi*k) if a[0]>=6 and b[0]<=26 else 0);return lerp(a[1],b[1],kk),y
+            k=(f-a[0])/(b[0]-a[0]);kk=k*k*(3-2*k) if a[0]>=6 and b[0]<=26 else (k**1.35 if a[0]<6 else eo(k));y=lerp(a[2],b[2],kk)-(52*sin(pi*k) if a[0]>=6 and b[0]<=26 else 0);return lerp(a[1],b[1],kk),y
     return K[-1][1:]
 def at_s(im,f,S):
     if f<24:   # luna que mira de fondo
@@ -74,11 +74,14 @@ def at_s(im,f,S):
             for z in range(4):
                 a=q.uniform(-2.9,-.2);v=q.uniform(14,34);k=j/30;xx=x+cos(a)*v*eo(k*2)+5*sin(j*.35+z*2);yy=y-14+sin(a)*v*eo(k*2)+44*k*k
                 pluma(im,xx,min(139,yy),12*(1-.35*k),.9*sin(j*.3+z)+z,NOC if z%2 else LUN)
-    if f<40:
+    if f>=35 and f<50:
+        q=random.Random(6)
+        for z in range(10):a=z*TAU/10;k=(f-35)/15;pluma(im,212+cos(a)*30*eo(k*1.6)-6*k,48+sin(a)*22*eo(k*1.6)+46*k*k,12*(1-.4*k),a+f*.3,NOC if z%3 else LUN)
+    if f<39:
         x,y=pos(f);x2,y2=pos(f+.6);x0,y0=pos(f-.8);til=max(-.75,min(.75,(x2-x0)*.02));d=min(abs(f-h) for h in HS)
         for t in range(1,5):   # estela
             a,b=pos(f-t*.55);m=ell(a,b,15-2.6*t,12-2*t);im[m&(BAY<.62-.1*t)]=NOC[3] if t<3 else NOC[2]
-        vy=y2-y0;buho(im,x,y,23,(-.95 if vy>3 else .55*sin(f*1.7)+.2),til,1,NOC,1 if d<=2 else 0)
+        vy=y2-y0;sz=23*eo((f+2)/5)*(1-cl((f-34)/5));buho(im,x,y,sz,(-.95 if vy>3 else .55*sin(f*1.7)+.2),til,1,NOC,1 if d<=2 else 0)
         if f in HS:im[star(round(x),round(y+26),30)]=WH
     j=f-26
     if 0<=j<22:
@@ -103,7 +106,7 @@ def at_u(im,f,S):
     sube=eo(f/14);cae=cl((f-47)/7);r=34*sube*(1-cae**1.4)
     if r>2 and f<55:lunota(im,112,40+(1-sube)*30,r,f)
     if 14<=f<47:   # el buho cruza frente a la luna y avienta las lanzas
-        k=eo((f-14)/6);buho(im,112,lerp(-30,44,k)+2*sin(f*.4),19,.85*sin(f*.62),0,1 if f%19 else 0)
+        k=eo((f-13)/6);buho(im,112,44+2*sin(f*.4),19*k,.85*sin(f*.62),0,1 if f%19 else 0)
     for i,x in enumerate(UX):
         j=f-(26+i*6)
         if -6<=j<0:k=(j+6)/6;lanza(im,lerp(112+(x-112)*.4,x,k**1.4),lerp(34,104,k**2.1),34,pi+(x-112)*-.004*(1-k),1.15)

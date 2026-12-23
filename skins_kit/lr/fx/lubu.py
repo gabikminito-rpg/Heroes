@@ -57,14 +57,23 @@ def lb_s(im,f,S):
         if j<16:aro(im,112,142,14+92*eo(j/10),4+14*eo(j/10),max(1.3,7*(1-j/14)),JAD[3],JAD[0])
         cracks(im,112,143,j+1,JAD[3],JAD,8);hit(im,112,138,j,[JAD[1],JAD[2],OJ[3],OJ[4],JAD[4],WH],2.2,.38,11);polvo(im,112,128,j,24,34,96,[JAD[3],OJ[3],JAD[4],OJ[4]],9,26)
         if j==0:S.p.add(9,112,138,5,7,(14,24),'rock',[JAD[0],JAD[1],JAD[2],JAD[3],JAD[4],WH],30,sz=(3,6))
+    k=eo((f-19)/4)*(1-cl((f-40)/6))   # nube de donde sale la pata
+    if k>.08:
+        im[:20,60:165]=G
+        for c,o in((JAD[1],0),(JAD[2],-3),(JAD[3],-6)):
+            m=np.zeros((H,W),bool)
+            for z in range(-3,4):m|=ell(112+z*15*k+2*sin(f*.5+z),23+o*k+2*(z%2),15*k,(13-abs(z)*1.8)*k)
+            if o==0:im[grow(m)]=JAD[0]
+            im[m]=c
+        for z in(-1,1):m=path([(112+z*(8+q*3.2)*k,23*1.0+3*sin(q*.9+f*.4)*k) for q in range(9)],1.2);im[m]=JAD[4]
     piso(im,157)
 # --- ultimate: un dragon cruza el campo
-KP=[(-4,-46,52),(3,8,58),(8,64,112),(12,120,126),(15,176,112),(19,206,70),(22,166,38),(26,112,30),(29,58,48),(32,38,86),(36,82,118),(40,142,106),(43,172,58),(45,150,10),(46.5,122,-22),(47.6,112,20),(49,112,118),(52,112,240),(62,112,640)]
+KP=[(-4,-136,46),(3,8,58),(8,64,112),(12,120,126),(15,176,112),(19,206,70),(22,166,38),(26,112,30),(29,58,48),(32,38,86),(36,82,118),(40,142,106),(43,172,54),(45,150,16),(46.5,124,-6),(47.6,112,22),(49,112,118),(52,112,240),(62,112,640)]
 _c=None
 def ruta():
     global _c
     if _c is None:
-        P_=suave_([(a,b) for _,a,b in KP]);_c=P_
+        P_=suave_([(a+78,b+40) for _,a,b in KP]);_c=P_
     return _c
 def suave_(pts):
     """curva con el tiempo de cada punto"""
@@ -108,7 +117,7 @@ def dragon(im,f,L=330,r0=13.5,op=.5,yc=999):
         x,y,a,t=B[i];r=rad(t)
         if not(-30<x<W+30 and -30<y<H+30):continue
         nx,ny=-sin(a),cos(a);s=1 if cos(a)>=0 else -1
-        if abs(cos(a))<.35:s=1 if x<112 else -1
+        if abs(cos(a))<.35:s=1 if x<190 else -1
         if i%3==0 and t>16:   # cresta dorada
             b=(x-nx*s*r*.8,y-ny*s*r*.8);m=pm([(b[0]+cos(a)*r*.42,b[1]+sin(a)*r*.42),(b[0]-cos(a)*r*.95-nx*s*r*.85,b[1]-sin(a)*r*.95-ny*s*r*.85),(b[0]-cos(a)*r*.42,b[1]-sin(a)*r*.42)]);im[grow(m)]=OJ[0];im[m]=OJ[2] if i%2 else OJ[3]
         if i in(24,58) and t>16:   # patas
@@ -136,25 +145,25 @@ def lb_u(im,f,S):
             t0=-2+i*2.1;j=f-t0-2
             if 0<=j<14 and t0<45:a,b=at(t0);q=random.Random(i);humo(im,a+q.uniform(-6,6),b+q.uniform(-4,8),j/14,11,(JAD[4],JAD[3]),JAD[2],6,i,.7,8)
     for i,h in enumerate(HU):
-        j=f-h;x,y=at(h);x=max(24,min(200,x))
+        j=f-h;x,y=at(h);x=max(102,min(278,x))
         if 0<=j<12:hit(im,x,y+8,j,[JAD[1],JAD[2],OJ[3],OJ[4],JAD[4],WH],1.35);polvo(im,x,y+6,j,12,14,50,[JAD[3],OJ[3],JAD[4],OJ[4]],i)
         if 0<=j<12:rasgu(im,x,y+4,34,(-.7,.7,.2,-.4,.8)[i],j,12,15,3,15,i*7)
     D=np.full_like(im,0);D[:]=G
     op=.95 if min(abs(f-h) for h in HU+[49])<=2 else .35;dragon(D,f,330,13.5,op)
-    if f>=44:D[int(143):]=G
+    if f>=44:D[183:]=G
     v=~((D[...,0]==0)&(D[...,1]==255)&(D[...,2]==0));im[v]=D[v]
     j=f-49
     if 0<=j:
         if j<14:   # columnas de fuego de jade
             for z,dx in enumerate((-78,-40,0,40,78)):
                 e=j-abs(dx)*.06
-                if e>=0:tajo(im,('line',112+dx,150,112+dx*1.12,150-(120 if dx==0 else 88 if abs(dx)<50 else 58)*eo((e+1)/4)),e+1,17,JT,34 if dx==0 else 24,z+3,.3,2.2,2,8,8,.05)
-        if j<2:im[star(112,122,110)]=WH;im[star(112,122,84,1)]=JAD[4]
-        if j<18:aro(im,112,142,16+100*eo(j/10),4+15*eo(j/10),max(1.4,9*(1-j/15)),JAD[3],JAD[0]);aro(im,112,142,8+76*eo(j/12),3+11*eo(j/12),max(1.2,5*(1-j/15)),OJ[3],OJ[0])
-        hit(im,112,138,j,[JAD[1],JAD[2],OJ[3],OJ[4],JAD[4],WH],2.6,.4,12)
-        if j<16:cracks(im,112,144,j+1,JAD[3],JAD,9)
-        polvo(im,112,126,j,22,56,112,[JAD[3],OJ[3],JAD[4],OJ[4]],11,26)
-        if j==0:S.p.add(12,112,138,6,8,(14,22),'rock',[JAD[0],JAD[1],JAD[2],JAD[3],JAD[4],WH],40,sz=(3,6))
-    piso(im,157)
+                if e>=0:tajo(im,('line',190+dx,190,190+dx*1.12,190-(120 if dx==0 else 88 if abs(dx)<50 else 58)*eo((e+1)/4)),e+1,17,JT,34 if dx==0 else 24,z+3,.3,2.2,2,8,8,.05)
+        if j<2:im[star(190,162,110)]=WH;im[star(190,162,84,1)]=JAD[4]
+        if j<18:aro(im,190,182,16+100*eo(j/10),4+15*eo(j/10),max(1.4,9*(1-j/15)),JAD[3],JAD[0]);aro(im,190,182,8+76*eo(j/12),3+11*eo(j/12),max(1.2,5*(1-j/15)),OJ[3],OJ[0])
+        hit(im,190,178,j,[JAD[1],JAD[2],OJ[3],OJ[4],JAD[4],WH],2.6,.4,12)
+        if j<16:cracks(im,190,184,j+1,JAD[3],JAD,9)
+        polvo(im,190,166,j,22,56,190,[JAD[3],OJ[3],JAD[4],OJ[4]],11,26)
+        if j==0:S.p.add(12,190,178,6,8,(14,22),'rock',[JAD[0],JAD[1],JAD[2],JAD[3],JAD[4],WH],40,sz=(3,6))
+    piso(im,197)
 if __name__=='__main__':
-    k=sys.argv[1];d=dict(a=(132,88,26,lb_a,2,4,9),s=(224,160,60,lb_s,1,9,10),u=(224,160,72,lb_u,1,9,10))[k];fr=salva('px_lubu_jade_'+k,*d);Q=dict(z=[8,15,22,29,40,47],a=[1,4,8,12,15,17,20,23],s=[2,4,7,8,11,12,16,19,21,24,28,30,31,33,36,44],u=[2,5,8,12,15,19,22,26,29,33,36,40,44,47,48,49,50,52,56,62])[k];ver(fr,Q,4,dict(a=3,s=2,u=2)[k],f'/tmp/fx4/v_{k}.png')
+    k=sys.argv[1];d=dict(a=(132,88,26,lb_a,2,4,9),s=(224,160,60,lb_s,1,9,10),u=(302,200,72,lb_u,1,9,10))[k];fr=salva('px_lubu_jade_'+k,*d);Q=dict(z=[8,15,22,29,40,47],a=[1,4,8,12,15,17,20,23],s=[2,4,7,8,11,12,16,19,21,24,28,30,31,33,36,44],u=[2,5,8,12,15,19,22,26,29,33,36,40,44,47,48,49,50,52,56,62])[k];ver(fr,Q,4,dict(a=3,s=2,u=2)[k],f'/tmp/fx4/v_{k}.png')

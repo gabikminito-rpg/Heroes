@@ -68,7 +68,9 @@ def kagura(k,i):
     par=f.m((250,338),(.24,1),(.16,1));rp(f,par,'a83a14 e07a24 ffb23a ffe07a',62,150)
     if A:pal=f.m((230,350),(.03,.24),(.7,1))&~cara;rp(f,pal,'ffd45a ffeeb0 ffffff',170,245)
     rj=f.m((338,13),(.5,1),(.3,1))&~(cara&(f.S<.6));cu_=rj&(f.Y>122+dy)&~f.m((5,13),(.5,1),(.3,1));rp(f,cu_,'10163e 1c2662 2e3c92 4458b8',62,118);po=rj&(f.Y<=122+dy)&~cara&~f.m((5,13),(.5,1),(.3,1));rp(f,po,'c8641c ffa02e ffd45a',62,112)
-    pel=f.m((5,30),(.5,1),(.3,1))&~cara|f.m((8,30),(.62,1),(.42,1))&cara&(f.Y<104+dy);pel&=~cu_&~po;lg=k=='b' and i>=16;bo2=pel&(f.Y>128+dy)&(~muta(f,0,0,999,999) if lg else True);bo2=(pel&(f.Y>128+dy)) if not lg else (pel&(f.H>18)&(f.Y>150+dy)&muta(f,130+dx,0,200+dx,999));pel&=~bo2;rp(f,bo2,'ffc02e ffe88a',110,200);rp(f,pel,'4a1a50 74286e 9c3c8c c05aa4',95,160)
+    pel=f.m((5,30),(.5,1),(.3,1))&~cara|f.m((8,30),(.62,1),(.42,1))&cara&(f.Y<104+dy);pel&=~cu_&~po;lg=k=='b' and i>=16;bo2=pel&(f.Y>128+dy)&(~muta(f,0,0,999,999) if lg else True);bo2=(pel&(f.Y>128+dy)) if not lg else (pel&(f.H>18)&(f.Y>150+dy)&muta(f,130+dx,0,200+dx,999))|(pel&muta(f,73,143,113,999));pel&=~bo2
+    if lg:pel&=~muta(f,113,163,136,999)
+    rp(f,bo2,'ffc02e ffe88a',110,200);rp(f,pel,'4a1a50 74286e 9c3c8c c05aa4',95,160)
     cl=f.m((8,26),(.16,.46),(.9,1))&muta(f,130+dx,62+dy,210+dx,82+dy)&~cara;rp(f,cl,'d880c0 f4b0dc',170,215)
     bor=f.m((36,58),(.45,1),(.55,1))&(f.Y>120+dy);rp(f,bor,'ffc02e ffe88a',150,220)
     q=cu_

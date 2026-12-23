@@ -63,14 +63,14 @@ def kg_a(im,f,S):
         for i in range(8):   # pedacitos de papel
             a=i*TAU/8+.2;d=8+34*eo(e/7);x,y=cx+cos(a)*d,cy+sin(a)*d*.8+e*e*.3;m=pm(tr([(-1,-.7),(1,-.5),(.8,.8),(-.9,.6)],a+e*.5,4.4*(1-e/11),x,y));im[grow(m)]=FC[0][0];im[m]=FC[0][2] if i%2 else OR[2]
 # --- habilidad: lluvia de faroles
-XS=[60,164,92,136,40,112];HS=[14,17,20,23,26,29]
+XS=[124,228,156,200,104,176];HS=[14,17,20,23,26,29]
 def kg_s(im,f,S):
     # guirnalda que baja y de la que se sueltan
     baja=eo(f/7);sube=cl((f-30)/9)
-    y0=-16+30*baja-34*sube;cu=lambda x:y0+15*sin(pi*(x+4)/232)
+    y0=-16+30*baja-34*sube;cu=lambda x:y0+15*sin(pi*(x-20)/232)
     if y0>-16:
-        P_=[(x,cu(x)) for x in range(-4,230,8)];m=path(P_,1);im[grow(m)]=(70,30,20);im[m]=(196,120,60)
-        for i in range(13):x=8+i*17.4;c=i%5;b=pm([(x-4,cu(x)),(x+4,cu(x)),(x,cu(x)+7+sin(f*.5+i))]);im[grow(b)]=FC[c][0];im[b]=FC[c][2]
+        P_=[(x,cu(x)) for x in range(-4,296,8)];m=path(P_,1);im[grow(m)]=(70,30,20);im[m]=(196,120,60)
+        for i in range(17):x=6+i*17.4;c=i%5;b=pm([(x-4,cu(x)),(x+4,cu(x)),(x,cu(x)+7+sin(f*.5+i))]);im[grow(b)]=FC[c][0];im[b]=FC[c][2]
     for i,(x,h) in enumerate(zip(XS,HS)):
         big=i==5;s=(21 if big else 12.5);c=(0,2,1,3,4,0)[i];t0=h-6-(2 if big else 0);Yp=120 if not big else 112
         if f<t0:
@@ -87,12 +87,12 @@ def kg_s(im,f,S):
             if j<9:corona_f(im,x,142,R*.8,j,FC[c],i)
             cohete(im,x,y,R*1.05,j,15 if not big else 20,FC[c],12 if not big else 22,i+4,'bola' if i%2 else 'estrella',FC[1])
             if j<10:aro(im,x,142,8+R*1.2*eo(j/8),3+R*.22*eo(j/8),max(1.2,5*(1-j/10)),OR[3],FC[c][0])
-            if big and j<2:im[star(112,118,108)]=WH;im[star(112,118,90,1)]=OR[4]
+            if big and j<2:im[star(176,118,108)]=WH;im[star(176,118,90,1)]=OR[4]
             q=random.Random(i)
             for z in range(7 if j>1 else 0):a=z*TAU/7+q.random();d=R*.9*eo(j/9)*q.uniform(.6,1.1);xx,yy=x+cos(a)*d,y+sin(a)*d*.7+j*j*.16;m=pm(tr([(-1,-.7),(1,-.5),(.8,.8),(-.9,.6)],a+j*.4,4.6*(1-j/20),xx,yy));im[grow(m)]=FC[c][0];im[m]=FC[c][2] if z%2 else OR[2]
     for i in range(7):   # farolitos que se van flotando
         j=f-31-i*1.2
-        if 0<=j<24:k=j/22;x=34+i*26+5*sin(j*.25+i);farol(im,x,132-(70+9*(i%3))*k,6.4*min(1,j/4)*(1-.25*k),.15*sin(j*.3+i),i%5,1,0)
+        if 0<=j<24:k=j/22;x=98+i*26+5*sin(j*.25+i);farol(im,x,132-(70+9*(i%3))*k,6.4*min(1,j/4)*(1-.25*k),.15*sin(j*.3+i),i%5,1,0)
     piso(im,157)
 def corona_f(im,x,y,R,j,p,sd):
     """llamaradas cortas del piso"""
@@ -105,26 +105,27 @@ FU=[(16,58,62,42,2,'bola',3),(24,170,54,44,3,'estrella',1),(32,108,70,48,4,'bola
 def kg_u(im,f,S):
     on=eo(f/10)*(1-cl((f-66)/9))
     for i,x in enumerate((14,46,178,210)):   # faroles de pie a los lados
-        if on>.05:y=lerp(-24,18+(i in(1,2))*-8,on);sw=.14*sin(f*.3+i);m=line((x,0),(x,y-9),.7);im[m]=(150,90,50);farol(im,x,y,8.5,sw,(0,2,3,0)[i])
+        if on>.05:y=24+(i in(1,2))*-6+3*sin(f*.12+i);sw=.14*sin(f*.3+i);farol(im,x,y,8.5*on,sw,(0,2,3,0)[i])
     for h,x,y,R,c,fo,c2 in FU:
-        if h-8<=f<h:subida(im,x,150,y,(f-h+8)/8,FC[c],x)
+        y+=36
+        if h-8<=f<h:subida(im,x,186,y,(f-h+8)/8,FC[c],x)
         j=f-h
         if 0<=j<26:
             cohete(im,x,y,R,j,26,FC[c],18,h,fo,FC[c2])
-            if j<9:g=ell(x,142,R*(.5+.7*eo(j/5)),6);im[g&(BAY<.62*(1-j/9))]=FC[c][3];hit(im,x,138,j,[FC[c][1],FC[c][2],FC[c][3],FC[c][4],OR[3],WH],1.1,.32)
+            if j<9:g=ell(x,178,R*(.5+.7*eo(j/5)),6);im[g&(BAY<.62*(1-j/9))]=FC[c][3];hit(im,x,174,j,[FC[c][1],FC[c][2],FC[c][3],FC[c][4],OR[3],WH],1.1,.32)
     if 48<=f<58:   # la gran traca
-        k=(f-48)/10;subida(im,112,152,66,k,FC[1],5)
-        for s in(-1,1):subida(im,112+s*(20-12*k),152,84,k,FC[0 if s<0 else 2],9+s)
+        k=(f-48)/10;subida(im,112,188,102,k,FC[1],5)
+        for s in(-1,1):subida(im,112+s*(20-12*k),188,120,k,FC[0 if s<0 else 2],9+s)
     j=f-58
     if 0<=j:
-        if j<3:im[star(112,66,(104,110,84)[j])]=(WH,OR[4],OR[3])[j];im[star(112,66,(84,92,60)[j],1)]=(OR[4],WH,OR[4])[j]
-        cohete(im,112,66,96,j,24,OR,30,1,'sauce',FC[0]);cohete(im,112,66,62,j-2,20,FC[2],20,2,'bola',FC[3])
-        for z,(dx,dy,c) in enumerate(((-74,22,3),(74,22,4),(-52,-22,0),(52,-22,2))):cohete(im,112+dx,66+dy,30,j-4-z,14,FC[c],12,z+20,'estrella' if z%2 else 'bola',FC[1])
-        if j<14:hit(im,112,136,j,[FC[0][1],FC[0][2],OR[3],OR[4],FC[2][3],WH],2.6,.4,12);aro(im,112,142,16+96*eo(j/10),4+14*eo(j/10),max(1.3,7*(1-j/13)),OR[3],FC[0][0])
+        if j<3:im[star(112,102,(104,110,84)[j])]=(WH,OR[4],OR[3])[j];im[star(112,102,(84,92,60)[j],1)]=(OR[4],WH,OR[4])[j]
+        cohete(im,112,102,96,j,24,OR,30,1,'sauce',FC[0]);cohete(im,112,102,62,j-2,20,FC[2],20,2,'bola',FC[3])
+        for z,(dx,dy,c) in enumerate(((-74,22,3),(74,22,4),(-52,-22,0),(52,-22,2))):cohete(im,112+dx,102+dy,30,j-4-z,14,FC[c],12,z+20,'estrella' if z%2 else 'bola',FC[1])
+        if j<14:hit(im,112,172,j,[FC[0][1],FC[0][2],OR[3],OR[4],FC[2][3],WH],2.6,.4,12);aro(im,112,178,16+96*eo(j/10),4+14*eo(j/10),max(1.3,7*(1-j/13)),OR[3],FC[0][0])
         q=random.Random(8)
         for i in range(34):   # confeti que cae
-            t=j-3-q.uniform(0,6);x=q.uniform(10,214);y=20+q.uniform(-10,60)+t*3.1;c=FC[i%5]
-            if t>0 and y<154:m=pm(tr([(-1,-.5),(1,-.5),(1,.5),(-1,.5)],t*.4+i,2.8,x+4*sin(t*.4+i),y,max(.25,abs(cos(t*.7+i)))));im[m]=c[2] if i%2 else c[3]
-    piso(im,157)
+            t=j-3-q.uniform(0,6);x=q.uniform(10,214);y=50+q.uniform(-10,60)+t*3.1;c=FC[i%5]
+            if t>0 and y<190:m=pm(tr([(-1,-.5),(1,-.5),(1,.5),(-1,.5)],t*.4+i,2.8,x+4*sin(t*.4+i),y,max(.25,abs(cos(t*.7+i)))));im[m]=c[2] if i%2 else c[3]
+    piso(im,193)
 if __name__=='__main__':
-    k=sys.argv[1];d=dict(a=(132,88,26,kg_a,2,5,9),s=(224,160,54,kg_s,1,9,10),u=(224,160,80,kg_u,1,9,10))[k];fr=salva('px_kagura_farol_'+k,*d);Q=dict(a=[2,8,14,16,18,20,22,24],s=[3,7,10,13,15,17,20,22,25,28,29,30,33,38,44,48],u=[4,11,15,17,20,25,28,33,38,42,46,50,55,58,59,61,64,68,72,76])[k];ver(fr,Q,4,dict(a=3,s=2,u=2)[k],f'/tmp/fx4/v_{k}.png')
+    k=sys.argv[1];d=dict(a=(132,88,26,kg_a,2,5,9),s=(288,160,54,kg_s,1,9,10),u=(224,196,80,kg_u,1,9,10))[k];fr=salva('px_kagura_farol_'+k,*d);Q=dict(a=[2,8,14,16,18,20,22,24],s=[3,7,10,13,15,17,20,22,25,28,29,30,33,38,44,48],u=[4,11,15,17,20,25,28,33,38,42,46,50,55,58,59,61,64,68,72,76])[k];ver(fr,Q,4,dict(a=3,s=2,u=2)[k],f'/tmp/fx4/v_{k}.png')
