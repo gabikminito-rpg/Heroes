@@ -14,3 +14,5 @@ Aprobadas: Mary "Eclipse", Brisa "Capitana del cielo", Astra "Reina del sol", Fr
 - **Brisa (lista):** `btrack.py`/`bnorm.py` siguen gorra (con giro) y torso, `brisa2.py` viste (el fajín sigue el filo del saco cuadro por cuadro), `brisa_fx.py a|s|u` y `exporta.py brisa` -> `a/br_cielo_*.webp`. Fondo `brisa_cielo` en `fichas_kit/r7.py`, `VBG.cielo`, `VAN.plumas`.
 - `gv.py <id> <skin> "Nombre" durA durS durU`: graba el video de Vestidor + pelea y saca hojas de revisión (necesita `_t.html` de pruebas y el servidor local).
 - Ojo: si cambia el ancho del cuadro hay que poner `cA`,`cS`,`cU` (columnas de cada hoja) en `SKINA`; reposo siempre en una sola fila. Un efecto de otro tamaño que el original lleva su propio `V('px_<id>_<skin>_x',...)`.
+- **Astra (lista):** `astrack.py`, `astrk2.py`, `astrk3.py` (cabeza por el broche, punta del cetro con puntos a mano), `astra2.py` viste, `astra_fx.py a|s|u|w` (w = alas de fuego, `px_alas_astra_sol`), `exporta.py astra` -> `a/as_sol_*.webp`.
+- `fxbase.py` = arranque común de los efectos; `mete_skin.py` = mete una skin nueva en `index.html` (SKINA, VSI, VBG, VAN, VSP, VX, FHP) desde un dict.

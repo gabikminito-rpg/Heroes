@@ -146,3 +146,43 @@ def _():   # la misma altura de su pista, pero en la cubierta de su barco pirata
         if i%2:pluma(l,x+d*1,y,-.9*d)
         else:l.e(x,y,4.4,4.4,'#c8841e');l.e(x-.6,y-.6,3.5,3.5,'#ffcf4a');l.e(x-.6,y-.6,1.8,1.8,'#d8942a')
     u,_U.u=_U.u,0.;orilla(f,bor,y0=114,paso=22);_U.u=u;return f
+# ---------- Astra "Reina del sol"
+def solcara(l,x,y,r,g=0.,n=16,c=('#a83a14','#ff8a1e','#ffc02e','#ffe88a','#fff8d0'),cara=1):
+    for i in range(n):
+        a=g+i*2*pi/n;L=r*(1.62 if i%2==0 else 1.36);w=.15 if i%2==0 else .12;P=lambda t,q:(x+cos(t)*q,y+sin(t)*q)
+        if i%2==0:l.p([P(a-w,r*.96),P(a,L),P(a+w,r*.96)],c[2]);l.p([P(a-w*.4,r*.96),P(a,L*.96),P(a+w,r*.96)],c[1])
+        else:l.p([P(a-w,r*.96),P(a-w*.4,r*1.16),P(a+.10,L),P(a+w,r*1.12),P(a+w,r*.96)],c[1])   # rayito ondulado
+    l.e(x,y,r,r,c[1]);l.e(x-r*.04,y-r*.04,r*.92,r*.92,c[2]);l.e(x-r*.1,y-r*.1,r*.74,r*.74,c[3])
+    if cara:
+        k=r/22
+        for s in(-1,1):l.ln([(x+s*5*k,y-3*k),(x+s*7*k,y-1*k),(x+s*10*k,y-1*k),(x+s*12*k,y-3*k)],c[0])
+        l.ln([(x,y-2*k),(x+1.4*k,y+3*k),(x-1*k,y+4*k)],'#d8781c');l.ln([(x-5*k,y+8*k),(x-2*k,y+10*k),(x+2*k,y+10*k),(x+5*k,y+8*k)],c[0]);[l.e(x+s*11*k,y+5*k,2.4*k,1.6*k,'#ff9a6a') for s in(-1,1)]
+@ficha('astra_sol')
+def _():   # su mismo observatorio, pero donde estaba el planeta vive el sol
+    f=F(51,66,(44,14,30));f.cielo(['#2a0f3c','#4c1648','#801f4c','#bc3a48','#ec6e3c','#ffb04c'],0,66);f.estrellas(44,40,('#fff0c8','#ffb0a0','#ffd45a'),cruz=5)
+    f.halo(42,36,66,54,'#ff8a3a',.55);f.halo(150,20,40,26,'#d04a6a',.3)
+    f(solcara,42,35,21,.12*on(1),o=(110,28,24))
+    def aros(l):
+        for r,w,c,q in((44,2,'#ffd45a',.30),(36,1,'#ff9a3a',.30)):l.aro(42,37,r,w,c,r*q)
+    l=C();aros(l);m=(YY<37)&(((XX-42)**2+(YY-35)**2)<30**2);l.borra(m);f.pon(l,None)
+    for i,(r,v,s,c) in enumerate(((44,1,3.2,'#7a4ad0'),(44,1,2.4,'#5fd0c8'),(36,2,2,'#ff6a5a'))):   # planetitas que giran en los aros
+        a=2*pi*(_U.u*v)+i*2.6;x,y=42+cos(a)*r,37+sin(a)*r*.30
+        if sin(a)>-.1 or abs(x-42)>30:f(lambda l:(l.e(x,y,s,s,c),l.e(x-.7,y-.8,s*.5,s*.5,lt(c,.5))))
+    E=[(98,14),(108,22),(120,12),(132,22),(146,10),(158,20),(170,8)];l=C();l.ln(E,'#c87a4a');f.pon(l,None);[f(brillo,x,y,2+(on(2,i)>.4),'#fff0b0',o=None) for i,(x,y) in enumerate(E)]
+    for x,y,s,c in((-4,62,1.7,'#e8604a'),(54,64,1.5,'#ff9a5a'),(108,62,1.7,'#e8604a'),(168,64,1.7,'#ff9a5a')):nube(f,x+on(1,x*.05)*2,y,s,c,None,.9)
+    f.r(0,65,W,67,'#ffe27a');f.r(0,67,W,68,'#a85a1c')
+    def g(X,Z,x,y,t):   # marmol rojo con un sol de oro bajo sus pies
+        k=(np.floor(X/26)+np.floor(Z*3.2)).astype(int)%2;o=col(X.shape,'#7a2438');o[k==1]=K('#8e2e3e');u=(X+0)/26%1;v=(Z*3.2)%1;o[(u<.04)|(v<.05)]=K('#c8703a')
+        return o
+    f.piso(g,sombra=(.72,.82,.92))
+    d=np.hypot((XX-42)/1.,(YY-85)/.30);a=np.arctan2((YY-85)/.30,XX-42);m=(YY>67)&(d<46);r_=(d<46)&(d>28)&(np.cos(a*12)>.35+(d-28)/28*.6)&m;f.a[r_]=K('#ffb83a');f.a[m&(abs(d-27)<1.8)]=K('#ffe27a');f.a[m&(d<24)]=(f.a[m&(d<24)]*.4+np.array(K('#ffc04a'))*.6).astype(np.uint8);f.halo(42,85,48,16,'#ffd45a',.25)
+    # telescopio de oro junto a los botones
+    f.halo(158,84,30,20,'#ffb04a',.3)
+    f(lambda l:([l.ln([(158,88),(158+q,105)],'#8a4a1c',2) for q in(-9,0,9)],l.p([(140,82),(144,75),(170,88),(167,94)],'#ffb83a'),l.p([(141,80),(144,75),(170,88),(169,90)],'#ffe88a'),l.p([(135,80),(141,70),(146,73),(141,83)],'#e0801c'),l.p([(166,95),(171,87),(176,90),(171,98)],'#c8641c'),l.e(138.5,75.5,2.2,4.4,'#8ff0ff'),l.e(158,88,2.6,2.6,'#a83a14')),som=(2,1,.7))
+    if on(1,1)>.6:f(brillo,137,74,3,'#ffffff',o=None)
+    # brasero a sus pies
+    f(lambda l:(l.p([(10,88),(24,88),(21,94),(13,94)],'#e0901c'),l.r(10,87,24,88,'#ffe27a'),l.r(16,94,18,99,'#a85a1c'),l.r(13,99,21,100,'#e0901c')),som=(1,1,.7));f(fuego,17,87,.72)
+    def bor(l,x,y,d,i):
+        if i%2:solcara(l,x,y,4.6,.2,8,cara=0)
+        else:l.p([(x-d*5,y-7),(x+d*4,y),(x-d*5,y+7)],'#ffb83a');l.p([(x-d*5,y-3),(x+d*1,y),(x-d*5,y+3)],'#a83a14')
+    u,_U.u=_U.u,0.;orilla(f,bor,y0=114,paso=21);_U.u=u;return f
