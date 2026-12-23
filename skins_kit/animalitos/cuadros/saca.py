@@ -1,9 +1,8 @@
-"""viste y guarda las hojas. python3 saca.py id[,id] [ks]"""
+"""viste y guarda las hojas ya limpias en sal_limpio/. python3 saca.py id[,id] [ks]   (ks: letras de IASUB)"""
 import sys,os,pickle,json,math
-sys.path.insert(0,'/home/claude/w');sys.path.insert(0,'/home/claude/w/an')
-from motor import *
+from motor2 import *   # antes: motor.py, que pintaba punto por punto
 from hojas_c import *
-SAL='/home/claude/w/an/sal/';os.makedirs(SAL,exist_ok=True)
+os.makedirs(SAL,exist_ok=True)
 def trozo(t):
     i,k,js=t;o=[]
     for j in js:

@@ -1,9 +1,8 @@
 import sys,pickle,json
-sys.path.insert(0,'/home/claude/w');sys.path.insert(0,'/home/claude/w/an')
 from motor import *
 from hojas_c import *
 from hoja_final import cuadros
-S='/home/claude/w/an/sal/';PEL=pickle.load(open('/home/claude/w/fx/peluche.pkl','rb'))
+S=SAL;PEL=carga('peluche.pkl')   # lo hace efectos/peluche.py
 ORD='mary rider lana brisa astra garra ovillo brigid centella lienza atena lubu kagura thordis zenobia cipria apolonia adama susanoa sora rin yuzu tama mika pip nori kiko'.split()
 C=76;o=Image.new('RGBA',(C*3,C*27))
 for n,i in enumerate(ORD):

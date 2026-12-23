@@ -1,0 +1,204 @@
+"""ajustes de limpieza por heroina para motor2 (se suman a reglas.py)"""
+import numpy as np
+from reglas import *
+LIM={}
+LIM['mary']=dict(tela=(0,))
+LIM['susanoa']=dict(tela=(0,))
+LIM['tama']=dict(casco=lambda f:1,cprop=1.2)
+def kprop(f,p):   # manga cafe de Kiko: es traje, no arco
+    if f.k=='A' and (f.j<4 or f.j>13):p=p&~(f.b(17.5,f.ych-1.8,25.6,f.ych+3)&(f.L<.45))
+    return p
+LIM['kiko']=dict(casco=lambda f:f.k=='I' or f.k=='S' and (f.j<3 or f.j>31),prop2=kprop,ropa=lambda f:REG['kiko']['ropa'](f)|(f.k=='A' and (f.j<4 or f.j>13))*(f.b(17.5,f.ych-1.8,25.6,f.ych+3)&f.on&(f.L<.45)))
+LIM['sora']=dict(casco=lambda f:f.k in 'IA',cara={'B':{j:9 for j in range(12,26)}},fx=lambda f:REG['sora']['fx'](f)|(f.k=='B' and 9<=f.j<=32)*(f.on&(f.L<.35)&(f.X>21.4)&(Y(f)>4.4)))
+LIM['yuzu']=dict(casco=lambda f:1,prop2=lambda f,p:p&False if de(f,'S',3,29) else p)
+LIM['pip']=dict(casco=lambda f:f.k=='I' or f.k=='A' and (f.j<3 or f.j>33) or f.k=='S' and (f.j<2 or f.j>31))
+nb=lambda f:de(f,'A',8,11)*(f.gri(.32,0,.36)&f.b(9,8,21,f.ych+1))
+LIM['nori']=dict(cprop=1.6,propcab=lambda f:f.k=='A' and 7<=f.j<=11 or f.k=='S' and 16<=f.j<=25,prop2=lambda f,p:p&((f.X>20)|(f.Y<f.ych)) if de(f,'A',12,24) else p&~nb(f),ropa=lambda f:REG['nori']['ropa'](f)|nb(f),frenteA=lambda f,q:(q['ropa']|q['lin'])&nb(f)&f.A_)
+LIM['mika']=dict(frenteA=lambda f,q:(q['ropa']|q['lin'])&((f.X<8.6)|(f.X>19.6))&(Y(f)<1)&(f.k=='S' and 5<=f.j<=31),
+ fx=lambda f:(f.on&(f.X>24.2) if de(f,'A',1,2) else f.col(34,62,.25,1,.8)&(f.k=='S') if de(f,'S',28,31) else REG['mika']['fx'](f)))
+for q in ('lana','brisa','astra','garra','ovillo','brigid'):LIM.setdefault(q,{})
+LIM['astra'].update(r1=7,r2=5)
+from espada import espada
+import cv2
+def poli(f,P):
+    m=np.zeros(f.on.shape,np.uint8);cv2.fillPoly(m,[np.array([[x*f.u+0+Gx(f),y*f.uv+Gy(f)] for x,y in P],np.int32)],1);return m>0
+Gx=lambda f:90+f.R['o'][0]+f.dx
+Gy=lambda f:90+f.R['o'][1]+f.dy
+def tramo(f,x0,y0,x1,y1,w):
+    dx,dy=x1-x0,y1-y0;t=np.clip(((f.X-x0)*dx+(f.Y-y0)*dy)/(dx*dx+dy*dy),0,1);return np.hypot(f.X-x0-t*dx,f.Y-y0-t*dy)<=w
+# ---- Bridget: espada completa, careta entera, sin las cruces blancas del cuerno
+def careta2(f):
+    from motor import cc,el
+    if not hasattr(f,'_ca'):
+        m=f.on&(f.L<.42)&(f.s<.55)&(Y(f)>.5)&(Y(f)<15)&~((f.X<8)&(f.k!='A')&(f.k!='U'));m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,el(4))>0;m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,el(6))>0;f._ca=cc(m,150)[0]
+    return f._ca
+LIM['brigid']=dict(quita=(5,),enc=lambda f:espada(f,.8,2.3),prop=lambda f:careta2(f),limpia=lambda f:f.b(8,f.ych,21,f.ych+13),sinlin=1,propcab=lambda f:1)
+# ---- Rider
+def rfx(f):
+    r=((f.h>335)|(f.h<22))&(f.s>.45)&(f.v>.55)&(f.al>0)
+    if de(f,'A',8,12) or de(f,'A',18,22):return f.gri(.2,.8)
+    if de(f,'U',9,27):return r|f.gri(.24,.86)&(Y(f)>2)&(Y(f)<12)|glo(f)
+    if de(f,'U',28,58):return (r&(np.abs(f.X-15)>17)|glo(f))
+    if de(f,'B',16,18):return f.gri(.35,.7)&(np.abs(f.X-14)>7)|f.col(150,215,.1)
+    if de(f,'B',25,26):return ((f.h>335)|(f.h<80))&(f.s>.45)&f.on&(f.X>19)&((f.v>.5)|(f.X>24))
+    if de(f,'B',27,35):return f.on&((f.h>335)|(f.h<80))&(f.s>.5)&((np.abs(f.X-15)>8.4)|(f.Y<1))
+    return cero(f)
+LIM['rider']=dict(enc=lambda f:espada(f,1.0),propcab=lambda f:1,prop=lambda f:f.gri(.2,.42)&(Y(f)>4)&(f.X>25)&de(f,'B',5,15),fx=rfx,
+ ropa=lambda f:REG['rider']['ropa'](f)|(f.gri(.3,.4)|f.col(335,20,.3,1,.2))&(Y(f)>-.5))
+# ---- Rin: guitarra
+GR={0:([(1,6,11.5,13)],[(13.5,12.6),(17,13),(20,12.2),(23,16.6),(27,20.2),(21,21.8),(19.5,27.6),(15.6,22),(13.2,17)]),1:([(4,4,14.5,14.5)],[(14.6,14),(18,13),(21,12.4),(23,17),(27.4,23),(21,23),(19.6,28),(16,23)]),
+ 2:([(14,2,18,16)],[(17,16),(20.4,15.4),(23,17),(23.4,22),(27,26.8),(20,25.6),(16.4,30.6),(16.6,24)]),17:([(17.4,3,18.2,18)],[(16,20),(20,19.4),(22.4,20),(21.4,30.6),(18,27),(10.6,29.4),(15,24)]),
+ 18:([(13.6,3.4,18.6,17.4)],[(17.6,16.8),(20.4,14.2),(23,16.6),(25,22),(27.6,26.6),(20.6,25.4),(18,29.6),(17.6,22)]),19:([(6.4,3.4,14.4,15)],[(15.6,14.6),(18.6,12.4),(21.4,18),(26.4,22.8),(18.8,23.4),(17.4,30),(15,24)]),
+ 20:([(4,5.4,14,14)],[(15,14.4),(17.6,11),(20,15.4),(26.4,19.6),(20,21),(18,27.4),(14.8,20)]),21:([(2,6.2,12.6,12.4)],[(14.2,9.4),(18.4,12),(22.6,12),(27,14.6),(22.4,18.6),(21,25),(15.8,18),(14.4,13.4)]),
+ 22:([(2,8,12.6,12.6)],[(13.4,8.8),(18,11.6),(22.4,12),(26.4,13.4),(22.4,17.4),(21.4,24),(15.6,17.6),(14.2,13)]),23:([(1,9.6,12.6,13)],[(13.2,8.8),(17.4,11),(21.6,11.6),(26,13.2),(22.4,17),(21.8,23.6),(15.4,17.4),(14,13)])}
+def guit2(f):
+    if f.k=='A' and f.j in GR:
+        T_,P=GR[f.j];m=poli(f,P)&f.on&(f.L<.62)&(f.s<.5)
+        for t in T_:m|=tramo(f,*t,1.5)&f.on&(f.s<.45)
+        return m&~f.col(8,40,.1,.52,.74)
+    if de(f,'B',5,35):
+        o=0 if f.j>26 else 0;np_=f.on&~f.col(8,40,.1,.52,.74)
+        if f.j<27:return guit(f)
+        return np_&(poli(f,[(10,33.6),(13,28),(20,25),(22.4,20.6),(24.6,22),(29,26.4),(29,28.4),(26,33),(22,36.6),(15,36.4)])|tramo(f,17,31,36.6,13,1.6)|f.e(35,14,3.4,3.4))
+    if de(f,'S',3,30):return guit(f)&~((f.X<15.8)&(f.Y<27)&(f.s<.3))
+    return cero(f)
+LIM['rin']=dict(prop=guit2,propcab=lambda f:f.k=='A' and f.j in GR)
+# ---- Lienza: libreta y pincel por linea; las trenzas quedan dentro de la capucha
+PIN={}
+def _p(k,a,b,L,w=1.5,todo=0):
+    for j in range(a,b+1):PIN[k,j]=(L,w,todo)
+_p('A',5,7,[(0,32),(1.8,27)]);_p('A',8,10,[(-4.6,18.5),(5,25)]);_p('A',11,19,[(-3.4,11.6),(3.4,27.4)]);_p('A',20,22,[(-7,18),(5,29)],1.7);_p('A',23,23,[(-5,33),(5.4,29)])
+_p('A',26,27,[(22.6,19.6),(36,29.6)],1.8);_p('A',28,29,[(25.4,19),(33.5,16.6),(38.4,17.4)],1.9);_p('A',30,31,[(28,16.6),(39.6,10.6)],1.9);_p('A',32,35,[(24.4,17),(34.6,9)],1.9);_p('A',36,41,[(23.6,17.4),(33.6,7.4)],1.9);_p('A',42,57,[(24.6,17),(33.6,8)],1.9)
+_p('S',0,1,[(4.4,17.4),(5.4,31.6)]);_p('S',2,2,[(4.8,17),(2.8,30.6)]);_p('S',3,3,[(5.7,17),(-1.8,30)]);_p('S',4,4,[(6.8,18),(-4.4,26.4)]);_p('S',5,5,[(6,17.4),(-8,20)]);_p('S',6,6,[(11.6,17.8),(-4.6,24.4)]);_p('S',7,7,[(9,20),(-7,27.6)]);_p('S',8,8,[(8.8,20.4),(-2.6,31.4)]);_p('S',9,9,[(15,20.4),(19.4,33)]);_p('S',10,10,[(16.4,20),(31,29)])
+_p('U',6,6,[(20.6,9),(25.4,4.4)],1.1);_p('U',8,8,[(3.8,1.6),(5.8,9)],.9);_p('U',9,9,[(2.6,16.6),(-6,11)],1.1);_p('U',10,10,[(4,25),(-4,24)],1.1);_p('U',11,11,[(9.6,29.4),(4.4,33)],1.1);_p('U',15,15,[(1.6,17.6),(-4.6,13.4)],1.1);_p('U',16,16,[(1,19),(-10,17)],1.7,1);_p('U',17,17,[(3.4,14.4),(-6,10)],1.2,1);_p('U',18,21,[(3.4,14.9),(-6.2,10.9)],1.2,1);_p('U',22,23,[(4,15.6),(-6.6,12)],1.2,1);_p('U',24,24,[(8,17),(-7.6,15)],1.2,1);_p('U',25,25,[(5,20),(-6.6,21)],1.3,1)
+def lpin(f):
+    if f.k=='I':return (f.col(330,50,.22,.8,.12,.78)|f.gri(.3,.5))&(f.X>22.4)&(f.Y>10)&(Y(f)<2.6)
+    q=PIN.get((f.k,f.j))
+    if q is None:return cero(f)
+    L,w,todo=q;m=cero(f)
+    for p,r in zip(L,L[1:]):m|=tramo(f,*p,*r,w)
+    if todo:return m&f.on&~f.col(235,300,.3)
+    amar=f.col(12,58,.24,1,.6)&~((f.h<20)&(f.s>.45));return m&f.on&~amar&~f.col(300,345,.62,1,.72)&~f.col(150,215,.3,1,.4)
+def lfx(f):
+    from motor import dil,cc
+    b=REG['lienza']['fx'](f)
+    if f.k=='U':
+        if not 2<=f.j<=33:return cero(f)
+        cu=f.on&(f.v>.42)&((f.h<70)&(f.s>.12)|(f.s<.16))&(np.hypot(f.X-14,(f.Y-20)*.8)<19);cu=cc(cu,60)[0]
+        falda=f.b(5,f.ych+8,25,f.ych+17);osc=f.on&(f.L<.12)&~f.col(245,300,.5,1,.16);mo=f.col(245,300,.42,1,.13)&~(falda&(f.v<.3))
+        osc&=~dil(cu,int(f.u*1.5))
+        return (mo|cc(osc,12)[0])&~((np.abs(f.X-14.6)<6)&(Y(f)>7.6)&(Y(f)<13.6)&(f.s<.5)&(f.v<.4))&~((Y(f)>12.8)&(np.abs(f.X-15)<11)&~f.col(245,300,.5,1,.2))
+    if de(f,'A',26,64):b|=f.on&(Y(f)>14)&(f.s>.45)&(f.v>.6)&~((f.h>345)|(f.h<20))
+    if de(f,'A',34,64):b|=f.on&(f.L<.22)&dil(cc(b&(f.L>.25),90)[0],int(f.u*1.7))&(Y(f)>5.6)
+    if de(f,'A',36,64):return (b|f.on&((f.X>24.6)|(f.X<2.4)))&~lpin(f)
+    if de(f,'S',25,32):return b|f.col(60,335,.16,1,.4)&(f.X>14)
+    return b
+def lrel(f):
+    from motor import el
+    if de(f,'A',34,64) or de(f,'U',4,29) or de(f,'S',25,30):return cv2.morphologyEx(f.fxm.astype(np.uint8),cv2.MORPH_CLOSE,el(int(f.u*4)))>0
+    return cero(f)
+def lpel(f):
+    top=f.col(26,56,.24,1,.45)&(Y(f)<(-.9 if de(f,'A',26,64) else -.2))&(f.X>6)&(f.X<23);izq=der=9
+    lad=f.col(14,56,.28,.62,.5)
+    if f.k=='S':
+        izq=-99 if f.j<8 else 1.5 if f.j<12 else 8;der=9 if f.j<8 else 1 if f.j<12 else -1 if f.j<25 else 5
+        lad=f.col(14,56,.28,1,.5)
+    elif f.k=='A':izq=der=4 if f.j<23 else 5
+    elif f.k=='U':izq=-99 if 8<=f.j<=17 else 3.6;der=3.6;lad&=~((f.j>17)&(f.X>3.4)&(f.X<9))
+    elif f.k=='I':return top|f.col(20,56,.3,.62,.5)&(f.X<5.6)&(Y(f)<2.2)
+    return (top|lad&((f.X<6.4)&(Y(f)<izq)|(f.X>22)&(Y(f)<der)))&~lman(f)
+LMU={5:[(9,20),(15,18),(20,15.6),(23.6,17),(23.6,20),(20,22),(9,24)],6:[(8,21),(11,17),(15,12),(18,8.6),(21.4,8.4),(21.4,11),(17,17),(12,22)],7:[(6,9),(8,5.4),(10.4,5.4),(11.4,9),(11.4,15),(13,21),(7,21)],8:[(3.4,9),(6.6,8.6),(8.4,13),(11,17.5),(14,21),(10,22),(5,17)],14:[(12,18),(15,15),(19,13.4),(24.4,13.6),(24.4,16.4),(19,17.6),(15,21.4)]}
+def lman(f):   # manga levantada enfrente de la barbilla
+    if f.k=='U' and f.j in LMU:return poli(f,LMU[f.j])&f.on&~f.col(235,300,.4)
+    if de(f,'A',26,57):return poli(f,[(8,19.4),(14,18.4),(21,15.6),(25.6,14.4),(25.6,20.4),(20,23),(8,23)])&f.on&(f.L>.3)&~(f.col(8,34,.1,.36,.8)&(f.X<20.6))
+    return cero(f)
+LIM['lienza']=dict(cprop=.8,ropa2=lambda f:(lman(f)&~lpin(f)) if f.k=='U' else cero(f),cara={'U':{6:3,7:9,14:12}},prop=lambda f:(f.gri(.2,.6)&(Y(f)>2)&(Y(f)<11.6)&((f.X<13) if f.k=='I' else (f.X>17.4)))|lpin(f),propcab=lambda f:f.k in 'AU',fx=lfx,relle=lrel,pelo=lpel,
+ frenteA=lambda f,m:cv2.dilate(lman(f).astype(np.uint8),np.ones((3,3)))*np.uint8(1)>0,
+ ropa=lambda f:(REG['lienza']['ropa'](f)|f.col(24,50,.1,1,.4)&(Y(f)>-1)&(np.abs(f.X-15)<9)&de(f,'A',26,64))&~((f.X>22)&(Y(f)<9)&(f.s>.3)&(f.k=='S'))|lman(f)&(f.s>.36)|lman(f)&(f.X<21))
+# ---- Garra (Freya): solo el hacha se conserva; cinturon y botas son traje
+def hacha2(f):
+    from motor import cc,dil,el
+    if not hasattr(f,'_ha'):
+        torso=f.b(9.6,f.ych+.6,20.4,f.ych+15)|(Y(f)>11)&(f.X<20)&(f.k!='U');m=f.gri(.22,.38,.93)&f.on&((f.k!='A')|(f.v<.86))&~torso&~((f.h>8)&(f.h<60)&(f.s>.08));m=cc(m,30)[0];q=dil(m,5,el)&f.on&~f.piel&(f.s<.45)|m
+        f._ha=q|f.col(5,32,.35,.85,.15,.62)&dil(m,16,el)&~f.A_&(f.X>(20 if f.k=='I' else -9))&~f.piel&~torso
+    return f._ha
+def gfx(f):
+    b=REG['garra']['fx'](f)
+    if de(f,'U',11,39):b|=f.col(42,80,.2,1,.6)&(np.abs(f.X-14)>8)
+    if de(f,'S',26,53) or de(f,'U',40,68):b|=f.on&((Y(f)>18.2)|(np.abs(f.X-16)>19)&(f.s>.25))
+    return b
+LIM['garra']=dict(r1=5,r2=4,prop=hacha2,pelo=lambda f:f.col(0,26,.3,.72,.14,.52)&((f.Y<f.ych+1.6)|((f.X<9.4)|(f.X>25))&(Y(f)<10.5))&~hacha2(f),fx=gfx,cprop=.8)
+# ---- Lana: oveja sin pedazos de vestido, cayado completo con su mono
+def ove2(f):
+    from motor import cc,dil,el
+    if not hasattr(f,'_ov'):
+        z=f.on&f.e(31.4,f.dyo,6.8,6)&(f.X>24.6)&~bast(f);az=f.col(195,232,.16,1,.3);z&=~dil(az,2);n,l,st,ce=cv2.connectedComponentsWithStats(cv2.morphologyEx(z.astype(np.uint8),cv2.MORPH_OPEN,el(2)),connectivity=8)
+        f._ov=z if n<2 else dil(l==1+st[1:,4].argmax(),3)&z
+    return f._ov
+def bast(f):return (f.col(5,30,.3,.8,.2,.75)|f.col(340,6,.3,.8,.2,.7)&(f.X>20))&~((Y(f)>12.6)&(f.X<24)&(f.X>8))
+def ovm2(f,n):
+    import reglas;reglas.ove=ove2;return ovm(f,n)
+def cayado(f):
+    from motor import cc,dil,el
+    b=cc(bast(f),40)[0];mo=f.col(190,265,.08,1,.35)&(f.X>26.4)&(Y(f)<1.5)&(f.Y>8)&dil(b,16,el);return (dil(b,3,el)&f.on&(f.L<.3)|b|cc(mo,30)[0]|dil(mo,2,el)&f.on&(f.L<.3)&(f.X>26))&~((f.X<26)&~b&f.A_)
+LIM['lana'].update(mueve=ovm2,prop=lambda f:cayado(f)|ove2(f),ropa=lambda f:(f.col(195,232,.16,1,.35)|f.gri(.16,.6)|f.col(20,50,.02,.22,.7))&(Y(f)>-.4)&~ove2(f)|f.col(5,30,.3,.8,.12,.6)&(Y(f)>12.6)&(f.X>8)&(f.X<24))
+# ---- Aurora: el sueter es traje
+def ovb(f):   # bola de estambre: mascara, centro y radio
+    if not hasattr(f,'_ob'):
+        m=f.col(335,14,.42,1,.35)&(Y(f)>-1)&(Y(f)<13)&((f.X<13.4) if f.k=='U' and f.j>11 or de(f,'A',15,63) else (f.X>14))
+        n,l,st,ce=cv2.connectedComponentsWithStats(m.astype(np.uint8),connectivity=8);f._ob=(m*False,None,0)
+        if n>1:
+            q=1+st[1:,4].argmax()
+            if st[q,4]>250:cx,cy=ce[q];f._ob=(m,((cx+.5-Gx(f))/f.u,(cy+.5-Gy(f))/f.uv),min(4.6,np.sqrt(st[q,4]/3.14)/f.u))
+    return f._ob
+def halo(f,b,n=11):   # orilla blanca del resplandor, por fuera del contorno negro
+    from motor import dil
+    m=f.on&(((f.h>=240)|(f.h<=12))&(f.s<.27)|(f.s<.09))&(f.v>.7);r=b|(f.al<=150)
+    for _ in range(n):r|=dil(r,1)&m
+    return r&f.on
+def ovfx(f):
+    b=REG['ovillo']['fx'](f)
+    if de(f,'U',12,71):
+        if de(f,'U',38,50):b|=f.on&(f.X>(30.6 if f.j<44 else 34))&(Y(f)<8)
+        b&=~((Y(f)>16)&(f.al>225));b=halo(f,b)|b
+    return b
+def ovp(f):
+    from motor import cc,dil
+    ma=f.col(8,34,.38,.92,.13,.9)&(Y(f)<14.8);x=f.X
+    ma&=((x<12)|((x>22.4)&(x<27)&(f.Y<27)&(Y(f)>.6) if f.k=='U' and f.j<12 else cero(f))) if f.k in "IUA" or f.j<15 else (tramo(f,31.6,7,25.2,34,3.2) if f.j<36 else tramo(f,35.4,6,25.4,34,3.4)|(Y(f)>2)*de(f,"S",36,42)*(x<20))
+    o,c,r=ovb(f);p=ma|o
+    if c is not None and not (f.k=='U' and f.j>11):
+        d=np.hypot(x-c[0],f.Y-c[1]);la=(x<c[0]+.6) if c[0]<13 else (x>c[0]-.2);p|=f.on&(d<r+6)&(d>r-1)&la&(f.Y<c[1]-1)&~f.col(228,325,.09)&~((x>10.6)&(x<21.6))&(Y(f)>-3.4)
+    p=cc(p,40)[0]
+    if c is not None:   # la mano que sostiene el estambre: misma mano, en color de patita
+        m=ovmano(f)
+        if m.any():
+            for q,col in ((m&(f.L>.72),(255,246,234)),(m&(f.L<=.72),(222,203,192))):f.o[q,:3]=col
+            p=p|cc(m,20)[0]
+    return p|dil(p,3)&f.on&(f.L<.3)&~f.col(228,325,.09)
+def ovmano(f):
+    o,c,r=ovb(f)
+    return f.piel&(np.hypot(f.X-c[0],f.Y-c[1])<r+.8)&(f.Y>c[1]-.5) if c is not None else cero(f)
+LIM['ovillo']=dict(r1=5,r2=4,brazos=1,manopiel=1,sinlin=1,prop=ovp,fxatras=lambda f:de(f,'U',12,71)*np.ones_like(f.on)>0,suelto=lambda f:((f.X<8.4)|(f.X>25.4))&(f.Y>12)|((f.X<6.4)|(f.X>28))&(f.Y>6.4),
+ pelo=lambda f:f.col(245,300,.08,.6,.4)&((f.Y<f.ych+1.4)|(f.X<10.4)|(f.X>24.4))&~((f.X>29)&de(f,'U',38,50)),fx=ovfx,
+ ropa=lambda f:REG['ovillo']['ropa'](f)|f.on&(f.v<.55)&(Y(f)>12)&(np.abs(f.X-15)<14)&~f.col(235,320,.2)|f.col(8,46,.05,.42,.55)&(Y(f)>-.2)|f.col(2,40,.05,.6,.45)&(Y(f)>-3)&(f.X>20)&(f.k=='U')&(f.j>12))
+# ---- Cipria: sin mechones sueltos sobre las alas; rosas pegadas a la capucha
+LIM['cipria']=dict(celmin=13,fx=lambda f:REG['cipria']['fx'](f)|(f.on&(Y(f)>4.6)&(np.abs(f.X-14.4)>7.4)&(f.L>.5)&~f.col(28,58,.3) if de(f,'S',7,33) else cero(f)),suelto=lambda f:cero(f),usa=(3,),prop=lambda f:cero(f),ropa=lambda f:(f.gri(.16,.5)|f.col(20,60,.1,1,.4))&(Y(f)>0)&(f.X>=8)&(f.X<=20.6)|f.gri(.2,.5)&(Y(f)>3)&((np.abs(f.X-14.4)<9.5)|(Y(f)<5)))
+# ---- Zenobia
+LIM['zenobia']=dict(suelto=lambda f:(f.X<8)&(f.Y>1))
+# ---- Thordis: guantes oscuros = pezunas; brillos chicos sobre el cuerpo no son efecto
+def tfx(f):
+    from motor import cc
+    m=REG['thordis']['fx'](f)&f.on
+    if f.k=='I':m&=~f.A_
+    t=f.b(6,f.ych+1,22,f.ych+16);g_=cc(m,260)[0];return m&~(t&~g_)&~(f.b(4,f.ych+5,20,f.ych+16)&(f.k!='S'))
+def tgu(f):   # guantes levantados a los lados de la cara
+    if not de(f,'B',5,20):return cero(f)
+    from motor import cc,el
+    m=f.on&(f.v<.6)&~((f.s>.58)&(f.v>.25)&~f.col(20,50,.3))&((f.X<(13.4 if f.j in (15,16,17) else 8))|(f.X>20))&(Y(f)>-12)&(Y(f)<.4);m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,el(5))>0;m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,el(5))>0
+    return cc(m,260)[0]
+LIM['thordis']=dict(fx=lambda f:tfx(f)|(f.on&(f.X>18.6)&(Y(f)>3.2)&(Y(f)<9.6) if de(f,'A',10,22) else cero(f)),prop=lambda f:cero(f),
+ guante=lambda f:tgu(f)|f.on&(f.L<.42)&f.col(0,48,.12,1,.1,.62)&(Y(f)>-9)&(Y(f)<12)&((f.X>18)&~((Y(f)>4)&(f.X<20))|(Y(f)<-1)|(f.X<7)&(Y(f)<9)&~de(f,'A',5,22)*1>0),
+ ropa=lambda f:(REG['thordis']['ropa'](f)|f.col(8,45,.2,1,.1,.62)&(Y(f)>-1)|f.on&(f.v<.6)&~((f.s>.58)&(f.v>.25))&(f.X<8)&(Y(f)>0)&(Y(f)<9)&de(f,'B',17,36))&~((f.X>20.6)&(Y(f)>3.4)&de(f,'A',5,22)),ropa2=tgu,frenteA=lambda f,m:tgu(f),alzada=lambda f:(f.Y<f.ych+1)&(f.k=='B') if f.k=='B' else cero(f))
+# ---- Centella
+LIM['centella']=dict(fx=lambda f:REG['centella']['fx'](f)&~(f.A_&((f.h<50)|(f.v<.86)))&~((f.h<44)&(f.X<9.6)&(np.abs(f.Y-15)<8)&de(f,'U',13,23)),solofx=lambda f:de(f,'S',21,23),brazo=lambda f:(f.Y>f.ych-1.5)|de(f,'U',13,23)*(f.X<9.6)*(f.Y>4),alzada=lambda f:de(f,'U',13,23)*np.ones_like(f.on)>0)

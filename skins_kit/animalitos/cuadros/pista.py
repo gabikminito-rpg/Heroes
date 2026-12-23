@@ -1,9 +1,9 @@
 """sigue la cabeza en cada cuadro: P[i][k] = [(dx,dy,costo)] respecto al cuadro 0 de reposo (px)"""
-import sys;sys.path.insert(0,'/home/claude/w')
+import sys
 from hojas_c import *
 import cv2,pickle
 from concurrent.futures import ProcessPoolExecutor
-D=pickle.load(open('piezas.pkl','rb'));M=100
+D=carga('piezas.pkl');M=100
 def prep(a,g=70):
     a=a.astype(np.float32);al=a[...,3:]/255;al=np.where(al>.5,1,al*.4);c=a[...,:3]*al+np.array([96,150,110],np.float32)*(1-al);c=np.pad(c,((g,g),(g,g),(0,0)),constant_values=0);
     m=np.pad(al,((g,g),(g,g),(0,0)));c=c+np.array([96,150,110],np.float32)*(np.pad(np.ones_like(al),((g,g),(g,g),(0,0)))==0)
@@ -31,8 +31,8 @@ def uno(a):
     return i,k,O
 if __name__=='__main__':
     L=[(i,k) for i in (sys.argv[1:] or IDS) for k in KS(i)];cv2.setNumThreads(1)
-    try:R=pickle.load(open('pista.pkl','rb'))
+    try:R=carga('pista.pkl')
     except Exception:R={}
     with ProcessPoolExecutor(4) as ex:
         for i,k,p in ex.map(uno,L):R.setdefault(i,{})[k]=p;print(i,k,'max',max(q[2] for q in p),p[::max(1,len(p)//8)],flush=True)
-    pickle.dump(R,open('pista.pkl','wb'))
+    pickle.dump(R,open(DATOS+'pista.pkl','wb'))

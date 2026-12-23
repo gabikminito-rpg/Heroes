@@ -1,7 +1,7 @@
 """Kigurumis de animal sobre el cuadro original. Coordenadas en CELDAS (1 celda = 1 pixel del dibujo); 0,0 = esquina de la figura."""
 import pickle,math
 from lib import *
-D2=pickle.load(open('/home/claude/w/snap2.pkl','rb'))
+D2=carga('snap2.pkl')
 sin,cos,pi=math.sin,math.cos,math.pi
 PAD=13
 def K(c):
