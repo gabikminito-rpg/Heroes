@@ -264,6 +264,14 @@
 #tbo .hcch{display:flex;gap:3px;padding:0;border:0;background:none}.hcch>span{display:flex;align-items:center;gap:2px;height:26px;padding:0 4px;border:2px solid #17110a;border-radius:7px;background:#2e0f1ce8;box-shadow:inset 0 0 0 1px var(--c);color:#fff;font:700 12px Fredoka,sans-serif}
 @keyframes hcfl{0%,100%{box-shadow:0 0 0 3px #17110a,0 0 12px #ff5a3a,inset 0 -8px 14px #ff7a2a99}50%{box-shadow:0 0 0 3px #17110a,0 0 24px #ffb03a,inset 0 -18px 20px #ff9a3acc}}
 @keyframes hcby{to{background-position:0 0,-120px 0,0 0}}@keyframes hcgl{50%{filter:brightness(1.35)}}
+.ttlv{padding:7px 10px 8px;border:3px solid #17110a;border-radius:12px;background:#1d1229;box-shadow:0 3px 0 #17110a}
+.ttlv small{font:700 10px Fredoka,sans-serif;letter-spacing:1px;color:#bfb0d8}
+.ttlv>div{display:flex;gap:5px;margin-top:5px}
+.ttlv button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 3px;border:2px solid #17110a;border-radius:9px;background:#2a1d34;color:#fff;box-shadow:0 2px 0 #17110a}
+.ttlv button b{font:400 19px/1 "Lilita One",sans-serif}.ttlv button em{font:700 10px Fredoka,sans-serif;font-style:normal;color:#9ff1ff}
+.ttlv button.on{background:var(--tc);color:#17110a}.ttlv button.on em{color:#17110a}
+.ttlv button.lk{opacity:.45}.ttlv button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+.ttlv p{margin:6px 1px 0;font:600 12px/1.3 Fredoka,sans-serif;color:#e8dcff}
 </style>
 <style>
 :root{color-scheme:dark;--bg:#15132b;--pan:#221f43;--pan2:#2e2a5a;--ink:#f4f1ff;--mut:#aaa4d8;--pk:#ff7aa8;--mint:#7fe3c8;--yel:#ffd23f;--red:#ff5a6e;--blu:#6fd3ff}
@@ -4786,7 +4794,8 @@ const TMD={
 const TMN=[0,1,2,3,4];/* páginas para pasar al siguiente nivel */
 let TTN=null;
 const ttSt=()=>{const t=today();s.tit=s.tit||{d:t,n:0,w:{}};if(s.tit.d!==t){s.tit.d=t;s.tit.n=0}s.tit.w=s.tit.w||{};s.tomo=s.tomo||{};return s.tit};
-const ttLvl=k=>Math.min(TTMXL,(ttSt().w[k]||0)+1);
+const ttTop=k=>{const S=ttSt();S.b=S.b||{};if(S.b[k]==null)S.b[k]=Math.min(TTMXL,S.w[k]||0);return Math.min(TTMXL,S.b[k]+1)};/* nivel más alto abierto: el mejor vencido + 1 */
+const TTLV={};const ttLvl=k=>{const m=ttTop(k),v=TTLV[k];return v&&v>=1&&v<=m?v:m};/* nivel escogido para pelear (por omisión el más alto) */
 const tmHas=id=>!!(s.tomo&&s.tomo[id]),tmOn=id=>tmHas(id)&&!!s.tomo[id].e;
 const ttDot=()=>{try{return unlOk('titanes')&&ttSt().n<TTRY&&TTK.some(k=>!tmHas(k))}catch(e){return false}};
 for(const k of TTK){const M={},dur={},g=TTG.M[k],hits={};for(const a in g){M[a]=Object.assign({k:1},g[a]);dur[a]=g[a].n/15;hits[a]=[]}
@@ -4976,11 +4985,11 @@ function ttEnd(win){if(!TTN)return false;if(TTN.done)return true;TTN.done=1;cons
   const fin=()=>{if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}TTN=null;tmReset();mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;VIC=0;save();setTab(tab);if(win)ttWin(k,lv);else if(!QTT)ttLose(k);QTT=0};
   if(QT){QTT=1;fin();return true}VIC=1;SFX.play(win?'win':'lose');if(!win)banner('DERROTA','#ff5a6e','No gastaste tu intento');setTimeout(fin,win?1900:1300);return true}
 let QTT=0;
-function ttWin(k,lv){const S=ttSt(),D=TTD[k],M=TMD[k];S.n++;S.w[k]=(S.w[k]||0)+1;let t=s.tomo[k],nw=0,up=0;if(!t){t=s.tomo[k]={l:1,p:0,e:1};nw=1}else if(t.l<TTMXL){t.p++;if(t.p>=TMN[t.l]){t.p=0;t.l++;up=1}}
+function ttWin(k,lv){const S=ttSt(),D=TTD[k],M=TMD[k];ttTop(k);S.n++;S.w[k]=(S.w[k]||0)+1;const nl=lv>S.b[k]&&lv<TTMXL;S.b[k]=Math.max(S.b[k],lv);if(TTLV[k]===lv&&nl)delete TTLV[k];let t=s.tomo[k],nw=0,up=0;if(!t){t=s.tomo[k]={l:1,p:0,e:1};nw=1}else if(t.l<TTMXL){t.p++;if(t.p>=TMN[t.l]){t.p=0;t.l++;up=1}}
   const gm=150+50*lv;s.gems+=gm;save();const own=!!s.own[k];
   showModal(`<div class="ttw" style="--tc:${D.c};--tc2:${D.c2}"><div class="ttwh">${nw?'¡TITÁN VENCIDO!':up?'¡TOMO NIVEL '+t.l+'!':'¡TITÁN VENCIDO!'}</div><div class="ttwb"><i></i><img src="a/tomo_${k}.webp" alt=""></div>
     <h2>Tomo de ${D.h}</h2><b class="ttws">${M.n}${t.l>1?' · Nv '+t.l:''}</b><p>${M.d(t.l)}</p>${nw?`<p class="note">${own?'Ya quedó puesto en su ranura de Tomo.':'Consigue a '+D.h+' para poder usarlo.'}</p>`:t.l<TTMXL?tmBar(t):'<p class="note">Ya está al máximo.</p>'}
-    <div class="ttwr"><span>+${gm} gemas</span>${!nw&&!up&&t.l<TTMXL?'<span>+1 página</span>':''}</div></div>`,[['Salir','ttx'],['Otra vez','tta']],{ttx:()=>ttOpen(''),tta:()=>ttOpen(k)});mbox.dataset.bg='tit'}
+    <div class="ttwr"><span>+${gm} gemas</span>${!nw&&!up&&t.l<TTMXL?'<span>+1 página</span>':''}${nl?`<span>Nivel ${lv+1} abierto</span>`:''}</div></div>`,[['Salir','ttx'],['Otra vez','tta']],{ttx:()=>ttOpen(''),tta:()=>ttOpen(k)});mbox.dataset.bg='tit'}
 function ttLose(k){const D=TTD[k];showModal(`<div class="ttw" style="--tc:${D.c};--tc2:${D.c2}"><div class="ttwh">${D.n} GANÓ</div><p><b>${D.tr}.</b> ${D.td}</p><p class="note">Perder no gasta intento.</p></div>`,[['Salir','ttx'],['Otra vez','tta']],{ttx:()=>ttOpen(k),tta:()=>ttStart(k)});mbox.dataset.bg='tit'}
 const tmBar=t=>`<div class="tmb"><span>Páginas ${t.p}/${TMN[t.l]}</span><i>${Array.from({length:TMN[t.l]},(_,i)=>`<b class="${i<t.p?'on':''}"></b>`).join('')}</i></div>`;
 /* ---- TOMO en batalla ---- */
@@ -5037,13 +5046,14 @@ function ttHtml(){const S=ttSt();if(TTSEL)return ttDet(TTSEL);const left=Math.ma
   return `<div class="ttl"><p class="ttn">Heroínas gigantes y muy difíciles. Si le ganas a una, te da su <b>tomo</b>: una habilidad extra para esa heroína.</p>
    ${TTK.map(k=>{const D=TTD[k],t=s.tomo[k],w=S.w[k]||0;return `<button class="ttc" data-act="ttsel" data-k="${k}" style="--tc:${D.c};--tc2:${D.c2}"><canvas data-ttk="${k}"></canvas><span class="ttcn"><b>${D.n}</b><small>${D.tr}</small></span><span class="ttct${t?' on':''}"><img src="a/tomo_${k}.webp" alt=""><em>${t?'Nv '+t.l:'Tomo'}</em></span>${w?`<span class="ttcw">Vencida ${w}×</span>`:''}</button>`}).join('')}
    <div class="ttf"><span>Victorias de hoy</span><i>${'<b class="on"></b>'.repeat(Math.min(TTRY,S.n))}${'<b></b>'.repeat(left)}</i></div><p class="note">Pronto despiertan más titanes.</p></div>`}
-function ttDet(k){const S=ttSt(),D=TTD[k],M=TMD[k],t=s.tomo[k],lv=ttLvl(k),out=S.n>=TTRY;
+function ttDet(k){const S=ttSt(),D=TTD[k],M=TMD[k],t=s.tomo[k],lv=ttLvl(k),top=ttTop(k),out=S.n>=TTRY;
   return `<div class="ttd" style="--tc:${D.c};--tc2:${D.c2}"><div class="tth"><canvas data-ttk="${k}" data-big="1"></canvas><button class="ttb" data-act="ttsel" data-k="">‹ Titanes</button><div class="tthn"><b>${D.n}</b>${lv>1?`<span>Nivel ${lv}</span>`:''}</div></div>
+   <div class="ttlv"><small>ESCOGE SU NIVEL · GEMAS AL GANAR</small><div>${Array.from({length:TTMXL},(_,i)=>{const n=i+1,op=n<=top;return `<button class="${n===lv?'on':''}${op?'':' lk'}" data-act="ttlv" data-k="${k}" data-v="${n}" ${op?'':'disabled'}><b>${n}</b><em>${op?'+'+(150+50*n):'🔒'}</em></button>`}).join('')}</div><p>${top>1?'Un nivel más bajo es más fácil y también te da una página del tomo. Gana el nivel '+top+(top<TTMXL?' para abrir el '+(top+1)+'.':'.'):'Gana el nivel 1 para abrir el 2.'}</p></div>
    <div class="ttk"><small>SU TRUCO</small><b>${D.tr}</b><p>${D.td}</p><p class="ttfu">${D.fu}</p></div>
    <div class="ttk ttp"><img src="a/tomo_${k}.webp" alt=""><div><small>${t?'TU TOMO · NV '+t.l:'PREMIO: TOMO DE '+D.h.toUpperCase()}</small><b>${M.n}</b><p>${M.d(t?t.l:1)}</p>${t&&t.l<TTMXL?tmBar(t):''}</div></div>
    <div class="tta">${D.at.map((a,i)=>`<div class="${i===2?'ul':''}">${ttIco(a[2],D.c)}<span><b>${a[0]}</b><small>${a[1]}</small></span></div>`).join('')}</div>
    <button class="evgo" data-act="ttgo" data-k="${k}" ${out?'disabled':''}>${out?'Vuelve mañana':'¡BATALLA!'}</button><p class="note ttz">Victorias de hoy ${Math.min(TTRY,S.n)}/${TTRY}. Perder no gasta intento.</p></div>`}
-setTimeout(()=>{NTA.ttsel=b=>{TTSEL=b.dataset.k||'';setTab('m_tit');$('#panel').scrollTop=0};NTA.ttgo=b=>ttStart(b.dataset.k)},0);
+setTimeout(()=>{NTA.ttlv=b=>{const k=b.dataset.k,v=+b.dataset.v;if(v>=1&&v<=ttTop(k)){TTLV[k]=v;const p=$('#panel'),y=p.scrollTop;setTab('m_tit');p.scrollTop=y}};NTA.ttsel=b=>{TTSEL=b.dataset.k||'';setTab('m_tit');$('#panel').scrollTop=0};NTA.ttgo=b=>ttStart(b.dataset.k)},0);
 /* titán animado en las pantallas, pixel a pixel */
 const ttIm=(k,a)=>limg('a/tt_'+k+'_'+a+'.webp');
 function ttPaint(g,k,x,y,t){const m=TTG.M[k].idle,im=ttIm(k,'idle'),f=Math.floor(t*15)%m.n,O=ttOf(k,'idle',f),q={tk:k,kat:[1,1,1,1,1,1,1,1],dr:1+Math.floor(t/1.2)%7,ala:[],ov:[1,1,1]};if(!im||!im.complete||!im.naturalWidth)return;if(k==='lana')ttOvs(q,'idle',x,y,g,t);ttBack(q,'idle',f,x+O[0],y+O[1],g,t);g.drawImage(im,f%m.cols*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,x-m.ax,y-m.fy,m.fw,m.fh)}
