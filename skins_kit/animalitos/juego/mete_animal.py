@@ -92,7 +92,7 @@ rep("s.skn&&s.skn[id]==='navi'?pxImp(e,'#bfeaff',5):fxFire(","grFr()?pxImp(e,'#b
 rep("const grBrn=e=>s.skn&&s.skn.garra==='navi'?","const grFr=()=>!!(s.skn&&(s.skn.garra==='navi'||s.skn.garra==='animal')),grBrn=e=>grFr()?")
 rep("fr=k.bnby==='garra'&&s.skn&&s.skn.garra==='navi';","fr=k.bnby==='garra'&&grFr();")
 # color de los letreros de golpe con la skin
-rep("for(const id of['centella','atena','lubu','kagura','lienza']){const c0=LR_C[id];Object.defineProperty(LR_C,id,{enumerable:true,get:()=>skinOn(id)?VSI[id][s.skn[id]].ac:c0})}","const LRCS=L=>{for(const id of L){const c0=LR_C[id];Object.defineProperty(LR_C,id,{configurable:true,enumerable:true,get:()=>skinOn(id)&&VSI[id]&&VSI[id][s.skn[id]]?VSI[id][s.skn[id]].ac:c0})}};LRCS(['centella','atena','lubu','kagura','lienza']);")
+rep("for(const id of['centella','atena','lubu','kagura','lienza','aramis','dakota','hoplita','hiedra','patina']){const c0=LR_C[id];Object.defineProperty(LR_C,id,{enumerable:true,get:()=>skinOn(id)?VSI[id][s.skn[id]].ac:c0})}","const LRCS=L=>{for(const id of L){const c0=LR_C[id];Object.defineProperty(LR_C,id,{configurable:true,enumerable:true,get:()=>skinOn(id)&&VSI[id]&&VSI[id][s.skn[id]]?VSI[id][s.skn[id]].ac:c0})}};LRCS(['centella','atena','lubu','kagura','lienza','aramis','dakota','hoplita','hiedra','patina']);")
 # 6. Vestidor
 rep("function vsPx(v,k,t,y,sc,fps,bk,ox){k=v.k&&SKINA[v.id][v.k].px?k.replace(/_([abus])$/,'_'+v.k+'_$1'):k;const m=VX[k];if(!m)return;","function vsPx(v,k,t,y,sc,fps,bk,ox){k=v.k&&SKINA[v.id][v.k].px?k.replace(/_([abus]\\d?)$/,'_'+v.k+'_$1'):k;const m=VX[k];if(!m)return;if(m.pie)y=6;")
 rep("vsOv(v,v.k?'bola':'hands',","vsOv(v,v.k?SKINA.lienza[v.k].ov||'bola':'hands',")

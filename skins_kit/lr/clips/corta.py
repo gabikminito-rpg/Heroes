@@ -19,7 +19,7 @@ CF={
   A=P(R(5,15),R(20,53)),S=P(R(5,63)),U=P(R(4,15),R(17,28),R(32,60)),fin='ASU'),
 'patina':dict(clip=(776,778,779,780),s=180/368,x0=472,bx=8,ax=91,I=(27,62),
   A=P(R(11,28),R(33,61)),S=P(R(8,66)),U=P(R(3,71)),fin='SU')}
-FY=544;AYB=187
+SOLO=0;FY=544;AYB=187
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
 def mascara(h,k,i):
@@ -86,6 +86,7 @@ def corre(h):
         x0,y0,x1,y1,W,H,ax,ay=B;N=len(L[k]);f=(N+cols-1)//cols;o=np.zeros((H*f,W*cols,4),np.uint8);dx=ax-(ax0-x0)*s;dy=ay-1-(FY-y0)*s
         for j,q in enumerate(L[k]):o[j//cols*H:j//cols*H+H,j%cols*W:j%cols*W+W]=achica(q[y0:y1,x0:x1],s,dx,dy,W,H)
         o[o[...,3]<10]=0
+        if SOLO:np.savez_compressed(f'/tmp/s5/{h}_{k.lower()}.npz',np.stack([o[j//cols*H:j//cols*H+H,j%cols*W:j%cols*W+W] for j in range(N)]));return
         from PIL import Image
         f=f'o/nl_{h}_{k.lower()}.webp';Image.fromarray(o).save(f,quality=86,alpha_quality=92,method=5);import os;print('  ',f,o.shape[1],o.shape[0],N,os.path.getsize(f)//1024,'KB',flush=True)
     B=hoja('IA');guarda('I',B,len(L['I']));cA=min(len(L['A']),16000//B[4]);guarda('A',B,cA)
@@ -97,6 +98,7 @@ def corre(h):
 if __name__=='__main__':
     import os
     J=json.load(open('o/m.json')) if os.path.exists('o/m.json') else {}
+    if '--cuadros' in sys.argv:SOLO=1;sys.argv.remove('--cuadros')
     for h in sys.argv[1:] or CF:
         print(h,flush=True);J[h]=corre(h);json.dump(J,open('o/m.json','w'),indent=1)
         print('  ',J[h])
