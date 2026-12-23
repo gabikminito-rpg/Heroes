@@ -39,10 +39,10 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   // equipo, reliquias, laboratorio
   if(s.stage>=7){E('eqBest')();act('iscrall');for(let q=0;q<80;q++){const L=s.team.flatMap(id=>['w','a'].map(z=>E('eqIt')(id,z))).filter(i=>i&&i.l<10).sort((a,b)=>E('upC')(a)-E('upC')(b));const it=L.find(i=>s.scrap>=E('upC')(i));if(!it)break;act('iup',{u:it.u})}}
   s.rel=s.rel||{};for(const id of s.team)if(E('relHas')(id)){const a=(s.rel[id]||[]).slice();E('RELL').forEach((L,i)=>{if(s.own[id].l>=L)a[i]=1});s.rel[id]=a}
-  if(s.stage>=11)for(let q=0;q<40;q++){const L=['atk','hp','boss','ult','cdt'].map(k=>[k,E('labC')(k),E('LAB').find(x=>x.k===k).max]).filter(x=>!x[2]||s.lab[x[0]]<x[2]).sort((a,b)=>a[1]-b[1]);if(!L.length||s.cores<L[0][1])break;act('lab',{k:L[0][0]})}};
+  if(s.stage>=11)for(let q=0;q<40;q++){const L=['atk','sk','cr','hp','boss','ult','spd'].map(k=>[k,E('labC')(k),E('LAB').find(x=>x.k===k).max]).filter(x=>!x[2]||s.lab[x[0]]<x[2]).sort((a,b)=>a[1]-b[1]);if(!L.length||s.cores<L[0][1])break;act('lab',{k:L[0][0]})}};
  B.day=async(maxF,off)=>{const o={f:0};window.__off+=864e5;E('newDay()');if(s.wk!==E('weekId()'))E('newWeek()');B.n=0;
   // oro sin conexión
-  const secs=off.reduce((a,h)=>a+Math.min(8+s.lab.off,h)*3600,0),kps=Math.min(1,E('teamDps()')/E('enemyHp()'));const g0=secs*kps*E('goldKill()')*(E('ENE.ofl')||.2);s.gold+=g0;o.off=g0;
+  const secs=off.reduce((a,h)=>a+Math.min(8,h)*3600,0),kps=Math.min(1,E('teamDps()')/E('enemyHp()'));const g0=secs*kps*E('goldKill()')*(E('ENE.ofl')||.2);s.gold+=g0;o.off=g0;
   act('cal');E('addStat')('ads');B.claim();B.spend();
   let fails=0;while(o.f<maxF&&fails<2){const a=s.stage;s.dif=0;const r=await B.fight(()=>{s.kills=15;s.bossFail=false;W.start()});if(!r){o.e='no abrió';break}o.f++;if(s.stage===a)fails++;else{fails=0;if(o.f%4===0||s.stage<12)B.spend()}}
   for(const d of[1,2]){let q=0;if(s.stage<11||!E('difOk')(d))continue;s.dst=s.dst||{};while(o.f<maxF+10&&q<1&&!E('difDone')(d)){const a=s.dst[d]||1;s.dif=d;const r=await B.fight(()=>{s.kills=15;E('difIn()');W.start()});s.dif=0;if(!r)break;o.f++;if((s.dst[d]||1)===a)q++}}
