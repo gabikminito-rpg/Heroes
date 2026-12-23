@@ -26,4 +26,5 @@ if __name__=='__main__':
         if m:q=f'{ver.R}/a/fm_{i}.webp';Image.fromarray(o,'RGBA').save(q,lossless=True,quality=90,method=5);k=os.path.getsize(q);M[i]=m;z+=k;print(i,m,k//1024,'KB',int((o[...,3]>0).sum()/m[0]),'px/cuadro')
         else:M.pop(i,None);print(i,'SIN MOVIMIENTO')
         t+=z
+        json.dump(M,open(J,'w'),separators=(',',':'))   # se guarda en cada una: si algo falla a medias no se pierden las anteriores
     json.dump(M,open(J,'w'),separators=(',',':'));print('total',t//1024,'KB')

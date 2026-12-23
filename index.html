@@ -2043,7 +2043,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #alb .lr button.ul{background:linear-gradient(#ffd23f,#ff9a2e);color:#17110a;flex:2}
 .nvd .tg{color:#fbe6a8!important;text-shadow:0 1px 0 #000!important;min-height:34px!important;font-size:15px!important}.nvd .tg.on{background:linear-gradient(#ffe48f,#e6ae35)!important;border-image:none!important;border:3px solid #17110a!important;border-radius:8px!important;color:#17110a!important;text-shadow:0 1px 0 #fff8!important}.nvd .tg:disabled{opacity:.8!important;color:#c9b27a!important}
 /* v84 lista de héroes: equipo + rejilla por rareza */
-.rq-R{--rc:#a9b2c3}.rq-SR{--rc:#58b4ff}.rq-SSR{--rc:#ffc531}.rq-UR{--rc:#ff8a4d}.rq-LR{--rc:#ff62d2}.rq-LIM{--rc:#4ff0ff}
+.rq-R{--rc:#a9b2c3}.rq-SR{--rc:#58b4ff}.rq-SSR{--rc:#ffc531}.rq-UR{--rc:#ff8a4d}.rq-LR{--rc:#ff62d2}.rq-LIM,.rq-LIMP{--rc:#4ff0ff}
 .hqw{background:#1a1009e6;border:1.5px solid #6b4a1e;border-radius:10px;padding:7px 7px 9px;margin-top:4px}
 .hqw img.pt{background:none!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important;width:48px!important;height:48px!important;image-rendering:pixelated;display:block;border-radius:0!important}
 .hqw .hcd{padding:0!important;gap:0!important;margin:0;min-width:0}
@@ -2125,6 +2125,24 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #mbox.fhb .hinf .note{color:#fff!important;font-weight:700;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a,1px 0 0 #17110a,-1px 0 0 #17110a,0 -1px 0 #17110a,0 2px 0 #17110a}
 #mbox.fhb .hcard{position:relative;border-radius:12px!important;background:none!important;border:3px solid #17110a!important;box-shadow:0 0 0 2px var(--fa),inset 0 0 0 2px var(--fb),0 0 14px var(--fg)!important}
 #mbox.fhb #hcv{background:radial-gradient(ellipse 34% 5px at 50% calc(100% - 5px),#160c1866 97%,transparent)}
+/* fichita de héroe nuevo con la escena de la heroína */
+#gnew .gnf{position:relative;box-sizing:border-box;width:min(364px,92%);padding:0;aspect-ratio:180/198;background:var(--fbg) top/100% auto no-repeat #17110a;image-rendering:pixelated}
+#gnew .gnw{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:15px;image-rendering:pixelated}
+#gnew .gnf .gnt{position:absolute;left:0;right:0;top:-24px;font-size:34px}
+#gnew .gnf .gnc{position:absolute;left:28%;top:53.4%;transform:translate(-50%,-100%);image-rendering:auto;background:radial-gradient(ellipse 25% 6px at var(--fx,50%) calc(100% - 6px),#160c1866 97%,transparent)}
+#gnew .gnq{position:absolute;left:10px;right:10px;bottom:14px}
+#gnew .gnf .gnn{font-size:40px}
+#gnew .gnf .gnr{margin:4px 0 14px;font-size:16px;color:#fff;text-shadow:-1px -1px 0 #17110a,1px -1px 0 #17110a,-1px 1px 0 #17110a,1px 1px 0 #17110a,1px 0 0 #17110a,-1px 0 0 #17110a,0 -1px 0 #17110a,0 2px 0 #17110a}
+#gnew .gnf .gnr b{color:var(--c);font-family:"Lilita One","Fredoka",sans-serif;font-size:19px;letter-spacing:1px}
+/* LIMITED PLUS: PLUS chiquito arriba de la D */
+.lpl,.lpl>span{position:relative;display:inline-block}.lpl{margin-right:.35em}
+.lpl u{text-decoration:none;white-space:nowrap;position:absolute;left:50%;bottom:78%;transform:translateX(-50%);font:400 max(.56em,7px)/1 "Lilita One","Fredoka",sans-serif;font-style:normal;letter-spacing:.3px;color:#ffd23f;text-shadow:-1px 0 0 #17110a,1px 0 0 #17110a,0 -1px 0 #17110a,0 1px 0 #17110a}
+.gc .rr .lpl{margin-top:5px}.hqs .hqr{z-index:2}.hqs .hqr .lpl{margin:4px .3em 0 0}.hqs .hqr .lpl,.hqs .hqr .lpl span{color:inherit;font:inherit}
+#gnew .gnpl{aspect-ratio:180/250;border:4px solid transparent;background:var(--fbg) padding-box top/100% auto no-repeat,linear-gradient(90deg,#ff5a7a,#ffd86b,#7dff9a,#5ad8ff,#b07dff,#ff5a7a) border-box 0 0/400% 100%;image-rendering:auto;animation:gnIn .4s cubic-bezier(.2,.9,.3,1.25) both,gnpl 4s linear infinite}
+@keyframes gnpl{to{background-position:top,400% 0}}
+#gnew .gnpl .gnc{left:50%;top:73.5%}
+#gnew .gnpl.mary .gnc{top:69%;background:none;animation:gnfl 3s ease-in-out infinite alternate}
+@keyframes gnfl{from{margin-top:-5px}to{margin-top:5px}}
 </style>
 </head>
 <body>
@@ -2188,8 +2206,8 @@ const ROSTER=[
  {id:'atena',n:'Atena',r:'LR',c:'#ffd86b',role:'Lanza de la sabiduría',atk:26,rate:.7,sk:'Lanza divina',cd:12,type:'beam',pj:'orb'},
  {id:'lubu',n:'Lubu',r:'LR',c:'#ff4d4d',role:'Alabarda del guerrero',atk:28,rate:.8,sk:'Alabarda del cielo',cd:11,type:'burst',pj:'slash'},
  {id:'kagura',n:'Kagura',r:'LR',c:'#ff6ad5',role:'Sombrilla de tormenta',atk:24,rate:.6,sk:'Golpe de sombrilla',cd:12,type:'nova',pj:'star'},
- {id:'mary',n:'Mary',r:'LIM',c:'#7ff3ff',role:'Ángel de la luz',atk:40,rate:.65,sk:'Juicio celestial',cd:10,type:'nova',pj:'star'},
- {id:'rider',n:'Rider',r:'LIM',c:'#ff3b55',role:'Katana carmesí',atk:44,rate:.6,sk:'Tajo carmesí',cd:10,type:'burst',pj:'slash'},
+ {id:'mary',n:'Mary',r:'LIM',c:'#7ff3ff',role:'Ángel de la luz',atk:50,rate:.65,sk:'Juicio celestial',cd:10,type:'nova',pj:'star'},
+ {id:'rider',n:'Rider',r:'LIM',c:'#ff3b55',role:'Katana carmesí',atk:55,rate:.6,sk:'Tajo carmesí',cd:10,type:'burst',pj:'slash'},
  {id:'lana',n:"Lana",r:'LIM',c:'#e9f2ff',role:"Pastora de nubes",atk:40,rate:0.6,sk:"Rebaño de nubes",cd:10,type:'heal',pj:'star',bd:"Lanza una bolita de lana con su cayado al enemigo más cercano.",nw:1,hl:.3},
  {id:'brisa',n:"Brisa",r:'LIM',c:'#7fd0ff',role:"Piloto del viento",atk:42,rate:0.65,sk:"Bombardeo en picada",cd:11,type:'burst',pj:'wave',bd:"Lanza una ráfaga de viento con su linterna al enemigo más cercano.",nw:1},
  {id:'astra',n:"Astra",r:'LIM',c:'#8ff7e0',role:"Hechicera estelar",atk:44,rate:0.7,sk:"Constelación caída",cd:12,type:'nova',pj:'star',bd:"Lanza una estrella con su bastón al enemigo más cercano.",nw:1},
@@ -2259,11 +2277,16 @@ const ART={"lienza":{"bxI":1,"fw":325,"fh":244,"ax":153.0,"ay":187.4,"ni":32,"na
 Object.assign(ART,{"mary":{"fw":166,"fh":214,"ax":80.0,"ay":200.0,"mx":40.0,"my":-140.0,"ni":36,"na":24,"fpsI":12.0,"fpsA":20.0,"fireT":0.65,"dur":1.2,"I":"a/9bab4196bc.webp","A":"a/36555e5b17.webp","P":"a/0645b99625.webp"},"rider":{"fw": 169, "fh": 191, "ax": 84.0, "ay": 188.0, "mx": 80.0, "my": -62.0, "ni": 36, "na": 24, "fpsI": 12.0, "fpsA": 20.0, "fireT": 0.6, "dur": 1.2, "I": "a/3123512b6d.webp", "A": "a/55c4293456.webp", "P": "a/648cd47444.webp", "U": "a/rider_u3.webp", "nu": 72, "ufw": 431, "ufh": 366, "uax": 215.0, "uay": 272.7, "fpsU": 24, "cU": 36, "uDur": 3.0, "uFireT": 0.9}});
 function lzI(o,k,src){let im=null;Object.defineProperty(o,k,{configurable:true,enumerable:true,get(){if(!im){im=new Image();im.decoding='async';im.src=o[src]}return im}})}
 /* fondo de la ficha por heroina; Mary y Rider conservan el suyo */
+/* LIMITED PLUS: la categoria mas dificil y mas fuerte (Mary y Rider). Por dentro siguen siendo LIM.
+   LPLP = de cada Limited que sale, que parte es PLUS (0.15 = 0.3% por recluta; las demas Limited 1.7%). El dano extra (+25%) va en su atk del ROSTER y en basM. */
+const LPL={mary:1,rider:1},LPLP=.15,rkS=(id,r)=>LPL[id]?'LIMITED PLUS':r,rkT=(id,r,k)=>LPL[id]?`<span class="lpl" aria-label="LIMITED PLUS">${k?'LI':'LIMITE'}<span>${k?'M':'D'}<u>PLUS</u></span></span>`:r;/* k: version corta para etiquetas chicas */
 const FHN={mary:1,rider:1},FHI={},fhK=id=>{const k=s.skn&&s.skn[id]&&id+'_'+s.skn[id];return k&&FHA[k]?k:id},fhSrc=id=>`a/fh_${fhK(id)}.webp`;   // con skin puesta usa a/fh_<id>_<skin>.webp si existe en FHA
 /* ===== movimiento de los fondos de ficha: a/fm_<id>.webp trae lo que se mueve de la escena (FHA) y FHP las particulas de cada una.
    Se dibuja a 180 px de ancho, igual que el fondo, detras de todo. Mary y Rider no llevan. ===== */
-const FHA={"dakota":[16,41,19],"zenobia":[16,98,19],"centella":[16,60,50],"lupa":[16,43,63],"hoplita":[16,24,28],"cosmo":[16,72,17],"morgana":[16,7,100],"nova":[16,16,34],"mei":[16,4,106],"carmin":[16,69,32],"miel":[16,14,88],"melodia":[16,9,75],"ancla":[16,6,54],"chilena":[16,23,33],"ola":[16,0,85],"tala":[16,0,40],"bigotes":[16,27,56],"zumbi":[16,18,86],"estoque":[16,11,23],"malva":[16,4,31],"aurelia":[16,0,106],"roxy":[16,8,102],"lumina":[16,0,83],"cronia":[16,0,226],"tomo":[16,0,76],"brasa":[16,20,83],"flora":[16,8,80],"confeti":[32,0,110],"vesper":[16,8,218],"estela":[16,4,25],"faro":[16,0,226],"girasol":[32,3,223],"disco":[16,6,220],"curita":[16,39,41],"hogaza":[16,36,17],"cromo":[16,17,72],"arcana":[16,11,84],"anzuelo":[16,24,202],"flecha":[16,71,31],"reloja":[16,0,224],"paleta":[16,10,91],"moka":[16,8,18],"coral":[16,7,83],"clic":[16,15,37],"aguja":[16,28,54],"chispa":[16,5,85],"mariposa":[16,0,226],"circa":[16,1,99],"merengue":[16,15,66],"dojo":[16,17,79],"lana_luna":[48,0,97],"garra_magma":[24,0,226]};
+const FHA={"dakota":[16,41,19],"zenobia":[16,98,19],"centella":[16,60,50],"lupa":[16,43,63],"hoplita":[16,24,28],"cosmo":[16,72,17],"morgana":[16,7,100],"nova":[16,16,34],"mei":[16,4,106],"carmin":[16,69,32],"miel":[16,14,88],"melodia":[16,9,75],"ancla":[16,6,54],"chilena":[16,23,33],"ola":[16,0,85],"tala":[16,0,40],"bigotes":[16,27,56],"zumbi":[16,18,86],"estoque":[16,11,23],"malva":[16,4,31],"aurelia":[16,0,106],"roxy":[16,8,102],"lumina":[16,0,83],"cronia":[16,0,226],"tomo":[16,0,76],"brasa":[16,20,83],"flora":[16,8,80],"confeti":[32,0,110],"vesper":[16,8,218],"estela":[16,4,25],"faro":[16,0,226],"girasol":[32,3,223],"disco":[16,6,220],"curita":[16,39,41],"hogaza":[16,36,17],"cromo":[16,17,72],"arcana":[16,11,84],"anzuelo":[16,24,202],"flecha":[16,71,31],"reloja":[16,0,224],"paleta":[16,10,91],"moka":[16,8,18],"coral":[16,7,83],"clic":[16,15,37],"aguja":[16,28,54],"chispa":[16,5,85],"mariposa":[16,0,226],"circa":[16,1,99],"merengue":[16,15,66],"dojo":[16,17,79],"pip":[16,65,161],"sora":[16,2,113],"nori":[16,5,72],"kiko":[16,38,16],"yuzu":[16,0,88],"tama":[16,68,18],"mika":[16,19,79],"rin":[16,12,58],"thordis":[16,68,158],"lana":[16,0,224],"marea":[16,22,35],"cipria":[16,62,164],"apolonia":[16,0,68],"adama":[16,0,98],"susanoa":[16,13,208],"lienza":[16,56,30],"atena":[16,37,43],"lubu":[16,28,59],"kagura":[16,4,26],"brisa":[16,5,96],"astra":[16,61,39],"garra":[16,79,20],"ovillo":[16,9,92],"brigid":[16,73,3],"solenne":[16,0,96],"hiedra":[16,0,110],"perla":[16,0,106],"aramis":[16,33,28],"sakura":[16,7,102],"pixie":[16,0,48],"patina":[16,39,18],"lana_luna":[48,0,97],"garra_magma":[24,0,226]};
 const FHP={
+ mary:[['pol',16,'#fff,#ffe9a8'],['des',9,'#fff,#ffe9a0,#a8f8ff'],['pet',9,'#fff,#e8f6ff']],
+ rider:[['pet',18,'#ff5a6a,#d82a3c,#ff9aa0'],['pol',10,'#ff6a5a,#ffb0a0'],['des',4,'#ff9aa0,#fff',{r:[0,0,180,90]}]],
  pip:[['bit',14,'#ff8a2c,#6fe0ff'],['des',6,'#ffd98a,#6fe0ff',{r:[10,30,74,56]}]],
  nori:[['cor',6,'#ff7aa4,#ffb0c8,#8a6fd0'],['des',5,'#fff']],
  kiko:[['hoj',16,'#e88a4a,#f0a850,#c8603a']],
@@ -2359,11 +2382,12 @@ const fhR=(a,b)=>a+Math.random()*(b-a);
 function fhNew(p,o,S,ini){const v=o.v||[0,0,0,0],r=o.r||[0,0,180,S.h],l=o.l;p.vx=fhR(v[0],v[1]);p.vy=fhR(v[2],v[3]);p.c=S.pal(o);p.f=Math.random()*6.283;p.k=Math.random();p.x=fhR(r[0],r[2]);p.y=fhR(r[1],r[3]);p.L=l?fhR(l[0],l[1]):0;p.t=ini&&l?Math.random()*p.L:0;
  if(!l&&!ini){if(Math.abs(p.vx)>Math.abs(p.vy)*1.5)p.x=p.vx>0?-12:192;else p.y=p.vy>0?-6:S.h+6}
  if(o.w!=null){p.x=o.p[0]+fhR(-o.w,o.w);p.y=o.p[1]+fhR(-2,2);p.t=0;p.L=fhR(.25,.75)}return p}
-function fhMk(id,h){const S={id,h,t:0,fx:[]};S.pal=o=>o.c[Math.random()*o.c.length|0];
+function fhMk(id,h){if(!FHN[id]&&!FHI[id])(FHI[id]=new Image()).src=`a/fh_${id}.webp`;const S={id,h,t:0,fx:[]};S.pal=o=>o.c[Math.random()*o.c.length|0];
  for(const [k,n,c,q] of FHP[id]||[]){const o=Object.assign({},FHD[k],k==='chi'?{v:[-30,30,-40,-6]}:null,q);o.k=k;o.c=(c||'#fff').split(',');o.e=o.e||3.2;o.nx=k==='met'||k==='tru'||k==='fla'?fhR(.4,o.e*.8):0;
   o.P=k==='met'||k==='tru'||k==='fla'?[]:Array.from({length:n},()=>fhNew({},o,S,1));o.n=n;if(k==='orb')o.P.forEach((p,i)=>p.f=i*6.283/n);S.fx.push(o)}return S}
 function fhBit(g,a,x,y,c){for(let j=0;j<a.length;j++)for(let i=0;i<a[j].length;i++){const q=a[j][i];if(q!=='.'){g.fillStyle=q==='k'?'#2a1a24':q==='w'?'#eef8ff':c;g.fillRect(x+i,y+j,1,1)}}}
 function fhStep(S,g,dt){const w=S.w,h=S.h,R=(x,y,a,b)=>g.fillRect(Math.round(x),Math.round(y),a,b);S.t+=dt;g.globalAlpha=1;g.clearRect(0,0,w,h);
+ const bg=FHI[S.id];if(bg&&bg.complete&&bg.naturalWidth)g.drawImage(bg,0,0);   // el fondo va en el mismo lienzo para que todo caiga en el mismo pixel
  const A=FHA[S.id],im=S.im;if(A&&im&&im.complete&&im.naturalWidth){const f=Math.floor(S.t*8)%A[0];g.drawImage(im,0,f*A[2],180,A[2],0,A[1],180,A[2]);
   if(!S.L)for(const [x,y] of [[0,0],[w-16,0],[0,h-16],[w-16,h-16]])g.clearRect(x,y,17,17)}   // deja ver los adornos dorados de las esquinas
  for(const o of S.fx){const k=o.k;
@@ -3368,7 +3392,7 @@ function screen(t){const back=n=>'';
   if(t==='m_lab')return back('Laboratorio')+`<p class="note">Se mejora con núcleos (${fmt(s.cores)}). Sacas núcleos en la bóveda de núcleos, la torre y el pase.</p>`+LAB.map(l=>{const lv=s.lab[l.k],mx=l.max&&lv>=l.max,c=labC(l.k);
       return `<div class="row"><div class="t"><b>${l.n} <small>Nv ${lv}</small></b><span>${l.d}</span></div><button class="btn" data-act="lab" data-k="${l.k}" data-cost="${c}" data-cur="co" data-lock="${mx?1:0}">${mx?'Máximo':`Mejorar<br><span class="ico co" style="width:10px;height:10px"></span> ${c}`}</button></div>`}).join('');
   if(t==='m_col')return back('Colección y títulos')+`<p class="note">Cada chica reclutada da +2% de ataque a todo el escuadrón. Ahora: +${Math.round(colBonus()*100)}%.</p>`+
-    ROSTER.filter(r=>ART[r.id]).map(r=>{const o=s.own[r.id];return `<div class="row" style="${o?'':'opacity:.45'}">${o?`<button class="pbtn" data-act="hero" data-id="${r.id}">${face(r)}</button>`:'<div class="blob" style="background:#555">?</div>'}<div class="t"><b>${r.n} <small class="r-${r.r}">${r.r} ${o?cpTx(o):''}</small></b><span>${o?`+${2+o.c}% ataque`:'Sin reclutar'}</span></div></div>`}).join('')+
+    ROSTER.filter(r=>ART[r.id]).map(r=>{const o=s.own[r.id];return `<div class="row" style="${o?'':'opacity:.45'}">${o?`<button class="pbtn" data-act="hero" data-id="${r.id}">${face(r)}</button>`:'<div class="blob" style="background:#555">?</div>'}<div class="t"><b>${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)} ${o?cpTx(o):''}</small></b><span>${o?`+${2+o.c}% ataque`:'Sin reclutar'}</span></div></div>`}).join('')+
     `<h3>Títulos (todos los que ganes suman su bono)</h3>`+TIT.map(x=>{const ok=x.ok(),on=curTit().id===x.id;
       return `<div class="row" style="${ok?'':'opacity:.5'}"><div class="t"><b>${x.n}</b><span>${x.d} · ${bonTxt(x.b)}</span></div><button class="btn ${on?'pk':'ghost'}" data-act="tit" data-id="${x.id}" ${ok&&!on?'':'disabled'}>${on?'En uso':ok?'Usar':'Bloqueado'}</button></div>`}).join('');
   if(t==='m_pass'){const L=passLv(),xp=s.pass.xp%100,n=passClaimable();
@@ -3390,7 +3414,7 @@ function extAct(a,b){const d=b.dataset;
   if(NTA[a]){NTA[a](b);return 'keep'}
   if(a==='recv'){if(tab!=='rec')setTab('rec');recV=d.v||'';setTab('rec');$('#panel').scrollTop=0;return 'keep'}
   if(a==='phist'){phist();return 'keep'}
-  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note">LIMITED 2%: Mary y Rider (50/50). 1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir). Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:`<p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%.</p><p class="note">LR: Atena, Lubu, Kagura, Lienza y Centella. UR: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa. SSR: Sora y Rin. UR seguro cada 100 (${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
+  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note"><b>LIMITED PLUS ${(2*LPLP).toFixed(1)}%</b>: ${limNs(1)}. La categoría más difícil de sacar y la más fuerte.</p><p class="note"><b>LIMITED ${(2-2*LPLP).toFixed(1)}%</b>: ${limNs(0)}.</p><p class="note">1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir); ${Math.round(LPLP*100)} de cada 100 Limited son PLUS. Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:`<p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%.</p><p class="note">LR: Atena, Lubu, Kagura, Lienza y Centella. UR: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa. SSR: Sora y Rin. UR seguro cada 100 (${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
   if(a==='snd'){s.snd=s.snd?0:1;toast(s.snd?'Sonido encendido':'Sonido apagado');return 1}
   if(a==='vib'){s.vib=s.vib!==0?0:1;if(s.vib)vib(40);toast(s.vib?'Vibración encendida':'Vibración apagada');return 1}
   if(a==='go'){if(typeof unlOk==='function'&&!unlOk(d.t)){toast(unlMsg(d.t));return 'keep'}setTab(d.t);$('#panel').scrollTop=0;return 'keep'}
@@ -3553,7 +3577,7 @@ function cpPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const c=o.c,need=
   acts.up=()=>{if(mx){toast('Ya está en copias +10');return cpPop(id)}if(o.p<need){toast(`Te ${need-o.p>1?'faltan':'falta'} ${need-o.p} ${need-o.p>1?'copias':'copia'}`);return cpPop(id)}
     o.p-=need;o.c++;save();setTab(tab);cpPop(id);const m=CPMS.find(x=>x[0]===o.c);toast(m?`¡Copias +${o.c}! ${m[1]}`:`¡${r.n} subió a copias +${o.c}!`);const bg=mbox.querySelector('.cpbig');if(bg)bg.classList.add('pop')};
   acts.buy=()=>{if(mx)toast('Ya está en copias +10');else if(o.p>=cpLeft(id))toast('Ya tienes todas las copias que necesita');else if((s.ebuy||0)>=EBW)toast(`Ya usaste tus ${EBW} compras con esencia de esta semana`);else if(s.ess<ec)toast('Te falta esencia');else{s.ess-=ec;s.ebuy=(s.ebuy||0)+1;if(FN){const m=frAdd(id,FRG);toast(m?'¡Los fragmentos formaron una copia!':'Fragmentos +'+FRG)}else o.p++;save();setTab(tab)}cpPop(id)};
-  showModal(`<div class="cpw"><h2>Copias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2>
+  showModal(`<div class="cpw"><h2>Copias de ${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)}</small></h2>
    <div class="cphd"><div class="cpbig">${pzSvg(id,68)}<span class="cpn">×${o.p}</span></div>
     <div class="cpinf"><b class="cplv">Copias +${c}<small> /10</small></b><div class="cppips">${Array.from({length:10},(_,k)=>`<i class="${k<c?'on':''}${[2,4,9].includes(k)?' ms':''}"></i>`).join('')}</div>
     <div class="cpbar"><i style="width:${mx?100:Math.min(100,o.p/need*100)}%"></i></div><small class="cpnx">${mx?'Al máximo':`${Math.min(o.p,need)}/${need} ${need>1?'copias':'copia'} para +${c+1}`}</small>${FN&&!mx?`<div class="cpbar cpfr"><i style="width:${Math.min(100,(o.f||0)/FN*100)}%"></i></div><small class="cpnx">Fragmentos ${o.f||0}/${FN} para 1 copia</small>`:''}</div></div>
@@ -3631,7 +3655,7 @@ function eqPop(id){const r=RD[id],o=s.own[id];if(!r||!o)return;const acts={back:
   acts.tomo=()=>tomoPop(id);acts.eqb1=()=>{if(!(eqBetter(id,'w')||eqBetter(id,'a'))){toast('Ya tiene lo mejor que tienes');return eqPop(id)}eqBest1(id);save();setTab(tab);eqPop(id);toast('Equipo puesto')};
   acts.eqx=()=>{if(!eqIt(id,'w')&&!eqIt(id,'a')){toast('No tiene nada puesto');return eqPop(id)}delete s.eq[id];try{SFX.play('btn')}catch(e){}save();setTab(tab);eqPop(id);toast('Equipo quitado')};
   const slot=sl=>{const it=eqIt(id,sl);return `<button class="heb hb2${it?' r'+it.r:' emp'}${tutEqSl(sl)?' tpul':''}" data-m="eq${sl}" data-sl="${sl}" style="--rc:${it?RAR[it.r].c:'#8a80b0'}">${eqBetter(id,sl)?'<i class="hdot"></i>':''}<span class="hbi">${it?`<canvas data-ico="${it.nm}"></canvas>${it.l?`<i class="lv">+${it.l}</i>`:''}`:'<i class="pl">+</i>'}</span><span class="hbt">${it?`<b>${it.nm}</b><em>+${itEff(it)}% ${sl==='w'?'ataque':'vida'}</em>`:`<b>${slTxt(sl)}</b><em class="e0">Toca para equipar</em>`}</span></button>`};
-  showModal(`<div class="eqpw"><h2>Equipamiento de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><div class="eqhd"><div class="cpbig">${pzSvg(id,60)}</div><div class="heq">${slot('w')}${slot('a')}${TMD[id]?`<button class="heb hb2 tmsb${tmHas(id)?'':' no'}" data-m="tomo" style="--rc:${tmOn(id)?TTD[id].c:'#8a80b0'}"><span class="hbi"><img src="a/tomo_${id}.webp" alt=""></span><span class="hbt"><b>${tmHas(id)?'Tomo · Nv '+s.tomo[id].l:'Tomo'}</b><em class="${tmOn(id)?'':'e0'}">${tmOn(id)?TMD[id].n:tmHas(id)?'Guardado · toca para ponerlo':'Vence a su titán'}</em></span></button>`:''}</div></div>${tutEqSl('w')||tutEqSl('a')?'':'<div class="heqw heq2"><button class="btn pk sm" data-m="eqb1">Equipar lo mejor</button><button class="btn ghost sm" data-m="eqx">Desequipar</button></div>'}${tutEqHint()}${eqInfo(id)}</div>`,[['Volver','back']],acts);
+  showModal(`<div class="eqpw"><h2>Equipamiento de ${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)}</small></h2><div class="eqhd"><div class="cpbig">${pzSvg(id,60)}</div><div class="heq">${slot('w')}${slot('a')}${TMD[id]?`<button class="heb hb2 tmsb${tmHas(id)?'':' no'}" data-m="tomo" style="--rc:${tmOn(id)?TTD[id].c:'#8a80b0'}"><span class="hbi"><img src="a/tomo_${id}.webp" alt=""></span><span class="hbt"><b>${tmHas(id)?'Tomo · Nv '+s.tomo[id].l:'Tomo'}</b><em class="${tmOn(id)?'':'e0'}">${tmOn(id)?TMD[id].n:tmHas(id)?'Guardado · toca para ponerlo':'Vence a su titán'}</em></span></button>`:''}</div></div>${tutEqSl('w')||tutEqSl('a')?'':'<div class="heqw heq2"><button class="btn pk sm" data-m="eqb1">Equipar lo mejor</button><button class="btn ghost sm" data-m="eqx">Desequipar</button></div>'}${tutEqHint()}${eqInfo(id)}</div>`,[['Volver','back']],acts);
   mbox.querySelectorAll('canvas[data-ico]').forEach(c=>drawIco(c,c.dataset.ico))}
 const RCK={atk:0,crit:1,cdmg:2,cd:3,boss:4,gold:5,hp:6,reg:7};
 function relPop(id,nw){const r=RD[id],o=s.own[id];if(!r||!o||!relHas(id))return;const acts={back:()=>heroCard(id)},ix=RELX[r.r];
@@ -3641,7 +3665,7 @@ function relPop(id,nw){const r=RD[id],o=s.own[id];if(!r||!o||!relHas(id))return;
   const card=(q,i)=>{const L=RELL[i],on=!!relAct(id)[i],lk=o.l<L,k=q[1];
     if(!on)return `<button class="rlc${lk?' lk':' rd'}" data-m="ra${i}" data-i="${i}">${pk('',`<i class="rll${lk?'':' go'}">${lk?'Nv '+L:'¡Ábrela!'}</i>`)}<b>Reliquia</b><small>${lk?'Se abre a Nv '+L:'Tócala para abrirla'}</small></button>`;
     return `<button class="rlc on${nw===i?' rlnew':''}" data-m="ra${i}" data-i="${i}">${nw===i?pk(' ov'):''}<span class="rcd" style="background-position:-${RCK[k]*80}px 0"><canvas data-sk="r_${k}"></canvas><span class="rcx"><b>${q[0]}</b><em>${PK[k].n} +${relV(id,i)}%${k==='reg'?'/s':''}</em></span></span><small><i>${PKH[k]?'Solo '+r.n:'Todo el escuadrón'}</i>${q[2]}</small></button>`};
-  showModal(`<div class="rlw"><h2>Reliquias de ${r.n} <small class="r-${r.r}">${r.r}</small></h2><p class="note">Nv ${o.l} · sus sobres se abren a Nv 20, 40 y 60</p><div class="rlg">${REL[id].map(card).join('')}</div></div>`,[['Volver','back']],acts);mbox.dataset.bg='rel';
+  showModal(`<div class="rlw"><h2>Reliquias de ${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)}</small></h2><p class="note">Nv ${o.l} · sus sobres se abren a Nv 20, 40 y 60</p><div class="rlg">${REL[id].map(card).join('')}</div></div>`,[['Volver','back']],acts);mbox.dataset.bg='rel';
   mbox.querySelectorAll('canvas[data-sk]').forEach(c=>skIco(c,c.dataset.sk))}
 function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;warmHero(id);
   const cd=r.cd*Math.max(.4,1-.03*s.lab.cd)*cdB(id),lc=lvCost(id),acts={};
@@ -3655,7 +3679,7 @@ function heroCard(id){const r=RD[id],o=s.own[id],a=ART[id];if(!r||!o||!a)return;
   const inT=s.team.includes(id);
   acts.skin=()=>vestidor(id,()=>heroCard(id));acts._keep=(acts._keep||[]).concat(['skin']);acts.team=()=>{const i=s.team.indexOf(id);if(i>=0){if(s.team.length>1)s.team.splice(i,1);else toast('Necesitas al menos un estudiante')}else if(s.team.length<TMX)s.team.push(id);else teamSwap(id);buildSkills();save();setTab(tab);heroCard(id)};
   showModal(`<div class="hc2" data-bg="${id}"><div class="hcard"><canvas id="hcv" style="width:1px;height:1px"></canvas><div class="seg"><button class="tg on" data-hv="0">Reposo</button><button class="tg" data-hv="1">Ataque</button></div></div>
-    <div class="hinf"><h2>${r.n} <small class="r-${r.r}">${r.r} ${cpTx(o)}</small></h2><p class="note" id="hcNv">${r.role} · Nv ${o.l}/${lvCap(id)}${inT?' · En el equipo':''}</p>
+    <div class="hinf"><h2>${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)} ${cpTx(o)}</small></h2><p class="note" id="hcNv">${r.role} · Nv ${o.l}/${lvCap(id)}${inT?' · En el equipo':''}</p>
     <div class="hst2"><div>Daño<b id="hcDm">${fmt(stDmg(id))}</b></div><div>Por ataque<b>${Math.round(r.rate/cpSpd(id)*100)/100}s</b></div><div>Crítico<b>${Math.round((critCh()+.01*o.c+pkSum('crit',id))*100)}%</b></div></div>
     <div class="heqw"><button class="btn ghost sm heqb${eqBetter(id,'w')||eqBetter(id,'a')?' dot':''}${tutEqSl('w')||tutEqSl('a')?' tpul':''}" data-m="eqp">Equipamiento</button>${relHas(id)?`<button class="btn ghost sm heqb rlb${relCan(id)?' dot':''}" data-m="rel">Reliquias</button>`:''}${SKINA[id]?`<button class="btn ghost sm heqb skb" data-m="skin">Skins</button>`:''}${TMD[id]?`<button class="btn ghost sm heqb" data-m="tomo">Tomo</button>`:''}</div></div></div>${tutEqHint(1)}${cpChip(id)}
     <div class="hsk">${skList(id).map((k,i)=>`<button class="hsb ${k.cl}" data-m="sk${i}"><i class="c"><canvas data-sk="${k.ic}"></canvas></i><small>${k.n}</small></button>`).join('')}</div>${HTN[id]?`<button class="chip ttl" data-m="tit" style="--tc:${htOf(id)?htOf(id).c:'#cfe3ff'}">${htOf(id)?htPlate(id,htOf(id).k):'<b>Sin título</b>'}<small>Títulos ${htCnt(id)}/5 · ver</small></button>`:''}`,
@@ -3717,7 +3741,7 @@ function mailOpen(){mailSync();const L=Object.entries(s.mail);if(!L.length){toas
   const acts={};L.forEach(([k])=>acts['ml_'+k]=()=>mailRead(k));
   showModal(`<div class="mlw"><h2>Correo</h2>${L.map(row).join('')}</div>`,[['Cerrar','close']],acts)}
 function mailRead(k){const M=MAILS[k],m=s.mail[k],g=M.g,h=g.hero&&RD[g.hero];
-  const gl=`<div class="mlg"><span>${obI("")}${fmt(g.gold)} oro</span><span>${obI("gm")}${fmt(g.gems)} gemas</span>${h?`<span><img src="${ART[g.hero].P}" alt="">${h.n} (${h.r})</span>`:''}</div>`;
+  const gl=`<div class="mlg"><span>${obI("")}${fmt(g.gold)} oro</span><span>${obI("gm")}${fmt(g.gems)} gemas</span>${h?`<span><img src="${ART[g.hero].P}" alt="">${h.n} (${rkS(g.hero,h.r)})</span>`:''}</div>`;
   showModal(`<div class="mlw"><h2>${M.t}</h2><p class="mlf">De: ${M.f}</p><p class="mlb">${M.b}</p>${gl}</div>`,m.c?[['Volver','mlback']]:[['Volver','mlback'],['Reclamar','mlget']],
     {mlback:()=>mailOpen(),mlget:()=>{if(m.c)return;m.c=1;s.gold+=g.gold;s.gems+=g.gems;let ht='';if(h){s.got=s.got||{};const nw=!s.own[g.hero];if(nw){s.own[g.hero]={l:1,c:0,p:0};s.got[g.hero]=1;ht=' y '+h.n+' se une a tu escuadrón'}else ht=' y '+h.n+': '+cpGain(g.hero).t}
       save();mailSync();toast('¡Reclamaste '+fmt(g.gold)+' de oro, '+fmt(g.gems)+' gemas'+ht+'!');SFX.play('rare');mailOpen()}})}
@@ -3839,7 +3863,7 @@ const tbOn=()=>!!s.tb&&!ALB.on&&mode!=='dun'&&mode!=='vcore'&&mode!=='horde'&&(m
 const tbWait=()=>tbOn()&&TB.ph==='hero';
 const tbSp=e=>e.kb||e.rs||e.gj||e.dg;
 const BASE={R:6,SR:8,LR:26,SSR:13,UR:17,LIM:42};/* básico parejo por rareza (en turnos): daño = ataque de rareza x2, sin depender de la duración de la animación */
-const basM=id=>{const r=RD[id];return 2*(BASE[r.r]||r.atk)/r.atk};
+const basM=id=>{const r=RD[id];return 2*(LPL[id]?BASE.LIM*1.25:BASE[r.r]||r.atk)/r.atk};/* LIMITED PLUS: 25% mas que una Limited */
 const tbSc=id=>nsk(id)?nsk(id).c:RD[id].cd/2>=12?3:2;/* v73: enfriamiento de la habilidad en turnos propios */
 const tbHs=id=>{const r=RD[id].role||'';let v=/Tanque|Puños del bosque/.test(r)?88:/Katana|Asalto|Puños de trueno|Rayo|Alabarda/.test(r)?112:/Francotiradora|Láser|Gravedad|Control|Sombrilla/.test(r)?104:/Apoyo|Encanto|Luz|Ángel|Lanza/.test(r)?96:100;return (v+3*(s.lab.spd||0)+(s.team.indexOf(id)>=0?(3-s.team.indexOf(id))*.01:0))*evSpd(id)};
 const tbEs=e=>e.tsp||(e.tsp=tbSp(e)||e.boss?92:e.elite?98:mode==='horde'?104+Math.random()*6:94+Math.random()*10);
@@ -5257,13 +5281,13 @@ function setTab(t){if(t!==tab&&sheetOpen()){const p=$('#panel');if(p&&p.dataset)
     `<p class="note">Daño total del escuadrón: ${fmt(teamDps())} por segundo. Enemigos de esta etapa: ${fmt(enemyHp())} de vida.</p>`}
   if(t==='sq'){const own=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]),no=ROSTER.filter(r=>!s.own[r.id]||!ART[r.id]);
     p.innerHTML=`<div class="seg"><button class="tg" data-act="eqbest">Equipar lo mejor</button><button class="tg" data-act="go" data-t="m_inv">Inventario ${s.inv.length}/60</button></div><h3>En equipo ${s.team.length}/${TMX} (toca el retrato para ver su ficha)</h3>`+own.map(r=>{const o=s.own[r.id],inT=s.team.includes(r.id),c=lvCost(r.id);
-      return `<div class="row"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}</button><div class="t" data-act="hero" data-id="${r.id}"><b>${r.n} <small class="r-${r.r}">${r.r} ${cpTx(o)}</small></b><span>${r.role} · Nv ${o.l} · ${fmt(stDmg(r.id))} daño · ${r.sk}</span>${eqChips(r.id)}</div>
+      return `<div class="row"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}</button><div class="t" data-act="hero" data-id="${r.id}"><b>${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)} ${cpTx(o)}</small></b><span>${r.role} · Nv ${o.l} · ${fmt(stDmg(r.id))} daño · ${r.sk}</span>${eqChips(r.id)}</div>
       <div style="display:flex;flex-direction:column;gap:4px"><button class="btn" data-act="lvl" data-id="${r.id}" data-cost="${c}">Subir<br><span class="ico" style="width:10px;height:10px"></span> ${fmt(c)}</button><button class="btn ${inT?'pk':'ghost'}" data-act="team" data-id="${r.id}">${inT?'Quitar':'Equipar'}</button></div></div>`}).join('')+
-      (no.length?`<h3>Sin reclutar</h3>`+no.map(r=>`<div class="row" style="opacity:.45"><div class="blob" style="background:#555">?</div><div class="t"><b>${r.n} <small class="r-${r.r}">${r.r}</small></b><span>${r.role}${r.soon?' · Próximamente':''}</span></div></div>`).join(''):'')}
+      (no.length?`<h3>Sin reclutar</h3>`+no.map(r=>`<div class="row" style="opacity:.45"><div class="blob" style="background:#555">?</div><div class="t"><b>${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)}</small></b><span>${r.role}${r.soon?' · Próximamente':''}</span></div></div>`).join(''):'')}
   if(t==='rec'){const left=5-s.adGems;p.innerHTML=`<div class="bnr"><canvas id="bnrcv"></canvas><div class="bt">Reclutamiento</div><div class="bs">LR 0.5%: Atena, Lubu y Kagura · UR 1%: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa · SSR 5%: Sora y Rin · En x10, al menos un SR · UR seguro cada 100</div></div>
      <div class="pullbar">${pbtn(0,1)}${pbtn(0,10)}</div>${pityH()}
      <p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%. Las repetidas llegan como copia (pieza con su cara) para subir sus copias.</p>
-  <div class="limb"><div class="bt">Banner Limited</div><div>LIMITED 2%: Mary y Rider (50/50) · Garantía: 1 Limited cada ${PITYL} reclutas · Solo tickets dorados · Contador ${s.pityL||0}/${PITYL} · El resto sale igual que el banner normal</div></div>
+  <div class="limb"><div class="bt">Banner Limited</div><div>PLUS ${(2*LPLP).toFixed(1)}%: ${limNs(1)} · LIMITED ${(2-2*LPLP).toFixed(1)}%: ${limNs(0)} · Garantía: 1 Limited cada ${PITYL} reclutas · Solo tickets dorados · Contador ${s.pityL||0}/${PITYL} · El resto sale igual que el banner normal</div></div>
   <div class="pullbar">${pbtn(1,1)}${pbtn(1,10)}</div>
 
      <div class="row"><div class="t"><b>Gemas gratis</b><span>Ver anuncio: +50 gemas. Quedan ${left} hoy.</span></div><button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button></div>
@@ -5292,9 +5316,10 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 $('#shut').onclick=closeSheet;
 
 function teamSwap(id){let w=0;s.team.forEach((h,j)=>{if(stDmg(h)<stDmg(s.team[w]))w=j});const out=s.team[w];s.team[w]=id;toast((RD[id]?RD[id].n:'')+' entra al equipo en lugar de '+(RD[out]?RD[out].n:''))}
+const limNs=p=>ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]&&!!LPL[q.id]===!!p).map(q=>q.n).join(', ').replace(/, ([^,]*)$/,' y $1');
 function pull(n,L){const cost=L?(n===10?1350:150):n===10?900:100,tk=L?'p':'n';if(s.tix[tk]>=n)s.tix[tk]-=n;else{if(L){toast('Te faltan tickets dorados');return}if(s.gems<cost){toast('Te faltan gemas');return}s.gems-=cost}addStat('pulls',n);const res=[];
   for(let k=0;k<n;k++){let x=Math.random(),r=x<.005?'LR':x<.015?'UR':x<.065?'SSR':x<.315?'SR':'R';if(L){s.pityL=(s.pityL||0)+1;if(Math.random()<.02||s.pityL>=PITYL){r='LIM';s.pityL=0}}if(!s.tf&&!L&&k===n-1&&!res.some(q=>['SSR','UR','LR'].includes(q.r))&&!['SSR','UR','LR'].includes(r))r='SSR';if(n===10&&k===9&&!res.some(q=>q.r!=='R')&&r==='R')r='SR';if(!L){s.pityN=(s.pityN||0)+1;if(r==='UR'||r==='LR')s.pityN=0;else if(s.pityN>=100){r='UR';s.pityN=0}}
-    let pool=ROSTER.filter(q=>q.r===r&&ART[q.id]);if(!pool.length)pool=ROSTER.filter(q=>q.r==='SR'&&ART[q.id]);const pick=pool[Math.floor(Math.random()*pool.length)];s.ph=s.ph||[];s.ph.unshift({i:pick.id,r:pick.r,L:L?1:0,t:Date.now()});if(s.ph.length>50)s.ph.length=50;let tag='Nuevo',dup=0;const nw=!s.got[pick.id];s.got[pick.id]=1;
+    let pool=ROSTER.filter(q=>q.r===r&&ART[q.id]);if(!pool.length)pool=ROSTER.filter(q=>q.r==='SR'&&ART[q.id]);if(r==='LIM'){const P=Math.random()<LPLP,z=pool.filter(q=>!!LPL[q.id]===P);if(z.length)pool=z}const pick=pool[Math.floor(Math.random()*pool.length)];s.ph=s.ph||[];s.ph.unshift({i:pick.id,r:pick.r,L:L?1:0,t:Date.now()});if(s.ph.length>50)s.ph.length=50;let tag='Nuevo',dup=0;const nw=!s.got[pick.id];s.got[pick.id]=1;
     if(s.own[pick.id]){dup=1;tag=cpGain(pick.id).t}else{s.own[pick.id]={l:1,c:0,p:0};if(s.team.length<TMX){s.team.push(pick.id);buildSkills()}}
     res.push({...pick,tag,dup,nw})}
   if(!L&&!s.tut.d){const rk={LR:5,UR:4,SSR:3,SR:2,R:1},b=res.filter(q=>!s.team.includes(q.id)).sort((x,y)=>(rk[y.r]||0)-(rk[x.r]||0))[0];if(b)s.tut.nh=b.id}
@@ -5745,13 +5770,13 @@ const stabs=(g,L)=>`<div class="stabs">${L.map(([k,n])=>`<button class="tg ${sub
 const gtabs=L=>`<div class="stabs">${L.map(([k,n,dot])=>{const lk=typeof unlOk==='function'&&!unlOk(k);return `<button class="tg ${tab===k?'on':''} ${dot&&!lk?'dot':''}${lk?' lk':''}" data-act="go" data-t="${k}">${n}${lk?`<small>${stLabelOf(UNL[k])}</small>`:''}</button>`}).join('')}</div>`;
 const sumb=h=>`<div class="sumb">${h}</div>`;
 const card=(nm,lv,sub,btn,x='')=>`<div class="cd ${x}"><div class="ch"><b>${nm}</b>${lv?`<small>${lv}</small>`:''}</div>${sub?`<div class="cv">${sub}</div>`:''}${btn||''}</div>`;
-const HQO=['LIM','LR','UR','SSR','SR','R'];
+const HQO=['LIMP','LIM','LR','UR','SSR','SR','R'];
 const hqFace=r=>`<button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}${cpCan(r.id)?'<i class="cpk">COPIA</i>':''}${eqBetter(r.id,'w')||eqBetter(r.id,'a')?'<i class="eqdt"></i>':''}</button>`;
 function hqList(own){
  const tm=s.team.map(id=>RD[id]).filter(Boolean),rest=own.filter(r=>!s.team.includes(r.id));
- let h=`<div class="hqt">${tm.map((r,k)=>{const o=s.own[r.id];return `<div class="hcd on hqs rq-${r.r}"><i class="hqn">${k+1}</i><i class="hqr">${r.r}${o&&o.c?' +'+o.c:''}</i>${hqFace(r)}<b data-act="hero" data-id="${r.id}">${r.n}</b><span>Nv ${o.l}/${lvCap(r.id)}</span><em>⚔ ${fmt(stDmg(r.id))}</em><button class="hqx" data-act="team" data-id="${r.id}" aria-label="Quitar a ${r.n} del equipo">Quitar</button></div>`}).join('')}${Array.from({length:Math.max(0,TMX-tm.length)},()=>`<div class="hqs hqe"><i>+</i><span>Libre</span></div>`).join('')}</div>`;
- for(const R of HQO){const L=rest.filter(r=>r.r===R);if(!L.length)continue;
-  h+=`<div class="hqh rq-${R}">${R}<i>${L.length}</i></div><div class="hqg">${L.map(r=>{const o=s.own[r.id];return `<div class="hcd hqc rq-${r.r}">${hqFace(r)}<em>⚔ ${fmt(stDmg(r.id))}</em><b data-act="hero" data-id="${r.id}">${r.n}</b><button class="hqa" data-act="team" data-id="${r.id}" aria-label="Poner a ${r.n} en el equipo">+</button></div>`}).join('')}</div>`}
+ let h=`<div class="hqt">${tm.map((r,k)=>{const o=s.own[r.id];return `<div class="hcd on hqs rq-${r.r}"><i class="hqn">${k+1}</i><i class="hqr">${rkT(r.id,r.r,1)}${o&&o.c?' +'+o.c:''}</i>${hqFace(r)}<b data-act="hero" data-id="${r.id}">${r.n}</b><span>Nv ${o.l}/${lvCap(r.id)}</span><em>⚔ ${fmt(stDmg(r.id))}</em><button class="hqx" data-act="team" data-id="${r.id}" aria-label="Quitar a ${r.n} del equipo">Quitar</button></div>`}).join('')}${Array.from({length:Math.max(0,TMX-tm.length)},()=>`<div class="hqs hqe"><i>+</i><span>Libre</span></div>`).join('')}</div>`;
+ for(const R of HQO){const L=rest.filter(r=>(LPL[r.id]?'LIMP':r.r)===R);if(!L.length)continue;
+  h+=`<div class="hqh rq-${R}">${R==='LIMP'?rkT('mary'):R}<i>${L.length}</i></div><div class="hqg">${L.map(r=>{const o=s.own[r.id];return `<div class="hcd hqc rq-${r.r}">${hqFace(r)}<em>⚔ ${fmt(stDmg(r.id))}</em><b data-act="hero" data-id="${r.id}">${r.n}</b><button class="hqa" data-act="team" data-id="${r.id}" aria-label="Poner a ${r.n} en el equipo">+</button></div>`}).join('')}</div>`}
  return `<div class="hqw">${h}</div>`}
 const SHN={atk:'Ataque',hp:'Vida',crit:'Crítico',gold:'Oro extra'};
 const LAY={
@@ -5762,12 +5787,12 @@ const LAY={
  sq:()=>{const own=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]).sort((a,b)=>(s.team.includes(b.id)-s.team.includes(a.id))),no=ROSTER.filter(r=>!s.own[r.id]||!ART[r.id]);
   return `<div class="stabs"><button class="tg" data-act="eqbest">Equipar lo mejor</button><button class="tg" data-act="go" data-t="m_inv">Inventario ${s.inv.length}/60</button><button class="tg" data-act="vest">Vestidor</button></div>`+
   sumb(`<span>Toca un retrato para ver su ficha</span><b>${s.team.length}/${TMX}</b>`)+
-  hqList(own)+  (no.length?`<h3>Sin reclutar</h3><div class="pg">${no.map(r=>`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small class="r-${r.r}">${r.r}${r.soon?' · pronto':''}</small></div>`).join('')}</div>`:'')},
+  hqList(own)+  (no.length?`<h3>Sin reclutar</h3><div class="pg">${no.map(r=>`<div class="pc off"><div class="blob" style="background:#555">?</div><b>${r.n}</b><small class="r-${r.r}">${rkT(r.id,r.r)}${r.soon?' · pronto':''}</small></div>`).join('')}</div>`:'')},
  rec:()=>{const left=5-s.adGems;let v=s.tut.d?(recV||'n'):'n';if(!['n','l'].includes(v))v='n';
   const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','star'],['n','Normal','ticket']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i class="ri" style="--g:var(--i-${ic})"></i>${t}</button>`).join('')}</div>`;
   let main;
   {const L=v==='l',k=L?'p':'n',cost=L?150:100,can=L?s.tix.p:s.tix[k]+Math.floor(s.gems/cost),n=L?(s.pityL||0):(s.pityN||0),G=L?PITYL:100;
-   main=`<div class="bnr rft${L?' lim':''}"><canvas id="bnrcv" data-bn="${v}"></canvas><div class="rtag">${L?'PICK UP':'INVOCACIÓN NORMAL'}</div><div class="rinfo"><div class="rst">${L?'★★★★★':'★★★★'}</div><b>${L?'Mary y Rider':'Todo el escuadrón'}</b><small>${L?'Limited 2% · solo tickets dorados':'LR 0.5% · UR 1% · SSR 5%'}</small></div></div>
+   main=`<div class="bnr rft${L?' lim':''}"><canvas id="bnrcv" data-bn="${v}"></canvas><div class="rtag">${L?'PICK UP':'INVOCACIÓN NORMAL'}</div><div class="rinfo"><div class="rst">${L?'★★★★★':'★★★★'}</div><b>${L?'Mary y Rider':'Todo el escuadrón'}</b><small>${L?`PLUS ${(2*LPLP).toFixed(1)}% · Limited ${(2-2*LPLP).toFixed(1)}% · solo tickets dorados`:'LR 0.5% · UR 1% · SSR 5%'}</small></div></div>
    <div class="rln"><span>Puedes reclutar <b>${fmt(can)}</b> veces con lo que tienes</span><span class="rgu">SR o mejor seguro en 10</span></div>
    <div class="rpt"><button class="btn ghost sm" data-act="rinfo" data-v="${v}">Info</button><div class="rpc"><small>${L?'Limited':'UR'} seguro en <b>${G-n}</b></small><div class="pb"><i style="width:${Math.round(n/G*100)}%"></i></div></div><button class="btn ghost sm" data-act="phist">Historial</button></div>
    <div class="pullbar rbt">${pbtn(L?1:0,1)}${pbtn(L?1:0,10)}</div>${L?`<p class="note lmn">${tkIco('p')} Solo con tickets dorados. Tienes <b>${s.tix.p}</b>. Salen de: el cofre diario (1 al llegar a 100 de actividad), el cofre semanal (3), jefes de capítulo (2), la Torre cada 10 pisos, el día 7 del evento, la guía Novato, Historia y el pase premium. Garantía cada ${PITYL}.</p>`:''}`}
@@ -5937,7 +5962,7 @@ const passDays=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMont
 const passGot=(i,p)=>(p?s.pass.cp:s.pass.cf).includes(i);
 const passCan=(i,p)=>i<=passLv()&&!passGot(i,p)&&(!p||s.pass.prem);
 function pRewInfo(o){const h=o.hero&&ROSTER.find(r=>r.id===o.hero);
-  if(h)return{n:h.n,q:'',c:RCOL[h.r]||'#ff7a45',sub:h.r+' · '+h.role,d:`Héroe ${h.r} completo. Su habilidad es ${h.sk}. Si ya lo tienes, te da una copia.`};
+  if(h)return{n:h.n,q:'',c:RCOL[h.r]||'#ff7a45',sub:rkS(h.id,h.r)+' · '+h.role,d:`Héroe ${h.r} completo. Su habilidad es ${h.sk}. Si ya lo tienes, te da una copia.`};
   if(o.gm)return{n:'Gemas',q:'x'+o.gm,c:'#6fe8ff',sub:o.gm+' gemas',d:'Gemas para reclutar héroes y comprar en la tienda.'};
   if(o.goldK)return{n:'Bolsa de oro',q:'x'+o.goldK,c:'#ffd23f',sub:'Oro de '+o.goldK+' enemigos',d:'Oro igual al que dan '+o.goldK+' enemigos de tu etapa actual.'};
   if(o.co)return{n:'Núcleos',q:'x'+o.co,c:'#c9a8ff',sub:o.co+' núcleos',d:'Núcleos para mejorar el laboratorio.'};
@@ -6002,7 +6027,7 @@ function bnrLim(c,g,w,h,tt){g.clearRect(0,0,w,h);const sh=ROSTER.filter(q=>q.r==
   const ev=S.ph==='i'?vi:vl;
   g.save();g.globalAlpha=S.ph==='i'&&u<.3?Math.min(1,u/.3):1;g.textAlign='left';g.lineJoin='round';g.font='400 '+Math.round(Math.min(26,w*.08))+'px "Lilita One",sans-serif';g.lineWidth=5;g.strokeStyle='#17110a';
   const tx=90,ty=27;g.strokeText(q.n,tx,ty);g.fillStyle='#fff3d2';g.fillText(q.n,tx,ty);const nw=g.measureText(q.n).width;
-  g.font='400 15px "Lilita One",sans-serif';g.lineWidth=4;g.strokeText('LIMITED',tx+nw+8,ty);g.fillStyle=hc;g.fillText('LIMITED',tx+nw+8,ty);g.restore();
+  g.font='400 15px "Lilita One",sans-serif';g.lineWidth=4;g.strokeText('LIMITED',tx+nw+8,ty);g.fillStyle=hc;g.fillText('LIMITED',tx+nw+8,ty);if(LPL[q.id]){const a=g.measureText('LIMITE').width,d=g.measureText('D').width;g.font='400 10px "Lilita One",sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeText('PLUS',tx+nw+8+a+d/2,ty-13);g.fillStyle='#ffd23f';g.fillText('PLUS',tx+nw+8+a+d/2,ty-13)}g.restore();
   g.save();g.globalAlpha=al;if(ev.readyState>=2)g.drawImage(ev,vx,vy,vw,vh);g.restore();
   g.save();g.strokeStyle='#17110a';g.lineWidth=5;g.strokeRect(vx,vy,vw,vh);g.strokeStyle=hc;g.lineWidth=2;g.strokeRect(vx,vy,vw,vh);g.restore();
   g.save();g.globalAlpha=.55;g.fillStyle='#000';g.beginPath();g.ellipse(w*.2,h-5,Math.min(34,w*.12),6,0,0,7);g.fill();g.restore();
@@ -6042,13 +6067,18 @@ function gachaShow(res,n){const best=res.some(q=>q.r==='LIM'||q.r==='LR')?'LR':r
 function gSize(){const c=$('#gcv'),r=gEl.getBoundingClientRect();G.w=r.width||360;G.h=r.height||740;c.width=Math.round(G.w*dpr);c.height=Math.round(G.h*dpr)}
 const GRK={R:0,SR:1,SSR:2,UR:3,LR:4,LIM:4},GSC=['#cfe3ff','#c9a8ff','#ffd23f','#ff7a45','#ff4fd0'];
 function gRing(x,y,c,r1,d,lw){if(G&&G.rings)G.rings.push({x,y,c,r0:6,r1,d,lw:lw||4,t:0})}
-function gCall(r){try{if(!gEl||!document.createElement)return;const d=document.createElement('div');d.className='gcall';if(d.style&&d.style.setProperty)d.style.setProperty('--c',RCOL[r]||'#fff');d.textContent=r==='LIM'?'¡LIMITADA!':'¡'+r+'!';gEl.appendChild(d);setTimeout(()=>{try{d.remove()}catch(e){}},1300)}catch(e){}}
+function gCall(r,id){try{if(!gEl||!document.createElement)return;const d=document.createElement('div');d.className='gcall';if(d.style&&d.style.setProperty)d.style.setProperty('--c',RCOL[r]||'#fff');if(LPL[id])d.innerHTML='¡'+rkT(id)+'!';else d.textContent=r==='LIM'?'¡LIMITADA!':'¡'+r+'!';gEl.appendChild(d);setTimeout(()=>{try{d.remove()}catch(e){}},1300)}catch(e){}}
 function gBurst(x,y,col,n,sp){for(let q=0;q<n;q++){const a=Math.random()*Math.PI*2,v=sp*(.4+Math.random());G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.6+Math.random()*.6,c:Math.random()<.3?'#fff':col,r:1.5+Math.random()*2.5,g:1})}}
+const ftX={};
+function footX(id){if(ftX[id]!=null)return ftX[id];const b=idleBox(id);if(!b)return null;const w=b.x1-b.x0,h=Math.max(3,Math.round((b.y1-b.y0)*.05));let a=w,z=0;try{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(ART[id].imI,b.x0,b.y1-h,w,h,0,0,w,h);const d=g.getImageData(0,0,w,h).data;for(let i=0;i<w*h;i++)if(d[i*4+3]>120){const x=i%w;if(x<a)a=x;if(x>z)z=x}}catch(e){return ftX[id]=0}return ftX[id]=z>a?(a+z)/2-w/2:0}
 function gNewShow(q,cb){const r=RCOL[q.r]||'#fff',o=document.createElement('div');o.id='gnew';o.style.setProperty('--c',r);
-  o.innerHTML='<div class="gnb"><div class="gnt">¡Héroe nuevo!</div><div class="gnp"><canvas class="gnc"></canvas><div class="gnz">'+pzSvg(q.id,40)+'</div></div><div class="gnn">'+q.n+'</div><div class="gnr">'+q.r+' · '+q.role+'</div><button class="btn pk">Continuar</button></div>';
+  const pl=!!LPL[q.id],fh=!FHN[q.id]||pl;   // con la escena de su ficha; las LIMITED PLUS usan la suya de siempre en una tarjeta mas alta
+  o.innerHTML=fh?'<div class="gnb gnf'+(pl?' gnpl '+q.id:'')+'"><canvas class="gnw"></canvas><div class="gnt">¡Héroe nuevo!</div><canvas class="gnc"></canvas><div class="gnq"><div class="gnn">'+q.n+'</div><div class="gnr"><b>'+rkT(q.id,q.r)+'</b> '+q.role+'</div><button class="btn pk">Continuar</button></div></div>':'<div class="gnb"><div class="gnt">¡Héroe nuevo!</div><div class="gnp"><canvas class="gnc"></canvas><div class="gnz">'+pzSvg(q.id,40)+'</div></div><div class="gnn">'+q.n+'</div><div class="gnr">'+q.r+' · '+q.role+'</div><button class="btn pk">Continuar</button></div>';
   gEl.appendChild(o);let dn=0;const end=()=>{if(dn)return;dn=1;o.remove();cb()};
+  if(fh){const c=o.querySelector('.gnw'),CH=pl?250:198,S=fhMk(q.id,CH),g=c.getContext('2d');o.querySelector('.gnf').style.setProperty('--fbg',`url(${pl?`a/lim_${q.id}_bg.webp`:fhSrc(q.id)})`);S.w=c.width=180;S.h=c.height=CH;S.L=1;if(FHA[q.id])(S.im=new Image()).src=`a/fm_${q.id}.webp`;
+    let la=performance.now();const tk=n=>{if(dn||!c.isConnected)return;requestAnimationFrame(tk);if(n-la<45)return;const dt=Math.min(.1,(n-la)/1000);la=n;fhStep(S,g,dt)};requestAnimationFrame(tk)}
   {const cv=o.querySelector('.gnc'),t0=performance.now();const stp=()=>{if(dn||!cv.isConnected)return;const W2=184,H2=188;if(cv.width!==Math.round(W2*dpr)){cv.width=Math.round(W2*dpr);cv.height=Math.round(H2*dpr)}const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W2,H2);
-    if(!idleBox(q.id)){const im=new Image();im.src=ART[q.id].P;g.drawImage(im,(W2-160)/2,(H2-160)/2,160,160)}else drawIdle(g,q.id,W2/2,H2-6,W2-10,H2-12,(performance.now()-t0)/1000);requestAnimationFrame(stp)};requestAnimationFrame(stp)}
+    if(!idleBox(q.id)){const im=new Image();im.src=ART[q.id].P;g.drawImage(im,(W2-160)/2,(H2-160)/2,160,160)}else{if(fh&&!cv.fx){cv.fx=1;const b=idleBox(q.id);cv.style.setProperty('--fx',50+footX(q.id)*Math.min(1,(W2-10)/(b.x1-b.x0),(H2-12)/(b.y1-b.y0))/W2*100+'%')}drawIdle(g,q.id,W2/2,H2-6,W2-10,H2-12,(performance.now()-t0)/1000)}requestAnimationFrame(stp)};requestAnimationFrame(stp)}
   o.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('button'))end()});requestAnimationFrame(()=>o.classList.add('on'))}
 function gNewRun(cb){const q=G.res.filter(x=>x.nw);if(G.nwDone||!q.length){if(cb)cb();return}G.nwDone=1;G.hold=1;
   const next=()=>{if(!G){return}const x=q.shift();if(!x){G.hold=0;if(cb)cb();return}gNewShow(x,next)};next()}
@@ -6113,16 +6143,16 @@ function dealTick(g,dt,w,h){G.dt+=dt;const t=G.dt;pkBg(g,w,h,G.t);const Q=pkGeo(
 function gCards(){const dl=G.pk&&G.pk.st==='fan';G.ph=1;G.t=0;G.fl=dl?0:1;$('#ghint').textContent='';
   const grid=document.createElement('div');grid.className='grid'+(G.n===1?' one':'')+(dl?' pre':'');if(dl){G.deal=1;G.dt=0;G.grid=grid}
   G.res.forEach((q,i)=>{const d=document.createElement('div');d.className='gc '+q.r;d.style.animationDelay=(i*45)+'ms';
-    d.innerHTML=`<div class="ray"></div><div class="in"><div class="bk"></div><div class="fc"><canvas></canvas><span class="rr">${q.r}</span><div class="nm">${q.n}<small>${q.tag}</small></div><div class="gpz">${pzSvg(q.id,32)}</div></div></div>`;
+    d.innerHTML=`<div class="ray"></div><div class="in"><div class="bk"></div><div class="fc"><canvas></canvas><span class="rr">${rkT(q.id,q.r)}</span><div class="nm">${q.n}<small>${q.tag}</small></div><div class="gpz">${pzSvg(q.id,32)}</div></div></div>`;
     grid.appendChild(d);G.cards.push({el:d,cv:d.querySelector('canvas'),id:q.id,r:q.r,open:false})});
   $('#gcards').appendChild(grid);if(dl){G.next=.35;return}gRing(G.w/2,G.h*.45,RCOL[G.best],Math.max(G.w,G.h)*.8,.9,7);G.next=.45+G.res.length*.045;gBurst(G.w/2,G.h*.45,RCOL[G.best],60,320)}
 function gFlip(c){if(c.open)return;c.open=true;c.el.classList.add('flip');
   const r=c.el.getBoundingClientRect(),gr=gEl.getBoundingClientRect(),x=(r.left-gr.left)+(r.width||60)/2,y=(r.top-gr.top)+(r.height||80)/2;
-  const rk=GRK[c.r]||0;if(rk>=2){gRing(x,y,RCOL[c.r],90+rk*30,.7,4);if(rk>=3){gRing(x,y,'#fff',60+rk*20,.5,3);G.cf=.55;G.cfc=RCOL[c.r];if(!G.skip)gCall(c.r)}}
-  if(c.r==='LIM'){G.fl=1;G.shk=1;gBurst(x,y,'#7ff3ff',100,380);gBurst(x,y,'#fff',40,300)}else if(c.r==='LR'){G.fl=1;G.shk=1;gBurst(x,y,'#ff4fd0',80,360)}else if(c.r==='UR'){G.fl=1;G.shk=.8;gBurst(x,y,'#ff7a45',60,320)}else if(c.r==='SSR'){G.fl=Math.max(G.fl,.8);G.shk=.5;gBurst(x,y,'#ffd23f',40,260)}else if(c.r==='SR')gBurst(x,y,'#c9a8ff',18,170);else gBurst(x,y,'#cfe3ff',6,90)}
+  const rk=GRK[c.r]||0;if(rk>=2){gRing(x,y,RCOL[c.r],90+rk*30,.7,4);if(rk>=3){gRing(x,y,'#fff',60+rk*20,.5,3);G.cf=.55;G.cfc=RCOL[c.r];if(!G.skip)gCall(c.r,c.id)}}
+  if(c.r==='LIM'){G.fl=1;G.shk=1;gBurst(x,y,'#7ff3ff',100,380);if(LPL[c.id])gBurst(x,y,'#ffd23f',90,440);gBurst(x,y,'#fff',40,300)}else if(c.r==='LR'){G.fl=1;G.shk=1;gBurst(x,y,'#ff4fd0',80,360)}else if(c.r==='UR'){G.fl=1;G.shk=.8;gBurst(x,y,'#ff7a45',60,320)}else if(c.r==='SSR'){G.fl=Math.max(G.fl,.8);G.shk=.5;gBurst(x,y,'#ffd23f',40,260)}else if(c.r==='SR')gBurst(x,y,'#c9a8ff',18,170);else gBurst(x,y,'#cfe3ff',6,90)}
 function gEnd(){const g0=G;setTimeout(()=>{if(G&&G===g0)gNewRun()},800);G.done=true;$('#gskip').style.display='none';const cost=G.L?(G.n===10?1350:150):G.n===10?900:100,b=$('#gbar');
   b.innerHTML=`<button class="btn ghost" data-g="ok">Aceptar</button><button class="btn pk" data-g="again" ${s.tix[G.L?'p':'n']>=G.n||s.gems>=cost?'':'disabled'}>Otra vez x${G.n}<br><small>${s.tix[G.L?'p':'n']>=G.n?tkIco(G.L?'p':'n')+' '+G.n:'<span class="ico gm" style="width:12px;height:12px"></span> '+cost}</small></button>`;b.classList.add('on')}
-function gRevealAll(){if(!G)return;if(G.ph===0){if(G.pk)G.pk.st='x';gCards()}if(G.deal)dealDone();G.skip=1;G.cards.forEach(gFlip);if((GRK[G.best]||0)>=3)gCall(G.res.some(q=>q.r==='LIM')?'LIM':G.best);G.ix=G.cards.length;gEnd()}
+function gRevealAll(){if(!G)return;if(G.ph===0){if(G.pk)G.pk.st='x';gCards()}if(G.deal)dealDone();G.skip=1;G.cards.forEach(gFlip);if((GRK[G.best]||0)>=3){const z=G.res.find(q=>LPL[q.id]);gCall(G.res.some(q=>q.r==='LIM')?'LIM':G.best,z&&z.id)};G.ix=G.cards.length;gEnd()}
 gEl.addEventListener('click',e=>{if(!G)return;const b=e.target.closest&&e.target.closest('[data-g]');
   if(b){if(b.disabled)return;const n=G.n,L=G.L;gEl.classList.remove('show');G=null;if(b.dataset.g==='again')pull(n,L);return}
   if(e.target.closest&&e.target.closest('#gskip')){gRevealAll();return}
@@ -6722,7 +6752,7 @@ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.targ
 function vib(p){try{if(s.vib!==0&&vibOk())navigator.vibrate(p)}catch(e){}}
 /* historial de tiradas */
 function phist(){const L=(s.ph||[]),ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'ahora':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'};
-  showModal(`<h2>Historial de reclutas</h2><p class="note">Las últimas ${L.length} de 50 · Garantía UR: ${s.pityN||0}/100</p><div class="phl">${L.length?L.map(q=>{const r=RD[q.i]||{n:q.i,r:q.r};return `<div class="phr">${ART[q.i]?`<img src="${ART[q.i].P}" alt="">`:'<i></i>'}<b class="r-${q.r}">${r.n}</b><span class="phk r-${q.r}">${q.r}</span><small>${q.L?'Limited':'Normal'} · ${ago(q.t)}</small></div>`}).join(''):'<p>Aún no reclutas a nadie.</p>'}</div>`,[['Cerrar','close']])}
+  showModal(`<h2>Historial de reclutas</h2><p class="note">Las últimas ${L.length} de 50 · Garantía UR: ${s.pityN||0}/100</p><div class="phl">${L.length?L.map(q=>{const r=RD[q.i]||{n:q.i,r:q.r};return `<div class="phr">${ART[q.i]?`<img src="${ART[q.i].P}" alt="">`:'<i></i>'}<b class="r-${q.r}">${r.n}</b><span class="phk r-${q.r}">${rkT(q.i,q.r)}</span><small>${q.L?'Limited':'Normal'} · ${ago(q.t)}</small></div>`}).join(''):'<p>Aún no reclutas a nadie.</p>'}</div>`,[['Cerrar','close']])}
 function pityH(){const n=s.pityN||0;return `<div class="pity"><span>UR garantizado en <b>${100-n}</b></span><div class="pb"><i style="width:${n}%"></i></div><button class="btn ghost sm" data-act="phist">Historial</button></div>`}
 
 /* ===== v76: amigos y ranking en línea (Supabase). Sin URL/clave queda apagado y solo muestra tus marcas ===== */
