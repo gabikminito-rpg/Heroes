@@ -67,3 +67,42 @@ def _():   # el mismo prado de Lana, de noche: la luna duerme y las ovejas salta
         if i%3==1:l.r(x,y-5,x,y+4,'#8a7ac8');estrella(l,x,y-7,4,'#ffd84a');l.px(x-1,y-8,'#fff')
         else:flor(l,x,y,('#ff9ad0','','#f4ecff')[i%3],2.6,0);l.r(x,y+3,x,y+6,'#2c6258')
     u,_U.u=_U.u,0.;orilla(f,bor,y0=109,paso=26);_U.u=u;return f
+# ---------- Freya "Dragona de magma"
+_T=np.random.default_rng(11).random((64,64))
+def ruido(x,y):
+    xi=np.floor(x).astype(int);yi=np.floor(y).astype(int);u=x-xi;v=y-yi;u=u*u*(3-2*u);v=v*v*(3-2*v);g=lambda a,b:_T[(yi+b)%64,(xi+a)%64];return (g(0,0)*(1-u)+g(1,0)*u)*(1-v)+(g(0,1)*(1-u)+g(1,1)*u)*v
+def volcan(l,x,y,h,w,c='#3a2030',c2='#241420'):
+    l.p([(x-w,y),(x-w*.55,y-h*.45),(x-w*.2,y-h*.96),(x+w*.2,y-h*.96),(x+w*.5,y-h*.5),(x+w,y)],c);l.p([(x+w*.05,y-h*.96),(x+w*.2,y-h*.96),(x+w*.5,y-h*.5),(x+w,y),(x+w*.3,y),(x+w*.12,y-h*.45)],c2);l.e(x,y-h*.95,w*.2,h*.05+1,'#ffb02e')
+def rio(l,pts,w,f):   # rio de lava que baja
+    n=len(pts)-1
+    for i in range(n):
+        (x0,y0),(x1,y1)=pts[i],pts[i+1]
+        for z in range(7):
+            t=z/7;x=x0+(x1-x0)*t;y=y0+(y1-y0)*t;q=(i+t)*1.7-f;r=w*(.6+.5*(i+t)/n);l.r(x-r,y-1,x+r,y+2,'#d8320e');l.r(x-r*.55,y-1,x+r*.55,y+2,'#ff7a1e' if sin(q*3)>-.2 else '#ffb02e')
+            if sin(q*3)>.75:l.r(x-r*.25,y,x+r*.25,y+1,'#fff0a0')
+def pico(l,x,y,d,i):l.p([(x-d*5,y-8),(x+d*5,y-3),(x-d*5,y+3)],'#4a3850');l.p([(x-d*5,y-2),(x+d*5,y-3),(x-d*5,y+3)],'#2c2030');l.p([(x+d*2,y-4),(x+d*6,y-3),(x+d*2,y-1)],'#ff7a1e')
+@ficha('garra_magma')
+def _():   # el mismo campamento, dentro del volcan: aqui duerme el huevo del dragon
+    f=F(31,62,(24,10,18));f.cielo(['#1e0a16','#3a0f1c','#66181e','#a22a1c','#e0521e','#ff8f38'],0,64);fz=2*pi*_U.u
+    for x,y,s,c in((20,4,1.5,'#2a1020'),(76,8,1.4,'#341424'),(128,5,1.7,'#2a1020'),(170,14,1.3,'#3e1626'),(104,20,1,'#4a1a26')):nube(f,x+on(1,x*.1)*2,y,s,c,None,.8)
+    f.halo(44,20,46,40,'#ff9a3a',.6);f(volcan,142,66,40,38,'#2e1828','#1e101c',o=None);f(volcan,96,66,24,26,'#241220','#1a0c18',o=None);f(volcan,44,68,46,44)
+    # erupcion
+    l=C()
+    for i in range(15):
+        t=(_U.u*2+i*.618)%1;a=-1.57+(i%5-2)*.26;v=30+i%4*7;x=44+cos(a)*v*t*1.2;y=25+sin(a)*v*t+34*t*t
+        if y<30:l.e(x,y,2.2*(1-t)+.7,2.2*(1-t)+.7,('#fff0a0','#ffb02e','#ff6a1a')[min(2,int(t*3.2))])
+    l.p([(38,26),(40+on(2),12),(44,7+on(3)*2),(48+on(2,1),12),(50,26)],'#ff7a1e');l.p([(41,26),(43,14+on(3,1)*2),(46,17),(47,26)],'#ffe27a');f.pon(l,(140,20,14))
+    f(rio,[(44,25),(41,34),(45,44),(38,54),(42,68)],3.2,fz*2,o=None);f(rio,[(48,27),(56,38),(58,50),(68,68)],2,fz*2+1,o=None);f(rio,[(142,30),(138,42),(146,54),(142,66)],2.4,fz*2+2,o=None)
+    def g(X,Z,x,y,t):
+        n=ruido(X/17+40,Z*4.6+9);m=ruido(X/8+11,Z*9+3);k=np.abs(n-.5)+np.abs(m-.5)*.16;o=col(X.shape,'#3a2836');o[m>.62]=K('#463242');o[m<.3]=K('#30202e')
+        s=np.sin(X*.05+Z*5-fz);o[k<.062]=K('#1c0e18');o[k<.042]=K('#c02c10');o[(k<.034)&(s>-.6)]=K('#ff7a1e');o[(k<.02)&(s>.35)]=K('#ffd45a');return o
+    f.piso(g,sombra=(.7,.8,.9));f.halo(44,80,60,26,'#ff7a2a',.25)
+    # huevo de dragon en su nido de roca, junto a los botones
+    f.halo(158,90,34,22,'#ff9a3a',.35+.2*(on(2)>0))
+    def huevo(l):
+        l.e(158,90,8.5,10.5,'#5a3a5e');l.e(156,87,5.4,6.6,'#7a5480');l.e(155,85,2.4,3,'#a884a8')
+        for q in([(151,86),(155,89),(153,93),(157,97)],[(160,80),(158,84),(162,88),(160,93)],[(155,89),(160,91)]):l.ln(q,'#ffd45a' if on(2)>0 else '#ff7a1e')
+    f(huevo,som=(2,1,.7))
+    f(lambda l:(l.e(147,99,5,4,'#4a3850'),l.e(169,99,5,4,'#3a2a40'),l.e(158,101,9,3.6,'#4a3850'),l.e(152,101,4,3,'#5e4a66'),l.e(164,102,4,3,'#2c2030'),l.r(150,99,166,99,'#ff7a1e')))
+    f(lambda l:(l.e(16,92,9,4.4,'#c02c10'),l.e(16,92,7,3,'#ff7a1e'),l.e(14+on(1),91.6,3.4,1.4,'#ffd45a'),l.e(20,92+on(2),1.4,1,'#fff0a0')))
+    u,_U.u=_U.u,0.;orilla(f,pico,y0=112,paso=15,des=7);_U.u=u;return f

@@ -2262,7 +2262,7 @@ function lzI(o,k,src){let im=null;Object.defineProperty(o,k,{configurable:true,e
 const FHN={mary:1,rider:1},FHI={},fhK=id=>{const k=s.skn&&s.skn[id]&&id+'_'+s.skn[id];return k&&FHA[k]?k:id},fhSrc=id=>`a/fh_${fhK(id)}.webp`;   // con skin puesta usa a/fh_<id>_<skin>.webp si existe en FHA
 /* ===== movimiento de los fondos de ficha: a/fm_<id>.webp trae lo que se mueve de la escena (FHA) y FHP las particulas de cada una.
    Se dibuja a 180 px de ancho, igual que el fondo, detras de todo. Mary y Rider no llevan. ===== */
-const FHA={"dakota":[16,41,19],"zenobia":[16,98,19],"centella":[16,60,50],"lupa":[16,43,63],"hoplita":[16,24,28],"cosmo":[16,72,17],"morgana":[16,7,100],"nova":[16,16,34],"mei":[16,4,106],"carmin":[16,69,32],"miel":[16,14,88],"melodia":[16,9,75],"ancla":[16,6,54],"chilena":[16,23,33],"ola":[16,0,85],"tala":[16,0,40],"bigotes":[16,27,56],"zumbi":[16,18,86],"estoque":[16,11,23],"malva":[16,4,31],"aurelia":[16,0,106],"roxy":[16,8,102],"lumina":[16,0,83],"cronia":[16,0,226],"tomo":[16,0,76],"brasa":[16,20,83],"flora":[16,8,80],"confeti":[32,0,110],"vesper":[16,8,218],"estela":[16,4,25],"faro":[16,0,226],"girasol":[32,3,223],"disco":[16,6,220],"curita":[16,39,41],"hogaza":[16,36,17],"cromo":[16,17,72],"arcana":[16,11,84],"anzuelo":[16,24,202],"flecha":[16,71,31],"reloja":[16,0,224],"paleta":[16,10,91],"moka":[16,8,18],"coral":[16,7,83],"clic":[16,15,37],"aguja":[16,28,54],"chispa":[16,5,85],"mariposa":[16,0,226],"circa":[16,1,99],"merengue":[16,15,66],"dojo":[16,17,79],"lana_luna":[48,0,97]};
+const FHA={"dakota":[16,41,19],"zenobia":[16,98,19],"centella":[16,60,50],"lupa":[16,43,63],"hoplita":[16,24,28],"cosmo":[16,72,17],"morgana":[16,7,100],"nova":[16,16,34],"mei":[16,4,106],"carmin":[16,69,32],"miel":[16,14,88],"melodia":[16,9,75],"ancla":[16,6,54],"chilena":[16,23,33],"ola":[16,0,85],"tala":[16,0,40],"bigotes":[16,27,56],"zumbi":[16,18,86],"estoque":[16,11,23],"malva":[16,4,31],"aurelia":[16,0,106],"roxy":[16,8,102],"lumina":[16,0,83],"cronia":[16,0,226],"tomo":[16,0,76],"brasa":[16,20,83],"flora":[16,8,80],"confeti":[32,0,110],"vesper":[16,8,218],"estela":[16,4,25],"faro":[16,0,226],"girasol":[32,3,223],"disco":[16,6,220],"curita":[16,39,41],"hogaza":[16,36,17],"cromo":[16,17,72],"arcana":[16,11,84],"anzuelo":[16,24,202],"flecha":[16,71,31],"reloja":[16,0,224],"paleta":[16,10,91],"moka":[16,8,18],"coral":[16,7,83],"clic":[16,15,37],"aguja":[16,28,54],"chispa":[16,5,85],"mariposa":[16,0,226],"circa":[16,1,99],"merengue":[16,15,66],"dojo":[16,17,79],"lana_luna":[48,0,97],"garra_magma":[24,0,226]};
 const FHP={
  pip:[['bit',14,'#ff8a2c,#6fe0ff'],['des',6,'#ffd98a,#6fe0ff',{r:[10,30,74,56]}]],
  nori:[['cor',6,'#ff7aa4,#ffb0c8,#8a6fd0'],['des',5,'#fff']],
@@ -2288,6 +2288,7 @@ const FHP={
  brisa:[['ray',8,'#fff',{r:[0,4,180,108]}],['pol',6,'#fff0b8']],
  astra:[['met',1,'#8ff7e0'],['des',14,'#fff,#8ff7e0,#c8b8ff',{r:[0,0,180,62]}],['orb',6,'#ffe9a8,#8ff7e0,#fff',{p:[150,82],q:[17,6]}]],
  garra:[['bra',16,'',{r:[144,86,158,98],v:[-7,7,-34,-16],l:[1,3]}],['bra',7,'',{r:[0,110,180,220],l:[3,6]}]],
+ garra_magma:[['bra',26,'',{r:[0,30,180,226],v:[-6,10,-30,-12],l:[2,5]}],['bra',12,'',{r:[146,80,170,98],v:[-5,5,-24,-10],l:[1,3]}],['des',4,'#ffd45a,#ff8a3a',{r:[0,0,180,60]}]],
  ovillo:[['pol',10,'#c8a8ff,#ff9ac0'],['cor',2,'#ff9ac0,#b894e8'],['des',5,'#fff',{r:[16,10,68,50]}]],
  brigid:[['pol',18,'#e8ecff,#c8bcff'],['des',6,'#fff',{r:[130,74,172,92]}]],
  dakota:[['are',14,'#ffe8b8,#c88a54'],['rod',0,'#a8743e']],
@@ -2431,7 +2432,7 @@ const cutIm=id=>{let im=CUTI[id];if(!im&&typeof Image!=='undefined'&&ART[id]&&AR
 const CUTC={SSR:'#ffd23f',UR:'#ff7a45',LR:'#ffe27a',LIM:'#ff5fa2'};
 function cutGo(q,d){CUT={id:q.id,i:q.i,sk:q.sk,t:0,d};SFX.play('ult');vib(30)}
 /* v65: todas las ultis tienen cut-in; si ya hay uno, el siguiente espera su turno (la ulti no espera) */
-function cutStart(i,id,sk){const r=RD[id];if(!r||EYS[id]&&!sk)return;cutIm(id);const q={id,i,sk,a:0};
+function cutStart(i,id,sk){if(sk===undefined){const Z=typeof skNm==='function'&&skNm(id);if(Z)Z[2]&&(sk=Z[2])}const r=RD[id];if(!r||EYS[id]&&!sk)return;cutIm(id);const q={id,i,sk,a:0};
   if(sk){if(CUT&&!CUT.sk&&CUT.t<CUT.d-.3)CUTQ.unshift({id:CUT.id,i:CUT.i,a:0});cutGo(q,1.35);return}
   if(CUT&&CUT.t<CUT.d-.3){if(CUTQ.length<3&&CUT.id!==id&&!CUTQ.some(x=>x.id===id))CUTQ.push(q);return}cutGo(q,1.35)}
 function cutTick(dt){for(const q of CUTQ)q.a+=dt;while(CUTQ.length&&CUTQ[0].a>2.5)CUTQ.shift();if(CUT){CUT.t+=dt;if(CUT.t>=CUT.d)CUT=null}if(!CUT&&CUTQ.length)cutGo(CUTQ.shift(),CUTQ.length?1:1.2)}
@@ -2471,6 +2472,7 @@ const SKINA={rider:{navi:{"n": "Navidad", "pj": "rn_bas", "ov": "swirl", "bxI": 
   gala:{n:"Gala",px:1,I:"a/ct_gala_i.webp",A:"a/ct_gala_a.webp",S:"a/ct_gala_s.webp",U:"a/ct_gala_u.webp",P:"a/ct_gala_p.webp"},
   mecha:{n:"Mecha",px:1,I:"a/ct_mecha_i.webp",A:"a/ct_mecha_a.webp",S:"a/ct_mecha_s.webp",U:"a/ct_mecha_u.webp",P:"a/ct_mecha_p.webp"}},
  /* lk = piso de la Torre Hardcore que la regala */
+ garra:{magma:{"n": "Dragona de magma", "nm": ["Hachazo de lava", "Grieta de magma", "Dragón de magma"], "ds": ["Salta hacia el enemigo más cercano y le da un hachazo de lava.", "Parte el piso con el hacha: brota lava, salen colmillos de obsidiana y revienta un géiser. Pega 3 veces al enemigo, alcanza a los que estén cerca y lo quema 2 turnos.", "Abre un lago de lava, revientan los géiseres y sale un dragón de magma que muerde: 4 golpes de 120% a todos y los quema 2 turnos. Se carga con cada turno y se usa con su botón."], "px": 1, "P": "a/gr_magma_p.webp", "I": "a/gr_magma_i.webp", "A": "a/gr_magma_a.webp", "S": "a/gr_magma_s.webp", "U": "a/gr_magma_u.webp", "fh": 267, "ay": 215.5, "sfh": 293, "say": 243.0, "ufh": 344, "uay": 261.6}},
  lana:{luna:{"n": "Dulces sueños", "nm": ["Luna creciente", "Canción de cuna", "Contar ovejas"], "ds": ["Gira su cayado y lanza una luna que estalla en nubes y estrellas al enemigo más cercano.", "Canción de cuna: toca su cayado como flauta y una lunita con gorro arrulla a cada aliada. Cura 30% de la vida del escuadrón.", "Cuenta una, dos y tres ovejas, y a la tercera cae la luna: 3 golpes de 120% a todos y cura 20% de la vida del escuadrón. Se carga con cada turno y se usa con su botón."], "px": 1, "lk": 30, "pj": "px_lana_luna_a", "P": "a/ln_luna_p.webp", "I": "a/ln_luna_i.webp", "A": "a/ln_luna_a.webp", "S": "a/ln_luna_s.webp", "U": "a/ln_luna_u.webp", "fw": 262, "ax": 151.8, "cI": 31, "cA": 17, "cS": 22, "cU": 24}}};
 const skLk=(id,k)=>!!(k&&SKINA[id][k].lk&&(s.hc||1)<=SKINA[id][k].lk);
 const SKINO={};
@@ -4009,7 +4011,7 @@ const LMX={
 };
 /* v-px: arte pixel por codigo de las 6 Limited (basico, habilidad y ulti); solo cambia el arte y la sincronia de golpes */
 {const V=(k,cw,ch,ax,ay,fn,cols)=>{VX[k]={src:'a/'+k+'.webp',cw,ch,ax,ay,fn,cols}};
-V('px_garra_u',224,160,112,146,88,10);V('px_garra_s',144,144,72,126,56,10);V('px_garra_a',128,112,82,60,26,10);
+V('px_garra_u',224,160,112,146,88,10);V('px_garra_s',144,144,72,126,56,10);V('px_garra_a',128,112,82,60,26,10);V('px_garra_magma_u',224,160,112,146,88,10);V('px_garra_magma_s',144,144,72,126,56,10);V('px_garra_magma_a',128,112,82,60,26,10);
 V('px_brigid_u',224,160,112,80,80,10);V('px_brigid_s',176,112,112,54,62,10);VX.px_brigid_s.src='a/px_brigid_s2.webp';V('px_brigid_a',128,72,88,33,14,10);
 V('px_brisa_u',224,160,112,144,156,12);V('px_brisa_s',128,112,64,104,66,11);
 V('px_lana_u',224,160,112,146,88,10);V('px_lana_s',96,120,48,112,58,10);
@@ -5455,7 +5457,9 @@ const VSI={
  rider:{'':{n:'Original',tt:'La espada bajo la luna roja',ac:'#ff5a5a',im:'a/lim_rider_bg.webp',oy:.14,an:'petalos'},
   navi:{n:'Navidad',tt:'Tajos de escarcha y lluvia de esferas',ac:'#8fdc7a',bg:'navi'}},
  lana:{'':{n:'Original',tt:'Su vestido de pastora y su cayado',ac:'#a8d8ff',im:'a/fh_lana.webp',oy:0},
-  luna:{n:'Dulces sueños',tt:'Pastora de la luna: duerme al enemigo contando ovejas',ac:'#d9a8ff',bg:'luna',an:'suenos'}}};
+  luna:{n:'Dulces sueños',tt:'Pastora de la luna: duerme al enemigo contando ovejas',ac:'#d9a8ff',bg:'luna',an:'suenos'}},
+ garra:{'':{n:'Original',tt:'Pieles, melena suelta y su hacha de guerra',ac:'#f0a45a',im:'a/fh_garra.webp',oy:0},
+  magma:{n:'Dragona de magma',tt:'Despierta al dragón que duerme bajo el volcán',ac:'#ff8a3a',bg:'magma',an:'brasas'}}};
 const vsIds=()=>Object.keys(VSI).filter(id=>SKINA[id]&&ART[id]);
 const vsKeys=id=>['',...Object.keys(SKINA[id])];
 const vsOf=(id,k)=>(VSI[id]&&VSI[id][k])||{n:k?SKINA[id][k].n:'Original',tt:'',ac:'#ffd23f',bg:'gala'};
@@ -5472,6 +5476,18 @@ const vRnd=n=>{let q=n*127.1%1*43758.5453;q=Math.sin(n*12.9898)*43758.5453;retur
 /* --- fondos: f = dibujo fijo, a = lo que se mueve. FL = linea del piso --- */
 const VFL=108;
 const VBG={
+ magma:{f(g,W,H){vGrad(g,0,VFL-10,W,['#17060f','#3a0f1c','#7a1c1e','#c83c1c','#ff8a34']);const c=W>>1;
+   const vol=(x,h,w,a,b)=>{for(let y=0;y<h;y++){const u=y/h,r=Math.round(w*(.17+.83*Math.pow(u,1.5)))+(vRnd(y*3+x)>.6?1:0);vR(g,x-r,VFL-10-h+y,r*2,1,a);vR(g,x+Math.round(r*.15),VFL-10-h+y,Math.round(r*.85),1,b)}vR(g,x-Math.round(w*.17),VFL-10-h,Math.round(w*.34),2,'#ffb02e')};
+   vol(18,46,40,'#2a1424','#1d0e1a');vol(W-14,54,44,'#2a1424','#1d0e1a');vol(c,72,66,'#3a2034','#26142a');
+   for(let x=0;x<W;x++){const a=8+Math.round(4*Math.sin(x*.09)+3*Math.sin(x*.21+2));vR(g,x,VFL-a,1,a,'#1a0c18');vR(g,x,VFL-a,1,1,'#5a2a30')}
+   for(let i=0;i<9;i++){const x=6+i*W/8.6,h=12+vRnd(i+4)*22;if(Math.abs(x-c)<26)continue;for(let y=0;y<h;y++){const w=Math.round(1+y/h*5);vR(g,x-w,VFL-h+y,w*2,1,'#120812');vR(g,x-w+1,VFL-h+y,Math.max(1,w-1),1,'#4a3850');vR(g,x,VFL-h+y,Math.max(1,w-1),1,'#2c2030')}vR(g,x-1,VFL-h,2,3,'#ff7a1e')}
+   for(let y=VFL;y<H;y++)for(let x=0;x<W;x++){const z=1/(y-VFL+9),u=(x-c)*z*3.1,v=z*46,n=Math.sin(u*2.1+Math.sin(v*1.7)*1.8)+Math.sin(v*2.6+Math.sin(u*1.3)*2.1),q=Math.abs(n);vR(g,x,y,1,1,q<.10?'#ff8a2a':q<.2?'#c02c10':q<.34?'#160a14':n>.9?'#463242':'#352434')}vR(g,0,VFL,W,1,'#5a2a30')},
+  a(g,W,H,t){const c=W>>1,rio=(x,y0,y1,am,w,o)=>{for(let y=y0;y<y1;y++){const u=(y-y0)/(y1-y0),X=Math.round(x+Math.sin(u*5+o)*am*u),r=Math.max(1,Math.round(w*(.5+u*.9))),q=Math.sin(y*.42-t*5+o);vR(g,X-r,y,r*2+1,1,'#c02c10');vR(g,X-r+1,y,Math.max(1,r*2-1),1,q>.55?'#ffd45a':q>-.3?'#ff8a2a':'#e8501a')}};
+   rio(c,VFL-80,VFL-10,9,3,0);rio(c+6,VFL-80,VFL-14,30,2,1.4);rio(18,VFL-55,VFL-10,8,2,2);rio(W-14,VFL-63,VFL-10,-9,2,3);
+   for(let i=0;i<16;i++){const u=(t*.55+i*.618)%1,a=-1.57+((i*7)%9-4)*.13,v=34+(i%5)*9,x=c+Math.cos(a)*v*u*1.5,y=VFL-82+Math.sin(a)*v*u*1.15+46*u*u;if(y<VFL-12)vR(g,x,y,u<.5?2:1,u<.5?2:1,u<.3?'#fff0a0':u<.6?'#ffb02e':'#ff6a1a')}
+   const h=9+Math.round(4*Math.sin(t*6)+2*Math.sin(t*11));for(let y=0;y<h;y++){const w=Math.round(8*(1-y/h)+1.5*Math.sin(y+t*9));vR(g,c-w,VFL-82-y,w*2,1,y<h*.4?'#ffd45a':'#ff8a2a')}
+   for(let k=0;k<3;k++){const x=((k*83+t*(4+k*2))%(W+60))-30,y=15+k*8;g.globalAlpha=.6;vDisc(g,x,y,13,'#2a1020',4);vDisc(g,x+9,y-2,8,'#3a1624',3);g.globalAlpha=1}
+   g.globalAlpha=.10+.06*Math.sin(t*3);vR(g,0,VFL,W,H-VFL,'#ff6a1a');g.globalAlpha=1}},
  luna:{f(g,W,H){vGrad(g,0,VFL,W,['#0b0826','#1a1250','#33246e','#6a3f96','#c87ab8']);const c=W>>1;for(let i=0;i<70;i++)vR(g,vRnd(i)*W,vRnd(i+9)*78,1,1,i%6?'#a99ae0':'#fff6d8');
    vDisc(g,c+34,44,24,'#5a4a9e');vDisc(g,c+34,44,20,'#ffe9b8');vDisc(g,c+31,41,17,'#fff7da');for(const[x,y,q]of[[26,38,3],[42,50,4],[40,34,2],[30,54,2]]){vDisc(g,c+x,y,q,'#f0ce9a');vDisc(g,c+x+1,y+1,Math.max(1,q-1),'#fff0cc')}
    for(let x=0;x<W;x++){const a=VFL-15-Math.round(6*Math.sin(x*.045+1)+3*Math.sin(x*.11)),b=VFL-6-Math.round(5*Math.sin(x*.06+3));vR(g,x,a,1,VFL-a,'#3a2a78');vR(g,x,a,1,1,'#7a62c8');vR(g,x,b,1,VFL-b,'#2a1c5c');vR(g,x,b,1,1,'#5a46a4')}
@@ -5543,6 +5559,7 @@ const VAN={lluvia(g,W,H,t){for(let i=0;i<46;i++){const v=150+vRnd(i)*70,y=(vRnd(
  petalos(g,W,H,t){for(let i=0;i<16;i++){const v=12+vRnd(i)*12,y=(vRnd(i+20)*H+t*v)%(H+8)-4,x=(vRnd(i+50)*W+Math.sin(t*1.3+i)*9+t*9)%(W+8)-4;vR(g,x,y,2,Math.sin(t*4+i)>0?2:1,i%3?'#d8384a':'#ff8a90')}},
  nieve(g,W,H,t){for(let i=0;i<54;i++){const b=i%4===0,v=(b?26:14)+vRnd(i)*10,y=(vRnd(i+20)*H+t*v)%(H+6)-3,x=(vRnd(i+50)*W+Math.sin(t+i)*5+W)%W;vR(g,x,y,b?2:1,b?2:1,b?'#fff':'#dcefff')}}};
 VAN.suenos=(g,W,H,t)=>{for(let i=0;i<20;i++){const v=8+vRnd(i)*10,y=(vRnd(i+20)*H+t*v)%(H+6)-3,x=(vRnd(i+50)*W+Math.sin(t*1.1+i)*8+W)%W,c=['#fff6c8','#ffb4e0','#ffffff'][i%3];vR(g,x,y,1,1,c);if(i%4===0){vR(g,x-1,y,3,1,c);vR(g,x,y-1,1,3,c)}}};
+VAN.brasas=(g,W,H,t)=>{for(let i=0;i<30;i++){const v=16+vRnd(i)*20,u=(vRnd(i+20)+t*v/(H+10))%1,y=H+4-u*(H+10),x=(vRnd(i+50)*W+Math.sin(t*1.6+i)*7+W)%W;vR(g,x,y,i%5?1:2,i%5?1:2,u<.35?'#ffe27a':u<.7?'#ff9a2a':'#c8300e')}};
 VSI.rider.navi.an='nieve';
 /* telon rojo con flecos dorados; k = 0 abierto, 1 cerrado */
 const VTC=['#4a0d18','#7a1424','#a81d30','#cf3040','#ea5a58'];
@@ -5564,6 +5581,9 @@ const VSP={
 VSP.lana={a(v){vsPj(v,SLX[v.k?'px_lana_luna_a':'px_lana_a'],v.a.fireT)},
   s(v){vsPx(v,'px_lana_s',v.a.skFireT,4,2);const f=v.fx[v.fx.length-1];if(f){const d=f.d;f.d=(g,e)=>{g.save();g.translate(v.hx-v.dx-(v.k?8:0),0);d(g,e);g.restore()}}},
   u(v){const t=v.a.uFireT+.2;vsPx(v,'px_lana_u',t,6,1.5);vsH(v,[.9,1.9,3].map(x=>x+t))}};
+VSP.garra={a(v){v.dash=v.a.dur;vsPx(v,'px_garra_a',v.a.fireT,-60,2);vsH(v,[v.a.fireT+.05])},
+  s(v){const t=v.a.skFireT;vsPx(v,'px_garra_s',t,4,1.5);vsH(v,[.2,.65,1.05].map(x=>x+t))},
+  u(v){const t=v.a.uFireT+1;vsPx(v,'px_garra_u',t,6,1.5);vsH(v,[.45,.95,1.45,2.3].map(x=>x+t))}};
 const vsH=(v,L)=>v.H.push(...L);
 function vsPx(v,k,t,y,sc,fps){k=v.k&&SKINA[v.id][v.k].px?k.replace(/_([asu])$/,'_'+v.k+'_$1'):k;const m=VX[k];if(!m)return;limg(m.src);v.fx.push({t,T:m.fn/(fps||20),d:(g,e)=>{const im=limg(m.src);if(!im.complete||!im.naturalWidth)return;const n=Math.min(m.fn-1,Math.floor(e*(fps||20))),q=v.dp,z=Math.max(1,Math.round(Math.min(sc,(v.W+40)/m.cw)*q*2)/2)/q;g.imageSmoothingEnabled=false;g.drawImage(im,n%m.cols*m.cw,Math.floor(n/m.cols)*m.ch,m.cw,m.ch,Math.round((v.dx-m.ax*z)*q)/q,Math.round((v.fy+y-m.ay*z)*q)/q,m.cw*z,m.ch*z)}})}
 function vsOv(v,k,t,y,sc,rate,dx,fl){const m=OVM[k];if(!m)return;ovIm(k);const z=sc*.34*1.7;v.fx.push({t,T:m.n/m.fps/(rate||1),d:(g,e)=>{const im=ovIm(k);if(!im.complete||!im.naturalWidth)return;const n=Math.min(m.n-1,Math.floor(e*(rate||1)*m.fps));g.save();g.translate(v.dx+(dx||0),v.fy+y);g.scale(fl?-z:z,z);g.imageSmoothingEnabled=true;g.drawImage(im,n%m.cols*m.fw,Math.floor(n/m.cols)*m.fh,m.fw,m.fh,-m.ax,-m.ay,m.fw,m.fh);g.restore()}})}

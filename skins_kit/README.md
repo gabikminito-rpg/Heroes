@@ -6,3 +6,8 @@ Es la Lana original vestida: usa sus mismos cuadros (`a/nl_lana_*.webp`), no una
 - `GAN` en `viste.py`: posición del cayado puesta a mano donde el video original lo corta o lo deforma. `BOL`: lo mismo con la bolita del ataque.
 - `lana.py` y `anim.py`: paleta y piezas (luna, moño, oveja) que usan `viste.py` y `fx.py`. `fx.py`: efectos (`a` luna creciente, `s` canción de cuna, `u` contar ovejas).
 - `skin.json`: lo que va en `SKINA.lana.luna` de `index.html` (`lk` = piso de Hardcore que la desbloquea, `nm`/`ds` = nombres y textos de sus ataques).
+## `limited/` · skins de las Limited (mismo método: sus cuadros originales vestidos)
+Aprobadas: Mary "Eclipse", Brisa "Capitana del cielo", Astra "Reina del sol", Freya "Dragona de magma", Aurora "Truco o trato", Bridget "Rosa escarlata". `<id>.py` = diseño sobre el cuadro 0 de reposo.
+- `vt.py`: máscaras por color, rampas de luz, zonas y piezas en la rejilla del pixel. `hojas.py`: hojas para revisar.
+- **Freya (lista):** `gtrack.py`/`gnorm.py` siguen la cabeza, `garra2.py` viste cada cuadro (cuernos, cola con flama, lava), `garra_fx.py a|s|u` hace los efectos con `fx_kit` y `exporta.py garra` saca `a/gr_magma_*.webp`.
+- En `index.html`: `SKINA.garra.magma`, `VSI.garra`, `VBG.magma`, `VAN.brasas`, `VSP.garra` y los `VX px_garra_magma_*`. Fondo de ficha: `garra_magma` en `fichas_kit/r7.py`.

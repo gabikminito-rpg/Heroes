@@ -1,7 +1,7 @@
 """herramientas para vestir a una heroína sobre sus cuadros originales: máscaras por color, rampas de luz y piezas dibujadas en la misma rejilla de pixel"""
 import numpy as np,cv2,math,sys
 from PIL import Image,ImageDraw
-sys.path.insert(0,'/tmp/t')
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from hoja import cel,A as ART
 sin,cos,pi=math.sin,math.cos,math.pi
 def K(c):

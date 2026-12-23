@@ -1,6 +1,6 @@
 import json,sys
 from PIL import Image,ImageDraw
-A=json.load(open('/tmp/t/art.json'));B='/home/claude/heroes/'
+A=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'art.json')));B=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..','')
 def cel(i,k,j):
     a=A[i];p={'I':('fw','fh'),'A':('fw','fh'),'S':('sfw','sfh'),'U':('ufw','ufh')}[k];w,h=a[p[0]],a[p[1]];im=Image.open(B+a[k]);c=im.width//w
     return im.convert('RGBA').crop((j%c*w,j//c*h,j%c*w+w,j//c*h+h))

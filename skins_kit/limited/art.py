@@ -9,4 +9,4 @@ for i in ('mary','brisa','astra','garra','ovillo','brigid'):
     a=A[i];print(i,{k:v for k,v in a.items()})
     for k in 'IASU':
         if a.get(k):print('   ',k,a[k],Image.open(a[k]).size)
-json.dump({i:A[i] for i in ('mary','brisa','astra','garra','ovillo','brigid','lana')},open('/tmp/t/art.json','w'))
+json.dump({i:A[i] for i in ('mary','brisa','astra','garra','ovillo','brigid','lana')},open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'art.json'),'w'))
