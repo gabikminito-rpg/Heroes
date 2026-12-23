@@ -2143,6 +2143,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #gnew .gnpl .gnc{left:50%;top:73.5%}
 #gnew .gnpl.mary .gnc{top:69%;background:none;animation:gnfl 3s ease-in-out infinite alternate}
 @keyframes gnfl{from{margin-top:-5px}to{margin-top:5px}}
+#mbox .rarl{text-align:left;margin:5px 0;line-height:1.35}#mbox .rarl b{font:400 15px "Lilita One","Fredoka",sans-serif;letter-spacing:.6px;margin-right:3px}
 </style>
 </head>
 <body>
@@ -3411,7 +3412,7 @@ function extAct(a,b){const d=b.dataset;
   if(NTA[a]){NTA[a](b);return 'keep'}
   if(a==='recv'){if(tab!=='rec')setTab('rec');recV=d.v||'';setTab('rec');$('#panel').scrollTop=0;return 'keep'}
   if(a==='phist'){phist();return 'keep'}
-  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note"><b>LIMITED PLUS ${(2*LPLP).toFixed(1)}%</b>: ${limNs(1)}. La categoría más difícil de sacar y la más fuerte.</p><p class="note"><b>LIMITED ${(2-2*LPLP).toFixed(1)}%</b>: ${limNs(0)}.</p><p class="note">1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir); ${Math.round(LPLP*100)} de cada 100 Limited son PLUS. Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:`<p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%.</p><p class="note">LR: Atena, Lubu, Kagura, Lienza y Centella. UR: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa. SSR: Sora y Rin. UR seguro cada 100 (${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
+  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note"><b>LIMITED PLUS ${(2*LPLP).toFixed(1)}%</b>: ${limNs(1)}. La categoría más difícil de sacar y la más fuerte.</p><p class="note"><b>LIMITED ${(2-2*LPLP).toFixed(1)}%</b>: ${limNs(0)}.</p><p class="note">1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir); ${Math.round(LPLP*100)} de cada 100 Limited son PLUS. Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:RARP.map(([k,p])=>`<p class="note rarl"><b class="r-${k}">${k} ${p}</b> ${rarNs(k)}.</p>`).join('')+`<p class="note">UR seguro cada 100 reclutas (contador ${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
   if(a==='snd'){s.snd=s.snd?0:1;toast(s.snd?'Sonido encendido':'Sonido apagado');return 1}
   if(a==='vib'){s.vib=s.vib!==0?0:1;if(s.vib)vib(40);toast(s.vib?'Vibración encendida':'Vibración apagada');return 1}
   if(a==='go'){if(typeof unlOk==='function'&&!unlOk(d.t)){toast(unlMsg(d.t));return 'keep'}setTab(d.t);$('#panel').scrollTop=0;return 'keep'}
@@ -5281,7 +5282,7 @@ function setTab(t){if(t!==tab&&sheetOpen()){const p=$('#panel');if(p&&p.dataset)
       return `<div class="row"><button class="pbtn" data-act="hero" data-id="${r.id}" aria-label="Ficha de ${r.n}">${face(r)}</button><div class="t" data-act="hero" data-id="${r.id}"><b>${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)} ${cpTx(o)}</small></b><span>${r.role} · Nv ${o.l} · ${fmt(stDmg(r.id))} daño · ${r.sk}</span>${eqChips(r.id)}</div>
       <div style="display:flex;flex-direction:column;gap:4px"><button class="btn" data-act="lvl" data-id="${r.id}" data-cost="${c}">Subir<br><span class="ico" style="width:10px;height:10px"></span> ${fmt(c)}</button><button class="btn ${inT?'pk':'ghost'}" data-act="team" data-id="${r.id}">${inT?'Quitar':'Equipar'}</button></div></div>`}).join('')+
       (no.length?`<h3>Sin reclutar</h3>`+no.map(r=>`<div class="row" style="opacity:.45"><div class="blob" style="background:#555">?</div><div class="t"><b>${r.n} <small class="r-${r.r}">${rkT(r.id,r.r)}</small></b><span>${r.role}${r.soon?' · Próximamente':''}</span></div></div>`).join(''):'')}
-  if(t==='rec'){const left=5-s.adGems;p.innerHTML=`<div class="bnr"><canvas id="bnrcv"></canvas><div class="bt">Reclutamiento</div><div class="bs">LR 0.5%: Atena, Lubu y Kagura · UR 1%: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa · SSR 5%: Sora y Rin · En x10, al menos un SR · UR seguro cada 100</div></div>
+  if(t==='rec'){const left=5-s.adGems;p.innerHTML=`<div class="bnr"><canvas id="bnrcv"></canvas><div class="bt">Reclutamiento</div><div class="bs">LR 0.5% · UR 1% · SSR 5% · En x10, al menos un SR · UR seguro cada 100</div></div>
      <div class="pullbar">${pbtn(0,1)}${pbtn(0,10)}</div>${pityH()}
      <p class="note">R 68.5% · SR 25% · SSR 5% · UR 1% · LR 0.5%. Las repetidas llegan como copia (pieza con su cara) para subir sus copias.</p>
   <div class="limb"><div class="bt">Banner Limited</div><div>PLUS ${(2*LPLP).toFixed(1)}%: ${limNs(1)} · LIMITED ${(2-2*LPLP).toFixed(1)}%: ${limNs(0)} · Garantía: 1 Limited cada ${PITYL} reclutas · Solo tickets dorados · Contador ${s.pityL||0}/${PITYL} · El resto sale igual que el banner normal</div></div>
@@ -5290,7 +5291,7 @@ function setTab(t){if(t!==tab&&sheetOpen()){const p=$('#panel');if(p&&p.dataset)
      <div class="row"><div class="t"><b>Gemas gratis</b><span>Ver anuncio: +50 gemas. Quedan ${left} hoy.</span></div><button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button></div>
      <h3>Caja de equipo</h3><div class="row"><div class="t"><b>Caja x1</b><span>Arma o accesorio. Común 50% · Raro 32% · Épico 13% · Legendario 4% · Mítico 1%.</span></div><button class="btn gm" data-act="gbox" data-n="1" data-cost="60" data-cur="gm"><span class="ico gm" style="width:9px;height:9px"></span> 60</button></div>
     <div class="row"><div class="t"><b>Caja x10</b><span>Al menos un Épico.</span></div><button class="btn gm" data-act="gbox" data-n="10" data-cost="550" data-cur="gm"><span class="ico gm" style="width:9px;height:9px"></span> 550</button></div>
-    <p class="note">Ganas gemas con jefes, mazmorras, la torre, misiones, logros y el calendario. LR 0.5%: Atena, Lubu y Kagura. UR 1%: Thordis, Zenobia, Cipria, Apolonia, Adama y Susanoa. SSR 5%: Sora y Rin.</p>`}
+    <p class="note">Ganas gemas con jefes, mazmorras, la torre, misiones, logros y el calendario. LR 0.5% · UR 1% · SSR 5%. En Reclutar, el botón Info dice quiénes salen.</p>`}
   if(t==='modes'){const dc=droneCost();p.innerHTML=`${modesHtml()}
     <div class="row"><div class="t"><b>Dron de apoyo <small>Nv ${s.drone}</small></b><span>${s.drone?`Dispara solo: ${fmt(droneDps())} daño por segundo`:'Aún no lo tienes. Dispara solo sobre el escuadrón.'}</span></div><button class="btn" data-act="drone" data-cost="${dc}">${s.drone?'Mejorar':'Comprar'}<br><span class="ico" style="width:10px;height:10px"></span> ${fmt(dc)}</button></div>
     <div class="row" style="opacity:.5"><div class="t"><b>Arena, gremio y liga</b><span>No están en este prototipo.</span></div></div>
@@ -5313,7 +5314,9 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 $('#shut').onclick=closeSheet;
 
 function teamSwap(id){let w=0;s.team.forEach((h,j)=>{if(stDmg(h)<stDmg(s.team[w]))w=j});const out=s.team[w];s.team[w]=id;toast((RD[id]?RD[id].n:'')+' entra al equipo en lugar de '+(RD[out]?RD[out].n:''))}
-const limNs=p=>ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]&&!!LPL[q.id]===!!p).map(q=>q.n).join(', ').replace(/, ([^,]*)$/,' y $1');
+/* textos de la invocacion: la lista de nombres sale sola del ROSTER (las mismas que pueden tocar en pull). RARP es solo el texto: si cambian las probabilidades de pull, cambiarlo tambien */
+const RARP=[['LR','0.5%'],['UR','1%'],['SSR','5%'],['SR','25%'],['R','68.5%']],yNs=L=>L.map(q=>q.n).join(', ').replace(/, ([^,]*)$/,(m,z)=>(/^h?i(?!e)/i.test(z)?' e ':' y ')+z);
+const rarNs=k=>yNs(ROSTER.filter(q=>q.r===k&&ART[q.id])),limNs=p=>yNs(ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]&&!!LPL[q.id]===!!p));
 function pull(n,L){const cost=L?(n===10?1350:150):n===10?900:100,tk=L?'p':'n';if(s.tix[tk]>=n)s.tix[tk]-=n;else{if(L){toast('Te faltan tickets dorados');return}if(s.gems<cost){toast('Te faltan gemas');return}s.gems-=cost}addStat('pulls',n);const res=[];
   for(let k=0;k<n;k++){let x=Math.random(),r=x<.005?'LR':x<.015?'UR':x<.065?'SSR':x<.315?'SR':'R';if(L){s.pityL=(s.pityL||0)+1;if(Math.random()<.02||s.pityL>=PITYL){r='LIM';s.pityL=0}}if(!s.tf&&!L&&k===n-1&&!res.some(q=>['SSR','UR','LR'].includes(q.r))&&!['SSR','UR','LR'].includes(r))r='SSR';if(n===10&&k===9&&!res.some(q=>q.r!=='R')&&r==='R')r='SR';if(!L){s.pityN=(s.pityN||0)+1;if(r==='UR'||r==='LR')s.pityN=0;else if(s.pityN>=100){r='UR';s.pityN=0}}
     let pool=ROSTER.filter(q=>q.r===r&&ART[q.id]);if(!pool.length)pool=ROSTER.filter(q=>q.r==='SR'&&ART[q.id]);if(r==='LIM'){const P=Math.random()<LPLP,z=pool.filter(q=>!!LPL[q.id]===P);if(z.length)pool=z}const pick=pool[Math.floor(Math.random()*pool.length)];s.ph=s.ph||[];s.ph.unshift({i:pick.id,r:pick.r,L:L?1:0,t:Date.now()});if(s.ph.length>50)s.ph.length=50;let tag='Nuevo',dup=0;const nw=!s.got[pick.id];s.got[pick.id]=1;
