@@ -4840,7 +4840,7 @@ function ttAct(e,st){const k=e.tk,D=TTD[k],go=(f,fn)=>LX(ttF(f),()=>{if(TTN&&!e.
     if(st==='a1'){const two=e.fur&&ttLive().length>1;ttLab(e,two?'2 lanzas de luz':'Lanza de luz');const L=ttLive().sort(()=>Math.random()-.5).slice(0,two?2:1);
       L.forEach((j,q)=>go(16+q*4,()=>{const f=feet(j);SFX.play('whoosh');ttFly('tt_lan',e.x-32,e.y+30-206,f.x+18,f.y-34,.28,10);LX(.25,()=>{pxFx('px_mary_s',f.x,f.y+2,{sc:1,raw:1});ttHit(e,j,two?1.6:2.2);shk=.9})}))}
     if(st==='cub'){ttLab(e,'Alas cerradas');go(19,()=>{e.cov=1;e.ala=[1,1,1,1,1,1];ttLab(e,'¡Tírale las 6 alas!','#7ff3ff')})}
-    if(st==='ult'){e.cov=0;e.ala=[0,0,0,0,0,0];e.osc=1;ttPlu(e,16);go(36,()=>{fx.push({k:'flash',t:.3,c:'#f0ffff'});SFX.play('boss');e.osc=0;shk=1;ttCol(60,62,1);ttLive().forEach((j,q)=>LX(.1+q*.14,()=>{const f=feet(j);pxFx('px_mary_s',f.x,f.y+2,{sc:1});ttHit(e,j,2);shk=1}))})}}
+    if(st==='ult'){e.cov=0;e.ala=[0,0,0,0,0,0];e.osc=1;ttPlu(e,16);go(36,()=>{fx.push({k:'flash',t:.3,c:'#f0ffff'});SFX.play('boss');e.osc=0;shk=1;ttCol(60,62,1);ttLive().forEach((j,q)=>LX(.1+q*.14,()=>{const f=feet(j);pxFx('px_mary_s',f.x,f.y+2,{sc:1,raw:1});ttHit(e,j,2);shk=1}))})}}
   if(k==='lana'){
     if(st==='a1'){ttLab(e,'Cayadazo');const j=ttAny();if(j<0)return;const f=feet(j),m=DGM.a1,dx=Math.max(-150,Math.min(40,f.x+m.ax-26-e.x)),dy=f.y+2-(e.y+30);ttMov(e,[[4,0,0],[14,dx,dy],[24,dx,dy],[34,0,0]],30,1);
       go(17,()=>{ttSpr('tt_esa',f.x+8,f.y-30,24);ttPuf(f.x+8,f.y,8,'#dfeaff');ttHit(e,j,2.3);shk=1;SFX.play('crit')})}
