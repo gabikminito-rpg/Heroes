@@ -186,3 +186,47 @@ def _():   # su mismo observatorio, pero donde estaba el planeta vive el sol
         if i%2:solcara(l,x,y,4.6,.2,8,cara=0)
         else:l.p([(x-d*5,y-7),(x+d*4,y),(x-d*5,y+7)],'#ffb83a');l.p([(x-d*5,y-3),(x+d*1,y),(x-d*5,y+3)],'#a83a14')
     u,_U.u=_U.u,0.;orilla(f,bor,y0=114,paso=21);_U.u=u;return f
+# ---------- Aurora "Truco o trato"
+def calabaza(l,x,y,r,f=0.,cara=1,luz=1):   # y = piso
+    cy=y-r*.86
+    for dx,rx,c in((-.62,.46,'#d85a14'),(.62,.46,'#c04a10'),(-.34,.48,'#f07a20'),(.34,.48,'#e06a18'),(0,.44,'#ff9a32')):l.e(x+dx*r,cy,rx*r,(.86-.08*abs(dx))*r,c)
+    l.r(x-1-(r>9),cy-r*1.22,x+(r>9),cy-r*.78,'#3f8a3a');l.px(x+1,cy-r*1.22,'#7ad04a')
+    if cara:
+        c='#fff08a' if (not luz or on(3,f)>-.5) else '#ffb43a';P=lambda L:[(x+a*r,cy+b*r) for a,b in L];l.p(P([(-.58,-.02),(-.34,-.40),(-.14,-.02)]),c);l.p(P([(.58,-.02),(.34,-.40),(.14,-.02)]),c);l.p(P([(-.66,.20),(-.40,.34),(-.26,.20),(-.10,.38),(.06,.22),(.20,.38),(.34,.20),(.48,.34),(.66,.20),(.40,.60),(0,.70),(-.40,.60)]),c)
+def telarana(l,x,y,r,a0,a1,c='#d8ccf0',n=5,an=4):   # de esquina
+    A=[a0+(a1-a0)*i/(n-1) for i in range(n)];[l.ln([(x,y),(x+cos(a)*r,y+sin(a)*r)],c) for a in A]
+    for q in range(1,an+1):
+        k=r*q/an
+        for i in range(n-1):m=(A[i]+A[i+1])/2;l.ln([(x+cos(A[i])*k,y+sin(A[i])*k),(x+cos(m)*k*.84,y+sin(m)*k*.84),(x+cos(A[i+1])*k,y+sin(A[i+1])*k)],c)
+def lapida(l,x,y,w,h,c='#8a86a8'):l.r(x-w/2,y-h+w/2,x+w/2,y,c);l.e(x,y-h+w/2,w/2,w/2,c);l.r(x-w/2,y-h+w/2,x-w/2+1,y,lt(c,.3));l.r(x+w/2-1,y-h+w/2,x+w/2,y,dk(c,.75));l.r(x-w*.25,y-h*.62,x+w*.25,y-h*.62,'#4a4668');l.r(x-w*.18,y-h*.44,x+w*.18,y-h*.44,'#4a4668')
+@ficha('ovillo_truco')
+def _():   # noche de brujas afuera de su casita de estambre
+    f=F(61,66,(22,12,34));f.cielo(['#120a2c','#22104a','#3c1a68','#6a2a7a','#b0466a','#f07a3a'],0,66);f.estrellas(52,42,('#fff6d8','#c8b0ff','#ff9ad0'),cruz=6)
+    f.halo(42,36,58,46,'#ffb45a',.5);l=C();l.e(42,36,24,24,'#ffe9a8');l.e(40,34,21,21,'#fff6d0');[l.e(a,b,r,r,'#f4cf86') for a,b,r in((52,44,4),(33,42,3),(47,24,2.6),(30,28,2),(55,32,2.4))];f.pon(l,(130,70,60))
+    for x,y,s,c in((8,14,1.1,'#4a2a7a'),(82,24,1,'#5a3288'),(130,8,1.3,'#4a2a7a'),(170,30,1,'#5a3288')):nube(f,x+on(1,x*.06)*2,y,s,c,None,.8)
+    for i,(x,y,s) in enumerate(((22,14,1),(66,10,1.2),(74,34,.9),(150,16,1.1))):f(murcielago,x+on(1,i*1.7)*4,y+on(2,i)*2,s,'#1a0c2a',o=None)
+    # loma y casa torcida
+    l=C();l.p([(84,70),(100,56),(128,50),(158,52),(180,60),(180,70)],'#2c1650');l.p([(0,70),(0,60),(20,56),(44,62),(70,70)],'#2c1650');f.pon(l,None)
+    def casa(l):
+        l.p([(112,54),(114,32),(142,30),(146,54)],'#3a2258');l.p([(130,54),(130,30),(142,30),(146,54)],'#2c1846');l.p([(106,34),(126,12),(150,31)],'#5a3288');l.p([(126,12),(150,31),(132,32)],'#46256e');l.p([(143,40),(144,22),(158,22),(158,54),(146,54)],'#3a2258');l.p([(140,24),(152,4),(162,23)],'#5a3288');l.r(151,0,151,4,'#5a3288')
+        w='#ffd45a' if on(2,.6)>-.75 else '#ff9a3a';l.p([(118,38),(124,37),(124,45),(118,45)],w);l.r(121,37,121,45,'#3a2258');l.p([(134,37),(139,37),(140,44),(134,44)],w);l.e(151.5,31,3,3.6,w);l.r(151,28,151,35,'#3a2258');l.r(126,46,133,54,'#1a0c2a');l.e(129.5,46,3.5,3,'#1a0c2a');l.px(132,50,'#ffd45a')
+    f(casa)
+    f(lambda l:(l.ln([(170,60),(170,38),(164,28),(158,24)],'#1e1032',2),l.ln([(170,44),(177,34),(178,24)],'#1e1032',2),l.ln([(168,34),(172,24)],'#1e1032'),l.ln([(174,38),(180,40)],'#1e1032')),o=None)
+    # reja
+    f(lambda l:([(l.r(x,56,x+1,68,'#4a3a6a'),l.p([(x-1,57),(x+.5,53),(x+2,57)],'#7a62a8')) for x in range(2,W,9)],l.r(0,59,W,59,'#5a4680'),l.r(0,65,W,65,'#5a4680')))
+    def g(X_,Z,x,y,t):   # camino de losas entre pasto morado
+        n=ruido(X_/13+30,Z*5+4);o=col(X_.shape,'#3a2462');o[n>.6]=K('#472c76');o[n<.3]=K('#30205a');u=(X_+10*np.sin(Z*2.4))/58;k=np.abs(u)<1;b=np.floor(Z*6);c_=np.floor((X_+b%2*17)/34);s=((X_+b%2*17)/34)%1;q=k&(s>.07)&(((Z*6)%1)>.12);o[k]=K('#2a1a48');o[q]=K('#7a6a9c');o[q&(((b*3+c_*5)%4)==1)]=K('#8a78ae');o[q&(((b*3+c_*5)%4)==2)]=K('#6c5c8e');return o
+    f.piso(g,sombra=(.72,.82,.92));f.halo(42,86,46,16,'#ffb45a',.22)
+    # caldero que hierve a sus pies y calabazas junto a los botones
+    f.halo(18,84,18,16,'#8aff5a',.35);f(lambda l:(l.e(18,92,9,7,'#2a1c3c'),l.e(15,90,4,4,'#4a3664'),l.e(18,86,10,3,'#3a2850'),l.e(18,85.6,8,2,'#7aea4a'),[l.e(18+q+on(2,q),84-abs(on(1,q*2))*2,1.5,1.5,'#c8ff8a') for q in(-4,0,4)],l.r(11,98,13,100,'#2a1c3c'),l.r(23,98,25,100,'#2a1c3c')),som=(1,1,.7))
+    for i in range(4):
+        t=(_U.u*2+i/4)%1;x=18+5*sin(t*6+i*2);y=82-t*22
+        if t<.85:f(lambda l:l.e(x,y,2.2*(1-t)+.6,2.2*(1-t)+.6,'#a8ff7a' if t<.5 else '#5ab83a'),o=None)
+    f.halo(158,94,36,24,'#ffa03a',.45);f(lapida,140,96,13,20,som=(1,1,.7));f(calabaza,161,102,12.5,.3,som=(2,1,.7));f(calabaza,145,104,6.6,1.8,som=(1,1,.7));f(calabaza,175,105,5.4,3.,som=(1,1,.7))
+    l=C();telarana(l,0,0,34,.06,1.5);telarana(l,179,0,24,1.62,3.1);f.pon(l,None)
+    y=26+on(1)*4;f(lambda l:(l.r(166,0,166,y-3,'#d8ccf0'),l.e(166.5,y,3.4,3,'#1a0c2a'),[l.ln([(166.5+s*2,y+q),(166.5+s*6,y-2+q*2+on(3,q)*.8)],'#1a0c2a') for s in(-1,1) for q in(-1,0,1)],l.px(165,y,'#8aff5a'),l.px(168,y,'#8aff5a')),o=None)
+    def bor(l,x,y,d,i):
+        if i%3==0:calabaza(l,x,y+4,5,cara=1,luz=0)
+        elif i%3==1:l.p([(x-3,y-2),(x+3,y-2),(x,y+4)],'#fff8e0');l.r(x-3,y-3,x+3,y-1,'#ff9a32');l.r(x-3,y-4,x+3,y-4,'#ffd84a')
+        else:murcielago(l,x,y,.8,'#4a2a7a')
+    u,_U.u=_U.u,0.;orilla(f,bor,y0=114,paso=19);_U.u=u;return f

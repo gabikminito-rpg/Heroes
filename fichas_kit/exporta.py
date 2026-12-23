@@ -5,7 +5,7 @@ from PIL import Image
 from fk import _U
 # heroinas con el dibujo mas bajito: su ficha es mas corta, asi que la escena se sube estos pixeles
 SUBE={'centella':13,'lana':13,'lienza':13,'mariposa':19,'tomo':19,'pixie':9}
-NF={'confeti':32,'girasol':32,'lana_luna':48,'garra_magma':24,'brisa_cielo':24,'astra_sol':32}   # cuadros del bucle (8 por segundo); los demas 16
+NF={'confeti':32,'girasol':32,'lana_luna':48,'garra_magma':24,'brisa_cielo':24,'astra_sol':32,'ovillo_truco':24}   # cuadros del bucle (8 por segundo); los demas 16
 def arma(i,g,u=0.):
     _U.u=u;f=g();n=SUBE.get(i,0);_U.u=0.
     if n:f.a=np.concatenate([f.a[n:],f.a[-n:][::-1]])
