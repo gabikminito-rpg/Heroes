@@ -277,3 +277,45 @@ def _():   # su mismo salon, vestido de gala: vitral de rosa, cortinas carmesi y
         if i%2:l.p([(x,y-8),(x+4,y),(x,y+8),(x-4,y)],'#ffc83a');l.p([(x,y-5),(x+2,y),(x,y+5),(x-2,y)],'#241a2e')
         else:rosita(l,x,y,5)
     u,_U.u=_U.u,0.;orilla(f,g,y0=114,paso=20,des=0);_U.u=u;return f
+
+# ---------- Mary "Eclipse"
+def eclip(f,x,y,r,g=0.,cor=('#5a1058','#b01e80','#ff4aa0','#ffb45a','#fff0b8')):   # sol negro con corona que late (bucle exacto)
+    f.halo(x,y,r*2.1,r*1.9,'#d0309a',.55);l=C()
+    for i in range(16):
+        a=i*pi/8+.1;L=r*(1.62+.26*on(1 if i%2 else 2,i*1.9)) if i%2 else r*(1.36+.14*on(2,i*2.3));l.p([(x+cos(a)*L,y+sin(a)*L),(x+cos(a+.13)*r,y+sin(a+.13)*r),(x+cos(a-.13)*r,y+sin(a-.13)*r)],cor[2] if i%2 else cor[3])
+    for k,c in((1.24,cor[1]),(1.15,cor[2]),(1.08,cor[3])):
+        l.p([(x+cos(a*pi/24)*r*(k+.05*on(1,a*.8)+.03*on(2,a*1.7)),y+sin(a*pi/24)*r*(k+.05*on(1,a*.8)+.03*on(2,a*1.7))) for a in range(48)],c)
+    l.e(x,y,r*1.03,r*1.03,cor[4]);l.e(x,y,r-.4,r-.4,'#0c0416');l.e(x+r*.12,y+r*.12,r*.84,r*.84,'#160826');[l.e(x+a*r,y+b*r,q*r,q*r,'#22103a') for a,b,q in((-.3,.3,.16),(.36,-.1,.12),(.1,.5,.1),(-.1,-.4,.1))];f.pon(l,None)
+    if on(1)>-.2:f(brillo,x+r*.72,y-r*.72,3,'#fff6d0',o=None)
+@ficha('mary_eclipse')
+def _():   # su mismo cielo, en el momento en que la luna tapa al sol: atrio de un templo entre nubes
+    f=F(67,66,(20,8,34));f.cielo(['#0c0420','#1e0a3a','#3c1258','#7a1c6c','#d03a74','#ff8a5a'],0,66);f.estrellas(60,44,('#ffe8f4','#d8a8ff','#ffd48a'),cruz=8)
+    f.rayos(42,36,16,'#ff6ab0',.22,y1=66,r0=26,giro=_U.u*2*pi/16)
+    for x,y,s,c in((104,12,1.2,'#4a1c66'),(166,30,1.1,'#5a2274'),(4,14,1,'#4a1c66'),(76,28,.7,'#5a2274')):nube(f,x+on(1,x*.07)*2,y,s,c,None,.8)
+    eclip(f,42,36,22)
+    # islas rotas que flotan
+    def ist(x,y,w):return lambda l:(l.p([(x-w,y),(x+w,y),(x+w*.5,y+w*.7),(x,y+w*1.1),(x-w*.6,y+w*.6)],'#3a2256'),l.p([(x,y),(x+w,y),(x+w*.5,y+w*.7),(x,y+w*1.1)],'#2a1642'),l.r(x-w,y-1,x+w,y,'#8a5ab0'),l.r(x-2,y-8,x+1,y-1,'#cbb4e6'),l.r(x-3,y-9,x+2,y-8,'#e8d8fa'))
+    f(ist(112,34,9),mov=flota(2,.3));f(ist(160,18,6),mov=flota(2,2.1))
+    for i,(x,y,s,c) in enumerate(((-4,60,1.8,'#5a2070'),(50,62,1.7,'#8a2c80'),(106,60,1.8,'#5a2070'),(166,62,1.8,'#8a2c80'))):nube(f,x+on(1,i*1.3)*2.4,y,s,c,None,.8)
+    # columnas del atrio, una rota
+    [f(columna,x,72,64,9,'#cbb4e6') for x in(3,)];f(columna,88,72,64,9,'#cbb4e6');f(columna,176,72,64,9,'#cbb4e6');f(columna,132,72,26,9,'#b8a0d8',1)
+    f(lambda l:(l.r(0,3,W,8,'#e8d8fa'),l.r(0,8,W,9,'#8a6ab0'),l.r(0,0,W,3,'#b8a0d8'),[l.r(x,4,x+2,6,'#ffc04a') for x in range(4,W,10)]))
+    f.zoclo('#ffc04a',2);f.piso(losas('#4a2c6e','#a8449a',36,4,.10),sombra=(.72,.82,.92));f.halo(42,88,46,18,'#ff5ab0',.40)
+    # altar con el orbe del eclipse entre dos alas negras
+    f.halo(152,86,34,26,'#ff4aa8',.45);f(lambda l:(l.r(136,99,168,106,'#cbb4e6'),l.r(136,99,168,99,'#f4eaff'),l.r(133,105,171,108,'#8a6ab0'),l.r(142,93,162,99,'#2a1642'),l.r(142,93,162,93,'#ffc04a')),som=(2,1,.75))
+    def ala(d):
+        def g(l):
+            for i in range(6):a=-1.15+i*.36;L=17-i*1.7;x0,y0=152+d*5,88;l.p([(x0,y0-1),(x0+d*cos(a)*L*.6,y0+sin(a)*L*.6-2.2),(x0+d*cos(a)*L,y0+sin(a)*L),(x0+d*cos(a)*L*.6,y0+sin(a)*L*.6+1.8)],('#4a2468','#341a50')[i%2])
+            l.ln([(152+d*5,87),(152+d*12,74)],'#ff6ab8')
+        return g
+    f(ala(-1));f(ala(1));y=84+1.6*on(1);f(lambda l:(l.e(152,y,8.6,8.6,'#b01e80'),l.e(152,y,7.6,7.6,'#ffb45a'),l.e(152,y,6.4,6.4,'#0c0416'),l.px(148,round(y-4),'#fff0b8'),l.px(149,round(y-5),'#fff0b8')))
+    for i in range(3):a=2*pi*(_U.u+i/3);f(lambda l:l.e(152+cos(a)*13,y+sin(a)*4,1.4,1.4,'#fff0b8'),o=None)
+    # candelabro de llama magenta
+    f(lambda l:(l.r(11,84,12,104,'#ffc04a'),l.r(7,104,16,105,'#ffc04a'),l.r(6,83,17,84,'#ffc04a'),[(l.r(x-1,78,x+1,83,'#f4eaff'),l.e(x,75+(on(4,x)>0),1.6,2.6,'#ff4aa8'),l.px(x,76,'#ffe0f0')) for x in(7,12,16)]),som=(1,1,.75));f.halo(12,76,15,12,'#ff6ab8',.4)
+    # plumas negras que caen
+    for i in range(8):
+        t=(_U.u+i/8)%1;x=(i*53+21)%176+7*sin(2*pi*t+i);y_=-6+t*118;a=.5+.9*on(1,i*1.7);f(lambda l:(l.p([(x-cos(a)*6,y_-sin(a)*6),(x-sin(a)*2,y_+cos(a)*2),(x+cos(a)*5,y_+sin(a)*5),(x+sin(a)*2,y_-cos(a)*2)],'#2a1642'),l.ln([(x-cos(a)*6,y_-sin(a)*6),(x+cos(a)*6,y_+sin(a)*6)],'#c04aa8')),o=None)
+    def g(l,x,y,d,i):
+        if i%2:l.p([(x,y-8),(x+3.4,y-2),(x+2,y+5),(x,y+8),(x-2,y+5),(x-3.4,y-2)],'#4a2468');l.r(x,y-7,x,y+8,'#ff6ab8')
+        else:l.e(x,y,5.4,5.4,'#b01e80');l.e(x,y,4.6,4.6,'#ffb45a');l.e(x,y,3.6,3.6,'#0c0416');l.px(round(x-2),round(y-2),'#fff0b8')
+    u,_U.u=_U.u,0.;orilla(f,g,y0=114,paso=20,des=0);_U.u=u;return f

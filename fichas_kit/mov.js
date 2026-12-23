@@ -29,6 +29,7 @@ const FHP={
  astra_sol:[['bra',14,'',{r:[0,30,180,226],v:[-4,6,-18,-7],l:[2,5]}],['des',7,'#fff0b0,#ffc02e',{r:[0,0,180,100]}],['pol',7,'#ffe27a,#ff9a3a']],
  ovillo_truco:[['pol',12,'#ffb43a,#8aff5a,#b684f6'],['des',4,'#fff6d8,#ffb43a',{r:[0,0,180,60]}]],
  brigid_rosa:[['pol',12,'#ffb4c4,#ff6a84,#ffd45a'],['des',4,'#fff0f2,#ffd45a',{r:[130,74,172,92]}]],
+ mary_eclipse:[['pol',14,'#ffb45a,#ff8ac8,#d8a8ff'],['des',5,'#fff0b8,#ff8ac8']],
  brisa_cielo:[['pet',9,'#f4fffa,#8ae8e0'],['pol',10,'#fff0b8,#ffd45a'],['des',4,'#fff6c8,#ffd45a',{r:[0,0,180,60]}]],
  garra_magma:[['bra',26,'',{r:[0,30,180,226],v:[-6,10,-30,-12],l:[2,5]}],['bra',12,'',{r:[146,80,170,98],v:[-5,5,-24,-10],l:[1,3]}],['des',4,'#ffd45a,#ff8a3a',{r:[0,0,180,60]}]],
  ovillo:[['pol',10,'#c8a8ff,#ff9ac0'],['cor',2,'#ff9ac0,#b894e8'],['des',5,'#fff',{r:[16,10,68,50]}]],
