@@ -2127,7 +2127,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #mbox.fhb #hcv{background:radial-gradient(ellipse 34% 5px at 50% calc(100% - 5px),#160c1866 97%,transparent)}
 /* fichita de héroe nuevo con la escena de la heroína */
 #gnew .gnf{position:relative;box-sizing:border-box;width:min(364px,92%);padding:0;aspect-ratio:180/198;background:var(--fbg) top/100% auto no-repeat #17110a;image-rendering:pixelated}
-#gnew .gnw{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:16px;image-rendering:pixelated}
+#gnew .gnw{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:15px;image-rendering:pixelated}
 #gnew .gnf .gnt{position:absolute;left:0;right:0;top:-24px;font-size:34px}
 #gnew .gnf .gnc{position:absolute;left:28%;top:53.4%;transform:translate(-50%,-100%);image-rendering:auto;background:radial-gradient(ellipse 25% 6px at var(--fx,50%) calc(100% - 6px),#160c1866 97%,transparent)}
 #gnew .gnq{position:absolute;left:10px;right:10px;bottom:14px}
@@ -2366,11 +2366,12 @@ const fhR=(a,b)=>a+Math.random()*(b-a);
 function fhNew(p,o,S,ini){const v=o.v||[0,0,0,0],r=o.r||[0,0,180,S.h],l=o.l;p.vx=fhR(v[0],v[1]);p.vy=fhR(v[2],v[3]);p.c=S.pal(o);p.f=Math.random()*6.283;p.k=Math.random();p.x=fhR(r[0],r[2]);p.y=fhR(r[1],r[3]);p.L=l?fhR(l[0],l[1]):0;p.t=ini&&l?Math.random()*p.L:0;
  if(!l&&!ini){if(Math.abs(p.vx)>Math.abs(p.vy)*1.5)p.x=p.vx>0?-12:192;else p.y=p.vy>0?-6:S.h+6}
  if(o.w!=null){p.x=o.p[0]+fhR(-o.w,o.w);p.y=o.p[1]+fhR(-2,2);p.t=0;p.L=fhR(.25,.75)}return p}
-function fhMk(id,h){const S={id,h,t:0,fx:[]};S.pal=o=>o.c[Math.random()*o.c.length|0];
+function fhMk(id,h){if(!FHI[id])(FHI[id]=new Image()).src=fhSrc(id);const S={id,h,t:0,fx:[]};S.pal=o=>o.c[Math.random()*o.c.length|0];
  for(const [k,n,c,q] of FHP[id]||[]){const o=Object.assign({},FHD[k],k==='chi'?{v:[-30,30,-40,-6]}:null,q);o.k=k;o.c=(c||'#fff').split(',');o.e=o.e||3.2;o.nx=k==='met'||k==='tru'||k==='fla'?fhR(.4,o.e*.8):0;
   o.P=k==='met'||k==='tru'||k==='fla'?[]:Array.from({length:n},()=>fhNew({},o,S,1));o.n=n;if(k==='orb')o.P.forEach((p,i)=>p.f=i*6.283/n);S.fx.push(o)}return S}
 function fhBit(g,a,x,y,c){for(let j=0;j<a.length;j++)for(let i=0;i<a[j].length;i++){const q=a[j][i];if(q!=='.'){g.fillStyle=q==='k'?'#2a1a24':q==='w'?'#eef8ff':c;g.fillRect(x+i,y+j,1,1)}}}
 function fhStep(S,g,dt){const w=S.w,h=S.h,R=(x,y,a,b)=>g.fillRect(Math.round(x),Math.round(y),a,b);S.t+=dt;g.globalAlpha=1;g.clearRect(0,0,w,h);
+ const bg=FHI[S.id];if(bg&&bg.complete&&bg.naturalWidth)g.drawImage(bg,0,0);   // el fondo va en el mismo lienzo para que todo caiga en el mismo pixel
  const A=FHA[S.id],im=S.im;if(A&&im&&im.complete&&im.naturalWidth){const f=Math.floor(S.t*8)%A[0];g.drawImage(im,0,f*A[2],180,A[2],0,A[1],180,A[2]);
   if(!S.L)for(const [x,y] of [[0,0],[w-16,0],[0,h-16],[w-16,h-16]])g.clearRect(x,y,17,17)}   // deja ver los adornos dorados de las esquinas
  for(const o of S.fx){const k=o.k;
