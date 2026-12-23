@@ -2195,39 +2195,31 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #app.lob header .res *{color:#fff4dc!important;font:600 13px/26px Fredoka,sans-serif!important;text-shadow:none!important}
 #app.lob header .res .ico{width:17px!important;height:17px!important;background:var(--s-coins) center/contain no-repeat!important;image-rendering:pixelated}#app.lob header .res .ico.gm{background-image:var(--s-gem)!important}
 #app.lob header .res:has(.gm){order:1}#app.lob #stg{display:none!important}
-#app.lob #lobby .lbb,#app.lob nav button,#app.lob #fmap{position:absolute;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:auto!important;height:auto!important;min-width:0;padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;transform:none!important;transform-origin:center!important;left:auto!important;right:auto!important;pointer-events:auto;animation:none!important;cursor:pointer;overflow:visible}
-#app.lob #lobby .lbb::before,#app.lob nav button::before,#app.lob #fmap i{content:"";width:var(--iz,60px)!important;height:var(--iz,60px)!important;background:var(--ic) center/contain no-repeat!important;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #17110a40)!important;transition:transform .12s}
-#app.lob #lobby .lbb:active::before,#app.lob nav button:active::before,#app.lob #fmap:active i{transform:translateY(-4px) scale(1.06)}
-.tg2{font:400 14px/1 "Lilita One",Fredoka,sans-serif}
-#app.lob .tg2{display:block;padding:4px 10px 5px;background:#fff4dc;border:3px solid #17110a;border-radius:10px;color:#17110a;text-shadow:none;letter-spacing:0;white-space:nowrap}
-#app.lob #lobby .lbb.dot::after,#app.lob nav button.dot::after,#app.lob #fmap.dot::after{top:auto!important;bottom:18px!important;right:-7px!important;width:16px!important;height:16px!important;background:#e8452f!important;border-radius:50%!important}
-#app.lob #lobby .lbb.lk,#app.lob nav button.lk{filter:none!important;opacity:1!important}#app.lob .lk::before{filter:brightness(0) opacity(.5)!important}#app.lob .lk .tg2{background:#cdbf9f;color:#6b5d45;border-color:#6b5d45}
-#app.lob nav button[data-tab=m_quest]{top:17.5%!important;right:26px!important;--iz:56px}
-#app.lob nav button[data-tab=modes]{top:33.5%!important;right:14px!important;--iz:54px}
-#app.lob #lobby .lbb[data-go=m_cal]{top:50%!important;right:18px!important;--iz:58px;--ic:var(--s-gift)!important}
-#app.lob nav button[data-tab=sq]{top:66.5%!important;right:14px!important;--iz:60px}
-#app.lob #lobby .lbb[data-go=m_evb]{top:20.5%!important;left:24px!important;--iz:54px;--ic:var(--p-ev)!important}
-#app.lob #lobby .lbb[data-go=m_rk]{top:35.5%!important;left:16px!important;--iz:50px;--ic:var(--s-crown)!important}
-#app.lob #lobby .lbb[data-go=m_shop]{top:50%!important;left:16px!important;--iz:66px}
-#app.lob nav button[data-tab=rec]{top:66.5%!important;left:18px!important;--iz:62px}
-#app.lob #lobby .lbb[data-go=m_fr]{top:auto!important;bottom:calc(26px + env(safe-area-inset-bottom));left:10px!important;--iz:40px;--ic:var(--s-gift)!important;--ic:var(--p-hero)!important}
-#app.lob #lobby .lbb[data-lh]{top:auto!important;bottom:calc(26px + env(safe-area-inset-bottom));right:10px!important;--iz:40px;--ic:var(--p-lh,var(--i-heart))!important}
-#app.lob #lobby .lbb[data-go=m_fr] .tg2,#app.lob #lobby .lbb[data-lh] .tg2{font-size:12.5px;padding:3px 7px 4px;border-width:2.5px}
-#app.lob nav button[data-tab=menu],#app.lob nav button[data-tab=mail].mon{top:50px!important;right:12px!important;width:38px!important;height:38px!important;justify-content:center;background:#fff4dc!important;border:3px solid #17110a!important;border-radius:11px!important}
-#app.lob nav button[data-tab=mail].mon{right:57px!important}#app.lob nav button[data-tab=menu] .tg2,#app.lob nav button[data-tab=mail] .tg2{display:none}
-#app.lob nav button[data-tab=menu]::before,#app.lob nav button[data-tab=mail]::before{width:24px!important;height:24px!important;filter:none!important}
-#app.lob nav button[data-tab=menu]::before{background-image:var(--s-gear)!important}#app.lob nav button[data-tab=mail]::before{background-image:url(a/i_mail.png)!important}
-#app.lob nav button[data-tab=mail].dot::after{bottom:auto!important;top:-7px!important}
-#app.lob #fight{left:0;right:0;top:0;bottom:0;transform:none;justify-content:flex-end;align-items:center;gap:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-#app.lob #fmap{top:29.5%!important;left:50%!important;translate:-50% 0;--iz:62px}#app.lob #fmap i{--ic:var(--p-map,var(--i-map));rotate:-3deg}
-#app.lob #fdif{margin-bottom:8px;background:#fff4dc;border:3px solid #17110a;border-radius:12px;padding:3px}#app.lob #fdif button{color:#6b5d45;font-size:14px;padding:4px 11px;border-radius:7px;text-shadow:none}
-#app.lob #fdif button.on[data-d]{background:#17110a;color:#ffd36a}
-#app.lob #fgo{order:2;width:226px;min-width:0;height:92px;padding:0 0 22px;border:5px solid #17110a;border-radius:8px;background:repeating-linear-gradient(90deg,#d3432d 0 12px,#c23a26 12px 24px);box-shadow:inset 0 0 0 5px #ffd36a;font-size:0;color:#fff4dc;-webkit-text-stroke:0;text-shadow:none;transform:perspective(400px) rotateX(18deg);animation:none}
-#app.lob #fgo::before{content:"¡Batalla!";font:400 35px/1 "Lilita One",Fredoka,sans-serif;text-shadow:-2px 0 #17110a,2px 0 #17110a,0 -2px #17110a,0 2px #17110a,-1.5px -1.5px #17110a,1.5px 1.5px #17110a,-1.5px 1.5px #17110a,1.5px -1.5px #17110a}
-#app.lob #fgo:active{transform:perspective(400px) rotateX(18deg) scale(.97)}
-#app.lob #fsub{order:3;margin-top:-38px;z-index:1;background:none!important;border:0!important;padding:0!important;color:#ffd36a!important;text-shadow:none;font:400 14px/1 "Lilita One",Fredoka,sans-serif!important;max-width:204px;overflow:hidden;text-overflow:ellipsis}
-#app.lob #frec{order:4;margin-top:22px;background:#17110a!important;border:0!important;border-radius:20px;padding:3px 12px 4px!important;font:600 12px Fredoka,sans-serif!important;color:#fff4dc}
-@media(max-height:700px){#app.lob #lobby .lbb,#app.lob nav button,#app.lob #fmap{--iz:46px!important}#app.lob .tg2{font-size:12.5px;padding:3px 8px 4px}}
+#app#app#app.lob #lbProf{top:var(--y0,30px)!important;left:var(--m,14px)!important}#app#app#app.lob header{top:var(--y0,30px)!important;padding:4px var(--m,14px) 0 0!important}
+#nlst{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;height:calc(26px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 20px 0;color:#fff;font:600 14px/1 Fredoka,sans-serif;pointer-events:none}#nlst b{font:400 16px/1 "Lilita One",Fredoka,sans-serif}#nlst span{display:flex;align-items:center;gap:6px}
+#nlst i{position:relative;width:26px;height:14px;padding:2px;border:2.5px solid #fff;border-radius:4px}#nlst i::after{content:"";position:absolute;right:-6px;top:2px;width:3px;height:5px;background:#fff}#nlst u{display:block;height:100%;background:#7dff9b;border-radius:1px}
+#app#app#app.lob .nlg,#app#app#app.lob .nla,#app#app#app.lob .nld{position:absolute!important;left:var(--x)!important;top:var(--y)!important;right:auto!important;bottom:auto!important;width:var(--w)!important;height:auto!important;min-width:0;min-height:0;display:flex!important;flex-direction:column;align-items:center;gap:3px;padding:0!important;border:0!important;border-image:none!important;background:none!important;box-shadow:none!important;transform:none!important;translate:none!important;animation:none!important;pointer-events:auto;cursor:pointer;overflow:visible;filter:none!important;opacity:1!important}
+#app#app#app.lob nav button[hidden]{display:none!important}
+#app#app#app.lob .nla::before,#app#app#app.lob .nld::before,#app#app#app.lob #fmap i{content:"";display:block;box-sizing:border-box;flex:none;width:var(--t)!important;height:var(--t)!important;border:4px solid #17110a;border-radius:calc(var(--t)*.29);background:var(--ic) center/62% no-repeat,var(--tc,#fff4dc)!important;image-rendering:pixelated;filter:none!important;rotate:none!important;transition:transform .1s}#app#app#app.lob #fmap::before{content:none!important}
+#app#app#app.lob .nld::before{width:calc(var(--t)*.875)!important;height:calc(var(--t)*.875)!important}#app#app#app.lob .nla:active::before,#app#app#app.lob .nld:active::before,#app#app#app.lob #fmap:active i{transform:scale(.92)}
+.tg2{display:block;font:400 14px/1.15 "Lilita One",Fredoka,sans-serif;letter-spacing:0;white-space:nowrap}#app#app#app.lob .nla .tg2,#app#app#app.lob .nlg .tg2{color:#fff;text-shadow:-1.6px 0 #17110a,1.6px 0 #17110a,0 -1.6px #17110a,0 1.6px #17110a,-1.2px -1.2px #17110a,1.2px 1.2px #17110a,-1.2px 1.2px #17110a,1.2px -1.2px #17110a}#app#app#app.lob .nld .tg2{color:#17110a;text-shadow:none}
+#app#app#app.lob nav [data-tab=sq]{--ic:var(--p-sq);--tc:#4a8ae0}#app#app#app.lob nav [data-tab=modes]{--ic:var(--p-modes);--tc:#e8452f}#app#app#app.lob #fmap{--ic:var(--p-map,var(--i-map));--tc:#5ac87a}#app#app#app.lob .lbb[data-go=m_shop]{--ic:var(--p-shop)!important;--tc:#ffc93f}
+#app#app#app.lob nav [data-tab=m_quest]{--ic:var(--p-m_quest);--tc:#ff9a4a}#app#app#app.lob .lbb[data-go=m_cal]{--ic:var(--s-gift)!important;--tc:#8fe0d0}#app#app#app.lob .lbb[data-go=m_evb]{--ic:url(a/i_jefe.png)!important;--tc:#5a3ab0}#app#app#app.lob .lbb[data-go=m_rk]{--ic:var(--s-crown)!important;--tc:#c98aff}
+#app#app#app.lob .lbb[data-go=m_fr]{--ic:url(a/i_chat.png)!important;--tc:#fff4dc}#app#app#app.lob .lbb[data-lh]{--tc:#bfe8fb}#app#app#app.lob .lbb[data-lh]::before{background-size:100%,auto!important}#app#app#app.lob nav [data-tab=mail]{--ic:url(a/i_mail.png);--tc:#ff8fb0}#app#app#app.lob nav [data-tab=mail]::before{image-rendering:auto}#app#app#app.lob nav [data-tab=menu]{--ic:var(--s-gear);--tc:#b8bcd0}
+#app#app#app.lob .nla.dot::after,#app#app#app.lob .nld.dot::after,#app#app#app.lob .nlg.dot::after{content:"";position:absolute;top:-5px!important;right:auto!important;bottom:auto!important;left:calc(50% + var(--t)*.5 - 11px)!important;width:17px!important;height:17px!important;margin:0;background:#e8452f!important;border:3px solid #17110a!important;border-radius:50%!important;box-shadow:none!important}#app#app#app.lob .nld.dot::after{left:calc(50% + var(--t)*.44 - 11px)!important}#app#app#app.lob .nlg.dot::after{left:auto!important;right:-5px!important}
+#app#app#app.lob .nlg{height:var(--ev)!important;align-items:flex-start!important;justify-content:center;gap:4px!important;padding:0 calc(var(--ev)*.66) 0 12px!important;border:4px solid #17110a!important;border-radius:20px!important;background:var(--gc)!important;text-align:left}#app#app#app.lob .nlg .tg2{font-size:19px}#app#app#app.lob .nlg small{display:block;font:600 13px/1.15 Fredoka,sans-serif;color:#fff;text-shadow:none;letter-spacing:0;white-space:normal}
+#app#app#app.lob .nlg::before{content:"";position:absolute!important;right:9px;top:50%;left:auto;width:calc(var(--ev)*.6)!important;height:calc(var(--ev)*.6)!important;margin:0;translate:0 -50%;background:var(--ic) center/contain no-repeat!important;border:0!important;image-rendering:pixelated;filter:none!important}#app#app#app.lob .nlg:active{scale:.97}
+#app#app#app.lob .lbb[data-go=m_xm]{--gc:#8a2436;--ic:var(--p-xm,var(--i-xm,var(--s-gift)))!important}#app#app#app.lob nav [data-tab=rec]{--gc:#5a3ab0;--ic:var(--p-rec)}
+#app#app#app.lob .nla.lk::before,#app#app#app.lob .nld.lk::before,#app#app#app.lob #fmap.lk i{background:var(--ic) center/62% no-repeat,#8d8798!important;filter:grayscale(1) brightness(.62)!important}#app#app#app.lob .nlg.lk{--gc:#5b5868}#app#app#app.lob .nlg.lk::before{filter:grayscale(1) brightness(.6)!important}#app#app#app.lob .nla.lk .tg2{color:#c9c4d6}
+#nldk{position:absolute;left:var(--m);width:var(--ww);top:var(--dy);height:var(--dh);z-index:2;background:#fff4dc;border:4px solid #17110a;border-radius:26px;pointer-events:none}
+#app#app#app.lob #fight{left:0;right:0;top:0;bottom:0;transform:none;padding:0;display:block}#app#app#app.lob #fight:not(.show){display:none}
+#nlw{display:none}#app#app#app.lob #nlw{display:block;position:absolute;left:var(--m);top:var(--wy);width:var(--ww);height:var(--wh);border:4px solid #17110a;border-radius:24px;overflow:hidden;background:#3a3048}#nlw canvas:not(.uh){position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}#nlw::after{content:"";position:absolute;inset:0;background:linear-gradient(#17110ab8,#17110a00 38%,#17110a00 56%,#17110ae0)}
+#nlw>div{position:absolute;left:0;bottom:var(--tb,52px);z-index:1;display:flex;align-items:flex-end}#nlw .uh{margin-right:calc(var(--u)*-1*var(--ts,56)*1px)}#nlw>b{position:absolute;left:13px;top:9px;z-index:1;font:400 21px/1.05 "Lilita One",Fredoka,sans-serif;color:#fff;text-shadow:-1.8px 0 #17110a,1.8px 0 #17110a,0 -1.8px #17110a,0 1.8px #17110a,-1.3px -1.3px #17110a,1.3px 1.3px #17110a,-1.3px 1.3px #17110a,1.3px -1.3px #17110a}
+#app#app#app.lob #fsub{position:absolute;left:calc(var(--m) + 16px);top:calc(var(--wy) + 36px);z-index:1;max-width:calc(var(--ww) - 32px);margin:0;padding:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none!important;border:0!important;color:#ffd36a!important;text-shadow:-1px 0 #17110a,1px 0 #17110a,0 -1px #17110a,0 1px #17110a;font:400 15px/1.2 "Lilita One",Fredoka,sans-serif!important}
+#app#app#app.lob #frec{position:absolute;left:calc(var(--m) + 16px);top:calc(var(--wy) + var(--wh) - var(--fh,46px) - 3px);height:calc(var(--fh,46px) - 11px);overflow:hidden;z-index:1;margin:0;padding:0!important;background:none!important;border:0!important;text-align:left;font:600 13.5px/1.25 Fredoka,sans-serif!important;color:#fff4dc;text-shadow:none}
+#app#app#app.lob #fdif{position:absolute;right:calc(var(--m) + 11px);top:calc(var(--wy) + 11px);z-index:2;margin:0;padding:2px;gap:0;background:#fff4dc;border:3px solid #17110a;border-radius:10px}#app#app#app.lob #fdif[hidden]{display:none}#app#app#app.lob #fdif button{min-height:0;color:#6b5d45;font-size:13px;line-height:1;padding:5px 7px 6px;border-radius:6px;text-shadow:none}#app#app#app.lob #fdif button.on[data-d]{background:#17110a;color:#ffd36a}
+#app#app#app.lob #fgo{position:absolute;right:calc(var(--m) + 14px);top:calc(var(--wy) + var(--wh) - var(--u)*62px - 16px);z-index:2;width:calc(var(--u)*148px);min-width:0;height:calc(var(--u)*62px);padding:0 0 5px;border:4px solid #17110a!important;border-image:none!important;border-radius:17px;background:#e8452f;box-shadow:inset 0 -7px 0 #a82a1a;font-size:0;color:#fff;-webkit-text-stroke:0;text-shadow:none;transform:none;animation:none}
+#app#app#app.lob #fgo::before{content:"¡Batalla!";font:400 calc(var(--u)*26px)/1 "Lilita One",Fredoka,sans-serif;text-shadow:-2px 0 #17110a,2px 0 #17110a,0 -2px #17110a,0 2px #17110a,-1.5px -1.5px #17110a,1.5px 1.5px #17110a,-1.5px 1.5px #17110a,1.5px -1.5px #17110a}#app#app#app.lob #fgo:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 #a82a1a}
 /* ---- Batalla ---- */
 #app:not(.lob) header{background:none!important}#app:not(.lob) #stg,#app:not(.lob) #pw,#app:not(.lob) #prog,#app:not(.lob) #boss{display:none!important}
 #app:not(.lob) #field #top{visibility:visible!important;pointer-events:none;background:none!important;border:0!important}
@@ -2462,7 +2454,6 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #app:not(.lob) #bot{visibility:hidden!important}
 
 
-#app.lob #lobby .lbb[data-go=m_xm]{top:14.5%!important;left:50%!important;translate:-50% 0;--iz:60px;--ic:var(--p-xm,var(--i-xm,var(--s-gift)))!important}
 
 /* ---- renglón de tarea ---- */
 .nw{text-decoration:none;white-space:nowrap}
@@ -2560,7 +2551,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
   <div id="field">
     <canvas id="cv"></canvas><div id="tbo" hidden></div><div id="tbmini" hidden></div><button id="qbt" hidden aria-label="Salir al lobby"><i>🏠</i>Salir</button>
     <div id="lobby"><canvas id="lbcv"></canvas><button id="lbProf" class="pfx-cristal" aria-label="Tu perfil"><span class="pfa"><img alt=""><i class="pff"></i></span><span class="pft"><b>Comandante</b><small></small></span></button><button class="lbb" data-go="m_cal" style="--ic:var(--i-trophy)">Eventos</button><button class="lbb" data-go="m_shop" style="--ic:var(--i-bag)">Tienda</button><button class="lbb" data-go="m_rk">Ranking</button><button class="lbb" data-go="m_fr">Amigos</button><button class="lbb" data-lh="1" style="--ic:var(--i-heart)">Héroe</button></div>
-    <button id="home" aria-label="Volver al cuarto"><i>🏠</i>Casa</button>
+    <button id="home" aria-label="Volver al inicio"><i>🏠</i>Casa</button>
     <div id="top"><div id="pw"><span class="ico sw"></span><span id="pwv">0</span><small>poder</small><b id="pwg"></b></div><span id="ptxt">0/15</span><div class="bar" id="prog"><i></i></div><button id="boss" disabled>Jefe</button></div>
     <div id="timer"></div>
     <div id="bst" role="button" aria-label="Estadísticas de pelea"></div>
@@ -6877,7 +6868,7 @@ function loop(now){let dt=Math.min(.1,(now-prev)/1000);prev=now;const rd=dt;if(H
 const SCRT={up:'Mejorar',sq:'Escuadrón',rec:'Reclutar',modes:'Modos',menu:'Ajustes',m_quest:'Misiones',m_ach:'Logros',m_inv:'Inventario',m_lab:'Laboratorio',m_col:'Colección',m_pass:'Pase',m_guide:'Guía del novato',m_story:'Misiones',m_week:'Misiones',m_fair:'Feria nocturna',m_evb:'Jefes de la semana',m_tit:'Titanes',m_shop:'Tienda',m_cal:'Calendario',m_map:'Mapa'};
 const scrHead=document.createElement('div');scrHead.id='scrHead';
 scrHead.innerHTML='<button class="btn gm" id="scrBack" aria-label="Regresar"></button><div id="scrTitle"></div><div id="scrCur"><div><span class="ico"></span><b id="scGold">0</b></div><div><span class="ico gm"></span><b id="scGems">0</b></div></div>';
-sheet.insertBefore(scrHead,$('#panel'));{const hb=document.createElement('button');hb.id='scrHome';hb.className='btn gm';hb.setAttribute('aria-label','Volver al cuarto');hb.textContent='🏠';hb.onclick=()=>closeSheet();scrHead.appendChild(hb)}
+sheet.insertBefore(scrHead,$('#panel'));{const hb=document.createElement('button');hb.id='scrHome';hb.className='btn gm';hb.setAttribute('aria-label','Volver al inicio');hb.textContent='🏠';hb.onclick=()=>closeSheet();scrHead.appendChild(hb)}
 $('#scrBack').onclick=()=>{mapFromFight=0;if(tab==='m_tower'){setTab('modes');return}closeSheet()};
 let lastScr='',mapFromFight=0;
 {const fm=$('#fmap');if(fm)fm.onclick=()=>{if(!s.tut.d)return;mapFromFight=1;subT.mapc='';sheet.classList.add('open');setTab('m_map');$('#panel').scrollTop=0}}
@@ -7438,7 +7429,7 @@ function prepDraw(dt){const c=document.getElementById('ppcv');if(!c||!c.getConte
   const T=s.team.filter(id=>ART[id]),n=Math.max(1,T.length),sw=w/n,by=h-14;
   T.forEach((id,i)=>{const cx=sw*(i+.5);g.save();g.translate(cx,by);g.scale(1,.3);g.globalAlpha=.55;g.fillStyle=RCOL[RD[id].r]||'#ffd23f';g.beginPath();g.arc(0,0,Math.min(sw*.38,34),0,7);g.fill();g.restore();g.globalAlpha=1;drawIdle(g,id,cx,by+2,sw*.95,h-18,PRP.t+i*.37)})}
 function lobbyTick(){{const fm=$('#fmap');if(fm){const v=unlOk('map')&&!hold;if(fm.classList.contains('show')!==v)fm.classList.toggle('show',v);const d=v&&mapCan();if(fm.classList.contains('dot')!==d)fm.classList.toggle('dot',d)}}if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');{const w=$('#fdif');if(w&&!w.hidden)w.hidden=true;if(w)w._k=''}const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'+hold.txt){fr._h='h'+hold.txt;fr.innerHTML=hold.h||(hold.k?'Gasta 1 llave al empezar':'')}return}const on=mode==='farm'&&!fighting&&!bootOn&&!VIC;if(fwrap.classList.contains('show')!==on)fwrap.classList.toggle('show',on);
-  if(on){difUI();const dd=s.dif&&difOk(s.dif)?s.dif:0,[tx,Rp]=difWith(dd,()=>{const c0=s.tb?stComp()[0]:'';return[(dd?DIFN[dd]+' · ':'')+stLabel()+(difDone(dd)?' · Completado':c0==='B'?' · Jefe del capítulo':c0==='b'?' · Jefe':''),recPow()]});const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b> · Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
+  if(on){difUI();const dd=s.dif&&difOk(s.dif)?s.dif:0,[tx,Rp]=difWith(dd,()=>{const c0=s.tb?stComp()[0]:'';return[(dd?DIFN[dd]+' · ':'')+stLabel()+(difDone(dd)?' · Completado':c0==='B'?' · Jefe del capítulo':c0==='b'?' · Jefe':''),recPow()]});const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b><br>Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
 
 /* lobby: cuarto con Kiko (reposo / reaccion al tocarla), parallax suave e iconos alrededor */
 const LBA={bg:'a/bgc_01.webp',fr:'a/lobby_frente.webp',idle:'a/kiko_idle2.webp',tap:'a/kiko_tap2.webp'},LBK={w:360,h:498,cols:6,n:36,fps:12},LBI={};
@@ -7521,7 +7512,7 @@ function quitMode(rew){const fw=$('#fight');if(rew)endMode(false);else{mode='far
   hold=null;fighting=false;foes=[];shots=[];slEnd=[];hp=maxHp();spawnT=.2;if(fw)fw.classList.remove('show')}
 function goHome(){if(hold&&hold.x){hold.x();TB.on=0;TB.ph='wait';TB.cur=null;quitMode(false);return}if(MQ.includes(mode)){
     if(hold){const h=hold;if(h.paid){s.dkeys[h.paid]++;toast('Saliste sin pelear. Te regresé la llave')}quitMode(false);return}
-    showModal('<h2>¿Salir al cuarto?</h2><p>'+(mode==='tower'?'Dejas el piso sin terminar. Puedes volver a intentarlo cuando quieras.':'Te llevas lo que hayas ganado hasta ahora.')+'</p>',[['Seguir','close'],['Salir','out']],{out:()=>quitMode(mode!=='tower')});return}
+    showModal('<h2>¿Salir al inicio?</h2><p>'+(mode==='tower'?'Dejas el piso sin terminar. Puedes volver a intentarlo cuando quieras.':'Te llevas lo que hayas ganado hasta ahora.')+'</p>',[['Seguir','close'],['Salir','out']],{out:()=>quitMode(mode!=='tower')});return}
   if(mode!=='farm'||!fighting)return;WVK=null;{const lf=foes.filter(e=>!e.dead);if(wv.live&&lf.length){WVK={f:lf,w:Object.assign({},wv),st:s.stage,hp};wv.live=false}else if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}}foes=[];shots=[];slEnd=[];spawnT=.2;fighting=false}
 let WVK=null;
 function wvResume(){const k=WVK;WVK=null;if(!k||mode!=='farm'||k.st!==s.stage||!k.f.length)return false;foes=k.f;Object.assign(wv,k.w);wv.live=true;hp=Math.max(1,Math.min(maxHp(),Math.max(k.hp,hp)));toast('Sigues en la oleada '+wv.w+'/'+wv.n);return true}
@@ -7567,9 +7558,9 @@ function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const SZ=elS
   LOB.t+=dt;const gyro=LOB.gt&&performance.now()-LOB.gt<1500,tx=gyro?LOB.gx:Math.sin(LOB.t*.33)*.8,ty=gyro?LOB.gy:Math.sin(LOB.t*.23+1)*.5;LOB.sx+=(tx-LOB.sx)*Math.min(1,dt*3);LOB.sy+=(ty-LOB.sy)*Math.min(1,dt*3);
   const hid=lobHid(),LH=LBH[hid],bg=LH?lbSrc(LH.bg):lbImg('bg'),fr=null,iw=756,ih=1344,sc=Math.max(W2/iw,H2/ih)*1.04,ox=(W2-iw*sc)/2,oy=(H2-ih*sc)/2;
   const pxr=v=>Math.round(v*dp)/dp,blit=(im,x,y)=>{g.drawImage(lbLay(im,iw*sc,ih*sc,dp),pxr(x),pxr(y),Math.round(iw*sc*dp)/dp,Math.round(ih*sc*dp)/dp)},lay=(im,k)=>{if(lbOk(im))blit(im,ox-LOB.sx*k,oy-LOB.sy*k*.6)};
-  g.fillStyle='#2a1d14';g.fillRect(0,0,W2,H2);lay(bg,5);if(LH&&LH.mid)lay(lbSrc(LH.mid),6.5);
+  g.fillStyle='#2a1d14';g.fillRect(0,0,W2,H2);if(LH||!nuWall(g,W2,H2,hid)){lay(bg,5);if(LH&&LH.mid)lay(lbSrc(LH.mid),6.5)}g.fillStyle='#17112a73';g.fillRect(0,0,W2,H2);
   /* Kiko: escala maxima 1 (nunca se agranda) */
-  const kbw=LH?LH.w:LBK.w,kbh=LH?LH.h:LBK.h,ks=Math.min(1,H2*(LH?.46:.31)/(LH&&LH.hr||LBK.h),W2*(LH&&LH.wf||.6)/kbw),kw=kbw*ks,kh=kbh*ks,fx=W2/2-LOB.sx*8,fy=Math.min(oy+ih*sc*(LH?.80:.735),H2-(LH?165:205))-LOB.sy*8*.6;
+  const kbw=LH?LH.w:LBK.w,kbh=LH?LH.h:LBK.h,ks=Math.min(1,NLB.hh/(LH&&LH.hr||LBK.h)),kw=kbw*ks,kh=kbh*ks,fx=W2/2,fy=NLB.fy;
   const rx=LOB.rx;let jy=0,sx=1,sy=1,rt=0;
   if(rx){rx.t+=dt;const u=Math.min(1,rx.t/rx.d);
     if(rx.k==='hop'){const q=Math.min(1,u/.15);jy=u>.15?Math.sin((u-.15)/.85*Math.PI)*kh*.12:0;sy=1-.1*Math.sin(q*Math.PI);sx=1+.07*Math.sin(q*Math.PI)}
@@ -7582,10 +7573,10 @@ function lobDraw(dt){const c=$('#lbcv');if(!c||!c.getContext)return;const SZ=elS
     if(LOB.tap<0){LOB.f+=dt;fi=Math.floor(LOB.f*LBK.fps)%(LH&&LH.ni||LBK.n)}else fi=Math.min(LBK.n-1,fi);
     if(lbOk(sh)){const sx0=(fi%LBK.cols)*kbw,sy0=Math.floor(fi/LBK.cols)*kbh;if(!rt&&sx===1&&sy===1){const fc=sprC('lk',sh,sx0,sy0,kbw,kbh,kw,kh,dp);g.drawImage(fc,pxr(fx-kw/2)-fx,pxr(fy-jy-kh)-(fy-jy),fc.width/dp,fc.height/dp)}else g.drawImage(sh,sx0,sy0,kbw,kbh,-kw/2,-kh,kw,kh)}
     LOB.r={x:fx-kw*.32,y:fy-kh*.92,w:kw*.64,h:kh*.92};LOB.hy=fy-kh*.9}
-  else{const r=lobHeroDraw(g,hid,H2*.46,W2*.6,dt);if(r){LOB.r={x:fx+r.x,y:fy+r.y,w:r.w,h:r.h};LOB.hy=fy+r.y}}
+  else{const r=lobHeroDraw(g,hid,Math.max(1,NLB.hh),W2*.5,dt);if(r){LOB.r={x:fx+r.x,y:fy+r.y,w:r.w,h:r.h};LOB.hy=fy+r.y}}
   g.restore();
   lobFx(g,dt,fx,W2);
-  if(LH&&LH.fg){const fi2=lbSrc(LH.fg);if(lbOk(fi2))blit(fi2,ox-LOB.sx*12+Math.sin(LOB.t*.7)*6,oy-LOB.sy*12*.6+Math.cos(LOB.t*.5)*8)}
+  if(0&&LH&&LH.fg){const fi2=lbSrc(LH.fg);if(lbOk(fi2))blit(fi2,ox-LOB.sx*12+Math.sin(LOB.t*.7)*6,oy-LOB.sy*12*.6+Math.cos(LOB.t*.5)*8)}
   if(!LH&&fr){lay(fr,10);
   {const lx=ox+712*sc-LOB.sx*10,ly=oy+935*sc-LOB.sy*6,R=150*sc,fl=.85+.08*Math.sin(LOB.t*2.1)+.05*Math.sin(LOB.t*5.3);g.save();g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(lx,ly,2,lx,ly,R);rg.addColorStop(0,'rgba(255,214,130,'+(.42*fl).toFixed(3)+')');rg.addColorStop(.35,'rgba(255,190,90,'+(.18*fl).toFixed(3)+')');rg.addColorStop(1,'rgba(255,170,60,0)');g.fillStyle=rg;g.fillRect(lx-R,ly-R,R*2,R*2);g.restore()}}}
 function lobTap(x,y){const r=LOB.r;if(!LOB.on||!r)return false;if(x<r.x||x>r.x+r.w||y<r.y||y>r.y+r.h)return false;if(LOB.rx&&LOB.rx.t<.45)return true;
@@ -7610,8 +7601,8 @@ function lobFx(g,dt,fx,W2){for(let q=LOB.pt.length-1;q>=0;q--){const p=LOB.pt[q]
     const tx=Math.max(bx+14,Math.min(bx+bw-14,fx));g.beginPath();g.moveTo(tx-7,by+bh-1);g.lineTo(tx,by+bh+9);g.lineTo(tx+7,by+bh-1);g.fill();g.beginPath();g.moveTo(tx-7,by+bh);g.lineTo(tx,by+bh+9);g.lineTo(tx+7,by+bh);g.stroke();
     g.fillStyle='#3a2410';g.textAlign='center';g.textBaseline='middle';g.fillText(t,bx+bw/2,by+bh/2+1);g.restore()}}
 function lobPick(){const own=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]),cur=lobHid(),acts={};
-  own.forEach(r=>{acts['lh_'+r.id]=()=>{s.lobH=r.id;warmHero(r.id);lbPre(r.id);LOB.rx=null;LOB.atk=-1;LOB.tap=-1;LOB.say=null;save();toast(r.n+' te espera en el cuarto')}});
-  showModal(`<h2>¿Quién te espera en el cuarto?</h2><div class="lhg">${own.map(r=>`<button class="lhb${r.id===cur?' on':''}" data-m="lh_${r.id}" style="--rc:${RCOL[r.r]||'#cfe3ff'}">${face(r)}<b>${r.n}</b></button>`).join('')}</div>`,[['Cerrar','close']],acts)}
+  own.forEach(r=>{acts['lh_'+r.id]=()=>{s.lobH=r.id;warmHero(r.id);lbPre(r.id);LOB.rx=null;LOB.atk=-1;LOB.tap=-1;LOB.say=null;save();toast(r.n+' ya está en tu inicio')}});
+  showModal(`<h2>¿Quién sale en tu celular?</h2><div class="lhg">${own.map(r=>`<button class="lhb${r.id===cur?' on':''}" data-m="lh_${r.id}" style="--rc:${RCOL[r.r]||'#cfe3ff'}">${face(r)}<b>${r.n}</b></button>`).join('')}</div>`,[['Cerrar','close']],acts)}
 {const c=$('#lbcv');if(c&&c.addEventListener)c.addEventListener('click',e=>{const b=c.getBoundingClientRect();lobTap(e.clientX-b.left,e.clientY-b.top)})}
 /* pantalla de carga */
 /* precarga: lo que ves primero se baja y se deja listo (descomprimido) antes de "Toca para empezar"; lo demás se baja después, poco a poco */
@@ -7688,7 +7679,7 @@ const lvSteps=()=>[
  {t:()=>'Toca a '+lhName()+' para abrir su ficha.',at:()=>`#panel [data-act="hero"][data-id="${s.tut.lh}"]`,w:()=>modal.classList.contains('show')},
  {t:()=>'Toca Subir para que '+lhName()+' suba de nivel con tu oro.',at:'#mbox .acts [data-m="lvl"]',md:1,do0:tutLvGold,w:()=>(s.own[s.tut.lh]||{l:99}).l>s.tut.l0},
  {t:'¡Más fuerte! Cierra la ficha.',at:'#mbox .acts [data-m="close"]',md:1,w:()=>!modal.classList.contains('show')},
- {t:'Regresa al cuarto.',at:'#scrBack',w:()=>!sheetOpen()}];
+ {t:'Regresa al inicio.',at:'#scrBack',w:()=>!sheetOpen()}];
 function tutShopGo(){if(s.gems<100){s.gems=100;toast('Pip te regala gemas')}if(typeof subT!=='undefined')subT.shop='gem'}
 function tutDunKey(){if(s.dkeys.gold<1)s.dkeys.gold=1;s.tut.dg=1}
 function passPop(){const PH=RD[PASS_HERO]||{n:'Thordis'};showModal(`<div class="ppop"><h2>Pase mensual</h2><img src="a/thordis_pase.webp" alt=""><p><b>${escH(PH.n)}</b> es la heroína del Pase. Sube el pase jugando: en la fila premium, ${escH(PH.n)} es tuya en el nivel 30.</p></div>`,[['Luego','close'],['Ver el pase','vpass']],{vpass:()=>{sheet.classList.add('open');setTab('m_pass');$('#panel').scrollTop=0}})}
@@ -7710,7 +7701,7 @@ const TUT=[
  {t:()=>'Ahora súbelo de nivel con oro. Te regalé oro: toca Subir hasta que '+nhName()+' llegue a nivel 5.',at:'#mbox .acts [data-m="lvl"]',md:1,do0:tutGold,w:()=>(s.own[s.tut.nh]||{l:9}).l>=5,skip:()=>!s.tut.nh},
  {t:'Si te vuelve a salir este héroe, se vuelve una copia. Aquí juntas sus copias: cada +1 le da más ataque, vida, velocidad y crítico.',at:'#mbox [data-m="cp"]',md:1,look:1,skip:()=>!modal.classList.contains('show')},
  {t:'¡Mucho más fuerte! Cierra la ficha.',at:'#mbox .acts [data-m="close"]',md:1,w:()=>!modal.classList.contains('show')},
- {t:'Regresa al cuarto y sigue peleando.',at:'#scrBack',w:()=>!sheetOpen()},
+ {t:'Regresa al inicio y sigue peleando.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=3},
  {t:'¡Se abrieron la velocidad x2 y el modo AUTO! Los vas a ver en la batalla. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob},
  {t:'Toca ¡EMPEZAR!',at:'#prep .ppgo',w:()=>fighting,on:()=>PRP.on},
@@ -7723,7 +7714,7 @@ const TUT=[
  {h:1,w:()=>s.stage>=5},
  {t:'¡Se abrió la Tienda! Ahí cambias tus gemas por cosas útiles. Tócala.',at:'#lobby .lbb[data-go="m_shop"]',w:()=>sheetOpen()&&tab==='m_shop',on:inLob,do0:tutShopGo},
  {t:'Compra la Bolsa de oro con 100 gemas. Ese oro sirve para subir de nivel a tus héroes.',at:'#panel [data-act="gshop"][data-k="gold"]',w:()=>tutA('shop_gold')>0},
- {t:'¡Listo! Ahora vamos a usar ese oro. Regresa al cuarto.',at:'#scrBack',w:()=>!sheetOpen()},
+ {t:'¡Listo! Ahora vamos a usar ese oro. Regresa al inicio.',at:'#scrBack',w:()=>!sheetOpen()},
  ...lvSteps(),
  {h:1,w:()=>s.stage>=6},
  {t:'¡Se abrieron los Modos! Ahí consigues recursos extra. Toca Modos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes',do:tutModes},
@@ -7745,7 +7736,7 @@ const TUT=[
  {t:'Elige los Audífonos. Con la Guitarra forman el Set Rockera y dan oro extra.',at:()=>`#mbox [data-m="e${s.tut.ga}"]`,md:1,w:tutGA},
  {t:'¡Mira cómo brilla! El punto rojo te avisa cuando tienes algo mejor, y Equipar lo mejor lo pone por ti. Ganas más equipo en cada etapa. Toca Volver.',at:'#mbox .acts [data-m="back"]',md:1,on:()=>!!document.querySelector('#mbox .eqpw'),w:()=>!document.querySelector('#mbox .eqpw')},
  {t:'Cierra la ficha.',at:'#mbox .acts [data-m="close"]',md:1,w:()=>!modal.classList.contains('show')},
- {t:'Regresa al cuarto.',at:'#scrBack',w:()=>!sheetOpen()},
+ {t:'Regresa al inicio.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=8},
  {t:'¡Se abrió la Mazmorra de oro! Toca Modos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes',do:tutModes},
  {t:'Mazmorra de oro: tienes 30 segundos para pegarle al cofre. Cada intento gasta 1 llave y te llegan 3 al día. Tócala.',at:'#panel .stn2[data-n="mazmorra"]',w:()=>tutCard()||mode==='dun'},
@@ -7809,7 +7800,7 @@ function tutTick(){if(!tutEl)return;unlUI();
   if(st.do0&&!tutD0&&st!==tutTip){tutD0=1;if(!s.tut.rp)st.do0()}
   const ok=!st.on||st.on();
   let show=ok&&(!busy||st.md&&mdOpen&&!(G&&gEl.classList.contains('show')))&&!st.h,tip=!!st.tip,txt=typeof st.t==='function'?st.t():st.t,at=typeof st.at==='function'?st.at():st.at;
-  if(show&&typeof at==='string'&&(at.startsWith('nav ')||at.startsWith('#lobby'))&&!LOB.on&&!st.look){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al cuarto.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al cuarto.'}}
+  if(show&&typeof at==='string'&&(at.startsWith('nav ')||at.startsWith('#lobby'))&&!LOB.on&&!st.look){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al inicio.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al inicio.'}}
   if(st.h&&!st.q&&!busy&&mode==='farm'&&!fighting&&!PRP.on){if(sheetOpen()){if(s.bossFail&&tab==='sq'&&document.querySelector('#panel .hcd.on .pbtn')){show=true;tip=true;at='#panel .hcd.on .pbtn';txt='Toca el retrato de un héroe para abrir su ficha y subirlo de nivel. Luego regresa y toca ¡BATALLA!'}else show=false}
     else{show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}}
   if(!show){tutEl.className='';tutUnZ();return}
@@ -7912,9 +7903,9 @@ var SFX=(()=>{let A=null,M=null;const last={};
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)SFX.play('btn')},true);
 const LPT={tab:{m_quest:'Misiones: tareas del día y de la semana con premios.',sq:'Escuadrón: sube de nivel, equipa y elige a tus héroes.',rec:'Reclutar: consigue héroes nuevos con gemas o tickets.',modes:'Modos: mazmorras, torre, bóveda y horda para ganar oro, núcleos y gemas.',menu:'Menú: ajustes, mapa, logros y más.'},
   go:{m_cal:'Eventos: premio de 7 días, feria, pase y guía del novato.',m_shop:'Tienda: gemas, ofertas y cosas útiles.'},
-  id:{lbProf:'Tu perfil: tu nombre, tu foto y tus números.',fgo:'¡Batalla!: empieza a pelear en tu etapa.',fmap:'Mapa: regiones y premios por avanzar.',home:'Casa: regresa al cuarto.',boss:'Jefe: vence al jefe para pasar a la siguiente etapa.',gold:'Oro: sirve para subir de nivel y mejorar.',gems:'Gemas: sirven para reclutar y comprar.'},
+  id:{lbProf:'Tu perfil: tu nombre, tu foto y tus números.',fgo:'¡Batalla!: empieza a pelear en tu etapa.',fmap:'Mapa: regiones y premios por avanzar.',home:'Casa: regresa al inicio.',boss:'Jefe: vence al jefe para pasar a la siguiente etapa.',gold:'Oro: sirve para subir de nivel y mejorar.',gems:'Gemas: sirven para reclutar y comprar.'},
   ev:{m_xm:'Navidad: junta esferas y gana las 7 skins de Navidad.',m_guide:'Novato: misiones de tus primeros días con premios.',m_cal:'7 días: entra cada día y reclama un premio.',m_fair:'Feria: junta boletos y truena globos con dardos.',m_pass:'Pase: sube de nivel jugando y reclama premios.'}};
-function lpText(b){if(!b)return '';const d=b.dataset||{};if(d.tab&&LPT.tab[d.tab])return LPT.tab[d.tab];if(d.lh)return 'Héroe: elige quién te espera en el cuarto.';if(d.go&&LPT.go[d.go])return LPT.go[d.go];if(d.ev&&LPT.ev[d.ev])return LPT.ev[d.ev];if(b.id&&LPT.id[b.id])return LPT.id[b.id];return ''}
+function lpText(b){if(!b)return '';const d=b.dataset||{};if(d.tab&&LPT.tab[d.tab])return LPT.tab[d.tab];if(d.lh)return 'Héroe: elige quién sale en tu celular.';if(d.go&&LPT.go[d.go])return LPT.go[d.go];if(d.ev&&LPT.ev[d.ev])return LPT.ev[d.ev];if(b.id&&LPT.id[b.id])return LPT.id[b.id];return ''}
 const LP={tm:0,el:null,sup:0,tip:null,x:0,y:0};
 function lpHide(){if(LP.tip){LP.tip.remove();LP.tip=null}}
 function lpShow(b,txt){lpHide();if(!document.body||!b.getBoundingClientRect)return;const r=b.getBoundingClientRect(),t=document.createElement('div');t.className='lptip';t.textContent=txt;document.body.appendChild(t);
@@ -8329,7 +8320,7 @@ TIPS.unshift({k:'xm'+(xmYr()||0),on:()=>xmOpen()&&inLob()&&!xmSt().g.length,t:'�
 xmSt();
 /* fin Navidad Mochi */
 /*NU>*/
-/* ===== interfaz nueva: un diseño por pantalla (Inicio B, Escuadrón A, Ficha A, Reclutar B, Misiones A, Modos C, Tienda A, Mapa C, Jefes B, Regalos B, Pase A, Torre C, Titanes A, Colección A, Inventario C, Laboratorio A, Logros B, Ranking A, Amigos A, Ajustes C, Batalla A, Victoria A, Feria C, Historia A, Guía A, Navidad B) =====
+/* ===== interfaz nueva: un diseño por pantalla (Inicio: celular, Escuadrón: carteles, Ficha A, Reclutar B, Misiones A, Modos C, Tienda A, Mapa C, Jefes B, Regalos B, Pase A, Torre C, Titanes A, Colección A, Inventario C, Laboratorio A, Logros B, Ranking A, Amigos A, Ajustes C, Batalla A, Victoria A, Feria C, Historia A, Guía A, Navidad B) =====
    Todas usan la misma letra, botones amarillos y contorno #17110a. Cada pantalla es una función de LAY que regresa <div class="nu n-xxx">. */
 const NU={};/* pantallas ya cambiadas: NU[tab]={g:fondo css opcional} */
 const ux=(k,z,st)=>`<i class="ux" style="--g:var(--${k});--z:${z}px;${st||''}"></i>`;
@@ -8347,7 +8338,7 @@ function nuDraw(c,t){const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;con
     if(o==='sil'){g.globalCompositeOperation='source-atop';g.fillStyle='#17110a';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over'}return}
   const m=KCM[c.dataset.uk];if(!m)return;let im=NUK[m.f];if(!im){im=NUK[m.f]=new Image();im.src='a/'+m.f}if(!im.complete||!im.naturalWidth)return;const f=Math.floor(t*12)%m.n,k=nuK(Math.min(1.6,h/m.fh,w/m.fw),d);g.imageSmoothingEnabled=k*d<1;g.drawImage(im,f%m.cols*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,(w-m.fw*k)/2,h-m.fh*k,m.fw*k,m.fh*k)}
 function nuLoop(now){requestAnimationFrame(nuLoop);if(now-nuL<66)return;nuT+=Math.min(.12,(now-nuL)/1000);nuL=now;const mo=modal.classList.contains('show');if(NUR.sw!=null&&(tab!=='sq'||!sheetOpen()))NUR.sw=null;
-  document.querySelectorAll(mo?'#mbox canvas.uh':sheetOpen()?'#panel canvas.uh':'#field canvas.uh').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;nuDraw(c,nuT)});document.querySelectorAll(mo?'#mbox canvas[data-es]':'#panel canvas[data-es]').forEach(c=>nuEsD(c));if(!mo&&sheetOpen()&&tab==='rec')nuPos();nuBat();if(LOB.on&&!(++nuDn%20)){const f={m_evb:()=>evDot(),m_xm:()=>xmDot()};for(const k in f){const b=document.querySelector(`#lobby .lbb[data-go="${k}"]`);if(b)b.classList.toggle('dot',!!(unlOk(k)&&f[k]()))}}}
+  document.querySelectorAll(mo?'#mbox canvas.uh':sheetOpen()?'#panel canvas.uh':'#field canvas.uh').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;nuDraw(c,nuT)});document.querySelectorAll(mo?'#mbox canvas[data-es]':'#panel canvas[data-es]').forEach(c=>nuEsD(c));if(!mo&&sheetOpen()&&tab==='rec')nuPos();nuBat();nuLob();if(LOB.on&&!(++nuDn%20)){const f={m_evb:()=>evDot(),m_xm:()=>xmDot()};for(const k in f){const b=document.querySelector(`#lobby .lbb[data-go="${k}"]`);if(b)b.classList.toggle('dot',!!(unlOk(k)&&f[k]()))}}}
 let nuDn=0;requestAnimationFrame(nuLoop);
 /* escenas de ficha en movimiento (180x280, por código) */
 const NUES={};let nuEt=0;
@@ -8368,12 +8359,37 @@ const NUA={};$('#panel').addEventListener('click',e=>{const b=e.target.closest('
 /* marco: las pantallas nuevas usan toda la hoja, con regresar arriba y las hermanas abajo */
 function nuDeco(t){const on=!!NU[t]&&!(NU[t].if&&!NU[t].if());sheet.classList.toggle('nuw',on);sheet.classList.toggle('nold',on&&!!NU[t].old);if(on)sheet.dataset.nu=t;else delete sheet.dataset.nu}
 
-/* ---- Inicio: cuarto vivo. Cada cosa del cuarto es un menú ---- */
+/* ---- Inicio: su celular. Cada menú sale una sola vez y con su propio ícono ---- */
+const NLB={k:'',t:0,hh:0,fy:0,im:{},wk:''};
 {const wrap=b=>{for(const n of [...b.childNodes])if(n.nodeType===3&&n.textContent.trim()){const e=document.createElement('span');e.className='tg2';e.textContent=n.textContent.trim();b.replaceChild(e,n)}};
- const lb=$('#lobby'),mk=(go,tx)=>{const b=document.createElement('button');b.className='lbb';b.dataset.go=go;b.textContent=tx;lb.appendChild(b);return b};
+ const lb=$('#lobby'),mk=(go,tx)=>{const b=document.createElement('button');b.className='lbb';b.dataset.go=go;b.textContent=tx;lb.appendChild(b);return b},el=(id,h)=>{const e=document.createElement('div');e.id=id;e.innerHTML=h||'';return e};
  const cal=lb.querySelector('[data-go=m_cal]');if(cal)cal.textContent='Regalitos';mk('m_evb','Jefes');if(typeof xmOn==='function'&&xmOn())mk('m_xm','Navidad');
+ const mn=document.querySelector('nav [data-tab=menu]');if(mn&&/Men/.test(mn.textContent))mn.textContent='Ajustes';
  lb.querySelectorAll('.lbb').forEach(wrap);document.querySelectorAll('nav button').forEach(wrap);wrap($('#fmap'));
- UNL.m_evb=UNL.m_cal;}
+ for(const q of ['#lobby .lbb[data-go=m_xm]','nav [data-tab=rec]']){const b=document.querySelector(q);if(b)b.appendChild(document.createElement('small'))}
+ lb.insertBefore(el('nldk'),lb.querySelector('#lbProf'));lb.appendChild(el('nlst','<b></b><span></span>'));
+ $('#fight').prepend(el('nlw','<canvas></canvas><div></div><b></b>'));
+ UNL.m_evb=UNL.m_cal;
+ if(navigator.getBattery)navigator.getBattery().then(b=>{const f=()=>{$('#nlst span').innerHTML=`${Math.round(b.level*100)}%<i><u style="width:${Math.round(b.level*100)}%"></u></i>`};f();b.addEventListener&&b.addEventListener('levelchange',f)}).catch(()=>{})}
+/* fondo de pantalla: la escena de la ficha de quien elegiste */
+function nuWall(g,W,H,id){const lim=FHN[id]&&fhK(id)===id,u=lim?`a/lim_${id}_bg.webp`:fhSrc(id);if(!u)return false;const im=twIm(u);if(!twRd(im))return false;const k=Math.max(W*1.03/im.naturalWidth,H*1.02/im.naturalHeight);g.imageSmoothingEnabled=!!lim;g.drawImage(im,(W-im.naturalWidth*k)/2-LOB.sx*4,-LOB.sy*3-H*.008,im.naturalWidth*k,im.naturalHeight*k);g.imageSmoothingEnabled=true;return true}
+/* acomoda todo según el tamaño del celular */
+function nuLob(){if(!LOB.on)return;const now=new Date(),h=now.getHours(),hr=(h%12||12)+':'+String(now.getMinutes()).padStart(2,'0'),c=$('#nlst b');if(c.textContent!==hr)c.textContent=hr;
+  const A=$('#app'),R=A.getBoundingClientRect(),W=R.width,H=R.height,q=x=>document.querySelector(x),ml=q('nav [data-tab=mail]'),xm=q('#lobby .lbb[data-go=m_xm]'),hid=lobHid(),dn=now.getDate(),L=$('#lbcv').getBoundingClientRect();
+  const k=[W,H,Math.round(L.top),Math.round(L.left),Math.round(L.width),ml.hidden,hid,fhK(hid),s.stage,s.team.join(),dn,s.tix.n].join('|');if(k!==NLB.k){NLB.k=k;
+    const u=Math.max(.8,Math.min(1.2,W/390,H/750)),M=Math.round(14*u),cw=W-M*2,sb=$('#nlst').offsetHeight,y0=sb+4,T=Math.round(70*u),lh=19,rh=T+lh+Math.round(12*u),ev=Math.round(82*u),dt=Math.round(61*u),dh=dt+lh+Math.round(17*u)+8,bot=Math.round(12*u)+(sb-26),y1=y0+54,dy=H-bot-dh,gp=Math.round(13*u);
+    const fijo=y1+gp+ev+gp+rh*2,wh=Math.round(Math.max(148*u,Math.min(222*u,dy-fijo-98*u))),y2=y1+wh+gp,y3=y2+ev+gp,libre=dy-(y3+rh*2);NLB.hh=libre>=58?Math.round(Math.min(132*u,libre-4)):0;
+    NLB.fy=NLB.hh?dy-(L.top-R.top)+4:-999;
+    const V={'--u':u,'--m':M+'px','--y0':y0+'px','--wy':y1+'px','--wh':wh+'px','--ww':cw+'px','--t':T+'px','--ev':ev+'px','--dy':dy+'px','--dh':dh+'px'};for(const z in V)A.style.setProperty(z,V[z]);
+    const put=(e,x,y,w,cl)=>{if(!e)return;const o=e.offsetParent?e.offsetParent.getBoundingClientRect():R;e.style.setProperty('--x',Math.round(x-(o.left-R.left))+'px');e.style.setProperty('--y',Math.round(y-(o.top-R.top))+'px');e.style.setProperty('--w',Math.round(w)+'px');e.classList.remove('nlg','nla','nld');e.classList.add(cl)};
+    const rec=q('nav [data-tab=rec]'),w2=(cw-gp)/2;if(xm){put(xm,M,y2,w2,'nlg');put(rec,M+w2+gp,y2,w2,'nlg')}else put(rec,M,y2,cw,'nlg');
+    [q('nav [data-tab=sq]'),q('nav [data-tab=modes]'),$('#fmap'),q('#lobby .lbb[data-go=m_shop]'),q('nav [data-tab=m_quest]'),q('#lobby .lbb[data-go=m_cal]'),q('#lobby .lbb[data-go=m_evb]'),q('#lobby .lbb[data-go=m_rk]')].forEach((e,i)=>put(e,M+cw/4*(i%4),y3+rh*(i>>2),cw/4,'nla'));
+    const D=[q('#lobby .lbb[data-go=m_fr]'),q('#lobby .lbb[data-lh]'),ml.hidden?null:ml,q('nav [data-tab=menu]')].filter(Boolean);D.forEach((e,i)=>put(e,M+cw/D.length*i,dy+Math.round(9*u)+4,cw/D.length,'nld'));
+    q('#lobby .lbb[data-lh]').style.setProperty('--ic',`url(${ART[hid].P})`,'important');
+    const ft=n=>n===1?'1 ticket':fmt(n)+' tickets';rec.querySelector('small').textContent=s.tix.n?`Tienes ${ft(s.tix.n)}`:'Trae heroínas nuevas';
+    if(xm)xm.querySelector('small').textContent=xmLeft().replace(/ \d+ h$/,'').replace(/^Termina en (\d+) d$/,(m,a)=>a==='1'?'Queda 1 día':'Quedan '+a+' días');
+    const nw=$('#nlw');nw.querySelector('b').textContent=REG[regIdx()][0];const ch=wh<178*u,th=Math.round(Math.max(62*u,Math.min(118*u,wh-(ch?26:50)-46)));A.style.setProperty('--tb',(ch?24:48)+'px');A.style.setProperty('--fh',(ch?29:46)+'px');A.style.setProperty('--ts',Math.round(th*1.05/u-(ch?50:58)));nw.querySelector('div').innerHTML=s.team.filter(i=>ART[i]).slice(0,3).map(i=>uh(i,th,Math.round(th*1.05))).join('');NLB.wk=''}
+  if(!NLB.wk){const c=$('#nlw canvas'),w=c.clientWidth,h2=c.clientHeight,d=Math.min(2,window.devicePixelRatio||1);if(w&&h2){c.width=Math.round(w*d);c.height=Math.round(h2*d);const im=twIm(mpBg(regIdx())),g=c.getContext('2d');if(twRd(im)){const z=c.width/im.naturalWidth,ih=c.height/z;g.imageSmoothingEnabled=false;g.drawImage(im,0,im.naturalHeight*.17,im.naturalWidth,ih,0,0,c.width,c.height);NLB.wk='ok'}}}}
 
 /* ---- Batalla: abanico ---- */
 function nuFoe(e){let u,m;if(e.dg||e.evb||e.boss&&DGS[e.dk||DGK]){const D=DGS[e.dk||DGK];m=D&&D.M.idle;if(m)return uj(e.dk||DGK,24,24)}else if(e.sl&&SLM[e.sl]){m=SLM[e.sl].i;u='a/sl_'+e.sl+'_i'+((SLV[e.sl]||{}).i||'')+'.webp'}
