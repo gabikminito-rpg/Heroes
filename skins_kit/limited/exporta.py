@@ -2,7 +2,7 @@
 import sys,os,importlib
 from vt import *
 from concurrent.futures import ProcessPoolExecutor
-SK_=dict(ovillo=dict(mod='ovillo2',pre='ov_truco',col=dict(I=36,A=30,S=33,U=24),ret=(56,8,188,140)),astra=dict(mod='astra2',pre='as_sol',col=dict(I=40,A=33,S=33,U=24),ret=(46,4,186,144)),brisa=dict(mod='brisa2',pre='br_cielo',col=dict(I=40,A=20,S=22,U=18),ret=(44,14,174,144)),garra=dict(mod='garra2',pre='gr_magma',col=dict(I=20,A=27,S=27,U=23),ret=(160,4,296,140)))
+SK_=dict(brigid=dict(mod='brigid2',pre='bg_rosa',col=dict(I=31,A=30,S=36,U=24),ret=(38,2,178,142)),ovillo=dict(mod='ovillo2',pre='ov_truco',col=dict(I=36,A=30,S=33,U=24),ret=(56,8,188,140)),astra=dict(mod='astra2',pre='as_sol',col=dict(I=40,A=33,S=33,U=24),ret=(46,4,186,144)),brisa=dict(mod='brisa2',pre='br_cielo',col=dict(I=40,A=20,S=22,U=18),ret=(44,14,174,144)),garra=dict(mod='garra2',pre='gr_magma',col=dict(I=20,A=27,S=27,U=23),ret=(160,4,296,140)))
 def uno(t):
     id,k,j=t;return k,j,importlib.import_module(SK_[id]['mod']).viste(k,j)
 if __name__=='__main__':

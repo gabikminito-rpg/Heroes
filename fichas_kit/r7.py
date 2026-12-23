@@ -230,3 +230,50 @@ def _():   # noche de brujas afuera de su casita de estambre
         elif i%3==1:l.p([(x-3,y-2),(x+3,y-2),(x,y+4)],'#fff8e0');l.r(x-3,y-3,x+3,y-1,'#ff9a32');l.r(x-3,y-4,x+3,y-4,'#ffd84a')
         else:murcielago(l,x,y,.8,'#4a2a7a')
     u,_U.u=_U.u,0.;orilla(f,bor,y0=114,paso=19);_U.u=u;return f
+
+# ---------- Bridget "Rosa escarlata"
+def rosita(l,x,y,r,c=('#7a0c24','#c81e3c','#f0486a','#ff9aac'),h=1):
+    if h:l.p([(x-r*1.7,y+r*.2),(x-r*.6,y-r*.5),(x-r*.4,y+r*.9)],'#3f8a4a');l.p([(x+r*1.7,y+r*.2),(x+r*.6,y-r*.5),(x+r*.4,y+r*.9)],'#2c6a38')
+    if r>=7:   # grande: petalos por capas
+        for n,d,q,a0 in((5,.58,.50,.3),(4,.34,.42,.9),(3,.14,.3,.2)):
+            for i in range(n):a=a0+i*2*pi/n;px,py=x+cos(a)*d*r,y+sin(a)*d*r;l.e(px,py,q*r,q*r,c[0]);l.e(px-.5,py-.6,q*r-1,q*r-1,c[1] if d>.5 else c[2]);l.ln([(px-q*r*.5,py-q*r*.55),(px+q*r*.2,py-q*r*.7)],c[3] if d<.5 else c[2])
+        l.e(x,y,1.6,1.5,c[0]);l.px(round(x),round(y-1),c[3]);return
+    l.e(x,y,r,r*.95,c[0]);l.e(x-r*.08,y-r*.12,r*.84,r*.8,c[1])
+    if r>=3:l.e(x-r*.1,y-r*.2,r*.58,r*.52,c[2]);l.e(x-r*.05,y-r*.12,r*.34,r*.3,c[0]);l.px(round(x-r*.3),round(y-r*.45),c[3]);l.px(round(x-r*.3)+1,round(y-r*.45),c[3]);l.px(round(x),round(y-r*.15),c[2])
+    else:l.px(round(x),round(y-1),c[3])
+def guia(l,L,ros,c='#2f7a44'):   # guia de rosal con hojas y rosas
+    l.ln(L,'#1c4a2c',2);l.ln([(x-.4,y-.6) for x,y in L],c)
+    for i,((x0,y0),(x1,y1)) in enumerate(zip(L,L[1:])):x,y=(x0+x1)/2,(y0+y1)/2;s=1 if i%2 else -1;l.p([(x,y),(x+s*4,y-3),(x+s*5,y+1),(x+s*1,y+2)],'#4aa05a' if i%2 else '#3a8a4a')
+    for x,y,r in ros:rosita(l,x,y,r)
+@ficha('brigid_rosa')
+def _():   # su mismo salon, vestido de gala: vitral de rosa, cortinas carmesi y rosales
+    f=F(21,68,(44,10,26));f.pared('#7a1c34','rayas','#701830',w=14);f.r(0,0,W,4,'#ffd45a');f.r(0,5,W,5,'#a86a1c')
+    def vit(l):
+        l.r(12,30,72,66,'#e8b04a');l.e(42,34,30,30,'#e8b04a',(0,34));l.r(16,32,68,62,'#4a2a6a');l.e(42,34,26,26,'#4a2a6a',(0,34))
+    f(vit);f.halo(42,36,30,30,'#b06ac0',.6,62)
+    l=C()   # vitral
+    for i in range(12):
+        a=i*pi/6+.13;l.p([(42+cos(a-.24)*17,36+sin(a-.24)*17),(42+cos(a-.2)*26,36+sin(a-.2)*26),(42+cos(a+.2)*26,36+sin(a+.2)*26),(42+cos(a+.24)*17,36+sin(a+.24)*17)],('#8a5ab8','#6a3f96')[i%2])
+    for n,d,r,c in((6,10.4,6.6,'#c8203e'),(5,6.4,5,'#e8466a'),(3,2.8,3.4,'#ff8aa0')):
+        for i in range(n):a=i*2*pi/n+d;l.e(42+cos(a)*d,36+sin(a)*d,r,r,'#5a0a1c');l.e(42+cos(a)*d,36+sin(a)*d,r-.9,r-.9,c)
+    l.e(42,36,2,2,'#7a0c24');f.pon(l,None)
+    l=C();l.r(16,31,16,62,'#a86a1c');l.r(68,31,68,62,'#a86a1c');l.r(12,63,72,66,'#ffd45a');f.pon(l,None)
+    [f(columna,x,70,62,9,'#f4e2d0') for x in(2,86)];f(columna,178,70,62,9,'#f4e2d0')
+    em=lambda l,x,y:rosita(l,x,y+3,4.6)
+    f(lambda l:(estandarte(l,110,8,18,38,'#241a2e',em,'#ffc83a'),estandarte(l,154,8,18,38,'#241a2e',em,'#ffc83a')))
+    f(lambda l:guia(l,[(86,66),(83,56),(89,46),(84,36),(89,26),(85,14)],[(84,54,3),(89,40,3.6),(84,24,3)]),o=None)
+    f(lambda l:guia(l,[(178,66),(174,54),(179,42),(174,30),(178,16)],[(175,52,3),(178,36,3.6),(174,22,3)]),o=None)
+    f(lambda l:guia(l,[(1,66),(5,54),(0,42),(5,30),(1,16)],[(4,52,3),(1,36,3.4),(4,22,3)]),o=None)
+    f.zoclo('#ffd45a',3);f.piso(ajedrez('#8a2440','#e8c8b4',26,5,'#5a1228'));f.haz(42,18,60,60,68,170,'#e0a0ff',.2);f.halo(150,92,34,24,'#ffc87a',.4)
+    # pedestal con sus dos floretes cruzados sobre una rosa
+    f(lambda l:(l.r(134,100,168,106,'#f4e2d0'),l.r(134,100,168,100,'#fffaf0'),l.r(131,105,171,108,'#c8a890'),l.r(139,92,163,100,'#241a2e'),l.r(139,92,163,92,'#ffc83a'),l.r(139,99,163,99,'#ffc83a')),som=(2,1,.75))
+    f(lambda l:(l.ln([(132,72),(168,90)],'#ffe0e6',2),l.ln([(168,72),(132,90)],'#ffe0e6',2),l.e(135,88,4,3.4,'#ffc83a'),l.e(165,88,4,3.4,'#ffc83a'),l.ln([(131,91),(127,94)],'#241a2e',2),l.ln([(169,91),(173,94)],'#241a2e',2)));f(lambda l:rosita(l,150,81,9))
+    f(lambda l:(l.r(11,82,12,104,'#ffc83a'),l.r(7,104,16,105,'#ffc83a'),l.r(5,82,18,83,'#ffc83a'),[vela(l,x,82,5,'#ffe4ea') for x in(6,11,17)]),som=(1,1,.75));f.halo(11,76,14,12,'#ffe9a8',.4)
+    # petalos en el piso y cayendo
+    f(lambda l:[(l.p([(x-2,y),(x,y-1.4),(x+2,y),(x,y+1)],c),l.px(x,y-1,'#ff9aac')) for x,y,c in((26,98,'#c81e3c'),(38,104,'#e0304c'),(60,92,'#c81e3c'),(76,101,'#e0304c'),(118,96,'#c81e3c'),(126,106,'#e0304c'))],o=None)
+    for i in range(9):
+        t=(_U.u+i/9)%1;x=(i*47+13)%176+6*sin(2*pi*t+i);y=-4+t*112;a=on(2,i*1.9);f(lambda l:l.p([(x-2.2,y+a*.8),(x,y-1.6),(x+2.2,y-a*.8),(x,y+1.4)],('#ff6a84','#e0304c','#ffa8b8')[i%3]),o=None)
+    def g(l,x,y,d,i):
+        if i%2:l.p([(x,y-8),(x+4,y),(x,y+8),(x-4,y)],'#ffc83a');l.p([(x,y-5),(x+2,y),(x,y+5),(x-2,y)],'#241a2e')
+        else:rosita(l,x,y,5)
+    u,_U.u=_U.u,0.;orilla(f,g,y0=114,paso=20,des=0);_U.u=u;return f

@@ -17,3 +17,4 @@ Aprobadas: Mary "Eclipse", Brisa "Capitana del cielo", Astra "Reina del sol", Fr
 - **Astra (lista):** `astrack.py`, `astrk2.py`, `astrk3.py` (cabeza por el broche, punta del cetro con puntos a mano), `astra2.py` viste, `astra_fx.py a|s|u|w` (w = alas de fuego, `px_alas_astra_sol`), `exporta.py astra` -> `a/as_sol_*.webp`.
 - `fxbase.py` = arranque común de los efectos; `mete_skin.py` = mete una skin nueva en `index.html` (SKINA, VSI, VBG, VAN, VSP, VX, FHP) desde un dict.
 - **Aurora (lista):** `ovtrack.py` (cabeza y bola), `ovillo2.py` viste, `ovillo_fx.py a|s|u`, `exporta.py ovillo` -> `a/ov_truco_*.webp`.
+- **Bridget (lista):** `bgtrack.py` (cabeza, línea del florete, moño), `brigid2.py` viste, `brigid_fx.py a|s|u`, `exporta.py brigid` -> `a/bg_rosa_*.webp`.
