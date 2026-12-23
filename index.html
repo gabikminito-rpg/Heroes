@@ -5700,7 +5700,7 @@ function laneYs(n){const a=[];for(let k=0;k<n;k++)a.push(H*(.38+(k+.2+.6*Math.ra
 function foeBox(e){if(e.sl&&SLB[e.sl]){const q=e.apk||1;return q===1?SLB[e.sl]:SLB[e.sl].map(v=>v*q)}const m=GBM[gbId(e)]||{dh:52},w=m.dh*.42;return[w,w,m.dh]}
 function foeQueue(fx0,dt){if(mode==='horde'||tbOn()){for(const e of foes)e.qx=null;if(tbOn())return}const L=foes.filter(e=>!e.dead&&!e.kb&&!e.gj&&!e.rs&&!e.dg&&!e.vault);L.sort((a,b)=>a.x-b.x);
   for(let i=0;i<L.length;i++){const e=L[i],be=foeBox(e);let q=fStop(e,fx0);
-    for(let j=0;j<i;j++){const f=L[j],bf=foeBox(f);if(Math.abs(e.y-f.y)<(be[2]+bf[2])*.3)q=Math.max(q,f.x+(bf[1]+be[0])*.82)}
+    for(let j=0;j<i;j++){const f=L[j],bf=foeBox(f);if(Math.abs(e.y-f.y)<(be[2]+bf[2])*(mode==='horde'?.44:.3))q=Math.max(q,f.x+(bf[1]+be[0])*.82)}
     q=Math.min(q,W-40);e.qx=q;if(e.x<q-2)e.x+=Math.min(q-e.x,45*dt)}}
 function kbGo(e,st){e.ks=st;e.kt=0;e.kd=0;e.pry=0;e.vul=(st==='back'||st==='dazed'||st==='fall'||st==='lie')?1:0}
 function kbAtk(e){kbGo(e,'atk');e.at=KBL*GKM.atk.imp/GKM.atk.n}
