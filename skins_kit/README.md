@@ -11,3 +11,6 @@ Aprobadas: Mary "Eclipse", Brisa "Capitana del cielo", Astra "Reina del sol", Fr
 - `vt.py`: máscaras por color, rampas de luz, zonas y piezas en la rejilla del pixel. `hojas.py`: hojas para revisar.
 - **Freya (lista):** `gtrack.py`/`gnorm.py` siguen la cabeza, `garra2.py` viste cada cuadro (cuernos, cola con flama, lava), `garra_fx.py a|s|u` hace los efectos con `fx_kit` y `exporta.py garra` saca `a/gr_magma_*.webp`.
 - En `index.html`: `SKINA.garra.magma`, `VSI.garra`, `VBG.magma`, `VAN.brasas`, `VSP.garra` y los `VX px_garra_magma_*`. Fondo de ficha: `garra_magma` en `fichas_kit/r7.py`.
+- **Brisa (lista):** `btrack.py`/`bnorm.py` siguen gorra (con giro) y torso, `brisa2.py` viste (el fajín sigue el filo del saco cuadro por cuadro), `brisa_fx.py a|s|u` y `exporta.py brisa` -> `a/br_cielo_*.webp`. Fondo `brisa_cielo` en `fichas_kit/r7.py`, `VBG.cielo`, `VAN.plumas`.
+- `gv.py <id> <skin> "Nombre" durA durS durU`: graba el video de Vestidor + pelea y saca hojas de revisión (necesita `_t.html` de pruebas y el servidor local).
+- Ojo: si cambia el ancho del cuadro hay que poner `cA`,`cS`,`cU` (columnas de cada hoja) en `SKINA`; reposo siempre en una sola fila. Un efecto de otro tamaño que el original lleva su propio `V('px_<id>_<skin>_x',...)`.

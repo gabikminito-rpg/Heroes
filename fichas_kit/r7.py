@@ -106,3 +106,43 @@ def _():   # el mismo campamento, dentro del volcan: aqui duerme el huevo del dr
     f(lambda l:(l.e(147,99,5,4,'#4a3850'),l.e(169,99,5,4,'#3a2a40'),l.e(158,101,9,3.6,'#4a3850'),l.e(152,101,4,3,'#5e4a66'),l.e(164,102,4,3,'#2c2030'),l.r(150,99,166,99,'#ff7a1e')))
     f(lambda l:(l.e(16,92,9,4.4,'#c02c10'),l.e(16,92,7,3,'#ff7a1e'),l.e(14+on(1),91.6,3.4,1.4,'#ffd45a'),l.e(20,92+on(2),1.4,1,'#fff0a0')))
     u,_U.u=_U.u,0.;orilla(f,pico,y0=112,paso=15,des=7);_U.u=u;return f
+# ---------- Brisa "Capitana del cielo"
+def barquito(l,x,y,s=1):   # barco volador a lo lejos
+    l.p([(x-14*s,y-3*s),(x-8*s,y-2*s),(x+9*s,y-2*s),(x+15*s,y-4*s),(x+9*s,y+4*s),(x-9*s,y+4*s)],'#7a4a34');l.p([(x-14*s,y-3*s),(x-8*s,y-2*s),(x+9*s,y-2*s),(x+15*s,y-4*s),(x+14*s,y-2.6*s),(x-13*s,y-1.4*s)],'#ffd45a')
+    for a,h,w in((-6,13,5),(3,17,6)):l.r(x+a*s,y-h*s,x+a*s+.6,y-2*s,'#5a3426');l.p([(x+(a-w*.6)*s,y-h*s),(x+(a+w*.9)*s,y-h*s),(x+(a+w*1.2)*s,y-(h*.6)*s),(x+(a+w*.9)*s,y-4*s),(x+(a-w*.6)*s,y-4*s)],'#f4fffa');l.r(x+(a-w*.3)*s,y-h*s,x+(a+w*.2)*s,y-4*s,'#3ac0bc')
+    a=on(2)*3*s;l.p([(x-6*s,y),(x-20*s,y-5*s-a),(x-22*s,y-1*s-a),(x-19*s,y+3*s-a*.5),(x-10*s,y+3*s)],'#eafffa');l.p([(x-8*s,y+1*s),(x-21*s,y-1*s-a),(x-19*s,y+3*s-a*.5),(x-10*s,y+3*s)],'#6ad8d4')
+def timon(l,x,y,r,g):
+    for i in range(8):a=g+i*pi/4;l.ln([(x,y),(x+cos(a)*r*1.38,y+sin(a)*r*1.38)],'#8a4e2e',2);l.e(x+cos(a)*r*1.36,y+sin(a)*r*1.36,1.5,1.5,'#ffd45a')
+    l.aro(x,y,r,3.2,'#b8733e');l.aro(x,y,r-.4,1,'#e2a45e');l.e(x,y,3.4,3.4,'#ffd45a');l.e(x-.6,y-.8,1.6,1.6,'#fff0a8')
+def pluma(l,x,y,a,c='#f4fffa',c2='#6ad8d4',r=8):
+    q=lambda u,v:(x+u*cos(a)-v*sin(a),y+u*sin(a)+v*cos(a));l.p([q(-r,0),q(-r*.4,-r*.36),q(r*.5,-r*.30),q(r,0),q(r*.4,r*.30),q(-r*.5,r*.30)],c);l.p([q(-r,0),q(r,0),q(r*.4,r*.30),q(-r*.5,r*.30)],c2);l.ln([q(-r*1.35,0),q(r*.7,0)],'#1a7a8c')
+@ficha('brisa_cielo')
+def _():   # la misma altura de su pista, pero en la cubierta de su barco pirata volador
+    f=F(41,64,(22,30,52));f.cielo(['#187a9e','#2f9cb8','#5cc0c8','#a4e0d0','#e8f4cc','#ffe2a0'],0,64);sol(f,42,40,22,'#fff6c8',.5)
+    for x,y,s,c in((108,10,1.3,'#dffaf2'),(168,34,1.2,'#f4fff4'),(4,16,1,'#dffaf2'),(76,30,.8,'#f4fff4')):nube(f,x+on(1,x*.07)*2,y,s,c)
+    f(barquito,153,30,.85,mov=flota(2,.4))
+    f(lambda l:[l.ln([(x-3,y-1+abs(on(3,x))*1.5),(x,y),(x+3,y-1+abs(on(3,x))*1.5)],'#ffffff') for x,y in((96,40),(104,36),(170,12))],o=None)
+    for i,(x,y,s,c) in enumerate(((-4,58,1.8,'#cdf2ea'),(50,60,1.7,'#eafff6'),(106,58,1.8,'#cdf2ea'),(166,60,1.8,'#eafff6'))):nube(f,x+on(1,i*1.3)*2.4,y,s,c,None,.92)
+    f.r(0,64,W,H,'#eafff6')
+    # palo, vela y obenques
+    f(lambda l:(l.r(83,0,87,70,'#7a4630'),l.r(83,0,84,70,'#b8784a'),l.r(82,20,88,22,'#ffd45a')))
+    l=C();[l.ln([(90+q*10,62),(87,4)],'#4a2c22') for q in range(3)];[l.ln([(88+(62-y)*0+.05*(y-4)*1,y),(87+(y-4)*.40,y)],'#4a2c22') for y in range(16,62,8)];f.pon(l,None)
+    def vela_(l):
+        for i in range(8):l.p([(i*11-6,0),(i*11+5,0),(i*11+5-2,9+4*sin(i*.8)),(i*11-6-2,9+4*sin(i*.8-.8))],'#f4fffa' if i%2 else '#36bcb8')
+    f(vela_,mov=mece(0,1.6,0,12,1))
+    # bandera pirata
+    f(lambda l:(l.p([(88,6),(116,6),(116,24),(88,24)],'#1e2640'),l.p([(88,20),(116,20),(116,24),(88,24)],'#141a2e'),calaca(l,102,13,1.15)),mov=ondea(88,2.2,14,0,2))
+    # barandal y piso
+    f(lambda l:(l.r(0,57,W,60,'#8a4e30'),l.r(0,57,W,57,'#d08a4e'),l.r(0,60,W,60,'#ffd45a'),[(l.r(x,61,x+3,66,'#a8623a'),l.r(x+3,61,x+3,66,'#6a3826')) for x in range(3,W,10)],l.r(0,67,W,68,'#5a3022')))
+    f.hy=68;f.piso(tablas(('#b87a4c','#b07048','#c48654'),'#74432c',22,1.5),sombra=(.72,.82,.92));f.halo(42,86,44,16,'#ffe9a8',.25)
+    # cofre con monedas a un lado y su timón junto a los botones
+    f.halo(18,84,16,12,'#ffe27a',.4);f(cofre,19,89,16,13,som=(2,1,.7));f(lambda l:[l.e(x,y,1.7,1.1,c) for x,y,c in((30,88,'#ffd84a'),(33,90,'#ffeb9a'),(28,91,'#ffd84a'))])
+    f(lambda l:(l.p([(154,104),(162,104),(160,88),(156,88)],'#6a3826'),l.r(151,103,165,105,'#8a4e30')),som=(2,1,.7));f(timon,158,86,10,.35*on(1))
+    q=[(147,73),(170,80),(143,96)]
+    for i,(x,y) in enumerate(q):
+        if (_U.u*3+i/3)%1<.34:f(brillo,x,y,2,'#fff6c8',o=None)
+    for y,s in((140,1.3),(186,1.5),(232,1.5)):nube(f,0,y,s,'#dffaf2',(40,120,140));nube(f,178,y+20,s,'#dffaf2',(40,120,140))
+    def bor(l,x,y,d,i):
+        if i%2:pluma(l,x+d*1,y,-.9*d)
+        else:l.e(x,y,4.4,4.4,'#c8841e');l.e(x-.6,y-.6,3.5,3.5,'#ffcf4a');l.e(x-.6,y-.6,1.8,1.8,'#d8942a')
+    u,_U.u=_U.u,0.;orilla(f,bor,y0=114,paso=22);_U.u=u;return f
