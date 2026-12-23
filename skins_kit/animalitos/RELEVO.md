@@ -53,7 +53,10 @@ Ids: mary, rider, lana, brisa, astra, garra (Freya), ovillo (Aurora), brigid (Br
 
 ## Comprobado
 
-@@COMPROBADO@@
+- La causa: se compararon el diseño, la hoja publicada y la nueva en los mismos cuadros.
+- Desde un clon limpio de esta rama corren `v2.py`, `cla.py` y `ori.py`, y `motor2.py` pinta los 3,752 cuadros de las 27 sin errores (3,284 de reposo, ataque, habilidad y ultimate, más las poses `B`). Eso prueba que corre, no que se vea bien. Centella S21 sale vacío porque el original también lo está.
+- `tira.py` y `saca.py` corren (`saca.py` solo con Kiko y Yuzu).
+- El juego sale de main: las últimas 100 publicaciones de GitHub Pages son todas de main, y la otra rama que ya existía no ha publicado nunca. La configuración de Pages no la pude abrir.
 
 ## Solo visto en muestra (unos 50 cuadros por heroína, a tamaño normal, no ampliados)
 
