@@ -10,3 +10,11 @@ En `index.html` todo empieza en `/* ===== TITANES`:
 - `TTK` (lista), `TTD` (textos, truco, ataques), `TMD` (tomos), `TTG` (medidas), `ttMove` (qué hace en su turno), `ttAct` (golpes y efectos), `ttTake` (trucos al recibir daño), `tmUse` (tomos en batalla).
 - Dificultad: `TTHP` y `TTAT` (vida y ataque por nivel 1 a 5). Son fijos, no suben con la etapa.
 - Guardado: `s.tit` (victorias del día y por titán) y `s.tomo` (nivel, páginas y si está puesto).
+
+## Lana, Freya (garra) y Astra
+- `chibi/nuevas.py`: los 3 dibujos completos (`NU[h](parte,**q)`). `chibi/an_nuevas.py`: sus movimientos (`ANN`). Ver poses: `python3 chibi/tiran.py lana a1:0,15,18 ult:20 /tmp/v/x.png`.
+- `chibi/piezas_n.py`: ovejas, notas, llamas de rabia, picos de roca, tajo de lava, rueda y estrellas, meteoro y sus tomos (se suman a `piezas.json`). `chibi/exporta.py lana,garra,astra` saca las hojas.
+- Trucos en `ttTake` (ovejas `e.ov`, rabia `e.rb`) y `ttUse`/`ttMark` (marca de Astra `e.mks`). Tomos: `tmUse`, `tmMul`, `tmHit`.
+
+## Medir la dificultad
+`python3 titanes_kit/mide.py "p='b3,c,f',KS=['lana','garra','astra'],LV=[1,5],modos=(0,1),reps=3"` juega las peleas sin dibujar con los perfiles de `enemigos_kit/balance/medir.py` (modo 0 = AUTO, 1 = usando el truco). `TTML` ajusta vida y ataque de cada titán.

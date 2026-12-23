@@ -4,7 +4,7 @@ import rig_rider as RR, math
 GLO=dict(rider=('#ff1e34','#ffb08a','#ffffff','#7d0f20'),centella=('#f59a14','#ffe14a','#ffffff','#7a4a08'),mary=('#2fb4d8','#8ff6ff','#ffffff','#13607e'))
 ESC=1.18
 LZ=dict(rider=(600,420,200,250),centella=(640,450,215,275),mary=(600,470,205,295)); SU=147
-OFF='sin'
+OFF='sin'; PES={}  # heroinas con pestanas (pest)
 def ojos_t(h,Q):
     C=GLO[h]; fu=Q.get('furia',0)>.5; ce=Q.get('cerrados',0)>.5; w=Q.get('w',0); z=int(round(w*36/6.2832))
     def OJ(p,fc):
@@ -15,9 +15,11 @@ def ojos_t(h,Q):
         for x,s in ((71,1),(90,-1)):
             g=.8 if fu else 0
             m=p.poly([(x-5.4-g,58+s*-1.6-g,c),(x+5.4+g,58+s*1.6-g,c),(x+4.6+g,65),(x,68+g),(x-4.6-g,65)]); p.put(dil(m),C[3]); p.put(m,C[0]); r=1.25 if fu else 1; q=p.disc(x,62.6,3.6*r,3.8*r)&m; p.put(q,C[1]); p.put(p.disc(x,62.6,1.9*r,2.2*r),C[2])
-            p.put(p.taper([(x-6.6,55-s*1.8),(x,56),(x+6.6,55+s*1.8)],(1.6,2.8,1.6)),PAL[h]['pelo'][3])
+            p.put(p.taper([(x-6.6,55-s*1.8),(x,56),(x+6.6,55+s*1.8)],(1.6,2.8,1.6) if not PES.get(h) else (1.2,2.2,1)),PAL[h]['pelo'][3])
+            if PES.get(h):  # pestanas
+                p.put(p.taper([(x-s*5,59-0*s),(x-s*7.4,56.6),(x-s*9.4,55.6)],(2.2,1.6,.5)),C[3]); p.put(p.taper([(x-s*5.4,61.6),(x-s*8.6,60.2)],(1.7,.5)),C[3])
         for P_ in ([(64,67),(67.5,71),(66,75)],[(95.5,66),(92,70),(93.5,74)]): p.put(p.line(P_),C[0],fc)
-        if fu:
+        if fu or Q.get('boca'):
             m=p.poly([(75,71,c),(88,71,c),(87,78),(81.5,79.6),(76.5,78)]); p.part(m,'#5e1420','#2a0a12'); p.put(m&(p.yy<72.8),'#ffffff'); p.put(m&p.disc(81.6,79,3.2,2),'#e0484e')
         else:
             m=p.poly([(74.5,74.6,c),(76.5,71,c),(87,71,c),(89,74.6,c),(86.5,75.6,c),(77,75.6,c)]); p.part(m,'#ffffff','#4a1420'); p.put(m&(np.abs(p.yy-73.3)<.36),'#4a1420'); [p.put(p.line([(x,71),(x,75.4)]),'#4a1420',m) for x in (78.6,81.8,85)]
