@@ -11,6 +11,7 @@ JS2="""async ([tm,l,c,er,el,rl,lab,k,lv,listo,tomo,mul])=>{const W=__t,s=W.s,E=W
    if(tmAuto(id)&&!(e.tk==='lana'&&e.ov.some(v=>v)&&id!=='lana'))return tbDo('tm');
    if(ttMk(id)&&sk)return tbDo('sk');if(h&&low&&(ul||sk))return tbDo(ul?'ult':'sk');
    if(e.tk==='lana'&&e.ov.some(v=>v))return tbDo('atk');
+   if(e.tk==='brigid'&&e.duel&&id!==e.duel&&!h)return tbDo(sk&&r.type==='buff'?'sk':'atk');
    if(ul&&!h)return tbDo('ult');if(sk&&!h&&(e.tk!=='astra'||(TB.cd[id]||0)<1&&tbSc(id)-(s.lab.cdt||0)<=1))return tbDo('sk');return tbDo('atk')}`);
  E('ttStart')(k);if(E('mode')!=='boss')return{err:1};const x=E('foes')[0];if(mul){x.hp*=mul[0];x.max*=mul[0];x.atk*=mul[1]}
  E('for(const q in DGM)DG[q]={ok:true,m:DGM[q],im:{}}');let n=0,mn=1,t0=performance.now();const up=E('update');let ult=0,ls='',hh=1;
@@ -19,7 +20,7 @@ JS2="""async ([tm,l,c,er,el,rl,lab,k,lv,listo,tomo,mul])=>{const W=__t,s=W.s,E=W
 def uno(a):
     url,pf,k,lv,listo,tomo,mul,reps=a
     with sync_playwright() as p:
-        b=p.chromium.launch(args=['--no-sandbox'],executable_path='/usr/bin/google-chrome'); g=b.new_page(viewport={'width':390,'height':844}); W=[]
+        b=p.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox']); g=b.new_page(viewport={'width':390,'height':844}); W=[]
         for _ in range(reps):
             g.goto(url); g.wait_for_timeout(250); W.append(g.evaluate(JS2,[*pf[1][:6],list(pf[1][6]),k,lv,listo,tomo,mul]))
         b.close()
