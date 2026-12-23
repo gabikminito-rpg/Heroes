@@ -3,7 +3,7 @@ from vt import *
 from PIL import ImageFont
 F=[f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True)];pick=lambda *n:next((f for k in n for f in F if k in f),F[0])
 B_=ImageFont.truetype(pick('Fredoka','Baloo','Poppins-Bold','DejaVuSans-Bold','LiberationSans-Bold'),46);S_=ImageFont.truetype(pick('Fredoka','Poppins-Bold','DejaVuSans-Bold','LiberationSans-Bold'),28)
-L=[('mary','Mary','Ángel del árbol','#1c3a4a','#4a7a8a'),('lana','Lana','Reno de Nochebuena','#4a1a24','#a83a44'),('brisa','Brisa','Piloto del trineo','#1a2a5a','#4a6ab0'),('astra','Astra','Arbolito de Navidad','#3a1a4a','#7a4a8a'),('garra','Freya','Leñadora de Navidad','#1a3a4a','#4a8aa0'),('ovillo','Aurora','Suéter navideño','#143a2a','#3a7a5a'),('brigid','Bridget','Cascanueces','#4a1a2a','#a04a5a')]
+L=[('mary','Mary','Ángel del árbol','#1c3a4a','#4a7a8a'),('lana','Lana','Renita de Nochebuena','#4a1a24','#a83a44'),('brisa','Brisa','Piloto del trineo','#1a2a5a','#4a6ab0'),('astra','Astra','Arbolito de Navidad','#2a1a4a','#6a4a9a'),('garra','Freya','Leñadora de Navidad','#1a3a4a','#4a8aa0'),('ovillo','Aurora','Suéter navideño','#143a2a','#3a7a5a'),('brigid','Bridget','Cascanueces','#4a1a2a','#a04a5a')]
 import navi
 CW,CH,Z=760,790,3;O=Image.new('RGB',(CW*2+30,CH*4+50),(18,12,20));d=ImageDraw.Draw(O)
 for n,(id,no,sk,c1,c2) in enumerate(L):
