@@ -1,0 +1,6 @@
+// peleas completas en automatico, por turnos y sin turnos, con las 27 skins; solo busca errores y archivos que falten
+const{abre}=require('./juego.js');(async()=>{const T='mary rider lana brisa astra garra ovillo brigid centella lienza atena lubu kagura thordis zenobia cipria apolonia adama susanoa sora rin yuzu tama mika pip nori kiko'.split(' '),P=+process.argv[2],N=+process.argv[3];
+for(let g=0;g<9;g++){if(g%N!==P)continue;const eq=T.slice(g*3,g*3+3);for(const tb of[1,0]){const J=await abre({dpr:1});await J.paso(16,3);
+ J.ev(`(()=>{bootOn=false;const b=document.getElementById('boot');if(b)b.remove();s.tut.d=1;s.tb=${tb};s.auto=true;for(const q of ${JSON.stringify(eq)})s.own[q]={l:40,c:0,p:0};s.team=${JSON.stringify(eq)};s.skn=Object.fromEntries(s.team.map(q=>[q,'animal']));s.d7=1;s.lv.hp=80;for(const q in SKINA)skinApply(q);buildSkills();s.stage=14;for(const q of s.team)warmHero(q);startBoss();modal.classList.remove('show');for(const q of foes)q.hp=q.max=1e12})()`);
+ let u=0;for(let k=0;k<14;k++){await J.paso(33,60);J.ev(`for(const q of foes)q.hp=q.max;hp=maxHp();if(typeof TB!=='undefined'&&TB.uc)for(const q of s.team)TB.uc[q]=3`)}
+ console.log(eq.join('+'),tb?'turnos':'sin turnos','errores',[...new Set(J.err)].slice(0,3),'falta',[...J.falta],J.ev('mode+" "+BST.t.toFixed(0)+"s "+nums.length'))}}process.exit(0)})()

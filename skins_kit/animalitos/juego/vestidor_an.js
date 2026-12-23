@@ -1,0 +1,11 @@
+/* fichas del Vestidor de los Animalitos; las que no tenian skins estrenan su lugar con la original */
+{const TX=__TXT__,OR={thordis:'Su trueno y su barba de guerrera',zenobia:'Reina del desierto con su veredicto',cipria:'Diosa del amor y sus pétalos',apolonia:'Hija del sol del mediodía',adama:'Hija de la tierra y sus raíces',susanoa:'Espada de la tormenta',sora:'Hechicera de la gravedad',rin:'Su guitarra y su rock',yuzu:'Maga del hielo',tama:'Su té y sus chispas',mika:'La porrista del equipo',pip:'La espada de la oficina',nori:'La que cuida a todas',kiko:'Su arco y su moño rojo'};
+ for(const id in TX){const[n,tt,ac]=TX[id];if(!VSI[id])VSI[id]={'':{n:'Original',tt:OR[id]||'',ac:RD[id].c,im:'a/fh_'+id+'.webp',oy:0}};VSI[id].animal={n,tt,ac,bg:'an_'+id,an:'an_'+id}}
+ LRCS(Object.keys(TX).filter(id=>LR_C[id]&&!['centella','atena','lubu','kagura','lienza'].includes(id)));
+ for(const id in TX){const k=VAF[id][0],C=TX[id][2]+',#fff';FHP[id+'_animal']=k==='h'?[['hoj',12,C],['des',5,'#fff']]:k==='b'?[['aro',12,C],['des',5,'#fff']]:k==='c'?[['cop',40,'#fff']]:k==='p'?[['con',12,C]]:[['luc',12,C],['des',6,'#fff,'+TX[id][2]]]}
+ /* ataques de muestra de las que no estaban en el Vestidor: mismos tiempos que en batalla */
+ const H={thordis:[[.36],[1.3,1.9,2.5]],zenobia:[[.7],[1.4,1.8,2.2,2.6,3.1]],cipria:[0,0],apolonia:[[.52],[1,1.5,2,2.6]],adama:[[.6],[.6,1.1,1.7]],susanoa:[[.12,.47],[.9,1.25,1.6,1.95,2.3,2.9]],sora:[[.8],[1.1,1.7,2.2,2.9]],rin:[[.5],[1.4,1.8,2.2,2.6,3]],yuzu:[[.6],[1.2,2.1,3]],tama:[[.2],[1.25,1.95,2.65]],mika:[0,[1.35]],pip:[[.2],[1,1.35,1.7,2.05,2.4,2.85]],nori:[0,0],kiko:[[.75],[.9,2.15]]};
+ const enElla=(v,f)=>{const q=v.fx.length;f();for(const z of v.fx.slice(q)){const d=z.d;z.d=(g,e)=>{g.save();g.translate(v.hx-v.dx,0);d(g,e);g.restore()}}},yy=(v,z)=>{const m=VX['px_'+v.id+'_'+(v.k?v.k+'_':'')+z];return m&&m.ch-m.ay>34?-62:4};
+ for(const id in H)if(!VSP[id])VSP[id]={a(v){vsPj(v,SLX[v.k?SKINA[id][v.k].pj:PFX[id]],v.a.fireT)},
+  s(v){const t=v.a.skFireT,f=()=>vsPx(v,'px_'+id+'_s',t,yy(v,'s'),1.5);if(H[id][0]){f();vsH(v,H[id][0].map(x=>x+t))}else enElla(v,f)},
+  u(v){const t=v.a.fireT*.8+.05,b=id==='nori'||id==='cipria',f=()=>vsPx(v,'px_'+id+'_u',t,yy(v,'u'),1.5,20,b);if(H[id][1]){f();vsH(v,H[id][1].map(x=>x+t))}else enElla(v,f)}}}
