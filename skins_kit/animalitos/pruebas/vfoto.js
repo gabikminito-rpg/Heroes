@@ -1,0 +1,5 @@
+// foto del Vestidor real en reposo. node vfoto.js parte partes
+const{abre}=require('./juego.js'),fs=require('fs');(async()=>{const T='mary rider lana brisa astra garra ovillo brigid centella lienza atena lubu kagura thordis zenobia cipria apolonia adama susanoa sora rin yuzu tama mika pip nori kiko'.split(' ').filter((q,i)=>i%+process.argv[3]===+process.argv[2]);const J=await abre({dpr:2});await J.paso(16,3);const e=x=>J.ev(x);
+e(`(()=>{bootOn=false;const b=document.getElementById('boot');if(b)b.remove();s.tut.d=1;s.d7=1;for(const q in SKINA)s.own[q]={l:40,c:0,p:0};s.skn={}})()`);
+for(const id of T){e(`(()=>{s.skn={};skinApply('${id}');vestidor('${id}')})()`);await J.paso(33,10);await J.listas();e(`vsPick('animal')`);await J.paso(33,60);await J.listas();await J.paso(33,40);await J.listas();const v=J.w.document.getElementById('vsv');fs.writeFileSync(`vf_${id}.png`,v.__c.toBuffer('image/png'));e(`modal.classList.remove('show')`);await J.paso(33,5)}
+console.log([...new Set(J.err)].slice(0,4),[...J.falta]);process.exit(0)})()
