@@ -2460,7 +2460,9 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #mbox .obh{font:400 17px/1 "Lilita One",Fredoka,sans-serif!important;color:#c2281a!important;text-shadow:none!important;-webkit-text-stroke:0!important}#mbox .obt h2{font:400 26px/1.05 "Lilita One",Fredoka,sans-serif!important}#mbox .obt .obc{border:0!important;background:none!important;box-shadow:none!important}
 
 #app:not(.lob) #field:not(.tbf) #ptxt{left:14px!important}#app:not(.lob) #timer{display:none!important}#app:not(.lob) #fight #frec:empty{display:none}
-#bst{left:10px;top:44px;min-width:118px;padding:6px 9px;border:2.5px solid #17110a;border-radius:12px;background:#fff4dcf2;color:#6b4d25;font:600 12px/1.45 Fredoka,sans-serif}#bst p b{color:#17110a!important;font-weight:700}#bst small{font-size:10.5px;opacity:.75}
+#bst{left:10px;top:42px;min-width:0;max-width:none;padding:0;border:2.5px solid #17110a;border-radius:9px;background:#fff4dc;box-shadow:inset 0 -3px 0 #dcc69a;color:#6b4d25;font:600 12.5px/1.45 Fredoka,sans-serif}#bst::after{content:"";position:absolute;inset:-6px -8px}
+#bst .bc{display:flex;align-items:center;gap:5px;height:25px;padding:0 8px 3px 6px}#bst .bc b{font:400 15px/1 "Lilita One",Fredoka,sans-serif;color:#17110a}#bst .bc span{font-size:12px}#bst .bc::after{content:"";width:0;height:0;margin-left:2px;border:4.5px solid transparent;border-top-color:#17110a;border-bottom:0}
+#bst.ab{width:150px;border-radius:12px;box-shadow:none}#bst.ab .bc{height:29px;padding-top:2px;border-bottom:2px solid #17110a22}#bst.ab .bc::after{margin-left:auto;border-top:0;border-bottom:4.5px solid #17110a}#bst .bd,#bst .bh{padding:4px 9px 4px;margin:0;border:0;line-height:1.24}#bst .bh{border-top:2px solid #17110a22}#bst p b{color:#17110a!important;font-weight:700}#bst .bh u{display:block;height:5px;margin:1px 0 3px;border-radius:3px;background:#17110a26;overflow:hidden}#bst .bh u i{height:100%;margin:0;border-radius:3px}
 #nubr.rt b{font-size:30px}
 
 #app:not(.lob) #bot{visibility:hidden!important}
@@ -4299,12 +4301,13 @@ function kill(e){dgSel(e);if(e.gj){if(e.gjd)return;e.gjd=1;e.gt=0;e.inv=1;e.hp=1
   if(mode==='horde'&&hordeG<HDC()){const g=Math.min(HDG(),HDC()-hordeG);hordeG+=g;s.gems+=g}
   if(mode==='farm'&&Math.random()<.015){const it=gainItem(rollItem(0));if(it){toast(`¡Botín! ${it.nm} ${RAR[it.r].n}`);eqChest(it,e.x,e.y+(e.r||10)*.6)}}}
 let hitBy=null;const BST={t:0,d:0,tk:0,hl:0,cr:0,k:0,h:{},v:0,u:0};
-function bstReset(){BST.t=0;BST.d=0;BST.tk=0;BST.hl=0;BST.cr=0;BST.k=0;BST.h={};BST.u=0}
+function bstReset(){BST.t=0;BST.d=0;BST.tk=0;BST.hl=0;BST.cr=0;BST.k=0;BST.h={};BST.u=0;BST.v=0}
 function bstAdd(d,c){if(!isFinite(d)||d<=0)return;BST.d+=d;if(c)BST.cr++;const k=hitBy||'x';BST.h[k]=(BST.h[k]||0)+d}
 function bstUI(){const el=$('#bst');if(!el)return;const on=!!(fighting||mode!=='farm')&&mode!=='lab';el.classList.toggle('on',on&&!CUT);if(!on||T-BST.u<.25)return;BST.u=T;
-  const dps=BST.t>1?BST.d/BST.t:0;let h=`<p class="k1"><span>⚔ Daño</span><b>${fmt(BST.d)}</b></p><p class="k1"><span>⚡ Por seg</span><b>${fmt(dps)}</b></p><p class="k2"><span>🛡 Recibido</span><b>${fmt(BST.tk)}</b></p><p class="k3"><span>✚ Curado</span><b>${fmt(BST.hl)}</b></p><p class="k4"><span>💥 Crít · ☠</span><b>${BST.cr} · ${BST.k}</b></p>`;
-  if(BST.v){const L=Object.entries(BST.h).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=L.length?L[0][1]:1;h+='<div class="bh">'+L.map(([k,v])=>`<p><span>${k==='drone'?'Dron':k==='x'?'Otros':RD[k]?RD[k].n:k}</span><b>${fmt(v)}</b></p><i style="width:${Math.max(4,v/mx*100)}%;background:${RD[k]?RD[k].c:'#6fd3ff'}"></i>`).join('')+'</div>'}
-  else h+='<small>Toca para ver por héroe</small>';if(el._h!==h){el._h=h;el.innerHTML=h}}
+  /* cerrado: un renglon con el daño; al tocarlo se abre con todo y el daño de cada heroína */
+  const r=(n,v)=>`<p><span>${n}</span><b>${v}</b></p>`;let h=`<div class="bc">${ux('p-modes',17)}<b>${fmt(BST.d)}</b><span>de daño</span></div>`;el.classList.toggle('ab',!!BST.v);
+  if(BST.v){const L=Object.entries(BST.h).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=L.length?L[0][1]:1;h+=`<div class="bd">${r('Por segundo',fmt(BST.t>1?BST.d/BST.t:0))}${r('Recibido',fmt(BST.tk))}${r('Curado',fmt(BST.hl))}${r('Críticos',BST.cr)}${r('Derrotados',BST.k)}</div>`+(L.length?'<div class="bh">'+L.map(([k,v])=>`<p><span>${k==='drone'?'Dron':k==='x'?'Otros':RD[k]?RD[k].n:k}</span><b>${fmt(v)}</b></p><u><i style="width:${Math.max(4,v/mx*100)}%;background:${RD[k]?RD[k].c:'#6fd3ff'}"></i></u>`).join('')+'</div>':'')}
+  if(el._h!==h){el._h=h;el.innerHTML=h}}
 function dmgRoll(id,m){hitC=RD[id]?RD[id].c:null;hitBy=id;const k=cpC(id),c=Math.random()<critCh()+.01*k+pkSum('crit',id);return [stDmg(id)*m*(buffT>0||buffN>0?1.5:1)*(porN>0?1.25:1)*(c?2+.05*k+pkSum('cdmg',id):1),c]}
 const alive=()=>foes.filter(e=>!e.dead);
 const nearest=()=>{if(HC){const t=hcTgt();if(t)return t}let b=null;for(const e of foes)if(!e.dead&&!(e.dk&&e.dgd)&&e.x<W+5&&(!b||e.x<b.x))b=e;return b};
