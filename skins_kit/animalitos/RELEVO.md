@@ -47,6 +47,8 @@ ANC=150 python3 tira.py lienza todo                    # TODOS sus cuadros
 python3 saca.py lienza                                 # rehace todas sus hojas en sal_limpio/ (no toca el juego)
 ```
 
+`saca.py` acepta hojas sueltas (`python3 saca.py lienza S`), pero `I` y `A` van siempre juntas (`IA`): comparten celda, y una sola no guarda nada.
+
 Hojas: `I` reposo, `A` ataque, `S` habilidad, `U` ultimate, `B` pose de ultimate. `fotos/` y `sal_limpio/` no entran a git.
 
 Ids: mary, rider, lana, brisa, astra, garra (Freya), ovillo (Aurora), brigid (Bridget), centella, lienza, atena, lubu, kagura, thordis, zenobia, cipria, apolonia, adama, susanoa, sora, rin, yuzu, tama, mika, pip, nori, kiko.
