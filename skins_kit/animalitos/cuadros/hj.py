@@ -7,7 +7,9 @@ def main():
         for i in ids:
             sel=[]
             for t in sys.argv[2:] or KS(i):
-                q=t.split(':');k=q[0];n=meta(i,k)[3];a,b=(0,n-1)
+                q=t.split(':');k=q[0]
+                if not meta(i,k):continue
+                n=meta(i,k)[3];a,b=(0,n-1)
                 if len(q)>1 and q[1]:p=q[1].split('-');a=int(p[0]);b=int(p[-1])
                 st=int(q[2]) if len(q)>2 else 1;sel+=[(k,j) for j in range(a,min(n,b+1),st)]
             tira(i,sel,f'{FOTOS}h_{i}.png',z=z,ancho=an,orig=og,ex=ex)
