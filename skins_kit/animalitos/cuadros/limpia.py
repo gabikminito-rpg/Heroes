@@ -36,7 +36,15 @@ def careta2(f):
     if not hasattr(f,'_ca'):
         m=f.on&(f.L<.42)&(f.s<.55)&(Y(f)>.5)&(Y(f)<15)&~((f.X<8)&(f.k!='A')&(f.k!='U'));m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_CLOSE,el(4))>0;m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,el(6))>0;f._ca=cc(m,150)[0]
     return f._ca
-LIM['brigid']=dict(quita=(5,),enc=lambda f:espada(f,.8,2.3),prop=lambda f:careta2(f),limpia=lambda f:f.b(8,f.ych,21,f.ych+13),sinlin=1,propcab=lambda f:1)
+CAM['brigid']=dict(A={7:6,8:10,9:10},S={7:6,8:10,9:10,29:28,30:33,31:33,32:33,48:47,49:50,51:52,57:56,61:60,63:62,64:66,65:66},U={5:4,8:9,19:18,20:23,21:23,22:23,24:23,25:26})
+def brcar(f):
+    m=careta2(f);r=f.k=='I' or f.k=='A' and f.j<7 or f.k=='S' and (f.j<6 or 24<=f.j<=28 or f.j>65) or f.k=='U' and f.j<21
+    return m&(f.X>18.5) if r else m&(f.X>13) if f.k=='S' else m
+def brfx(f):
+    b=REG['brigid']['fx'](f)
+    return b&~f.b(7,f.ych+.6,21.4,f.ych+10) if de(f,'U',26,71) else b
+LIM['brigid']=dict(quita=(5,),enc=lambda f:espada(f,.8,2.3),prop=brcar,fx=brfx,limpia=lambda f:f.b(8,f.ych,21,f.ych+13),sinlin=1,propcab=lambda f:1,
+ ropa2=lambda f:f.on&(f.s<.3)&(f.L>.3)&((Y(f)>12.6)&(f.k!='A' or f.j<7)|f.b(1.5,f.ych-1,10,f.ych+4)&bool(de(f,'U',30,71)))&~espada(f,.8,2.3)&~brcar(f))
 # ---- Rider
 def seg(f,x0,y0,x1,y1,w):
     dx,dy=x1-x0,y1-y0;t=np.clip(((f.X-x0)*dx+(f.Y-y0)*dy)/(dx*dx+dy*dy),0,1);return np.hypot(f.X-x0-t*dx,f.Y-y0-t*dy)<=w
