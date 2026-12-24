@@ -1178,6 +1178,7 @@ header .res{display:none}
 header{pointer-events:none}
 
 #panel.stm{padding:0!important;overflow:hidden!important}
+#app #sheet.nuw #panel.stm{overflow:hidden auto!important}
 .stv{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#241a3a}
 .stv #stcv{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
 .stk{position:absolute;top:6px;z-index:2;border:0;border-radius:12px;padding:6px 10px;font:700 12px Fredoka,sans-serif;background:#140f28cc;color:#fff;min-height:30px}
@@ -8890,7 +8891,7 @@ const NUM={torre:['Torre','bgc_49','b_torre'],mazmorra:['Mazmorra de oro','bgc_3
   const TL=Object.keys(DGS).filter(k=>k.indexOf('tt_')===0&&(!unlOk('titanes')||ttOk(k.slice(3)))),tk=TL[Math.floor(Date.now()/864e5)%TL.length]||'tt_rider',tn=tk.slice(3),kt=['gold','cores','gems'].reduce((a,k)=>a+s.dkeys[k],0);
   const sub=k=>{const b=STB[k];return !unlOk(k)?'Etapa '+stLabelOf(UNL[k]):b.k?(s.dkeys[b.k]>0?'Quedan '+s.dkeys[b.k]:'Mañana'):k==='torre'?'Piso '+s.tower:b.sub()};
   const po=k=>{const m=NUM[k];return `<button class="stn2 nmp${unlOk(k)?'':' nl'}" data-n="${k}" style="background-image:url(a/${m[1]}.webp)"><span class="nmi">${m[2]?uj(m[2],96,120):ux('i-chest',74)}</span><em>${sub(k)}</em><b>${m[0]}</b></button>`};
-  return `<div class="nu n-mod stv"><div class="ntel"></div>${ncur([ux('s-key',17),kt])}<div class="nmar"><b>Hoy en cartelera</b><strong>${STMK.filter(k=>unlOk(k)).length} funciones</strong></div>
+  return `<div class="nu n-mod stv"><div class="ntel"></div>${ncur([ux('s-key',17),kt])}<div class="nmar"><b>Hoy en cartelera</b><strong>${(n=>n===1?'1 función':n+' funciones')(STMK.filter(k=>unlOk(k)).length)}</strong></div>
   <button class="stn2 nmt${unlOk('titanes')?'':' nl'}" data-n="titanes" style="background-image:url(a/bg${tk}.webp)"><span class="nmi">${uj(tk,190,230)}</span><strong>Titán<br>${RD[tn]?RD[tn].n:''}</strong><em>${unlOk('titanes')?(ttDot()?'¡Función nueva!':sub('titanes')):sub('titanes')}</em></button>
   ${crCard()}<div class="nmg">${['torre','mazmorra','boveda','horda'].map(po).join('')}</div>
   <button class="nml" data-nu="calle">Pasear por la calle de los gatitos</button></div>`}}
