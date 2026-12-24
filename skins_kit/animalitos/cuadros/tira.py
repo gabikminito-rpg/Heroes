@@ -8,7 +8,9 @@ def uno(q):
     try:s=motor2.viste(i,k,j)
     except Exception as e:
         import traceback;return q,None,traceback.format_exc()[-600:]
-    o=np.pad(hoja(i,k)[j],((G,G),(G,G),(0,0)));m=(s[...,3]>40);ys=np.where(m.any(1))[0];xs=np.where(m.any(0))[0];f=P[i][k][j];R=D[i];cx=int(G+R['o'][0]+f[0]+R['op'][0]*R['u'][0]);cy=int(G+R['o'][1]+f[1])
+    o=np.pad(hoja(i,k)[j],((G,G),(G,G),(0,0)));m=(s[...,3]>40);ys=np.where(m.any(1))[0];xs=np.where(m.any(0))[0]
+    if not len(ys):return q,np.zeros((40,60,3),np.uint8),None
+    f=P[i][k][j];R=D[i];cx=int(G+R['o'][0]+f[0]+R['op'][0]*R['u'][0]);cy=int(G+R['o'][1]+f[1])
     x0,x1=max(xs[0],cx-ANC),min(xs[-1]+1,cx+ANC);y0,y1=max(ys[0],cy-75),min(ys[-1]+1,cy+215);b=np.s_[y0:y1,x0:x1];a=sob(s)[b]
     if orig:a=np.hstack([sob(o)[b],a])
     return q,a,None

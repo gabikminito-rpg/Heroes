@@ -2,6 +2,9 @@
 import numpy as np
 from reglas import *
 LIM={}
+# cuadros de paso (barridos por el movimiento): se usa el cuadro vecino, que si esta nitido
+CAM={}
+CAM['garra']=dict(A={2:1,3:4,20:21},S={24:23,47:46,48:49},U={22:21,36:35})
 LIM['mary']=dict(tela=(0,))
 LIM['susanoa']=dict(tela=(0,))
 LIM['tama']=dict(casco=lambda f:1,cprop=1.2)
@@ -19,6 +22,7 @@ LIM['mika']=dict(frenteA=lambda f,q:(q['ropa']|q['lin'])&((f.X<8.6)|(f.X>19.6))&
 for q in ('lana','brisa','astra','garra','ovillo','brigid'):LIM.setdefault(q,{})
 LIM['astra'].update(r1=7,r2=5)
 from espada import espada
+from motor2 import casco,ero,K
 import cv2
 def poli(f,P):
     m=np.zeros(f.on.shape,np.uint8);cv2.fillPoly(m,[np.array([[x*f.u+0+Gx(f),y*f.uv+Gy(f)] for x,y in P],np.int32)],1);return m>0
@@ -119,15 +123,28 @@ LIM['lienza']=dict(cprop=.8,ropa2=lambda f:(lman(f)&~lpin(f)) if f.k=='U' else c
 def hacha2(f):
     from motor import cc,dil,el
     if not hasattr(f,'_ha'):
-        torso=f.b(9.6,f.ych+.6,20.4,f.ych+15)|(Y(f)>11)&(f.X<20)&(f.k!='U');m=f.gri(.22,.38,.93)&f.on&((f.k!='A')|(f.v<.86))&~torso&~((f.h>8)&(f.h<60)&(f.s>.08));m=cc(m,30)[0];q=dil(m,5,el)&f.on&~f.piel&(f.s<.45)|m
-        f._ha=q|f.col(5,32,.35,.85,.15,.62)&dil(m,16,el)&~f.A_&(f.X>(20 if f.k=='I' else -9))&~f.piel&~torso
+        torso=f.b(9.6,f.ych+.6,20.4,f.ych+15)|(Y(f)>11)&(f.X<20)&(f.k!='U');m=f.gri(.22,.38,.93)&f.on&((f.k!='A')|(f.v<.86))&~torso&~((f.h>8)&(f.h<60)&(f.s>.08))
+        if de(f,'A',21,53):m&=f.Y>f.ych-5   # destellos junto al pelo: no son hacha
+        m=cc(m,30)[0];q=dil(m,5,el)&f.on&~f.piel&(f.s<.45)|m
+        w=dil(casco(m,30,99999,f),4,el)     # lo cafe pegado al metal es amarre; el resto que cae en la capucha es pelo
+        q|=f.col(5,32,.35,.85,.15,.62)&dil(m,16,el)&~f.A_&(f.X>(20 if f.k=='I' else -9))&~f.piel&~torso&(w|~f.H_)
+        f._ha=q&(w|~(f.H_|f.A_))
+        if de(f,'U',40,68):f._ha=hachau(f)
     return f._ha
+HACHA_U=[(24.3,29.4),(32,31.4),(32,28.4),(37,28.6),(39,31),(39,36),(37.6,37),(37.8,41.6),(33,42),(28.2,39.8),(25.4,36.2),(31,35.4),(24.3,32.6)]   # ultimate 40-68: el hacha queda clavada entre las llamas
+def hachau(f):return poli(f,HACHA_U)&f.on&~((f.v>.58)&(f.s>.45))&~f.col(35,80,.12,1,.55)&~f.col(33,85,.3) if de(f,'U',40,68) else np.zeros_like(f.on)
 def gfx(f):
     b=REG['garra']['fx'](f)
+    if de(f,'S',38,45):b|=f.col(0,45,.6,1,.5)&(f.X>22)|f.col(345,360,.6,1,.5)&(f.X>22)
     if de(f,'U',11,39):b|=f.col(42,80,.2,1,.6)&(np.abs(f.X-14)>8)
-    if de(f,'S',26,53) or de(f,'U',40,68):b|=f.on&((Y(f)>18.2)|(np.abs(f.X-16)>19)&(f.s>.25))
-    return b
-LIM['garra']=dict(r1=5,r2=4,prop=hacha2,pelo=lambda f:f.col(0,26,.3,.72,.14,.52)&((f.Y<f.ych+1.6)|((f.X<9.4)|(f.X>25))&(Y(f)<10.5))&~hacha2(f),fx=gfx,cprop=.8)
+    if de(f,'S',26,53) or de(f,'U',40,68):
+        q=f.on&((Y(f)>18.2)|(np.abs(f.X-16)>19)&(f.s>.25))
+        if f.k=='U':q&=~((f.X>1.5)&(f.X<24)&~((f.X>10)&(f.X<17))&(Y(f)<20.8)&(f.v<.62))   # las botas llegan hasta el piso
+        b|=q
+        if f.k=='U':b&=~((f.X>1.5)&(f.X<24.4)&(Y(f)>4)&(Y(f)<20.4)&(f.h<34)&(f.s<.7)&~((f.X>10)&(f.X<17)&(Y(f)>16)))
+    if f.k=='A' and not 17<=f.j<=36:b&=~f.b(10,f.ych+2,20,f.ych+16)
+    return b&~hachau(f)
+LIM['garra']=dict(fxatras=lambda f:~f.A_&(Y(f)<-1)&bool(de(f,'U',15,40) or de(f,'A',14,18)),ropa2=lambda f:f.b(10,f.ych+4,19,f.ych+13)&~hacha2(f)&(f.k=='A'),r1=5,r2=4,sinlin=1,cara={'S':{j:30 for j in range(31,47)},'U':{j:27 for j in range(28,37)}},prop=hacha2,pelo=lambda f:f.col(0,26,.3,.72,.14,.52)&((f.Y<f.ych+1.6)|((f.X<9.4)|(f.X>25)&(not de(f,'U',5,37)))&(Y(f)<(6.6 if de(f,'S',25,47) else 10.5)))&~hacha2(f),fx=gfx,cprop=.8)
 # ---- Lana: oveja sin pedazos de vestido, cayado completo con su mono
 def ove2(f):
     from motor import cc,dil,el
@@ -201,4 +218,20 @@ LIM['thordis']=dict(fx=lambda f:tfx(f)|(f.on&(f.X>18.6)&(Y(f)>3.2)&(Y(f)<9.6) if
  guante=lambda f:tgu(f)|f.on&(f.L<.42)&f.col(0,48,.12,1,.1,.62)&(Y(f)>-9)&(Y(f)<12)&((f.X>18)&~((Y(f)>4)&(f.X<20))|(Y(f)<-1)|(f.X<7)&(Y(f)<9)&~de(f,'A',5,22)*1>0),
  ropa=lambda f:(REG['thordis']['ropa'](f)|f.col(8,45,.2,1,.1,.62)&(Y(f)>-1)|f.on&(f.v<.6)&~((f.s>.58)&(f.v>.25))&(f.X<8)&(Y(f)>0)&(Y(f)<9)&de(f,'B',17,36))&~((f.X>20.6)&(Y(f)>3.4)&de(f,'A',5,22)),ropa2=tgu,frenteA=lambda f,m:tgu(f),alzada=lambda f:(f.Y<f.ych+1)&(f.k=='B') if f.k=='B' else cero(f))
 # ---- Centella
-LIM['centella']=dict(fx=lambda f:REG['centella']['fx'](f)&~(f.A_&((f.h<50)|(f.v<.86)))&~((f.h<44)&(f.X<9.6)&(np.abs(f.Y-15)<8)&de(f,'U',13,23)),solofx=lambda f:de(f,'S',21,23),brazo=lambda f:(f.Y>f.ych-1.5)|de(f,'U',13,23)*(f.X<9.6)*(f.Y>4),alzada=lambda f:de(f,'U',13,23)*np.ones_like(f.on)>0)
+CAM['centella']=dict(S={13:12},U={14:13,15:16})
+def borra(f,m):
+    f.on=f.on&~m;f.al=np.where(m,0,f.al).astype(f.al.dtype);f.o=f.o.copy();f.o[m]=0;f.a=f.a.copy();f.a[m]=0
+def cepre(f):   # la punta del liston rojo que cuelga a la izquierda no va con la capucha
+    if f.k=='I' or f.k=='A' and (f.j<2 or f.j>54):borra(f,(f.X<8.2)&(np.abs(Y(f)+.5)<2.6)&f.on)
+def cefx(f):
+    b=REG['centella']['fx'](f)&~(f.A_&((f.h<50)|(f.v<.86)))&~((f.h<44)&(f.X<9.6)&(np.abs(f.Y-15)<8)&de(f,'U',13,23))
+    if f.k in 'US':b|=f.A_&f.col(50,100,.12,1,.35)&(f.X>f.R['op'][0]+5.6)
+    return b
+def cefin(f):   # dedos de la garra gigante
+    if not de(f,'U',13,22):return
+    e=f.e_;c=f.c;w=f.piel.astype(np.float32)*(f.X<9.6);b=cv2.blur(f.L*w,(c*4,c*4))/(cv2.blur(w,(c*4,c*4))+1e-6);li=(w>0)&(f.L<b-.045)&ero(w>0,int(c*.8))
+    m=(e.c(li)>=.3)&f.Sc&~f.ring;m=comp2(m,2);t=e.up(m)&(f.a[...,3]>0)&(f.a[...,0]>200)&(f.a[...,2]>150);f.a[t]=(*K(f.R['mano'][1]),255)
+def comp2(m,n):
+    from motor2 import comp
+    return comp(m,n,4)
+LIM['centella']=dict(fx=cefx,pre=cepre,fin=cefin,cara={'S':{**{j:4 for j in range(5,13)},**{j:34 for j in range(24,36)}}},fxatras=lambda f:~f.A_&(Y(f)<-1)&(f.k in 'US'),solofx=lambda f:de(f,'S',14,23),brazo=lambda f:(f.Y>f.ych-1.5)|de(f,'U',11,23)*(f.X<9.6)*(f.Y>4),alzada=lambda f:de(f,'U',13,23)*np.ones_like(f.on)>0,ropa=lambda f:REG['centella']['ropa'](f)|f.col(335,14,.55,1,.2)&(f.X<8)&(Y(f)>-8)&bool(de(f,'U',11,13)))

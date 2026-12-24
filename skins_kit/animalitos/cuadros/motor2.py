@@ -40,8 +40,11 @@ def viste(i,k,j,fx=True,det=None):
     try:
         from limpia import LIM
     except ImportError:LIM={}
+    from limpia import CAM
+    j=CAM.get(i,{}).get(k,{}).get(j,j)
     f=Cu(i,k,j);R=f.R;C=R['C'];g=dict(REG[i]);g.update(LIM.get(i,{}));c=f.c=g.get('c',f.c);ych=f.ych;fina=i in FINAS
     if f.ov.get('vacio'):return f.a
+    if 'pre' in g:g['pre'](f)   # quita del original algo que estorba (liston suelto, etc.)
     # ---- clases (igual que antes)
     if g.get('solofx') and g['solofx'](f):
         f.FX=f.o.copy();return g['tinte'](f,f.FX) if 'tinte' in g else f.o
