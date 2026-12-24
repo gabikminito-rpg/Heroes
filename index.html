@@ -2587,6 +2587,19 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 @media(prefers-reduced-motion:reduce){.ncar.ne,#evRail.op .nrlp{animation:none!important}}
 /* inicio: el punto rojo solo sale donde hay algo por cobrar (Misiones, Regalitos, Correo, Navidad, Mapa) */
 #app#app#app.lob nav [data-tab=sq].dot:not(.lk)::after,#app#app#app.lob nav [data-tab=modes].dot:not(.lk)::after,#app#app#app.lob nav [data-tab=rec].dot:not(.lk)::after,#app#app#app.lob .lbb[data-go=m_shop].dot:not(.lk)::after,#app#app#app.lob .lbb[data-go=m_evb].dot:not(.lk)::after{display:none!important}
+/* Libreta de Pip y botón de ayuda */
+.ayb{pointer-events:auto;width:30px;height:30px;padding:0;margin-left:8px;border:3px solid #17110a;border-radius:50%;background:#ffc93f;color:#17110a;font:400 17px/1 "Lilita One",sans-serif;text-shadow:none;vertical-align:3px;position:relative}
+.ayb::after{content:"";position:absolute;inset:-8px}
+#scrHead>.ayb{position:absolute;left:56px;top:max(16px,calc(env(safe-area-inset-top) + 7px));margin:0}
+#mbox .libb h3{margin:14px 0 6px;font:400 18px/1.1 "Lilita One",sans-serif;color:#8a6a3c}
+#mbox .libb .lbg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#mbox .libb .lbg button{min-height:46px;padding:7px 9px;border:3px solid #17110a;border-radius:12px;background:#fffdf6;color:#17110a;font:400 15.5px/1.1 "Lilita One",sans-serif;text-align:left}
+#mbox .libb .lbg button small{display:block;margin-top:3px;font:600 12.5px/1.1 Fredoka,sans-serif;color:#7b5a30}
+#mbox .libb .lbg .no{background:#e9dcbc;color:#6b5a3c}
+#mbox .libb p{margin:0 0 10px;font:500 15.5px/1.38 Fredoka,sans-serif;color:#3a2a14;text-align:left}
+#mbox .libb .sg{padding:9px 11px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;font-weight:600}
+#mbox .nnt.vun{display:inline-block;padding:7px 14px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;color:#17110a;font:400 18px/1.15 "Lilita One",sans-serif}
+
 </style><!--nu-->
 </head>
 <body>
@@ -3216,6 +3229,8 @@ let TEST=false;
 const ENE={
  base:{hp:28,hpG:1.17,atk:3,atkG:1.15},
  cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
+ /* arranque rápido, por tramos [etapa, cuánto]: h = vida, a = golpe. En la 36 ya es la curva normal; de ahí al 60 sube un poco porque el equipo de 6 piezas da más fuerza que el de antes */
+ aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.05],[120,1.1],[220,1.08],[350,1.05],[600,1]],a:[[1,.7],[20,.8],[36,1]]},
  ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
  lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
@@ -3242,13 +3257,13 @@ for(const[k,v]of Object.entries(fresh()))if(k!=='own'&&v&&typeof v==='object'&&!
 if(!s.dk3){s.dk3=1;if(s.dkeys)for(const k in s.dkeys)s.dkeys[k]=Math.max(s.dkeys[k],3)}
 try{const r0=localStorage.getItem(KEY);if(r0){const o0=JSON.parse(r0);if(!o0.tut){s.tut={s:0,d:1};s.tf=1}}}catch(e){}
 if(!s.tut.v){if(!s.tut.d){if(s.tut.s>=31)s.tut.s+=15;else if(s.tut.s>=28)s.tut.s=28}s.tut.v=2}
-if(s.adm===undefined)s.adm=TEST?1:0;TEST=!!s.adm;
+s.adm=0;TEST=false;
 for(const r of ROSTER)if(TEST&&ART[r.id]&&!s.own[r.id]&&r.r!=='LIM')s.own[r.id]={l:1,c:0,p:0};s.ess=s.ess||0;
 for(const id in s.own){const o=s.own[id];if(o.c==null){o.c=Math.min(10,Math.max(0,(o.s||1)-1));o.p=0}delete o.s;if(o.p==null)o.p=0}
 if(!s.lvRef){let rf=0;for(const st of STATS){const lv=(s.lv&&s.lv[st.k])||0;for(let k=0;k<lv;k++)rf+=st.b*st.g**k}
   for(const id in s.own){const o=s.own[id],r=ROSTER.find(q=>q.id===id),cap=40+2*o.c;if(r)while(o.l>cap){o.l--;rf+=20*1.18**(o.l-1)*(r.r==='LIM'?4:r.r==='LR'?3:r.r==='UR'?2:r.r==='SSR'?1.5:r.r==='SR'?1.2:1)}}
   s.lv={atk:0,hp:0,crit:0,gold:0};s.lvRef=1;rf=Math.floor(rf);if(rf>0){s.gold+=rf;setTimeout(()=>toast('Quitamos Mejorar: te devolvimos '+fmt(rf)+' de oro'),2500)}}
-s.team=(s.team||[]).filter(id=>ART[id]&&s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'];s.gems=Math.max(s.gems||0,99999);
+s.team=(s.team||[]).filter(id=>ART[id]&&s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'];/* las gemas de prueba (99,999 en cada entrada) se van una sola vez */if(!s.gq){s.gq=1;s.gems=Math.min(s.gems||0,3000)}
 const ALB={on:false,go:0,rep:0,y:1,d:1,id:null,bak:null,tmp:[]};
 const STV={mapAt:'torre',list:0,raf:0,imgs:null,cats:null,pl:null,cam:0,t0:0,pend:null,mark:null,birds:null,lab:[]};
 const STM={"w": 5884, "h": 756, "base": 634, "b": [{"n": "torre", "x": 470, "w": 180, "h": 384}, {"n": "mazmorra", "x": 1328, "w": 324, "h": 240}, {"n": "boveda", "x": 2090, "w": 288, "h": 258}, {"n": "horda", "x": 3038, "w": 312, "h": 300}, {"n": "tienda", "x": 4080, "w": 300, "h": 264}, {"n": "mapa", "x": 4892, "w": 324, "h": 228}]};
@@ -3283,8 +3298,9 @@ const regMul=()=>ENE.reg[Math.floor((s.stage-1)/10)%7]||1;
 const stE=()=>s.stage+DFO[DFV],regE=()=>ENE.reg[Math.floor((stE()-1)/10)%7]||1;
 /* v-bal: hasta la etapa ENE.cv.n (capítulo 3) todo sube como siempre; de ahí en adelante sigue al mismo paso pero cada vez más despacio, para que los 60 capítulos se puedan pasar. h vida, a daño, g oro, d vida de mazmorras y horda: entre más alto el número, más sube. Normal y Difícil no cambian. Si se agregan tomos u otra fuerza nueva, basta con volver a medir y subir h */
 const stCv=(n,g,k)=>{const c=ENE.cv.n;return DFV||n<=c?g**(n-1):g**(c-1)*(1+(n-c)*Math.log(g)/k)**k};
-const enemyHp=()=>ENE.base.hp*stCv(stE(),ENE.base.hpG,ENE.cv.h)*regE()*DFM[DFV].h;
-const enemyAtk=()=>ENE.base.atk*stCv(stE(),ENE.base.atkG,ENE.cv.a)*regE()*DFM[DFV].a;
+const ajK=(L,n)=>{for(let i=1;i<L.length;i++)if(n<L[i][0]){const a=L[i-1],b=L[i];return n<=a[0]?a[1]:a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}return L[L.length-1][1]};
+const enemyHp=()=>ajK(ENE.aj.h,stE())*ENE.base.hp*stCv(stE(),ENE.base.hpG,ENE.cv.h)*regE()*DFM[DFV].h;
+const enemyAtk=()=>ajK(ENE.aj.a,stE())*ENE.base.atk*stCv(stE(),ENE.base.atkG,ENE.cv.a)*regE()*DFM[DFV].a;
 const goldCv=()=>stCv(s.stage,1.2,ENE.cv.g),dunCv=()=>stCv(s.stage,1.2,ENE.cv.d);
 /* v73: cada héroe tiene su vida; hp = la suma de las vidas de los héroes */
 const HH={};const hhW=id=>/Tanque|Puños del bosque/.test(RD[id].role||'')?1.4:1;
@@ -4373,8 +4389,8 @@ function vicWin(first,wq){const o=VST;if(!VIC||!o||mode!=='farm')return;wq=wq||0
     cr=`<div class="vcr"><span class="${o.c[0]?'':'no'}"><i>⚔️</i>Ganar</span><span class="${o.c[1]?'':'no'}"><i>❤️</i>Vida +50%</span><span class="${o.c[2]?'':'no'}"><i>⏱️</i>${o.lim} rondas</span></div>`,
     nt=o.chap&&!o.dd?`<p class="note">${escH(regName(n-1))} quedó libre · Sigue: <b>${escH(regName(n))}</b></p>`:'',
     L=vicList(o),mv=L.length&&L[0][1]>0&&RD[L[0][0]]?`<div class="vmvp">${vicFace(L[0][0])}<div><small>👑 MVP</small><b>${escH(RD[L[0][0]].n)}</b></div><em>${fmt(L[0][1])}</em></div>`:'',
-    tut=!s.tut.d,btns=tut?[['Seguir','vlb']]:[['Lobby','vlb'],['Siguiente etapa','vnx']];
-  showModal(`<div class="rsw vic"><div class="rsst">${[0,1,2].map(i=>`<i class="${i<o.st?'on':''}" style="--d:${first?.3+i*.23:0}s">★</i>`).join('')}</div><h2>${tl}</h2>${nt}${cr}${mv}<div class="obg">${o.rw}</div><button class="vstb" data-m="vst">📊 Ver estadísticas</button></div>`,btns,
+    un=!o.dd&&UNLN[o.cs+1]&&s.stage===o.cs+1?`<p class="note vun">Se abrió: <b>${UNLN[o.cs+1]}</b></p>`:'',tut=!s.tut.d||lecPend(),btns=tut?[['Seguir','vlb']]:[['Lobby','vlb'],['Siguiente etapa','vnx']];
+  showModal(`<div class="rsw vic"><div class="rsst">${[0,1,2].map(i=>`<i class="${i<o.st?'on':''}" style="--d:${first?.3+i*.23:0}s">★</i>`).join('')}</div><h2>${tl}</h2>${nt}${un}${cr}${mv}<div class="obg">${o.rw}</div><button class="vstb" data-m="vst">📊 Ver estadísticas</button></div>`,btns,
     {vst:()=>vicStats(),vlb:()=>{VIC=0},vnx:()=>{VIC=0;ULK=1;stGo()}})}
 function vicStats(){const o=VST;if(!o)return;const L=vicList(o),mx=Math.max(1,...L.map(x=>x[1])),tot=Math.max(1,L.reduce((a,x)=>a+x[1],0));
   const tile=(ic,v,l)=>`<div><i>${ic}</i><b>${v}</b><small>${l}</small></div>`;
@@ -6098,9 +6114,9 @@ function setOpen(){
     vib:()=>{s.vib=s.vib!==0?0:1;if(s.vib)vib(40);save();setOpen()},
     albopen:()=>albOpen(),kbtest:()=>kbTest(),aptest:()=>apTest(),tutrp:()=>tutReplay(),
     admtg:()=>{if(s.adm){showModal('<h2>¿Apagar modo administrador?</h2><p>Tus gemas quedan en 0 y te quedas solo con los héroes que conseguiste jugando. Lo puedes volver a prender aquí.</p>',[['Cancelar','setback'],['Apagar','admoff']],{setback:()=>setOpen(),admoff:()=>{admSet(0);setOpen()}});return}admSet(1);setOpen()},
-    reset:()=>showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','setback'],['Borrar','doreset']],{setback:()=>setOpen(),doreset:()=>{s=fresh();try{localStorage.removeItem(KEY)}catch(e){}hp=maxHp();foes=[];shots=[];mode='farm';buildSkills();togs();setTab('sq')}})};
+    reset:()=>showModal('<h2>¿Borrar progreso?</h2><p>Se pierde todo lo guardado en este navegador.</p>',[['Cancelar','setback'],['Borrar','doreset']],{setback:()=>setOpen(),doreset:()=>{s=fresh();try{localStorage.removeItem(KEY)}catch(e){}try{location.reload();return}catch(e){}hp=maxHp();foes=[];shots=[];mode='farm';buildSkills();togs();setTab('sq')}})};
   const b=(a,t,c)=>`<button class="setb${c?' '+c:''}" data-m="${a}">${t}</button>`;
-  showModal(`<div class="setp"><h2>Ajustes</h2><div class="setti">Título <b>${escH(curTit().n)}</b></div><div class="setg">${b('snd','Sonido: '+(s.snd?'sí':'no'))}${vibOk()?b('vib','Vibración: '+(s.vib!==0?'sí':'no')):''}${b('albopen','Laboratorio de ataques')}${b('aptest','Probar electrodomésticos')}${b('admtg','Administrador: '+(s.adm?'sí':'no'))}${s.tut.d?b('tutrp','Repetir la guía'):''}${b('reset','Borrar progreso','dg')}</div><p class="note">Tu avance se guarda solo en este teléfono.</p></div>`,[['Cerrar','close']],acts)}
+  showModal(`<div class="setp"><h2>Ajustes</h2><div class="setti">Título <b>${escH(curTit().n)}</b></div><div class="setg">${b('snd','Sonido: '+(s.snd?'sí':'no'))}${vibOk()?b('vib','Vibración: '+(s.vib!==0?'sí':'no')):''}${b('albopen','Laboratorio de ataques')}${b('aptest','Probar electrodomésticos')}${s.tut.d?b('tutrp','Repetir la guía'):''}${b('reset','Borrar progreso','dg')}</div><p class="note">Tu avance se guarda solo en este teléfono.</p></div>`,[['Cerrar','close']],acts)}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.tab;if(tutLock(t)){toast(tutLockMsg(t));return}
   if(t==='menu'){setOpen();return}
   if(t==='mail'){mailOpen();return}
@@ -7079,7 +7095,7 @@ const LAY={
   card('Horda de gemas','Nv. '+dlv('gems')+' · Llaves '+s.dkeys.gems,'Aguanta 30 s: cada nivel, enemigos más duros y más gemas',en('dhd',s.dkeys.gems<1))+
   card('Torre','Piso '+s.tower,'300 pisos · un jefe cada 5',en('tower',false))+
   card('Arena y gremio','','No están en este prototipo','','off')+`</div>`},
- menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button>${vibOk()?`<button class="btn ghost" data-act="vib">Vibración: ${s.vib!==0?'sí':'no'}</button>`:''}<button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="aptest">🔌 Probar electrodomésticos</button><button class="btn ghost" data-act="admtg">Modo administrador: ${s.adm?'sí':'no'}</button>${s.tut.d?'<button class="btn ghost" data-act="tutrp">Repetir la guía</button>':''}<button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
+ menu:()=>sumb(`Título <b>${curTit().n}</b>`)+`<div class="setl"><button class="btn ghost" data-act="snd">Sonido: ${s.snd?'sí':'no'}</button>${vibOk()?`<button class="btn ghost" data-act="vib">Vibración: ${s.vib!==0?'sí':'no'}</button>`:''}<button class="btn ghost" data-act="albopen">🧪 Laboratorio de ataques</button><button class="btn ghost" data-act="aptest">🔌 Probar electrodomésticos</button>${s.tut.d?'<button class="btn ghost" data-act="tutrp">Repetir la guía</button>':''}<button class="btn ghost" data-act="reset">Borrar progreso</button></div><p class="note">Tu avance se guarda solo en este teléfono.</p>`,
  m_quest:()=>{const ord=q=>{const v=s.dq[q.k]>=q.g,c=s.dqc.includes(q.k);return c?2:v?0:1};const nc=DQ.filter(q=>qOk(q)&&!s.dqc.includes(q.k)).length;
   return qTabs()+'<div class="gqsp"></div>'+gqHead('📜','Misiones diarias','Se reinician cada día · completa para ganar actividad')+qBar('Actividad diaria',`${dPts()}/100`,dPts(),DCH,s.dqb,'dqbox')+[...DQ].sort((a,b)=>ord(a)-ord(b)).map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
    return gqCard(q.k,q.n,v,q.g,[['<span class="ico gm"></span>','20'],['⭐','+'+q.p]],v>=q.g&&!c,c,'dq')}).join('')+`<div class="gqaw"><canvas class="gqm" data-r="btn" data-h="kiko" data-fy="6" data-cl="${s.dqc.length+s.dqb.length}" data-can="${nc?1:0}"></canvas><button class="gqall" data-act="dqclaim" ${nc?'':'disabled'}>Reclamar todo${nc?' ('+nc+')':''}</button></div>`},
@@ -7527,7 +7543,7 @@ function stoRe(ch){const done=ch*10<s.stage,ks=['a','b','c'].map(x=>ch+x).filter
 function stGo(){if(mode!=='farm')return;if(stoNeed())return;fwrap.classList.remove('show');difIn();s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true;else difOut()}
 function prepClose(go){PRP.on=false;if(PRP.el){PRP.el.remove();PRP.el=null}if(!go&&RPL&&mode==='farm'&&!fighting){s.stage=RPL.st;s.kills=RPL.k;s.bossFail=RPL.bf;RPL=null}}
 function prepOpen(){if(PRP.on)return;const P=pwr(),el=document.createElement('div');el.id='prep';
-  el.innerHTML=difWith(s.dif&&difOk(s.dif)?s.dif:0,()=>{const Rp=recPow();return `<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}${DFV?' · '+DIFN[DFV]:''}${RPL?' · Repetición sin premios':''}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>${s.kills>=NEED?'Jefe':'Enemigos'}</small><b>${s.kills>=NEED?escH(bossName()):Math.min(s.kills,NEED)+'/'+NEED}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`});
+  el.innerHTML=difWith(s.dif&&difOk(s.dif)?s.dif:0,()=>{const Rp=recPow();return `<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}${DFV?' · '+DIFN[DFV]:''}${RPL?' · Repetición sin premios':''}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>${s.kills>=NEED?'Jefe':'Enemigos'}</small><b>${s.kills>=NEED?escH(bossName()):(s.tb?stComp()[0].length:Math.min(s.kills,NEED)+'/'+NEED)}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`});
   el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest&&e.target.closest('[data-pp]');if(!b){if(e.target===el)prepClose();return}if(b.dataset.pp==='go')prepGo();else prepClose()});
   $('#app').appendChild(el);PRP.el=el;PRP.on=true;PRP.t=0;s.team.forEach(id=>{try{warmHero(id)}catch(e){}});
   let prev=performance.now();const step=now=>{if(!PRP.on)return;const dt=Math.min(.1,(now-prev)/1000);prev=now;prepDraw(dt);requestAnimationFrame(step)};requestAnimationFrame(step)}
@@ -7758,7 +7774,9 @@ function chapClear(cs){const n=Math.ceil(cs/10);setTimeout(()=>{if(mode!=='farm'
 
 /* ===== v90: desbloqueos por etapa y guía nueva (Pip) ===== */
 /* etapa de Fácil (s.stage) en la que se abre cada cosa */
-const UNL={rec:2,sq:2,lh:2,x2:3,auto:3,m_quest:4,m_shop:5,modes:6,torre:6,eq:7,m_inv:7,mazmorra:8,boveda:11,horda:21,cruzada:31,m_story:11,m_week:21,m_ach:21,m_cal:11,m_rk:11,m_fr:11,dif:11,map:11,m_lab:11,tienda:5,mapa:11,titanes:91};
+const UNL={rec:2,sq:2,lh:2,x2:3,auto:3,m_quest:4,m_shop:5,tienda:5,modes:6,torre:6,eq:7,m_inv:7,m_tal:7,mazmorra:8,m_cal:9,m_xm:10,m_pass:11,dif:12,boveda:13,m_lab:14,map:15,mapa:15,m_guide:16,m_story:17,m_fair:18,m_col:19,horda:21,m_ach:22,m_week:23,m_evb:25,m_rk:27,m_fr:27,cruzada:31,titanes:91};
+/* nombre de lo que se abre en cada etapa (ventana de victoria y Libreta) */
+const UNLN={2:'Reclutar y Escuadrón',3:'x2 y AUTO',4:'Misiones',5:'Tienda',6:'Modos y la Torre',7:'Equipo: El taller',8:'Mazmorra de oro',9:'Regalitos de 7 días',11:'Pase mensual',12:'Dificultad Normal',13:'Bóveda de núcleos',14:'Laboratorio',15:'Mapa',16:'Guía del novato',17:'Historia',18:'Feria nocturna',19:'Colección y títulos',21:'Horda de gemas',22:'Logros',23:'Misiones semanales',25:'Jefes de la semana',27:'Ranking y Amigos',31:'Cruzada',91:'Titanes'};
 const unlSt=()=>s.dfz?s.dfz.h:RPL?RPL.st:s.stage;/* en Normal, Difícil o al repetir una etapa vieja no se vuelve a bloquear lo ya desbloqueado (AUTO, x2...) */
 const unlOk=k=>!UNL[k]||unlSt()>=UNL[k]||k==='titanes'&&!!s.adm;/* en modo administrador los Titanes están abiertos para probarlos */
 const unlMsg=k=>'Se abre al llegar a la etapa '+stLabelOf(UNL[k]);
@@ -7792,6 +7810,7 @@ const lvSteps=()=>[
 function tutShopGo(){if(s.gems<100){s.gems=100;toast('Pip te regala gemas')}if(typeof subT!=='undefined')subT.shop='gem'}
 function tutDunKey(){if(s.dkeys.gold<1)s.dkeys.gold=1;s.tut.dg=1}
 function passPop(){const PH=RD[PASS_HERO]||{n:'Thordis'};showModal(`<div class="ppop"><h2>Pase mensual</h2><img src="a/thordis_pase.webp" alt=""><p><b>${escH(PH.n)}</b> es la heroína del Pase. Sube el pase jugando: en la fila premium, ${escH(PH.n)} es tuya en el nivel 30.</p></div>`,[['Luego','close'],['Ver el pase','vpass']],{vpass:()=>{sheet.classList.add('open');setTab('m_pass');$('#panel').scrollTop=0}})}
+let tutQ=0;/* espera a que el inicio esté quieto antes de seguir */
 const TUT=[
  {t:'¡Hola, comandante! Soy Pip, tu guía. Te voy a enseñar todo paso a paso.',on:inLob},
  {t:'Toca ¡BATALLA! para empezar tu primera pelea.',at:'#fgo',w:()=>PRP.on||fighting},
@@ -7818,7 +7837,7 @@ const TUT=[
  {t:'AUTO hace que tus héroes peleen solos de la forma más inteligente: usan habilidades y ultimates en el mejor momento. Tócalo para prenderlo o apagarlo.',at:'#tAuto',look:1,on:()=>fighting},
  {h:1,w:()=>s.stage>=4},
  {t:'¡Se abrieron las Misiones! Por ahora tienes las Diarias: te dan gemas y tickets. Toca Misiones.',at:'nav [data-tab="m_quest"]',w:()=>sheetOpen()&&navK(tab)==='m_quest'},
- {t:'Cuando una misión está lista le sale su sello: tócala para cobrarla. Al juntar actividad abres cofres con tickets. Historia, Semanales y Logros se abren más adelante.',look:1},
+ {t:'Cuando una misión está lista le sale su sello: tócala para cobrarla. Al juntar actividad abres cofres con tickets. Cada día hay misiones nuevas.',look:1},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=5},
  {t:'¡Se abrió la Tienda! Ahí cambias tus gemas por cosas útiles. Tócala.',at:'#lobby .lbb[data-go="m_shop"]',w:()=>sheetOpen()&&tab==='m_shop',on:inLob,do0:tutShopGo},
@@ -7832,7 +7851,8 @@ const TUT=[
  {t:'Toca ¡Iniciar! para subir al piso 1.',at:()=>tutCard()?'.stv .stc [data-act="stgo"]':'#panel .stn2[data-n="torre"]',do0:()=>{s.tut.tw=1},w:()=>mode==='tower'},
  {t:'Toca ¡BATALLA! para empezar.',at:'#fgo',on:()=>mode==='tower'&&!!hold,w:()=>mode==='tower'&&!hold||tutRes()},
  {t:'Vence a los enemigos del piso con Atacar y Habilidad.',tip:1,on:()=>mode==='tower',w:tutRes},
- {t:()=>s.tower>1?'¡Piso superado! Ganaste 15 gemas, oro y 1 núcleo. Las gemas se usan en Reclutar cuando se te acaban los tickets: 100 gemas por héroe. Los núcleos los usarás en el Laboratorio, que se abre en la 2-1.':'Casi lo logras. Toca Otra vez.',at:()=>s.tower>1?'#mbox .acts [data-m="close"]':'#mbox .acts [data-m="again"]',md:1,on:tutRes,w:()=>s.tower>1&&!modal.classList.contains('show')},
+ {t:()=>s.tower>1?'¡Piso superado! Ganaste 15 gemas, oro y 1 núcleo. Las gemas se usan en Reclutar cuando se te acaban los tickets: 100 gemas por héroe. Los núcleos los usarás en el Laboratorio, que se abre en la 2-4.':'Casi lo logras. Toca Otra vez.',at:()=>s.tower>1?'#mbox .acts [data-m="close"]':'#mbox .acts [data-m="again"]',md:1,on:tutRes,w:()=>s.tower>1&&!modal.classList.contains('show')},
+ {t:'Regresa al inicio.',at:'#scrBack',on:()=>sheetOpen(),w:()=>(tutQ=!sheetOpen()&&inLob()?tutQ+1:0)>14},
  {t:'Tus gemas se gastan aquí, en Reclutar. Sube un piso de la Torre cada vez que quieras.',at:'nav [data-tab="rec"]',look:1,on:inLob},
  {h:1,w:()=>s.stage>=7},
  {t:'¡Se abrió el Equipo! Te encontré una Guitarra eléctrica y unos Audífonos. Cada heroína lleva 6 piezas, y las del mismo set dan un bono.',do:tutEqGift,on:inLob},
@@ -7848,38 +7868,97 @@ const TUT=[
  {t:'Regresa al inicio.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=8},
  {t:'¡Se abrió la Mazmorra de oro! Toca Modos.',at:'nav [data-tab="modes"]',w:()=>sheetOpen()&&tab==='modes',do:tutModes},
- {t:'Mazmorra de oro: tienes 30 segundos para pegarle al cofre. Cada intento gasta 1 llave y te llegan 3 al día. Tócala.',at:'#panel .stn2[data-n="mazmorra"]',w:()=>tutCard()||mode==='dun'},
+ {t:'Mazmorra de oro: tienes 30 segundos para pegarle al cofre. Cada intento gasta 1 llave y tienes 3 al día. Tócala.',at:'#panel .stn2[data-n="mazmorra"]',w:()=>tutCard()||mode==='dun'},
  {t:'Toca Entrar. Ya tienes tu llave.',at:()=>tutCard()?'.stv .stc [data-act="stgo"]':'#panel .stn2[data-n="mazmorra"]',do0:tutDunKey,w:()=>mode==='dun'},
  {t:'Toca ¡BATALLA! para empezar.',at:'#fgo',on:()=>mode==='dun'&&!!hold,w:()=>mode==='dun'&&!hold||tutRes()},
  {t:'Tus héroes le pegan solos al cofre. Toca sus retratos para lanzar habilidades y sacar más oro.',tip:1,on:()=>mode==='dun',w:tutRes},
  {t:'¡Ganaste oro! El oro sirve para subir de nivel a tus héroes. Vamos a usarlo.',at:'#mbox .acts [data-m="close"]',md:1,on:tutRes,w:()=>!modal.classList.contains('show')},
  ...lvSteps(),
+ {h:1,w:()=>s.stage>=9},
+ {t:'¡Se abrieron los Regalitos! Hay un premio por cada día que entras. Tócalos.',at:'#lobby .lbb[data-go="m_cal"]',w:()=>sheetOpen()&&EVT.some(e=>e[0]===tab),on:inLob},
+ {t:'Reclama el de hoy y vuelve mañana por el siguiente. El del día 7 trae una pieza Legendaria y 2 tickets dorados.',look:1},
+ {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=10},
  {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,w:()=>mode==='boss'||s.stage>=11},
  {h:1,w:()=>s.stage>=11},
- {t:'¡Capítulo 1 completado! Se abrieron los Eventos, la Historia, la Bóveda de núcleos, el Laboratorio, el Mapa y la dificultad Normal.',on:inLob},
- {t:'Toca Regalitos.',at:'#lobby .lbb[data-go="m_cal"]',w:()=>sheetOpen()&&EVT.some(e=>e[0]===tab)},
- {t:'Aquí están los premios de cada día, la Feria y el Pase. Entra diario por tus regalos.',look:1},
- {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
- {t:'La Bóveda de núcleos ya está en Modos. Los núcleos mejoran a todo tu escuadrón en el Laboratorio, que está en Escuadrón.',on:inLob},
- {t:'Arriba de ¡BATALLA! ahora eliges la dificultad. Normal repite los capítulos con enemigos más fuertes.',at:'#fdif',look:1,on:inLob},
+ {t:'¡Capítulo 1 completado! De aquí en adelante casi cada etapa abre algo nuevo, una cosa a la vez. Yo te enseño cada una cuando toque.',on:inLob},
  {t:'Vamos a la etapa 2-1. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob,do0:()=>{s.tut.sc=1;s.dif=0}},
  {t:'Toca ¡EMPEZAR!',at:'#prep .ppgo',w:()=>fighting,on:()=>PRP.on},
  {t:'¡Cuidado! Estos enemigos son mucho más fuertes que los del capítulo 1. ¡Aguanten!',tip:1,on:()=>SCN.on&&SCN.st==='fight',w:()=>s.tut.sc===2||SCN.on&&SCN.st!=='fight'},
  {t:'¡Tranquilos, yo me encargo! ¡Cadena de trueno!',pf:PASS_HERO,tip:1,on:()=>SCN.on&&SCN.st!=='fight',w:()=>s.tut.sc===2},
  {h:1,q:1,w:()=>s.tut.sc===2&&inLob()},
  {t:()=>'¡Llegué justo a tiempo! Soy '+(RD[PASS_HERO]||{n:''}).n+', la heroína del Pase mensual. Te enseño cómo conseguirme.',pf:PASS_HERO,on:inLob,do:passPop},
- {t:'¡Guía terminada, comandante! Toma tu regalo. La Horda de gemas se abre en la etapa 3-1.',g:{tn:10,tp:2,gm:500},end:1,on:inLob}
+ {t:'Ya sabes lo básico, comandante. Toma tu regalo. Si se te olvida algo, abre mi Libreta en Ajustes o toca el ? de cualquier pantalla.',g:{tn:10,tp:2,gm:500},end:1,on:inLob}
 ];
 /* v91: guías guardadas con la lista vieja retoman desde el inicio de su etapa */
-if((s.tut.v||0)<4){if(!s.tut.d&&s.stage>=2){let k=0;TUT.forEach((t,i)=>{try{if(t.h&&t.w&&t.w())k=i}catch(e){}});s.tut.s=k}s.tut.v=4}
+if((s.tut.v||0)<5){if(!s.tut.d&&s.stage>=2){let k=0;TUT.forEach((t,i)=>{try{if(t.h&&t.w&&t.w())k=i}catch(e){}});s.tut.s=k}s.tut.v=5}
 /* avisos sueltos que salen una sola vez */
 const TIPS=[
- {k:'ult',on:()=>heroTurn()&&HU(TB.cur)&&(TB.uc[TB.cur]||0)>=TBU,t:()=>'¡La Ultimate de '+RD[TB.cur].n+' está lista! Toca su retrato para lanzarla.',at:ultP,w:()=>tutA('ult')>0||!heroTurn()},
- {k:'horda',on:()=>s.stage>=UNL.horda&&inLob(),t:'¡Se abrió la Horda de gemas en Modos! Aguanta 30 segundos: cada enemigo te da gemas.',at:'nav [data-tab="modes"]',look:1},
- {k:'titanes',on:()=>s.stage>=UNL.titanes&&inLob(),t:'¡Despertaron los Titanes en Modos! Véncelos y consigue el tomo de cada heroína: una habilidad extra.',at:'nav [data-tab="modes"]',look:1}
+ {k:'ult',on:()=>heroTurn()&&HU(TB.cur)&&(TB.uc[TB.cur]||0)>=TBU,t:()=>'¡La Ultimate de '+RD[TB.cur].n+' está lista! Toca su retrato para lanzarla.',at:ultP,w:()=>tutA('ult')>0||!heroTurn()}
 ];
-s.tut.tp=s.tut.tp||{};if(s.tut.d&&s.stage>=UNL.horda)s.tut.tp.horda=1;
+s.tut.tp=s.tut.tp||{};
+/* ===== lecciones de Pip: una por cada cosa que se abre, y otras que salen cuando ya te sirven =====
+   n = etapa · g:1 = ya la enseña la guía principal · on = condición · go = pantalla que abre · tb = pantalla donde se explica */
+const lIr=(t,at,go)=>({t,at,go,on:inLob}),lVe=(tb,t,at)=>({t,at,tb});
+const LMO='nav [data-tab="modes"]',LSQ='nav [data-tab="sq"]',LMI='nav [data-tab="m_quest"]',LRE='#lobby .lbb[data-go="m_cal"]',lCar=k=>`#panel .stn2[data-n="${k}"]`;
+const lTeam=()=>s.team.filter(id=>s.own[id]&&RD[id]&&ART[id]);
+/* primera pieza puesta que cumple f */
+const lEq=f=>{for(const id of lTeam())for(const sl of EQSL){const it=eqIt(id,sl);if(it&&f(it))return[id,sl]}return null};
+const lTal=f=>()=>{const q=lEq(f);talOpen(q?q[0]:s.team[0],q?q[1]:'w')};
+const LEC=[
+ {k:'l_quest',n:4,g:1,L:[lIr('¡Se abrieron las Misiones! Toca para verlas.',LMI,'m_quest'),lVe('m_quest','Cada día hay misiones nuevas. Al cumplir una, tócala para cobrarla. Con la actividad que juntas abres cofres.')]},
+ {k:'l_shop',n:5,g:1,L:[lIr('¡Se abrió la Tienda!','#lobby .lbb[data-go="m_shop"]','m_shop'),lVe('m_shop','Cambia gemas por oro, tickets, llaves, núcleos y piezas. También hay gemas gratis 5 veces al día.')]},
+ {k:'l_torre',n:6,g:1,L:[lIr('¡Se abrieron los Modos! Ahí consigues recursos extra.',LMO,'modes'),lVe('modes','La Torre tiene un jefe cada 5 pisos. No gasta llaves y da gemas, oro, núcleos y equipo.',lCar('torre'))]},
+ {k:'l_eq',n:7,g:1,L:[lIr('¡Se abrió el Equipo! Te llevo al taller.',LSQ,()=>talOpen(s.team[0])),lVe('m_tal','Cada heroína lleva 6 piezas. Las del mismo set dan bonos al juntar 2, 4 y 6.','#panel .tkgs'),lVe('m_tal','Lo mejor le pone de un toque lo que más le conviene.','#panel [data-nu="tbs"]')]},
+ {k:'l_maz',n:8,g:1,L:[lIr('¡Se abrió la Mazmorra de oro!',LMO,'modes'),lVe('modes','Tienes 30 segundos para pegarle al cofre. Mientras más daño, más oro. Son 3 llaves al día.',lCar('mazmorra'))]},
+ {k:'l_cal',n:9,g:1,L:[lIr('¡Se abrieron los Regalitos! Hay un premio por cada día que entras.',LRE,'m_cal'),lVe('m_cal','El del día 7 trae una pieza Legendaria y 2 tickets dorados.')]},
+ {k:'l_xm',n:10,si:()=>xmOn(),L:[lIr('¡Es Navidad Mochi! El evento termina el 6 de enero.','#lobby .lbb[data-go="m_xm"]','m_xm'),lVe('m_xm','Haz las misiones para juntar esferas. Con 100 esferas ganas una skin de Navidad, y hay 7.')]},
+ {k:'l_dif',n:12,L:[lIr('¡Se abrió la dificultad Normal! Repites los capítulos 1 y 2 con enemigos más fuertes y ganas 50% más oro y gemas. Se elige aquí.','#fdif')]},
+ {k:'l_bov',n:13,ini:()=>{if(s.dkeys.cores<1)s.dkeys.cores=1},L:[lIr('¡Se abrió la Bóveda de núcleos! Está en Modos.',LMO,'modes'),lVe('modes','Tienes 30 segundos para pegarle a la caja fuerte. Da núcleos y piezas del set Cósmica. Son 3 llaves al día.',lCar('boveda'))]},
+ {k:'l_lab',n:14,ini:()=>{if(s.cores<5){s.cores=5;toast('Pip te regala núcleos')}},L:[lIr('¡Se abrió el Laboratorio! Está en Escuadrón, en las flechas de abajo. Te llevo.',LSQ,'m_lab'),lVe('m_lab','Aquí usas los núcleos. Cada tubo mejora a todas tus heroínas: daño, vida, crítico, rapidez y más.'),lVe('m_lab','Toca un tubo para ver qué hace y échale núcleos. Empieza por Golpe firme y Escudo.')]},
+ {k:'l_map',n:15,L:[lIr('¡Se abrió el Mapa!','#fmap','m_map'),lVe('m_map','Cada capítulo es una postal. Toca una etapa para ver quién te espera. Las que ya ganaste se repiten sin premio, para probar equipos.'),lVe('m_map','Cada vez que terminas un capítulo, aquí te espera un premio.')]},
+ {k:'l_nov',n:16,L:[lIr('¡Se abrió la Guía del novato! Está en Regalitos, en las flechas de abajo. Te llevo.',LRE,'m_guide'),lVe('m_guide','Son 7 días con 4 tareas cada uno. Varias ya las cumpliste: cóbralas. Al completarla ganas 1,000 gemas, 2 tickets dorados y un título.')]},
+ {k:'l_hist',n:17,L:[lIr('¡Se abrió la Historia! Está en Misiones, en las flechas de abajo. Te llevo.',LMI,'m_story'),lVe('m_story','Cada capítulo del libro tiene 4 tareas. Cúmplelas todas para llevarte su premio grande y pasar la página.')]},
+ {k:'l_fer',n:18,L:[lIr('¡Llegó la Feria nocturna! Está en Regalitos. Te llevo.',LRE,'m_fair'),lVe('m_fair','Tienes un dardo gratis al día. Truena un globo, junta boletos y cámbialos por gemas, núcleos y equipo.')]},
+ {k:'l_col',n:19,L:[lIr('¡Se abrió la Colección! Está en Escuadrón, en las flechas de abajo. Te llevo.',LSQ,'m_col'),lVe('m_col','Cada heroína que consigues da +2% de ataque a todo tu escuadrón, aunque no la uses.'),lVe('m_col','Aquí también eliges tu título. Cada uno da un bono distinto.')]},
+ {k:'l_hor',n:21,ini:()=>{if(s.dkeys.gems<1)s.dkeys.gems=1},L:[lIr('¡Se abrió la Horda de gemas! Está en Modos.',LMO,'modes'),lVe('modes','Aguanta 30 segundos. Cada enemigo te da gemas y salen piezas del set Gata ninja. Son 3 llaves al día.',lCar('horda'))]},
+ {k:'l_log',n:22,L:[lIr('¡Se abrieron los Logros! Están en Misiones, en las flechas de abajo. Te llevo.',LMI,'m_ach'),lVe('m_ach','Son metas grandes que no caducan: enemigos, jefes, pisos y más. Cada insignia se cobra 4 veces y da más gemas.')]},
+ {k:'l_sem',n:23,L:[lIr('¡Se abrieron las misiones de la Semana! Te llevo.',LMI,'m_week'),lVe('m_week','Se renuevan cada lunes. La que más suma es llegar a 100 de actividad diaria 4 días.')]},
+ {k:'l_evb',n:25,L:[lIr('¡Llegaron los Jefes de la semana!','#lobby .lbb[data-go="m_evb"]','m_evb'),lVe('m_evb','Einstein, Zeus y Newton no se mueren: hazles todo el daño que puedas en 12 rondas. Son 3 intentos al día con cada uno.'),lVe('m_evb','Mientras más daño, más esencia. La esencia compra copias de tus heroínas. El jefe estrella paga doble y suelta el set Rockera.')]},
+ {k:'l_rk',n:27,L:[lIr('¡Se abrieron el Ranking y los Amigos! Aquí ves tus marcas y las de los demás.','#lobby .lbb[data-go="m_rk"]'),lIr('En Amigos está tu código. Pásalo para que te agreguen.','#lobby .lbb[data-go="m_fr"]')]},
+ {k:'l_cru',n:31,L:[lIr('¡Empezó la Cruzada! Alguien copió a tus heroínas.',LMO,'m_cru'),lVe('m_cru','Es un mapa de 10 etapas contra clones. La vida que pierden tus heroínas se queda así hasta un cofre o hasta mañana, así que reparte las peleas entre varias.'),lVe('m_cru','En las etapas 1, 4 y 7 te presto una heroína hasta que termines el capítulo.'),lVe('m_cru','Ganas emblemas. En su Tienda compran fragmentos para conseguir heroínas UR, LR y Limited, o copias de las tuyas.','#panel [data-nu="crsh"]')]},
+ {k:'l_tit',n:91,L:[lIr('¡Despertaron los Titanes!',LMO,'m_tit'),lVe('m_tit','Son versiones gigantes de tus heroínas y cada una tiene su truco: léelo antes de entrar. Puedes ganar 3 veces al día.'),lVe('m_tit','Al vencerla te da su tomo: una habilidad extra para esa heroína. Se pone en su ficha y se usa una vez por pelea.')]},
+ /* cuando ya te sirven */
+ {k:'c_mail',on:()=>s.stage>=11&&Object.values(s.mail||{}).some(m=>!m.c)&&!(document.querySelector('nav [data-tab="mail"]')||{hidden:1}).hidden,L:[lIr('Tienes Correo. Ahí llegan regalos y avisos.','nav [data-tab="mail"]',()=>mailOpen())]},
+ {k:'c_cop',on:()=>s.stage>=5&&Object.keys(s.own).some(id=>RD[id]&&ART[id]&&cpCan(id)),L:[lIr(()=>{const id=Object.keys(s.own).find(q=>RD[q]&&ART[q]&&cpCan(q));return'¡'+(id?RD[id].n:'Una heroína')+' ya juntó sus copias! Abre su ficha, toca Copias y súbele un +1: más ataque, vida, rapidez, crítico y 1 nivel más de tope.'},LSQ,'sq')]},
+ {k:'c_mej',on:()=>s.stage>=9&&!!lEq(i=>i.l<6&&s.scrap>=upC(i)),L:[lIr('Ya puedes mejorar tu equipo. Te llevo al taller.',LSQ,lTal(i=>i.l<6&&s.scrap>=upC(i))),lVe('m_tal','Mejorar gasta piezas sueltas. Cada 3 niveles la pieza gana un atributo o sube uno que ya tiene. El tope es +15.','#panel [data-nu="tup"]')]},
+ {k:'c_lim',on:()=>s.stage>=13&&s.tix.p>0,L:[lIr('Tienes tickets dorados. Solo sirven en Reclutar, en Limitada, donde salen las heroínas más fuertes. Cada 30 tiradas hay una segura.','nav [data-tab="rec"]','rec')]},
+ {k:'c_set',on:()=>s.stage>=16&&!!lEq(()=>true),L:[lIr('Hablemos de los sets de equipo.',LSQ,lTal(()=>true)),lVe('m_tal','Aquí ves los 10 sets, qué bono da cada uno y en qué modo sale. A quien pega le van Arquera o Hechicera; a quien cura, Pastelera.','#panel [data-nu="tse"]')]},
+ {k:'c_perf',on:()=>s.stage>=20,L:[lIr('Este es tu perfil: cambia tu nombre, tu foto y tu marco.','#lbProf'),lIr('Y aquí eliges qué heroína sale en tu celular.','#lobby .lbb[data-lh]')]},
+ {k:'c_fus',on:()=>s.stage>=13&&!!lEq(i=>i.r<4&&eqMat(i).length>1),L:[lIr('Ya puedes fusionar una pieza. Te llevo al taller.',LSQ,lTal(i=>i.r<4&&eqMat(i).length>1)),lVe('m_tal','Fusionar gasta otras 2 piezas del mismo espacio y rareza. La tuya sube de rareza y conserva su set y su nivel.','#panel [data-nu="tfu"]'),lVe('m_tal','Si una pieza te gusta, ponle candado para no gastarla por error.','#panel .tklk')]},
+ {k:'c_rel',on:()=>lTeam().some(relCan),L:[lIr(()=>{const id=lTeam().find(relCan);return'¡'+(id?RD[id].n:'Tu heroína')+' puede abrir una Reliquia! Es un bono para siempre. Abre su ficha y toca Reliquias. Hay una al nivel 20, otra al 40 y otra al 60.'},LSQ,'sq')]},
+ {k:'c_skn',on:()=>s.stage>=24&&Object.keys(s.own).some(id=>RD[id]&&SKINA[id]),L:[lIr('Tus heroínas tienen skins. Abre una ficha y toca Skins para probárselas. Cambian cómo se ven y sus efectos, no su fuerza.',LSQ,'sq')]},
+ {k:'c_ref',on:()=>s.stage>=26&&!!lEq(i=>i.s.length&&s.cores>=eqRfC(i)*2),L:[lIr('Te falta un truco del taller: reforjar.',LSQ,lTal(i=>i.s.length&&s.cores>=eqRfC(i)*2)),lVe('m_tal','Reforjar cambia un atributo que no te sirve por otro al azar. Cuesta núcleos y tú decides con cuál te quedas.','#panel [data-nu="trf"]')]},
+ {k:'c_mal',on:()=>s.tower>=8,L:[lIr('La Torre se puso difícil: hay pisos malditos.',LMO,'m_tower'),lVe('m_tower','Desde el piso 8, uno de cada 5 trae una regla, como que nadie se cura o que no puedes usar la Habilidad. Léela y cambia de equipo si hace falta.'),lVe('m_tower','Cada 50 pisos hay un duelo contra 2 jefes. En el 100, el 200 y el 300 eliges una heroína de premio.')]},
+ {k:'c_hard',on:()=>difOk(2),L:[lIr('¡Se abrió Difícil! Es el nivel más duro de los capítulos 1 y 2 y paga el doble.','#fdif')]},
+ {k:'c_hc',on:()=>s.tower>150,L:[lIr('¡Se abrió la Torre Hardcore!',LMO,'m_tower'),lVe('m_tower','Son 30 pisos de puros jefes con mecánicas nuevas. Los primeros 10 ya están abiertos y los demás se abren al pasar el piso 300. El último regala la skin Luna de Lana.')]},
+ {k:'c_tom',on:()=>Object.keys(s.tomo||{}).length>0,L:[lIr('¡Ya tienes un tomo! Está en la ficha de su heroína. En la pelea sale como un botón más en su turno: úsalo cuando más te sirva, porque es una vez por pelea.',LSQ,'sq')]}
+];
+const lecHoy=q=>q.n&&q.n<=s.stage&&!s.tut.tp[q.k]&&(!q.si||q.si());
+/* quien ya iba más adelante no recibe de golpe las lecciones viejas; la de Cruzada sí, si no la ha jugado */
+if(!s.tut.lc){s.tut.lc=1;if(s.tut.d)for(const q of LEC)if(q.n&&q.n<=s.stage&&!(q.k==='l_cru'&&!s.cru))s.tut.tp[q.k]=1}
+let tutLec=null,lecT=0;
+const lecPend=()=>s.tut.d&&LEC.some(q=>lecHoy(q));
+/* en el inicio: primero lo que se acaba de abrir; lo demás, una cosa a la vez y con descanso */
+function lecTry(){if(!inLob()||mode!=='farm'||fighting||PRP.on||sheetOpen())return;const ok=q=>s.tut.d||!q.g&&s.stage>=10;if(Date.now()-lecT<20000)return;let q=LEC.find(q=>lecHoy(q)&&ok(q));
+  if(!q&&s.tut.d&&Date.now()-lecT>45000)q=LEC.find(q=>{try{return q.on&&!s.tut.tp[q.k]&&q.on()}catch(e){return false}});if(q)lecStart(q)}
+function lecStart(q){tutLec={q,i:0,z:0};if(q.ini)q.ini();lecSet()}
+function lecSet(){const p=tutLec.q.L[tutLec.i];if(!p){lecEnd();return}tutTip=Object.assign({on:()=>true,lk:1},p);tutTxt='';tutN=0;tutLec.z=0}
+function lecNext(){const p=tutLec.q.L[tutLec.i];if(p.go){if(typeof p.go==='function')p.go();else{sheet.classList.add('open');setTab(p.go);$('#panel').scrollTop=0}}if(!tutLec)return;tutLec.i++;lecSet()}
+function lecEnd(){if(!tutLec)return;s.tut.tp[tutLec.q.k]=1;tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutEl.className='';tutUnZ();save()}
+/* si se sale de la pantalla a media lección, se da por vista */
+function lecOut(){if(!tutLec||!tutTip)return;if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
+
 function tutLab(){return LAB.reduce((a,l)=>a+s.lab[l.k],0)}
 function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1}if(s.stMode!=='map'||STV.list){s.stMode='map';STV.list=0;if(sheetOpen()&&tab==='modes')setTab('modes')}}
 function admGrant(){for(const r of ROSTER)if(ART[r.id]&&!s.own[r.id])s.own[r.id]={l:1,c:0,p:0};s.tix=s.tix||{};s.tix.p=Math.max(s.tix.p||0,99)}
@@ -7888,23 +7967,23 @@ function admSet(on){s.adm=on?1:0;TEST=!!on;
   else{s.gems=0;for(const h of XMS)if(s.skn&&s.skn[h]==='navi'&&!xmGot(h)){delete s.skn[h];skinApply(h)}for(const id of Object.keys(s.own))if(!(s.got&&s.got[id])&&!['pip','nori','kiko'].includes(id)){delete s.own[id];if(s.eq)delete s.eq[id]}
     s.team=s.team.filter(id=>s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'].filter(id=>s.own[id]);toast('Modo administrador apagado')}
   buildSkills();save();hud()}
-function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=4;tutTxt='';closeSheet();save();toast('La guía empieza otra vez')}
+function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=5;tutTxt='';closeSheet();save();toast('La guía empieza otra vez')}
 function tutSkipAsk(){showModal(`<h2>¿Saltar la guía?</h2><p>${s.tut.rp?'Terminas el repaso.':'Te doy los regalos que faltaban. Lo que no se ha abierto se sigue abriendo al avanzar etapas.'} La puedes repetir en Ajustes.</p>`,[['Seguir la guía','close'],['Saltar','tskip']],{tskip:tutSkip})}
 function tutSkip(){if(s.tut.d)return;let tx=[];if(!s.tut.rp)for(let i=s.tut.s;i<TUT.length;i++){const st=TUT[i];if(st.g)tx.push(grant(st.g).replace(/<[^>]+>/g,''))}
-  s.tut.d=1;s.tut.rp=0;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
+  s.tut.d=1;s.tut.rp=0;s.tut.mu=0;for(const q of LEC)if(q.n<=s.stage)s.tut.tp[q.k]=1;tutEl.className='';tutBlock=false;tutUnZ();save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
 let tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0,tutTip=null,tutD0=0;
 function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!rp)st.do();if(st&&st.g&&!rp){const tx=grant(st.g);toast('Regalo de Pip: '+tx.replace(/<[^>]+>/g,''))}
   s.tut.s++;tutN=0;tutTxt='';tutWait=0;tutD0=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
-  if(!n||(st&&st.end)){s.tut.d=1;s.eqNews=2;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
-function tutTipEnd(){if(tutTip){s.tut.tp[tutTip.k]=1;tutTip=null;tutTxt='';save()}}
-function tutTick(){if(!tutEl)return;unlUI();
+  if(!n||(st&&st.end)){s.tut.d=1;lecT=Date.now();for(const q of LEC)if(q.g)s.tut.tp[q.k]=1;s.eqNews=2;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
+function tutTipEnd(){if(tutLec){lecNext();return}if(tutTip){s.tut.tp[tutTip.k]=1;tutTip=null;tutTxt='';save()}}
+function tutTick(){if(!tutEl)return;unlUI();lecOut();
   let st=!s.tut.d&&!bootOn&&TUT[s.tut.s];tutBlock=false;tutTo=null;tutNext=false;
   const mdOpen=modal.classList.contains('show'),busy=mdOpen||(G&&gEl.classList.contains('show'));
   if(st){if(st.skip&&st.skip()){tutGo();return}if(st.w&&st.w()){tutGo();return}}
   /* avisos de una vez: cuando la guía no pide nada */
-  if(!bootOn&&(!st||st.h)&&!busy){if(tutTip&&(!tutTip.on()&&!tutTip.look||tutTip.w&&tutTip.w())){tutTipEnd()}if(!tutTip){const q=TIPS.find(q=>!s.tut.tp[q.k]&&q.on());if(q){tutTip=q;tutV=0}}if(tutTip)st=tutTip}
+  if(!bootOn&&(!st||st.h)&&!busy){if(tutTip&&(!tutTip.on()&&!tutTip.look||tutTip.w&&tutTip.w())){tutTipEnd()}if(!tutTip){const q=TIPS.find(q=>!s.tut.tp[q.k]&&q.on());if(q){tutTip=q;tutV=0}else lecTry()}if(tutTip)st=tutTip}
   else if(tutTip&&busy){}
-  {const sk=$('#tutSk');if(sk&&sk.classList)sk.classList.toggle('on',!s.tut.d&&!!TUT[s.tut.s]&&!busy&&st!==tutTip)}
+  {const sk=$('#tutSk');if(sk&&sk.classList){sk.classList.toggle('on',!busy&&(tutLec?1:!s.tut.d&&!!TUT[s.tut.s]&&st!==tutTip));const w=tutLec?'Saltar ⏭':'Saltar guía ⏭';if(sk.textContent!==w)sk.textContent=w}}
   if(!st){tutEl.className='';tutUnZ();return}
   if(st.do0&&!tutD0&&st!==tutTip){tutD0=1;if(!s.tut.rp)st.do0()}
   const ok=!st.on||st.on();
@@ -7930,11 +8009,11 @@ function tutTick(){if(!tutEl)return;unlUI();
   tutEl.className='on'+(el?' ring':' full')+(tip?' tip':'')+(tip&&sheetOpen()?' sm':'')+(st.md?' md':'');tutBlock=!tip}
 function tutUnZ(){if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null}
 document.body.insertAdjacentHTML('beforeend',`<div id="tut"><div class="tring"></div><div class="thand"></div><div class="tbx"><button id="tutSk">Saltar guía ⏭</button><div class="tpf">${face(ROSTER.find(r=>r.id==='pip'))}</div><div class="ttx"><b>Pip</b><p></p><small class="tnx">Toca para seguir</small></div></div></div>`);
-tutEl=$('#tut');$('#tutSk').onclick=()=>{if(!s.tut.d)tutSkipAsk()};
+tutEl=$('#tut');$('#tutSk').onclick=()=>{if(tutLec)lecEnd();else if(!s.tut.d)tutSkipAsk()};
 document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
-  if(tutTxt&&tutN<tutTxt.length){tutN=tutTxt.length;tutEl.querySelector('.ttx p').textContent=tutTxt;if(!(tutTo&&tutTo.contains(e.target))||(st&&st.look)){e.stopPropagation();e.preventDefault()}return}
+  if(tutTxt&&tutN<tutTxt.length){tutN=tutTxt.length;tutEl.querySelector('.ttx p').textContent=tutTxt;if(!(tutTo&&tutTo.contains(e.target))||(st&&(st.look||st.lk))){e.stopPropagation();e.preventDefault()}return}
   const adv=()=>{if(st===tutTip)tutTipEnd();else tutGo()};
-  if(tutTo&&tutTo.contains(e.target)){if(st&&st.look){e.stopPropagation();e.preventDefault();setTimeout(adv,0);return}if(st&&!st.w)setTimeout(adv,0);return}
+  if(tutTo&&tutTo.contains(e.target)){if(st&&(st.look||st.lk)){e.stopPropagation();e.preventDefault();setTimeout(adv,0);return}if(st&&!st.w)setTimeout(adv,0);return}
   e.stopPropagation();e.preventDefault();if(tutNext)adv()},true);
 if(!s.tut.d&&s.tut.s===0){s.auto=false;togs()}
 setInterval(tutTick,60);
@@ -8425,7 +8504,8 @@ setTimeout(()=>{Object.assign(NTA,{
  xmsee:()=>{const h=xmSel();vestidor(h,null);setTimeout(()=>{if(VSW&&VSW.id===h&&VSW.nk!=='navi')vsPick('navi')},450)},
  xmbuy:()=>{const h=xmSel(),x=xmSt(),q=VSI[h].navi;if(!xmOn()||xmGot(h)||x.es<XMC)return;x.es-=XMC;x.sk.push(h);if(XMV)XMV.sp=1;obPush(`<img src="${SKINA[h].navi.P}" alt="">`,q.n,'#ffd23f');if(XMS.every(k=>x.sk.includes(k)))grant({tit:'navidad'});xmRe();const ch=obtQ.join('');obtQ=[];SFX.play('reward');
   showModal(`<div class="obt"><div class="obh">¡Obtuviste!</div><h2>Skin nueva para ${RD[h].n}</h2><div class="obg">${ch}</div>${s.own[h]?'':`<p class="note">Se te guarda para cuando tengas a ${RD[h].n}.</p>`}</div>`,s.own[h]?[['Luego','close'],['Ponérsela','xmw']]:[['Aceptar','close']],{xmw:()=>xmWear(h)})}})},0);
-TIPS.unshift({k:'xm'+(xmYr()||0),on:()=>xmOpen()&&inLob()&&!xmSt().g.length,t:'¡Llegó la Navidad! Toca Navidad, junta esferas con misiones cortas y cámbialas por skins navideñas.',at:'#lobby .lbb[data-go="m_xm"]',look:1});
+/* la lección de Navidad sale una vez por año, y solo si no ha empezado el evento */
+{const q=LEC.find(q=>q.k==='l_xm');q.k='l_xm'+(xmYr()||0);q.si=()=>xmOn()&&!xmSt().g.length}
 xmSt();
 /* fin Navidad Mochi */
 /*NU>*/
@@ -8478,7 +8558,6 @@ const NLB={k:'',t:0,hh:0,fy:0,im:{},wk:''};
  for(const q of ['#lobby .lbb[data-go=m_xm]','nav [data-tab=rec]']){const b=document.querySelector(q);if(b)b.appendChild(document.createElement('small'))}
  lb.insertBefore(el('nldk'),lb.querySelector('#lbProf'));lb.appendChild(el('nlst','<b></b><span></span>'));
  $('#fight').prepend(el('nlw','<canvas></canvas><div></div><b></b>'));
- UNL.m_evb=UNL.m_cal;
  if(navigator.getBattery)navigator.getBattery().then(b=>{const f=()=>{$('#nlst span').innerHTML=`${Math.round(b.level*100)}%<i><u style="width:${Math.round(b.level*100)}%"></u></i>`};f();b.addEventListener&&b.addEventListener('levelchange',f)}).catch(()=>{})}
 /* fondo de pantalla: la escena de la ficha de quien elegiste */
 function nuWall(g,W,H,id){const lim=FHN[id]&&fhK(id)===id,u=lim?`a/lim_${id}_bg.webp`:fhSrc(id);if(!u)return false;const im=twIm(u);if(!twRd(im))return false;const k=Math.max(W*1.03/im.naturalWidth,H*1.02/im.naturalHeight);g.imageSmoothingEnabled=!!lim;g.drawImage(im,(W-im.naturalWidth*k)/2-LOB.sx*4,-LOB.sy*3-H*.008,im.naturalWidth*k,im.naturalHeight*k);g.imageSmoothingEnabled=true;return true}
@@ -8523,10 +8602,10 @@ const nuSt=(st,first)=>`<div class="nst">${[0,1,2].map(i=>`<i class="${i<st?'on'
 const nuTeam=(t,h)=>{const L=(t||[]).filter(id=>id&&ART[id]).slice(0,3);return `<div class="ntm">${L.map((id,i)=>`<span style="--n:${i}">${uh(id,h)}</span>`).join('')}</div>`};
 vicWin=function(first,wq){const o=VST;if(!VIC||!o||mode!=='farm')return;wq=wq||0;if(first&&(eyeA&&wq<20||modal.classList.contains('show'))){setTimeout(()=>vicWin(1,wq+1),600);return}VIC=2;if(!o.dd){s.est=s.est||{};s.est[o.cs]=Math.max(s.est[o.cs]||0,o.st)}
   if(first){SFX.play('reward');for(let i=0;i<o.st;i++)setTimeout(()=>SFX.play('star'),350+i*230)}
-  const n=Math.ceil(o.cs/10),L=vicList(o),mv=L.length&&L[0][1]>0&&RD[L[0][0]]?L[0]:null,miss=[o.c[1]?'':'terminar con más de la mitad de la vida',o.c[2]?'':'ganar en '+o.lim+' rondas'].filter(Boolean),tut=!s.tut.d,
+  const n=Math.ceil(o.cs/10),L=vicList(o),mv=L.length&&L[0][1]>0&&RD[L[0][0]]?L[0]:null,miss=[o.c[1]?'':'terminar con más de la mitad de la vida',o.c[2]?'':'ganar en '+o.lim+' rondas'].filter(Boolean),tut=!s.tut.d||lecPend(),un=!o.dd&&s.stage===o.cs+1&&UNLN[o.cs+1]||'',
     sub=o.chap?`¡Capítulo ${n} completo!`:`Etapa ${stLabelOf(o.cs)} en ${o.rr} ${o.rr===1?'ronda':'rondas'}`,
     nt=o.chap&&!o.dd?`Sigue: ${escH(regName(n))}`:miss.length?'Te faltó '+miss.join(' y '):mv?`La mejor fue ${escH(RD[mv[0]].n)}: ${fmt(mv[1])} de daño`:'';
-  showModal(`<div class="rsw nvic">${nuConf(34)}<h2>¡Ganaste!</h2>${nuSt(o.st,first)}${nuTeam(o.tm,170)}<div class="nrb"><b>${sub}${o.dd?' · '+DIFN[o.dd]:''}</b></div>${nt?`<p class="nnt">${nt}</p>`:''}<div class="obg">${o.rw}</div><button class="nlk" data-m="vst">Ver daño</button></div>`,tut?[['Seguir','vlb']]:[['Volver a casa','vlb'],['Siguiente etapa','vnx']],
+  showModal(`<div class="rsw nvic">${nuConf(34)}<h2>¡Ganaste!</h2>${nuSt(o.st,first)}${nuTeam(o.tm,170)}<div class="nrb"><b>${sub}${o.dd?' · '+DIFN[o.dd]:''}</b></div>${un?`<p class="nnt vun">Se abrió: ${un}</p>`:nt?`<p class="nnt">${nt}</p>`:''}<div class="obg">${o.rw}</div><button class="nlk" data-m="vst">Ver daño</button></div>`,tut?[['Seguir','vlb']]:[['Volver a casa','vlb'],['Siguiente etapa','vnx']],
     {vst:()=>vicStats(),vlb:()=>{VIC=0},vnx:()=>{VIC=0;ULK=1;stGo()}})};
 /* mazmorras, Torre, Horda y Titanes usan la misma pantalla; si pierdes, sin confeti */
 resWin=function(title,st,rw,btns,acts,note){obtQ=[];SFX.play('reward');for(let i=0;i<st;i++)setTimeout(()=>SFX.play('star'),350+i*230);
@@ -8793,8 +8872,8 @@ NUA.rkam=()=>{RKV.f=1;setTab('m_rk')};NUA.foc=()=>{const i=$('#ntIn');if(i)i.foc
 /* ---- Ajustes: hoja rápida ---- */
 NU.menu={};
 LAY.menu=()=>{const tg=(on,n,at,pa,tx)=>`<button class="ntgl${on?' on':''}" ${at}><svg viewBox="0 0 64 64" width="48" height="48"><path d="${pa}"/></svg><span><b>${n}</b>${tx||(on?'Prendido':'Apagado')}</span></button>`;
-  return `<div class="nu n-aju"><div class="najb"></div><div class="najk">${uk('chat',250,230)}</div><div class="najh"><i></i><strong>Ajustes</strong><div class="najg">${tg(s.snd,'Sonido','data-act="snd"','M10 24h8l10-9v34l-10-9h-8zM36 22c7 6 7 14 0 20M43 14c13 11 13 25 0 36')}${vibOk()?tg(s.vib!==0,'Vibrar','data-act="vib"','M22 12h20v40H22zM12 22v20M52 22v20'):''}${unlOk('x2')?tg(s.spd>1,'Batalla x'+(s.spd>1?s.spd:2),'data-nu="vel"','M12 14l18 18-18 18zM32 14l18 18-18 18z',s.spd>1?'Prendida':'Apagada'):''}${tg(s.adm,'Administrador','data-act="admtg"','M32 8l20 8v14c0 14-9 22-20 27-11-5-20-13-20-27V16z')}</div>
-  <div class="najl"><button data-nu="tit"><b>Tu título</b><span>${curTit().n}</span></button><button data-act="albopen"><b>Laboratorio de ataques</b></button><button data-act="aptest"><b>Probar electrodomésticos</b></button>${s.tut.d?'<button data-act="tutrp"><b>Repetir la guía</b></button>':''}</div><p class="nrow"><button data-act="reset">Borrar progreso</button><span>Se guarda solo en este teléfono</span></p></div></div>`};
+  return `<div class="nu n-aju"><div class="najb"></div><div class="najk">${uk('chat',250,230)}</div><div class="najh"><i></i><strong>Ajustes</strong><div class="najg">${tg(s.snd,'Sonido','data-act="snd"','M10 24h8l10-9v34l-10-9h-8zM36 22c7 6 7 14 0 20M43 14c13 11 13 25 0 36')}${vibOk()?tg(s.vib!==0,'Vibrar','data-act="vib"','M22 12h20v40H22zM12 22v20M52 22v20'):''}${unlOk('x2')?tg(s.spd>1,'Batalla x'+(s.spd>1?s.spd:2),'data-nu="vel"','M12 14l18 18-18 18zM32 14l18 18-18 18z',s.spd>1?'Prendida':'Apagada'):''}</div>
+  <div class="najl"><button data-nu="tit"><b>Tu título</b><span>${curTit().n}</span></button><button data-act="albopen"><b>Laboratorio de ataques</b></button><button data-act="aptest"><b>Probar electrodomésticos</b></button><button data-nu="lib"><b>Libreta de Pip</b><span>Todo el juego explicado</span></button>${s.tut.d?'<button data-act="tutrp"><b>Repetir la guía</b></button>':''}</div><p class="nrow"><button data-act="reset">Borrar progreso</button><span>Se guarda solo en este teléfono</span></p></div></div>`};
 NUA.vel=()=>{s.spd=s.spd>=3?1:s.spd+1;togs();save();setTab('menu')};NUA.tit=()=>{subT.col='tit';setTab('m_col')};
 /* ---- piezas para listas de tareas ---- */
 Object.assign(NUQ,{stage:'p-map',xin:'s-gift',xwel:'s-gift',xsk:'p-rec'});
@@ -9098,8 +9177,76 @@ NUA.crby=d=>{const c=crS(),id=d.k,q=crRk(id),p=CRPR[q];if(crFull(id)||(c.by[id]|
 {const b=$('#scrBack'),f=b.onclick;b.onclick=()=>{if(tab==='m_cru'){if(subT.cru==='shop'){subT.cru='';setTab('m_cru')}else setTab('modes');return}f()}}
 const crSub=()=>{if(!unlOk('cruzada'))return unlMsg('cruzada').replace('Se abre al llegar a la ','Desde la ');const c=crS();return c.on?'Etapa '+c.st+' de 10':'Capítulo '+c.cp};
 const crCard=()=>{const c=s.cru&&s.cru.v===2&&s.cru.riv?s.cru:crS(),R=c.riv[9][1],M=s.team.find(id=>ART[id])||'pip';return`<button class="stn2 nmc${unlOk('cruzada')?'':' nl'}" data-n="cruzada" style="background-image:url(a/bgc_39.webp)"><span class="nmi l">${mnE(M,0,2)}</span><span class="nmi r">${mnE(R,1,2)}</span><i class="vs">VS</i><em>${crSub()}</em><b>Cruzada</b></button>`};
+/* ===== LIBRETA DE PIP: todo el juego explicado. Se abre en Ajustes o con el ? de cada pantalla =====
+   k clave · n nombre · u candado de UNL · t pantallas donde el ? abre esta página · l lección que se puede repetir · p párrafos */
+const LIB=[
+['Pelear',[
+ {k:'turnos',n:'Turnos',p:['Arriba ves en qué orden le toca a cada quien. La rapidez decide quién va primero y quién repite.','Atacar siempre está listo. La Habilidad pega más o ayuda al equipo, y luego espera unos turnos.','La Ultimate se carga con cada turno. Cuando su retrato brilla, tócalo para lanzarla.','Tienes 12 rondas para ganar cada etapa.']},
+ {k:'estrellas',n:'Estrellas y premios',p:['Cada victoria da de 1 a 3 estrellas: una por ganar, otra por terminar con la mitad de la vida y otra por ganar en 8 rondas o menos.','Cada etapa da oro, gemas y 1 ticket. El jefe de capítulo da 6 tickets y 2 dorados.']},
+ {k:'auto',n:'AUTO y velocidad',u:'x2',p:['AUTO juega por ti y usa habilidades y ultimates en buen momento. Contra jefes difíciles conviene jugar a mano.','La velocidad va de x1 a x3. También se cambia en Ajustes.']},
+ {k:'estados',n:'Estados',p:['Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
+ {k:'jefes',n:'Jefes',p:['Hay jefe en la etapa 5 y en la 10 de cada capítulo. El de la 10 es mucho más fuerte.','Si pierdes, no se gasta nada. Sube de nivel, mejora el equipo o cambia a una heroína y vuelve.','Compara tu poder con el recomendado antes de empezar: en verde vas bien.']},
+ {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 y 2 con enemigos más fuertes.','Normal paga 50% más y Difícil paga el doble. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
+ {k:'mapa',n:'Mapa',u:'map',t:['m_map'],l:'l_map',p:['Son 60 capítulos de 10 etapas. Toca una etapa para ver quién te espera.','Al terminar un capítulo cobras un premio aquí. Las etapas ganadas se repiten sin premio, para probar equipos.']},
+ {k:'offline',n:'Oro sin entrar',p:['Mientras no juegas, tu escuadrón junta oro, hasta 8 horas. Mientras más lejos y más fuerte vayas, más junta.']}]],
+['Tus heroínas',[
+ {k:'equipo3',n:'Armar tu equipo',t:['sq'],u:'sq',p:['Llevas 3 heroínas. Una buena base es 2 que peguen y 1 que cure o proteja.','Mejor trío escoge por ti a las que más poder suman.','Toca a una heroína para abrir su ficha: ahí subes su nivel, su equipo y todo lo demás.']},
+ {k:'nivel',n:'Subir de nivel',u:'sq',p:['Se sube con oro. Todas llegan al nivel 60, y cada copia +1 agrega un nivel más, hasta 70.','Del nivel 36 en adelante cuesta bastante más. Reparte el oro entre tus 3 titulares.']},
+ {k:'rarezas',n:'Rarezas',u:'rec',p:['De menor a mayor: R, SR, SSR, UR, LR y Limited. Las Limited PLUS son las más fuertes.','Una rareza alta pega más desde el nivel 1, pero también cuesta más oro subirla.']},
+ {k:'copias',n:'Copias, fragmentos y esencia',u:'rec',p:['Si te vuelve a salir una heroína, se guarda como copia. Con las copias que pide le subes un +1, hasta +10: más ataque, vida, rapidez, crítico y nivel tope.','Las UR, LR y Limited también se completan con fragmentos, que salen de la Cruzada y la Torre.','La esencia compra copias, 5 por semana. Se gana con los Jefes de la semana, la Torre y las copias que te sobran.']},
+ {k:'reliquias',n:'Reliquias',p:['Las UR, LR y Limited tienen 3 reliquias. Se abren en su ficha al nivel 20, 40 y 60 y dan un bono para siempre.','Unas ayudan solo a esa heroína y otras a todo el escuadrón.']},
+ {k:'tomos',n:'Tomos',u:'titanes',l:'c_tom',p:['Son una habilidad extra que ganas al vencer a la titán de esa heroína. Se pone en su ficha.','En la pelea sale como un botón más. Se usa una vez por pelea y no gasta el turno.','Vencerla otra vez sube el tomo, hasta el nivel 5.']},
+ {k:'skins',n:'Skins',p:['En la ficha, toca Skins para abrir el vestidor. Ahí las ves moverse y atacar antes de ponerlas.','Cambian cómo se ve y sus efectos, no su fuerza. Unas se ganan en el evento de Navidad y otra en la Torre Hardcore.']},
+ {k:'titulos',n:'Colección y títulos',u:'m_col',t:['m_col'],l:'l_col',p:['Cada heroína que consigues da +2% de ataque a todo el escuadrón, aunque no la uses.','Tu título se elige en la Colección y da un bono. Cada heroína gana además sus propios títulos mientras más pelea.']}]],
+['Equipo',[
+ {k:'taller',n:'El taller',u:'eq',t:['m_tal','m_inv'],l:'l_eq',p:['Cada heroína lleva 6 piezas: arma, casco, traje, guantes, botas y accesorio.','Lo mejor le pone lo que más le conviene. El punto verde avisa cuando tienes algo mejor.','Las piezas caen al ganar en la Campaña y en los Modos. Caben 200.']},
+ {k:'sets',n:'Los 10 sets',u:'eq',l:'c_set',p:['Con 2, 4 y 6 piezas del mismo set hay un bono. El de 6 cambia cómo pelea.','Campaña: Aprendiz, Arquera y Herrera. Torre: Hechicera y Samurái, que también sale en Titanes.','Mazmorra: Pirata. Bóveda: Cósmica. Horda: Gata ninja. Jefes de la semana: Rockera. Cruzada: Pastelera.','También puedes mezclar 4 de un set y 2 de otro.']},
+ {k:'mejorar',n:'Mejorar',u:'eq',l:'c_mej',p:['Gasta piezas sueltas y sube hasta +15. Cada 3 niveles gana un atributo, hasta 4, o sube uno que ya tiene.','Mejora primero las piezas que piensas conservar.']},
+ {k:'fusionar',n:'Fusionar y reforjar',u:'eq',l:'c_fus',p:['Fusionar gasta otras 2 piezas del mismo espacio y rareza. La tuya sube de rareza y conserva set, nivel y atributos.','Reforjar cambia un atributo por otro al azar. Cuesta núcleos y tú decides con cuál te quedas.']},
+ {k:'desarmar',n:'Desarmar y candado',u:'eq',p:['Desarmar convierte lo que no usas en piezas sueltas.','El candado protege una pieza para que no se desarme ni se fusione.']},
+ {k:'lab',n:'Laboratorio',u:'m_lab',t:['m_lab'],l:'l_lab',p:['Con núcleos mejoras a todas tus heroínas a la vez: daño, vida, crítico, rapidez, daño a jefes, oro y carga de Ultimate.','Los núcleos salen de la Bóveda, la Torre y varios premios.']}]],
+['Modos',[
+ {k:'llaves',n:'Llaves',u:'modes',t:['modes'],p:['Mazmorra, Bóveda y Horda usan llaves: 3 al día cada una. La Torre, la Cruzada y los Titanes no gastan.','Al ganar puedes subir el nivel: aguanta más, pero paga más.']},
+ {k:'torre',n:'Torre',u:'torre',t:['m_tower'],l:'c_mal',p:['Sube piso por piso, con jefe cada 5. Da gemas, oro, núcleos, tickets, esencia y equipo.','Desde el piso 8, uno de cada 5 está maldito y trae una regla. Cada 50 hay duelo contra 2 jefes y un marco para tu perfil.','En el 100 eliges una UR, en el 200 una LR y en el 300 una Limited. Después del 300 ya no termina.']},
+ {k:'hard',n:'Torre Hardcore',p:['Son 30 pisos de puros jefes. Los primeros 10 se abren al pasar el piso 150 de la Torre y los demás al pasar el 300.','Cada piso trae mecánicas como Furia, Cuenta regresiva o Guardián. Tócalas para leer qué hacen.','Da gemas, esencia, títulos, marcos y la skin Luna de Lana.']},
+ {k:'maz',n:'Mazmorra de oro',u:'mazmorra',l:'l_maz',p:['30 segundos para pegarle al cofre. Da oro y piezas del set Pirata.']},
+ {k:'bov',n:'Bóveda de núcleos',u:'boveda',l:'l_bov',p:['30 segundos para pegarle a la caja fuerte. Da núcleos y piezas del set Cósmica.']},
+ {k:'hor',n:'Horda de gemas',u:'horda',l:'l_hor',p:['Aguanta 30 segundos contra muchos enemigos. Cada uno da gemas. Salen piezas del set Gata ninja.','Sirven más las heroínas que le pegan a todos.']},
+ {k:'cru',n:'Cruzada',u:'cruzada',t:['m_cru'],l:'l_cru',p:['Un mapa de 10 etapas por capítulo contra clones de tus heroínas. En la 5 hay capitana y en la 10, jefa.','La vida se queda como termina cada pelea. Se recupera 40% en los cofres de la 3, la 6 y la 9, y toda al día siguiente. Usa a varias heroínas.','En la 1, la 4 y la 7 te presto una heroína hasta terminar el capítulo.','Si pierdes, los clones se quedan lastimados: manda a otras a rematar.']},
+ {k:'crut',n:'Tienda de fragmentos',u:'cruzada',p:['Los emblemas de la Cruzada compran fragmentos de UR, LR y Limited. Sirven para una heroína nueva o para copias.','Se surte cada lunes.']},
+ {k:'tit',n:'Titanes',u:'titanes',t:['m_tit'],l:'l_tit',p:['Heroínas gigantes con un truco cada una. Léelo antes de entrar.','Puedes ganar 3 veces al día. Dan el tomo de esa heroína y piezas del set Samurái.']},
+ {k:'evb',n:'Jefes de la semana',u:'m_evb',t:['m_evb'],l:'l_evb',p:['Einstein, Zeus y Newton no se mueren: cuenta el daño que hagas en 12 rondas. Son 3 intentos al día con cada uno.','Cada tramo de daño da esencia. El jefe estrella paga doble. Los récords empiezan de cero cada semana.']}]],
+['Premios',[
+ {k:'reclutar',n:'Reclutar',u:'rec',t:['rec'],p:['Normal usa tickets, o 100 gemas por tirada. Hay una UR segura cada 100 tiradas y en cada 10 sale al menos una SR.','Limitada solo usa tickets dorados y tiene una Limited segura cada 30.','Los dorados salen de jefes de capítulo, la Torre cada 10 pisos, el día 7 y la Guía del novato.']},
+ {k:'misiones',n:'Misiones del día',u:'m_quest',t:['m_quest'],l:'l_quest',p:['Se renuevan cada día. Cobra cada una y luego los cofres de la barra de actividad.']},
+ {k:'semana',n:'Misiones de la semana',u:'m_week',t:['m_week'],l:'l_sem',p:['Se renuevan cada lunes. La de actividad diaria pide llegar a 100 en 4 días distintos.']},
+ {k:'logros',n:'Logros',u:'m_ach',t:['m_ach'],l:'l_log',p:['Metas que no caducan. Cada una se cobra 4 veces, con 50, 100, 200 y 400 gemas.']},
+ {k:'historia',n:'Historia',u:'m_story',t:['m_story'],l:'l_hist',p:['Un libro por capítulos. Cumple las 4 tareas de la página para cobrar el premio y pasar a la siguiente.']},
+ {k:'dias',n:'Regalitos de 7 días',u:'m_cal',t:['m_cal'],l:'l_cal',p:['Un premio por cada día que entras. El 7 da una pieza Legendaria y 2 tickets dorados.']},
+ {k:'novato',n:'Guía del novato',u:'m_guide',t:['m_guide'],l:'l_nov',p:['7 días con 4 tareas cada uno y 5 cofres. Completa da 1,000 gemas, 2 dorados y el título Graduada.']},
+ {k:'feria',n:'Feria nocturna',u:'m_fair',t:['m_fair'],l:'l_fer',p:['Un dardo gratis al día. Los globos dan premios y boletos que cambias por equipo, gemas, núcleos y un título.']},
+ {k:'pase',n:'Pase mensual',u:'m_pass',t:['m_pass'],p:['Sube de nivel jugando, hasta 30. La fila gratis da premios en cada nivel y la premium trae a '+(RD[PASS_HERO]||{n:'Thordis'}).n+' en el 30.']},
+ {k:'navidad',n:'Navidad Mochi',u:'m_xm',t:['m_xm'],p:['Del 20 de diciembre al 6 de enero. Las misiones dan esferas y cada skin de Navidad cuesta 100.']},
+ {k:'tienda',n:'Tienda',u:'m_shop',t:['m_shop'],p:['Cambia gemas por oro, tickets, llaves, núcleos o piezas. Lo que más rinde: tickets y llaves extra.','Hay gemas gratis 5 veces al día.']}]],
+['Tú',[
+ {k:'perfil',n:'Perfil y marcos',t:['menu'],p:['Toca tu foto en el inicio para cambiar tu nombre, foto, logros y marco. La Torre da marcos nuevos.','Con el ícono de tu heroína eliges quién sale en tu celular.']},
+ {k:'amigos',n:'Ranking y Amigos',u:'m_rk',t:['m_rk','m_fr'],l:'l_rk',p:['En Ranking ves quién va más lejos en cada modo y en poder.','En Amigos está tu código. Pásalo o escribe el de alguien para agregarlo.']},
+ {k:'correo',n:'Correo',p:['Aparece cuando tienes regalos o avisos. Ábrelo para cobrarlos.']}]]
+];
+const libAll=()=>LIB.flatMap(c=>c[1]),libTab=t=>libAll().find(q=>(q.t||[]).includes(t));
+const libSig=()=>{const n=Object.keys(UNLN).map(Number).filter(x=>x>s.stage).sort((a,b)=>a-b)[0];return n?`<p class="sg">Lo que sigue: ${UNLN[n]}, en la etapa ${stLabelOf(n)}</p>`:'<p class="sg">Ya abriste todo.</p>'};
+function libOpen(){const acts={};
+  showModal(`<div class="nlst libb"><h2>Libreta de Pip</h2>${libSig()}${LIB.map(([n,L])=>`<h3>${n}</h3><div class="lbg">${L.map(q=>{const no=q.u&&!unlOk(q.u);acts['q_'+q.k]=()=>libVer(q,1);return `<button class="${no?'no':''}" data-m="q_${q.k}">${q.n}${no?`<small>Se abre en la ${stLabelOf(UNL[q.u])}</small>`:''}</button>`}).join('')}</div>`).join('')}</div>`,[['Cerrar','close']],acts)}
+function libVer(q,lista){const no=q.u&&!unlOk(q.u),L=q.l&&!no&&LEC.find(x=>x.k===q.l),b=[[lista?'Ver toda la Libreta':'Libreta completa','li']];if(L)b.push(['Enséñame','en']);b.push(['Listo','close']);
+  showModal(`<div class="nlst libb"><h2>${q.n}</h2>${no?`<p class="sg">Se abre en la etapa ${stLabelOf(UNL[q.u])}</p>`:''}${q.p.map(x=>`<p>${x}</p>`).join('')}</div>`,b,{li:()=>libOpen(),en:()=>{if(mode!=='farm'||fighting){toast('Termina la pelea y vuelve a tocar Enséñame');return}closeSheet();setTimeout(()=>{if(!tutLec&&s.tut.d)lecStart(L)},250)}})}
+NUA.lib=()=>libOpen();
+/* el ? de cada pantalla: junto al título, o junto a la flecha de regresar si la pantalla no tiene título */
+{const b=document.createElement('button');b.className='ayb';b.textContent='?';b.setAttribute('aria-label','Ayuda de esta pantalla');b.dataset.sys='1';b.addEventListener('click',e=>{e.stopPropagation();const q=libTab(tab);if(q)libVer(q);else libOpen()});
+ const pon=()=>{const h=document.querySelector('#panel .nttl,#panel .nttk'),d=h||$('#scrHead');if(b.parentNode!==d)d.appendChild(b);const v=!s.tut.d||tab==='menu';if(b.hidden!==v)b.hidden=v};
+ const st0=setTab;setTab=function(t){const r=st0.apply(this,arguments);try{pon()}catch(e){}return r}}
+
 /*<NU*/
-if(s.adm)admGrant();buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);
+buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);
 {const TI={m_quest:'scroll',m_ach:'trophy',m_inv:'bag',m_lab:'flask',m_col:'book',m_pass:'ticket',m_guide:'star',m_fair:'coin',m_shop:'cart',m_cal:'cal',m_map:'map'};
 const mk=(g,c)=>{const i=document.createElement('i');i.className='gi '+(c||'');i.style.setProperty('--g','var(--i-'+g+')');return i};
 function gdDeco(root){

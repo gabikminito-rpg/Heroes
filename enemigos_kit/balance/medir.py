@@ -10,7 +10,7 @@ s=open(RAIZ+'/index.html').read()
 def pon(a,b):
     global s
     assert s.count(a)==1,a;s=s.replace(a,b)
-pon("if(s.adm)admGrant();buildSkills();togs();","window.__t={s,ev:x=>eval(x),TB,start:startBoss,build:buildSkills};if(s.adm)admGrant();buildSkills();togs();")
+pon("buildSkills();togs();setTab('sq');offline();","window.__t={s,ev:x=>eval(x),TB,start:startBoss,build:buildSkills};buildSkills();togs();setTab('sq');offline();")
 pon("function loop(now){","function loop(now){return;")
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass

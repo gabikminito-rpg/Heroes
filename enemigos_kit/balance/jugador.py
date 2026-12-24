@@ -37,7 +37,7 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   // niveles parejos
   for(let q=0;q<900;q++){let b=null;for(const id of s.team)if(s.own[id].l<E('lvCap')(id)&&(!b||s.own[id].l<s.own[b].l))b=id;if(!b)break;const c=E('lvCost')(b);if(s.gold<c)break;s.gold-=c;s.own[b].l++;E('addStat')('ups')}
   // equipo, reliquias, laboratorio
-  if(s.stage>=7){E('eqBest')();act('iscrall');for(let q=0;q<80;q++){const L=s.team.flatMap(id=>['w','a'].map(z=>E('eqIt')(id,z))).filter(i=>i&&i.l<10).sort((a,b)=>E('upC')(a)-E('upC')(b));const it=L.find(i=>s.scrap>=E('upC')(i));if(!it)break;act('iup',{u:it.u})}}
+  if(s.stage>=7){E('eqBest')();act('iscrall');for(let q=0;q<80;q++){const L=s.team.flatMap(id=>E('EQSL').map(z=>E('eqIt')(id,z))).filter(i=>i&&i.l<15).sort((a,b)=>E('upC')(a)-E('upC')(b));const it=L.find(i=>s.scrap>=E('upC')(i));if(!it)break;{s.scrap-=E('upC')(it);it.l++;if(it.l%3===0)E('eqMile')(it);E('eqDirty')()}}}
   s.rel=s.rel||{};for(const id of s.team)if(E('relHas')(id)){const a=(s.rel[id]||[]).slice();E('RELL').forEach((L,i)=>{if(s.own[id].l>=L)a[i]=1});s.rel[id]=a}
   if(s.stage>=11)for(let q=0;q<40;q++){const L=['atk','sk','cr','hp','boss','ult','spd'].map(k=>[k,E('labC')(k),E('LAB').find(x=>x.k===k).max]).filter(x=>!x[2]||s.lab[x[0]]<x[2]).sort((a,b)=>a[1]-b[1]);if(!L.length||s.cores<L[0][1])break;act('lab',{k:L[0][0]})}};
  B.day=async(maxF,off)=>{const o={f:0};window.__off+=864e5;E('newDay()');if(s.wk!==E('weekId()'))E('newWeek()');B.n=0;
@@ -54,11 +54,11 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   o.dun={};for(const [k,u] of[['gold',8],['cores',11],['gems',21]])if(s.stage>=u){let n=0;while(s.dkeys[k]>0&&n++<3){const l=(s.dl&&s.dl[k])||1;const kk=s.dkeys[k];await B.fight(()=>E('startDungeon')(k));if(s.dkeys[k]===kk)s.dkeys[k]--;o.f++}}
   if(B.evd==null||B.dn%3===0){B.evd={};for(const k of E('EVK')){const r=await B.fight(()=>E('evStart')(k));B.evd[k]=r?E('evTier')(r.d):0;if(r)B.evm=Math.max(k===E('EVK')[0]?0:B.evm||0,r.d)}}else for(const k of E('EVK')){s.ess=(s.ess||0)+E('evEss')(B.evd[k],k)}
   B.claim();B.spend();B.dn=(B.dn||0)+1;
-  return Object.assign(o,{st:s.stage,team:s.team.map(i=>RD[i].n+' '+RD[i].r+' Nv'+s.own[i].l+' c'+s.own[i].c),dst:s.dst,tower:s.tower-1,hc:(s.hc||1)-1,tomo:Object.entries(s.tomo||{}).map(([k,t])=>k[0]+t.l).join(''),dl:s.dl,gold:s.gold,gems:s.gems,pulls:s.st.pulls,ess:s.ess,lab:s.lab,kills:s.dq.kills,ev:B.evm,tier:Object.values(B.evd||{}).join(''),dqc:s.dqc.length,wqc:s.wqc.length,cores:s.cores,scrap:s.scrap,eq:s.team.flatMap(id=>['w','a'].map(z=>{const i=E('eqIt')(id,z);return i?i.r+'+'+i.l:'-'})).join(' '),err:B.err,n:B.n,nlim:own().filter(i=>RD[i].r==='LIM').length,nlr:own().filter(i=>RD[i].r==='LR').length,nur:own().filter(i=>RD[i].r==='UR').length})};
+  return Object.assign(o,{st:s.stage,team:s.team.map(i=>RD[i].n+' '+RD[i].r+' Nv'+s.own[i].l+' c'+s.own[i].c),dst:s.dst,tower:s.tower-1,hc:(s.hc||1)-1,tomo:Object.entries(s.tomo||{}).map(([k,t])=>k[0]+t.l).join(''),dl:s.dl,gold:s.gold,gems:s.gems,pulls:s.st.pulls,ess:s.ess,lab:s.lab,kills:s.dq.kills,ev:B.evm,tier:Object.values(B.evd||{}).join(''),dqc:s.dqc.length,wqc:s.wqc.length,cores:s.cores,scrap:s.scrap,eq:s.team.map(id=>E('EQSL').map(z=>{const i=E('eqIt')(id,z);return i?i.r+'+'+i.l:'-'}).join(',')).join(' '),err:B.err,n:B.n,nlim:own().filter(i=>RD[i].r==='LIM').length,nlr:own().filter(i=>RD[i].r==='LR').length,nur:own().filter(i=>RD[i].r==='UR').length})};
 }"""
 def play(cfg,days,maxF,off,cv=None,tag='',every=1):
     with sync_playwright() as p:
-        b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);cx=b.new_context(viewport={'width':390,'height':844});cx.add_init_script(INIT);pg=cx.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:200]))
+        ex='/usr/bin/google-chrome';b=p.chromium.launch(args=['--no-sandbox'],**({'executable_path':ex} if __import__('os').path.exists(ex) else {}));cx=b.new_context(viewport={'width':390,'height':844});cx.add_init_script(INIT);pg=cx.new_page();er=[];pg.on('pageerror',lambda e:er.append(str(e)[:200]))
         pg.goto(medir.sirve());pg.wait_for_timeout(1200)
         pg.evaluate("()=>{const s=__t.s;s.tut.d=1;s.tut.sc=2;s.tut.rp=1;s.adm=0;s.gems=300;s.gold=50}")
         if cv:pg.evaluate("c=>{const E=__t.ev;for(const k in c)eval;Object.assign(E('ENE.cv'),c)}",cv)

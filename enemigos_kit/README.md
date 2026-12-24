@@ -40,6 +40,7 @@ Correr todo dentro de `enemigos_kit/cap41_60/`. No depende de las carpetas anter
 Todo se mueve con los números de `ENE` en `index.html`:
 
 - `cv`: capítulos 1 a 3 (etapas 1 a 30) suben como siempre; de la 31 a la 600 cada vez más despacio. `h` vida, `a` daño, `g` oro, `d` vida de mazmorras y horda: más alto = sube más.
+- `aj`: ajuste por tramos `[etapa, cuánto]`. `h` vida: los capítulos 1 y 2 van rápidos (2 a 5 rondas) y del 4 al 35 sube un poco por el equipo de 6 piezas. `a` golpe: más suave hasta la etapa 36.
 - `lv`: todas las heroínas llegan a nivel 60 con oro (+1 de tope por copia, hasta 70). Del nivel 36 en adelante cada nivel cuesta bastante más, para que el 60 llegue ya cerca del final de la campaña.
 - `ofl`: cuánto oro se gana sin estar conectado.
 - Tramos del evento de jefes: `EVTR`.
@@ -47,6 +48,15 @@ Todo se mueve con los números de `ENE` en `index.html`:
 Para medir:
 
 - `python3 enemigos_kit/balance/medir.py`: hasta qué etapa llega cada equipo.
+- `python3 enemigos_kit/balance/inicio.py 4 14`: un jugador nuevo; dice rondas y segundos de cada etapa.
 - `python3 enemigos_kit/balance/jugador.py casual 60 12`: un jugador de prueba juega 60 días a 12 peleas por día, con todos los modos.
 
 Al agregar algo que dé fuerza (tomos, etc.), correr los dos y, si queda fácil, subir `h`.
+
+## Guía, lecciones y Libreta (en `index.html`)
+
+- `UNL`: en qué etapa se abre cada cosa, una por etapa. `UNLN`: el nombre que sale al ganar.
+- `TUT`: guía principal, de la 1-1 a la 2-1. Es paso a paso y con manita.
+- `LEC`: una lección corta por cada cosa que se abre después (`n` = etapa) y otras que salen cuando ya te sirven (`on`): copias, mejorar, fusionar, reforjar, reliquias, tomos, pisos malditos...
+- `LIB`: la Libreta de Pip, todo el juego explicado. Se abre en Ajustes y con el `?` de cada pantalla (`t`).
+- **Al agregar un modo o sistema:** ponerlo en `UNL`, `UNLN`, `LEC` y `LIB`.
