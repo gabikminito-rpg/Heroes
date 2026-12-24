@@ -617,3 +617,14 @@ _yr=LIM['yuzu']['ropa2'];LIM['yuzu']['ropa2']=lambda f:_yr(f)|(f.b(10,f.ych-1.8,
 def yucu(f):return f.b(10,f.ych-.3,17,f.ych+1.4)&f.on&~f.col(150,205,.15,1,.2) if de(f,'S',5,14) else cero(f)   # cuello: puntito de piel entre pelo y traje
 _yr3,_yfa=LIM['yuzu']['ropa2'],LIM['yuzu']['frenteA']
 LIM['yuzu'].update(ropa2=lambda f:_yr3(f)|yucu(f),frenteA=lambda f,q:_yfa(f,q)|(q['ropa']|q['lin'])&yucu(f))
+def lisuet(f):   # ultimate: franjas crema del sueter y de la manga del pincel son traje
+    if not de(f,'U',8,25):return cero(f)
+    m=f.b(2 if f.j in(9,10) or f.j>14 else 7,f.ych+.6,18 if f.j>13 else 21.6,f.ych+9.4)&f.on&f.col(8,64,.03,1,.5)&~lpin(f)
+    if f.j in(11,12,13,14):m&=~f.b(7,f.ych-1,12.6,f.ych+2.2)
+    return m
+def lipech(f):return f.b(12.6,f.ych+.6,21.6,f.ych+9.4)&f.on&(f.L>.5)&~f.col(235,300,.3) if de(f,'U',8,25) else cero(f)
+_lzr=LIM['lienza']['ropa2']
+LIM['lienza']['ropa2']=lambda f:_lzr(f)|lisuet(f)|lipech(f)&f.b(12.6,f.ych+.6,17.6 if f.j>13 else 19.6,f.ych+9.4)
+def tmrod(f):return dil(f.b(8,f.ych+9.8,22,f.ych+13)&f.on&f.col(0,60,.05,.8,.5),3)&f.b(8,f.ych+9.6,22,f.ych+13.4)&f.on&(f.L>.3) if de(f,'S',3,5) else cero(f)   # rodillas
+_tmn,_tmr=LIM['tama'].get('nofx'),LIM['tama'].get('ropa2')
+LIM['tama'].update(nofx=lambda f:(_tmn(f) if _tmn else cero(f))|tmrod(f),ropa2=lambda f:(_tmr(f) if _tmr else cero(f))|tmrod(f))
