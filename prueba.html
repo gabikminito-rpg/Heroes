@@ -2669,7 +2669,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 const mem={},st={getItem:k=>k in mem?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear(){for(const k in mem)delete mem[k]},key:i=>Object.keys(mem)[i]||null,get length(){return Object.keys(mem).length}};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:()=>st})}catch(e){}
 if(window.localStorage!==st){document.title='NO SE PUDO SEPARAR LA PARTIDA';document.documentElement.innerHTML='';window.stop();return}
-document.title='DEMO v12 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
+document.title='DEMO v13 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
 const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,90)));addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason);if(!/sin red/.test(m))errs.push(m.slice(0,90))});
 const RIT=/^ritmo(\d)$/.exec(nm),rR=requestAnimationFrame.bind(window),rT=setTimeout.bind(window),rP=performance.now.bind(performance);
 /* reloj propio: cada captura sale siempre en el mismo instante */
@@ -2741,7 +2741,7 @@ window.__demo=E=>{const run=x=>{if(!x)return;if(x.tap)return tap(x.tap,x.n);E(x)
   try{if(ph===0){for(let i=0;i<20;i++)step(16.7);E(B);step(16.7);E(X.a);ph=1;p0=rP();g=vt}
   else if(ph===1){/* deja que baje el arte */if(vt-g<(X.f?120:2600))for(let i=0;i<4;i++)step(16.7);else if(rP()-ult>1300&&rP()-p0>2500||rP()-p0>14000){ph=2;if(X.b)run(X.b);g=vt;p0=rP()}}
   else if(ph===2){for(let i=0;i<4&&ph===2;i++){step(16.7);if(X.f&&!X.m)E('s.auto=true');if(!X.u||E(X.u)){ph=3;g=vt}else if(rP()-p0>70000){errs.push('no llegó');ph=3;g=vt}}}
-  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v12 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
+  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v13 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
 })();
 </script>
 <script>
@@ -9904,7 +9904,7 @@ function jgMira(){if(sheetOpen())jgMarca();const md=modal.classList.contains('sh
   if(!calm||!jgLv()||md&&!ven&&mbox.querySelector('.nvic')||Math.floor(v)===Math.floor(J.to)){J.v=J.to=v;J.h=0;jgPinta(k);continue}
   if(d>0&&ven){jgPinta(k);continue}/* primero se ve el premio; al cerrar la ventana, vuela */
   J.to=v;J.d=d;J.h=0;const p=jgPill(k)[0],c=jgC(p);
-  if(c&&d>0){if(toc){const ic=p.querySelector('.ux')||p,q=jgC(ic)||c,y0=c.b+16;const n=jgFly(FLY.x,FLY.y,q.x,q.y,k==='gold'?'coin':JVK[k][0]||'s-gem',Math.min(k==='gold'?10:8,3+Math.floor(Math.log10(d+1)*1.6)),i=>{if(!i){J.h=0;FLY.jp=0;jgTxt(c.x,y0,'+'+fmt(d),'#ffd23f',17)}SFX.play('jgt');for(const e of jgPill(k))jgA(e,JE.lat,{duration:150,fill:'none'})});if(n){J.h=jgNow()+1400;jgSpk(FLY.x,FLY.y,12,{v:170})}}}
+  if(c&&d>0){if(toc){const ic=p.querySelector('.ux')||p,q=jgC(ic)||c,y0=c.b+16;const n=jgFly(FLY.x,FLY.y,q.x,q.y,k==='gold'?'coin':JVK[k][0]||'s-gem',Math.min(k==='gold'?10:8,3+Math.floor(Math.log10(d+1)*1.6)),i=>{if(!i){J.h=0;FLY.jp=0;jgTxt(c.x,y0,'+'+fmt(d),'#ffd23f',17)}SFX.play('jgt');for(const e of jgPill(k))jgA(e,JE.lat,{duration:150,fill:'none'})});if(n){J.h=jgNow()+1400;jgSpk(FLY.x,FLY.y,12,{v:170})}else jgTxt(c.x,y0,'+'+fmt(d),'#ffd23f',17)}}
   else if(c){jgA(p,JE.no,{duration:260,fill:'none'});jgTxt(c.x,c.b+18,'-'+fmt(-d),'#ff8a7a',16)}
   if(!jvOn){jvOn=1;requestAnimationFrame(jgCuenta)}}}
 flyChk=function(){FLY.g=s.gold;FLY.m=s.gems;try{jgMira()}catch(e){}};
@@ -10059,6 +10059,8 @@ if(typeof setInterval==='function')setInterval(()=>{try{jgOcio()}catch(e){}},260
 /* ---- reclutar: cada carta cae según lo rara que es y la heroína nueva entra con todo ---- */
 const gf0=gFlip;gFlip=function(c){const v=c&&!c.open;gf0.apply(this,arguments);try{if(!v||!jgAll())return;const k=GRK[c.r]||0,q=jgC(c.el);jgA(c.el,k>=2?JE.slam:JE.sq,{duration:k>=2?420:300,fill:'none'});if(q){jgSpk(q.x,q.y,k>=3?26:k>=2?16:6,{v:k>=3?340:200,c:[RCOL[c.r]||'#ffffff','#ffffff','#ffd23f']});if(k>=3){jgRing(q.x,q.y,RCOL[c.r],130,.5);jgImg(q.x,q.y,8,'estr',{v:280});jgA(gEl,JE.tem,{duration:280,fill:'none'});vib(40)}}}catch(e){}};
 const gn0=gNewShow;gNewShow=function(q){gn0.apply(this,arguments);try{if(!jgAll())return;const o=$('#gnew');if(!o||!q)return;const c={x:innerWidth/2,y:innerHeight*.42,w:160,h:200},col=RCOL[q.r]||'#fff';setTimeout(()=>{if(!o.isConnected)return;jgBum(c,{z:2,col});jgImg(c.x,c.y,14,'estr',{v:340,d:1.4});jgA(o.firstElementChild,JE.tem,{duration:260,fill:'none'})},260)}catch(e){}};
+/* los íconos que vuelan se piden desde el arranque para que ya estén listos */
+setTimeout(()=>['s-gem','s-gear','s-pot'].forEach(jgIco),400);
 /* ---- Ajustes > Efectos: todos o pocos ---- */
 {const l0=LAY.menu;LAY.menu=function(){const h=l0.apply(this,arguments),on=s.jg!==0,b=`<button class="ntgl${on?' on':''}" data-nu="jgfx"><svg viewBox="0 0 64 64" width="48" height="48"><path d="M32 8l6 16 18 2-14 11 5 18-15-10-15 10 5-18L8 26l18-2z"/></svg><span><b>Efectos</b>${on?'Todos':'Pocos'}</span></button>`,i=h.indexOf('</div>',h.indexOf('class="najg"'));return i<0?h:h.slice(0,i)+b+h.slice(i)}}
 NUA.jgfx=()=>{s.jg=s.jg===0?1:0;save();setTab('menu');if(s.jg)jgBum($('#panel [data-nu=jgfx] svg'))};
