@@ -3231,7 +3231,7 @@ const ENE={
  base:{hp:28,hpG:1.17,atk:3,atkG:1.15},
  cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
  /* arranque rápido, por tramos [etapa, cuánto]: h = vida, a = golpe. En la 36 ya es la curva normal; de ahí al 440 sube un poco por el equipo de 6 piezas, y del 500 al 600 bastante más porque ya se juntan Colección, títulos, copias y tomos */
- aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.05],[120,1.1],[220,1.08],[350,1.05],[440,1.08],[500,1.2],[540,1.5],[570,2.1],[600,3]],a:[[1,.7],[20,.8],[36,1]]},
+ aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.05],[120,1.1],[220,1.08],[350,1.05],[440,1.08],[500,1.2],[540,1.5],[570,1.85],[600,2.5]],a:[[1,.7],[20,.8],[36,1]]},
  ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
  lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
@@ -4491,7 +4491,7 @@ function stBuild(){if(SCN.sv)scnBack();SCN.on=0;SCN.st='';
 const p=stComp(),ch=p[0]==='B',bs=ch||p[0]==='b',nn=(p.match(/n/g)||[]).length,el=p.includes('e'),nh=enemyHp()*ENE.normal.hp*1.6*CMP.n*(1.32-.27*Math.min(1,(s.stage-1)/29)),na=enemyAtk()*ENE.normal.atk;
   if(bs){const bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:CMP.mb)*CMP.b;foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});
     if(DGST[s.stage]){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);if(s.tb&&DGM.idle){const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY()}b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}}
-  if(el){const h=nh*CMP.el;if(DGEL[s.stage]&&!DGST[s.stage]){dgUse(DGEL[s.stage]);dgLoad();const he=h*DGX.hp*1.2;const dm=DGM.idle,dx=dm?Math.min(W-(dm.fw-dm.ax)*dm.k-4,frontX()+dm.ax*dm.k+4):W-Math.min(115,W*.3);foes.push({x:dx,y:dm?tbBigY():H*.6,hp:he,max:he,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:3,r:48,boss:false,elite:true,ng:1,ph:0,dg:true,dgs:'idle',rt:0,inv:0,arr:1,dct:1,lbl:DGS[DGK].name})}else foes.push({x:W+50,y:H*.6,hp:h,max:h,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:1.5,r:22,boss:false,elite:true,hitT:0,ng:1,ph:Math.random()*6})}
+  if(el){const h=nh*CMP.el;if(DGEL[s.stage]&&!DGST[s.stage]){dgUse(DGEL[s.stage]);dgLoad();const he=h*DGX.hp*(s.stage>450?.9:1.2);const dm=DGM.idle,dx=dm?Math.min(W-(dm.fw-dm.ax)*dm.k-4,frontX()+dm.ax*dm.k+4):W-Math.min(115,W*.3);foes.push({x:dx,y:dm?tbBigY():H*.6,hp:he,max:he,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:3,r:48,boss:false,elite:true,ng:1,ph:0,dg:true,dgs:'idle',rt:0,inv:0,arr:1,dct:1,lbl:DGS[DGK].name})}else foes.push({x:W+50,y:H*.6,hp:h,max:h,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:1.5,r:22,boss:false,elite:true,hitT:0,ng:1,ph:Math.random()*6})}
   tbMin(nn,nh*(bs?1:CMPL[nn+(el?1:0)]||1),na);
   if(!DGST[s.stage])banner(ch?'¡JEFE DEL CAPÍTULO!':stLabel().toUpperCase(),ch?'#ff9a4d':bs?'#ffd23f':'#9ff1ff',ch?bossName():bs?'¡Jefe de la etapa!':'Gana antes de la última ronda');SFX.play('boss')}
 function tbMin(n,h,a){for(let k=0;k<n;k++)foes.push({x:W+30+k*44,y:H*.5,hp:h,max:h,atk:a,spd:42,slow:0,at:1,r:13,boss:false,ph:Math.random()*6,ng:1,ci:k})}
