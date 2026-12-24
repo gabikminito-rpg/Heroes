@@ -350,3 +350,28 @@ def srprop(f):
 LIM['sora']=dict(casco=lambda f:f.k in 'IA',cara={'B':{j:9 for j in range(12,26)},'A':{j:4 for j in range(5,15)},'I':{j:2 for j in range(3,10)}},fx=srfx,prop=srprop,
  pelo=lambda f:REG['sora']['pelo'](f)&~((f.X>20)&(f.Y>7)&(f.v<.62)&bool(de(f,'S',3,14)))&~((f.X>19)&(Y(f)>-3)&bool(de(f,'A',5,14))),
  ropa=lambda f:REG['sora']['ropa'](f)|f.col(190,240,.3,1,.1,.88)&(f.X>16)&(Y(f)>-3)&bool(de(f,'A',5,14)))
+# ---- Astra: manga levantada y vuelo de la falda son traje; el cetro va por linea cuando cruza la cara
+AB={('S',27):([(10.6,10.4),(16.2,10.6),(17.2,14.5),(16,18.5),(11,25),(10.2,18)],(20.8,0,17.8,13)),('S',28):([(12.6,18.6),(18,15.4),(23.5,14),(25,18),(20,20.4),(9,27.4),(8.6,22)],(29,8.6,22,14.4))}
+for j in (5,6,7):AB['U',j]=([(12.2,15),(16,15),(17.4,20),(11,25),(8.6,20)],(13,8,18.4,15.6))
+for j in (17,18):AB['U',j]=([(9.6,16.6),(16,13.2),(22,13),(22.6,17.4),(10,20)],(31,6.6,20.6,12.8))
+for j in (19,20):AB['U',j]=([(10.2,12.2),(15.2,12.2),(16,18),(12,20.6),(10,17)],(13.4,-1,14.2,11.4))
+for j in range(21,30):AB['U',j]=([(7.6,11.4),(13.2,10.2),(13.8,14),(15.4,18.8),(11,19.6),(8.2,14)],(-5,11.8,20.6,7))
+AB['U',30]=([(9,9.4),(12.6,10),(15.4,15.4),(15.6,19),(11,19.6),(9.6,15)],(3.6,3,23,14.6))
+def asnav(f):return f.on&((f.L<.24)|f.col(205,265,.3,1,.04,.48))
+def asbra(f):
+    q=AB.get((f.k,f.j))
+    return poli(f,q[0])&asnav(f)&~f.piel&~seg(f,*q[1],1.4) if q else cero(f)
+def ascet(f):
+    p=cetro(f);q=AB.get((f.k,f.j))
+    if q:p=p&~asbra(f)|seg(f,*q[1],1.4)&f.on&~f.piel
+    return p&~asfal(f)
+def asfal(f):
+    if f.k=='I':m=(f.X>8.4)&(Y(f)>9)
+    else:m=(Y(f)>7.4)&(np.abs(f.X-15.6)<9+np.clip((Y(f)-6)*1.8,0,(8.4 if not (de(f,'S',29,49) or de(f,'U',33,46)) else 17)))
+    if de(f,'A',13,20):m&=f.X<24.6
+    if de(f,'S',29,49) or de(f,'U',33,71):m&=f.X<27
+    return m&f.on&(asnav(f)|f.col(150,206,.12,1,.3)|f.gri(.2,.6))&~glo(f)
+CAM['astra']=dict(U={8:9,16:15,31:30,32:34,33:34})
+LIM['astra'].update(prop=ascet,ropa2=lambda f:asbra(f)|asfal(f),frenteA=lambda f,q:(q['ropa']|q['lin'])&asbra(f),frente0=1)
+def ascian(f):return f.col(165,196,.34,1,.72)&(np.abs(f.X-17)>9.6)&~(f.A_|f.H_)&bool(de(f,'S',22,48) or de(f,'U',17,44))
+LIM['astra'].update(fx=lambda f:REG['astra']['fx'](f)|ascian(f),prop=lambda f:ascet(f)&~ascian(f))
