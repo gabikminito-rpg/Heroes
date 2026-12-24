@@ -568,3 +568,9 @@ def lnfx(f):
     return b&~lnpal(f)
 _lnr=LIM['lana']['ropa'];_lnp=LIM['lana']['prop']
 LIM['lana'].update(fx=lnfx,nofx=lambda f:dil(ove2(f),2)&f.on&~f.col(150,205,.12,1,.5)|lnpal(f)|lnbota(f),prop=lambda f:(_lnp(f)|lnpal(f))&~lnbota(f),ropa2=lambda f:lnman(f)|lnbota(f),frenteA=lambda f,q:(q['ropa']|q['lin'])&dil(lnman(f),2))
+# ---- Brisa: mano de atras y puños dorados son traje
+def brmano(f):
+    if de(f,'A',15,59):return f.b(-1.4,f.ych+3,8,f.ych+11.6)&f.on&(f.al>200)&~f.col(200,250,.3,1,.1,.7)&~f.col(4,26,.35,.9,.15,.62)&((f.L>.55)|f.piel)
+    if de(f,'U',44,71):return f.b(-3,f.ych+1.6,9,f.ych+10)&f.on&(f.al>200)&~f.col(338,10,.55,1,.2)&~f.col(155,215,.06,1,.62)&~f.col(4,26,.4,.9,.2,.66)
+    return cero(f)
+LIM['brisa'].update(nofx=brmano,ropa2=brmano)
