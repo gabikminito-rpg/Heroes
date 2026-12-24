@@ -12,7 +12,6 @@ def kprop(f,p):   # manga cafe de Kiko: es traje, no arco
     if f.k=='A' and (f.j<4 or f.j>13):p=p&~(f.b(17.5,f.ych-1.8,25.6,f.ych+3)&(f.L<.45))
     return p
 LIM['kiko']=dict(casco=lambda f:f.k=='I' or f.k=='S' and (f.j<3 or f.j>31),prop2=kprop,ropa=lambda f:REG['kiko']['ropa'](f)|(f.k=='A' and (f.j<4 or f.j>13))*(f.b(17.5,f.ych-1.8,25.6,f.ych+3)&f.on&(f.L<.45)))
-LIM['sora']=dict(casco=lambda f:f.k in 'IA',cara={'B':{j:9 for j in range(12,26)}},fx=lambda f:REG['sora']['fx'](f)|(f.k=='B' and 9<=f.j<=32)*(f.on&(f.L<.35)&(f.X>21.4)&(Y(f)>4.4)))
 LIM['yuzu']=dict(casco=lambda f:1,prop2=lambda f,p:p&False if de(f,'S',3,29) else p)
 LIM['pip']=dict(casco=lambda f:f.k=='I' or f.k=='A' and (f.j<3 or f.j>33) or f.k=='S' and (f.j<2 or f.j>31))
 nb=lambda f:de(f,'A',8,11)*(f.gri(.32,0,.36)&f.b(9,8,21,f.ych+1))
@@ -277,3 +276,61 @@ def comp2(m,n):
     from motor2 import comp
     return comp(m,n,4)
 LIM['centella']=dict(fx=cefx,pre=cepre,fin=cefin,cara={'S':{**{j:4 for j in range(5,13)},**{j:34 for j in range(24,36)}}},fxatras=lambda f:~f.A_&(Y(f)<-1)&(f.k in 'US'),solofx=lambda f:de(f,'S',14,23),brazo=lambda f:(f.Y>f.ych-1.5)|de(f,'U',11,23)*(f.X<9.6)*(f.Y>4),alzada=lambda f:de(f,'U',13,23)*np.ones_like(f.on)>0,ropa=lambda f:REG['centella']['ropa'](f)|f.col(335,14,.55,1,.2)&(f.X<8)&(Y(f)>-8)&bool(de(f,'U',11,13)))
+# ---- Lubu: alabarda medida cuadro por cuadro: [tramos del palo], (centro y radios de la cabeza)
+HL={}
+def hl(k,js,P,c,w=1.35):
+    for j in js:HL[k,j]=(P,c,w)
+hl('A',(0,1),[(-1,36.4),(33,13.6)],(28,16.4,7,7));hl('A',(2,),[(6,38.6),(16.5,9.5)],(17.3,6.8,6.2,8.2));hl('A',(3,),[(15.8,39),(11.9,21.6),(10.3,10)],(8.6,5.6,6.2,9.8))
+hl('A',(4,),[(5,12.6),(12.9,18.3),(28.8,29)],(2.6,9.6,6.6,7));hl('A',(5,),[(-3,18.4),(10.4,16.2),(20.5,13.4)],(-3,20,5,6));hl('A',(6,),[(19,2.4),(8,17.2),(3.4,24)],(2.8,25.8,4.8,5.4))
+hl('A',(7,),[(13.3,-.6),(10.6,6.4),(6.9,18),(4.6,27)],(3.9,30,5.4,9));hl('A',(8,),[(12.6,4),(8.4,18),(6.3,36.8)],(12.6,1.6,5.6,6.6));hl('A',(9,),[(2.4,31.6),(14.9,21.2),(24,12.6)],(26.4,10.4,6.6,6))
+hl('A',range(10,21),[(20,31),(29,41)],(26,37,7.4,7.4))
+hl('B',(5,6),[(-1,34.2),(11.7,31.8),(26,29.8)],(29.8,30,6.4,7.2));hl('B',(7,),[(.4,32.6),(12.6,25.4),(26,18.4)],(29.4,17.6,6.4,7.4));hl('B',(8,),[(.2,30.8),(11.2,20.2),(22,11.6)],(26.6,8,7.6,8.4))
+hl('B',range(9,22),[(.6,28.6),(28,-7)],(20.8,.4,7,7));hl('B',(22,),[(2,31.8),(7.9,18.7),(15.6,6.8)],(18.8,.8,6.8,8.4));hl('B',(23,),[(6.9,38.4),(8.5,22.8),(11,8)],(12,3,7,10));hl('B',(24,),[(10.8,41),(8.7,26.8),(7.3,12)],(7.2,5.6,7.2,10))
+hl('B',range(25,36),[(8.4,4.8),(8.4,41)],(9.4,35,7,7),1.5)
+def lbmanga(f):return f.b(10.4,f.ych,15,f.ych+7)&f.on   # manga roja junto al palo
+def lubal(f):
+    if hasattr(f,'_lb'):return f._lb
+    pi=f.col(8,40,.1,.52,.74);m=cero(f);q=HL.get((f.k,f.j))
+    if q:
+        P,c,w=q
+        for a,b in zip(P,P[1:]):m|=seg(f,*a,*b,w)
+        neg=(f.L<.19)&(f.s<.4);cl=f.on&~neg&~pi&~(f.b(-9,-9,45,45)&f.col(335,20,.5,1,.2)&((f.L>.42)&(f.k=='A')&(f.j>9)));z=f.e(*c)
+        g=cc(cl&z&~((f.Y<6)&f.col(335,20,.4,1,.2)&(f.k=='B')&(f.j>24)),int(6*f.c*f.c))[0]|m&f.on;h=dil(g,int(f.c*1.1),el)&f.on&z&~pi
+        if f.k=='B' and f.j>24:h&=~lbmanga(f);m&=~(f.col(335,20,.4,1,.2)&(f.Y<8))
+        m=(m|h)&f.on&~pi
+        if f.k=='A' and 10<=f.j<=20:m|=f.e(4,17,5,3.2)&f.on&(f.col(5,48,.3,1,.35)|f.gri(.3,.35)&(f.L<.6))
+    if f.k=='B' and f.j==25:m&=~(f.gri(.25,.42)&(f.X<7))
+    f._lb=m;return m
+def lbpre(f):   # los penachos rojos del original no van: la capucha ya trae su crin
+    fuera=~(f.A_|f.H_);m=fuera&((f.Y<14)|(f.X<6.6)&(f.Y<17.6)|(f.X<5)&(f.Y<25)&f.col(335,16,.4,1,.2)|(f.X>25.4)&(f.Y<21.6))&(f.al>0);rj=f.col(335,18,.4,1,.12)&~f.A_;m2=rj&(f.X<6.8)&(f.Y<25.4)|rj&(f.Y<9)&(f.X<15)&(f.k=='B')&(f.j>24)|f.on&(f.Y<4.8)&(f.X<14)&(f.k=='B')&(f.j>24)
+    w=lubal(f)|lbfx(f);m&=~dil(w,1);m2&=~w;borra(f,dil(m&~w,2)&fuera&~dil(w,1)&(f.Y<22)|dil(m2,1)&~w&~f.A_)
+    if not de(f,'A',2,20):   # colgajo suelto
+        n,l,st,ce=cv2.connectedComponentsWithStats(f.on.astype(np.uint8),connectivity=8);k=[q for q in range(1,n) if f.X[int(ce[q][1]),int(ce[q][0])]<6 and st[q][4]<40*f.c*f.c or f.Y[int(ce[q][1]),int(ce[q][0])]<9 and st[q][4]<8*f.c*f.c];borra(f,dil(np.isin(l,k),1)&~lubal(f))
+def lbfx(f):
+    if de(f,'A',2,5):
+        r=f.col(340,40,.3,1,.55)|f.gri(.3,.8)|f.col(20,70,.1,1,.7);b=(f.e(5.6,28.4,4.8,5) if f.j<4 else cero(f))|f.e(24.4,28.4,4.6,4.6)*(f.j<4)>0;q=r&b
+        if f.j>3:q|=(f.col(340,70,.45,1,.62)|f.gri(.2,.86))&(f.X>24)&(f.Y>22)|(f.col(345,75,.4,1,.6)|f.gri(.24,.86))&(f.Y<14.4)&(f.X>8);q=cc(q,10*f.c*f.c)[0]
+        return q&f.on&~lubal(f)
+    if de(f,'A',6,9):return cc((REG['lubu']['fx'](f)|(f.col(340,75,.4,1,.6)|f.gri(.24,.86))&(f.Y<14))&~lubal(f),8*f.c*f.c)[0]
+    if de(f,'A',10,20):return cc((REG['lubu']['fx'](f)&((f.X>16)|(f.Y>35))|f.col(340,60,.45,1,.3)&(f.X>23)&((f.Y>9)|(f.X>27)))&~lubal(f),4*f.c*f.c)[0]
+    if de(f,'B',25,25):return f.gri(.2,.55)&(f.X<8.4)&(f.Y>14)&~lubal(f)|f.on&(f.al<235)&(f.X<7)&(f.Y>14)
+    return cero(f)
+LIM['lubu']=dict(ropa2=lambda f:f.gri(.45,.2)&f.b(6.6,f.ych-1.8,13.4,f.ych+4)&~lubal(f)&bool(de(f,'A',9,23)),cara={'A':{j:13 for j in range(14,20)}},pre=lbpre,prop=lubal,fx=lbfx,propcab=lambda f:1,isla=10,fxatras=lambda f:~f.A_&(Y(f)<-1)&(f.k=='A'))
+
+# ---- Sora
+def srfx(f):
+    b=REG['sora']['fx'](f)
+    if f.k=='B' and 9<=f.j<=32:
+        b|=f.on&(f.L<.35)&(f.X>21.4)&(Y(f)>4.4);b&=~(dil(cc(f.col(8,40,.1,.6,.6)&(f.X>20)&(Y(f)>-6),8)[0],int(1.5*f.c),el)&(f.L<.32));b&=~(dil(f.col(208,238,.3,.75,.2,.52)&(f.X<30)&(Y(f)>-3),int(1.5*f.c),el)&(not de(f,'B',14,24)));b&=~((f.X<0)&dil(f.col(200,230,.4,1,.3)&(f.X<2),int(2.4*f.c),el));return cc(b,5)[0]
+    if de(f,'S',9,14):b|=f.on&(f.L>.9)&(f.X>21)&(f.Y<16)&~f.A_
+    b&=~(f.A_&~((f.s<.36)&(f.v>.9)))
+    if de(f,'A',5,14):b&=~(f.col(190,240,.4,1,.1,.86)&(f.X<24.4)&(Y(f)>-1)&~f.gri(.3,.8))&~f.A_
+    return b
+def srprop(f):
+    p=REG['sora']['prop'](f)&(Y(f)<12)
+    if f.k=='B' and (f.j<3 or f.j>27):return f.on&(f.X>21)&(Y(f)>-1)&(Y(f)<10)&~f.piel&~f.col(200,240,.3,1,.1,.55)&(f.L>.2)&~srfx(f)
+    if de(f,'I',3,9):p&=(Y(f)>.6)&(f.X>21.4)
+    return p
+LIM['sora']=dict(casco=lambda f:f.k in 'IA',cara={'B':{j:9 for j in range(12,26)},'A':{j:4 for j in range(5,15)},'I':{j:2 for j in range(3,10)}},fx=srfx,prop=srprop,
+ pelo=lambda f:REG['sora']['pelo'](f)&~((f.X>20)&(f.Y>7)&(f.v<.62)&bool(de(f,'S',3,14)))&~((f.X>19)&(Y(f)>-3)&bool(de(f,'A',5,14))),
+ ropa=lambda f:REG['sora']['ropa'](f)|f.col(190,240,.3,1,.1,.88)&(f.X>16)&(Y(f)>-3)&bool(de(f,'A',5,14)))
