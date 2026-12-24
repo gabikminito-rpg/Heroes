@@ -102,6 +102,7 @@ def viste(i,k,j,fx=True,det=None):
     f.fr=fr;S=cc(S,int(c*c*.8))[0]
     rz=max(2,int(c*.8));cie=cv2.morphologyEx(S.astype(np.uint8),cv2.MORPH_CLOSE,el(rz))>0;S|=cie&f.on&~(prop|ks|fxm|osc)&~(A&~fr)&~(piel&(g.get('brazos',0)==0)&~pierna)
     zona=S|(lin&(np.isin(llab,(1,2)))&dil(S,c+1)&~(A&~fr))
+    if 'debajo' in g:zona|=g['debajo'](f)&fxm   # el traje sigue por debajo del efecto
     # ---- lo que se conserva del original
     kbr=(brazo&~zona) if not g.get('sinbrazo') else np.zeros_like(zona)
     kp=prop|ks|kbr;kp|=lin&~zona&np.isin(llab,(2,3,4))&dil(kp,c+1)&~(pelo_corte(f,lin,llab,ks,prop,kbr,c))

@@ -375,3 +375,54 @@ CAM['astra']=dict(U={8:9,16:15,31:30,32:34,33:34})
 LIM['astra'].update(prop=ascet,ropa2=lambda f:asbra(f)|asfal(f),frenteA=lambda f,q:(q['ropa']|q['lin'])&asbra(f),frente0=1)
 def ascian(f):return f.col(165,196,.34,1,.72)&(np.abs(f.X-17)>9.6)&~(f.A_|f.H_)&bool(de(f,'S',22,48) or de(f,'U',17,44))
 LIM['astra'].update(fx=lambda f:REG['astra']['fx'](f)|ascian(f),prop=lambda f:ascet(f)&~ascian(f))
+CAM['lienza']=dict(S={25:24,26:28,27:28})
+LIM['lienza'].setdefault('cara',{})['I']={7:6,8:6,9:6,10:6,11:6}
+def licrema(f):   # franja crema del sueter: es traje, no piel
+    x0,x1=(13,20) if f.k=='I' else (7,17.2)
+    if f.k=='U' and 5<=f.j<=25 or f.k=='S' and 8<=f.j<=24:return cero(f)
+    return f.b(x0,f.ych+.7,x1,f.ych+8.4)&f.col(12,62,.04,.6,.72)&~lpin(f)&f.on
+_lr2=LIM['lienza']['ropa2'];LIM['lienza']['ropa2']=lambda f:_lr2(f)|licrema(f)
+# ---- Yuzu y Pip: luz de la consola y cuello naranja son traje
+LIM['yuzu'].update(ropa2=lambda f:f.b(11,f.ych-.9,23.4,f.ych+(3.2 if f.k=='I' else 4.4))&f.on&~f.piel&(f.v<.7)&~f.A_&~(f.gri(.0,.0,.0)) if f.k=='I' or de(f,'S',0,2) or de(f,'S',32,35) else f.b(11,f.ych,20.6,f.ych+6)&f.piel if de(f,'S',5,12) else cero(f))
+def pipr2(f):
+    m=f.col(4,45,.5,1,.3)&f.b(8,f.ych-1.6,24,f.ych+2.6)&~f.A_&bool(de(f,'A',14,29))
+    if de(f,'A',29,34):m|=f.piel&f.b(10,f.ych+2,21,f.ych+9.4)
+    return m
+def pippr(f):
+    p=REG['pip']['prop'](f)
+    if de(f,'S',1,3):p|=f.col(26,52,.45,1,.35)&(Y(f)>1)&(Y(f)<12)&(f.X>9)&(f.X<22)
+    return p
+LIM['pip'].update(ropa2=pipr2,prop=pippr)
+def yub(f):return f.b(11,f.ych-1.2,23.4,f.ych+2.4)&f.on&~f.piel&(f.v<.72)&bool(f.k=='I' or de(f,'S',0,2) or de(f,'S',32,35))
+LIM['yuzu'].update(ropa2=lambda f:yub(f)|(f.b(11,f.ych,20.6,f.ych+6)&f.piel if de(f,'S',5,12) else cero(f)),frenteA=lambda f,q:(q['ropa']|q['lin'])&yub(f)&(f.Y>f.ych-.6))
+def pipor(f):return f.col(4,45,.5,1,.3)&f.b(8,f.ych-2,24,f.ych+2.6)&bool(de(f,'A',14,29))
+LIM['pip'].update(ropa2=lambda f:pipor(f)|(f.b(11,f.ych+3.6,17,f.ych+9)&f.on if de(f,'A',31,33) else cero(f)),frenteA=lambda f,q:(q['ropa']|q['lin'])&pipor(f))
+# ---- Nori: martillo medido (mango + cabeza) y manga que cruza la cara
+MZ={('A',1):([(13,24),(31,27.6)],[(34.6,19),(44.4,20.6),(44,30),(41.4,39),(30,37.4),(30.4,26)]),('A',2):([(1,14),(23,26.4)],[(-6,1.6),(5.4,6),(1.4,20),(-2,23),(-12,18),(-9.4,8)]),
+ ('A',7):([(2,10),(23.4,22.4)],[(-4.8,-4.4),(5,.4),(2.4,11),(-2,17.6),(-12.6,12.4),(-9.4,2)]),('A',8):([(2,9),(24.6,21.4)],[(-4.2,-5.4),(5.4,-.4),(2.4,11),(-1.6,16.2),(-12.6,11),(-9.4,1)]),('A',9):([(4,7),(25.4,20.4)],[(-1.2,-6.4),(7.4,-2),(4.4,9),(1,15.2),(-10.2,9.8),(-7.4,0)]),
+ ('A',10):([(11,-1),(16.4,9.4)],[(-1.6,-7),(16,-12),(20.6,-4),(12,-.4),(7,1.6),(3,3.8)]),('A',11):([(25,2),(25,27.4)],[(14.6,-9.8),(35,-9.8),(35,3.6),(14.6,3.6)]),
+ ('S',5):([(4,19.6),(21.6,28.8)],[(0,11),(7.6,13.6),(6,22),(2,27.2),(-5,25),(-3,16)]),('S',13):([(2.4,26.4),(20.6,27.6)],[(-5.2,17.6),(3.2,17.6),(3.2,32.4),(-5.2,32.4)]),('S',14):([(0,19.2),(16,26)],[(-3.4,9.2),(2.4,12.8),(-.6,20.4),(-3.6,25.2),(-9.6,22.8),(-7.4,14.6)]),('S',15):([(0,14.4),(17,26.4)],[(-2.6,4.6),(4,8.4),(.4,16.4),(-3.4,20.4),(-9.6,17),(-7.4,9.6)])}
+for j in(3,4,5,6):MZ['A',j]=([(1.4,12),(23,23)],[(-5.2,-.6),(5.4,3.6),(1.4,17),(-2.6,20.2),(-12.6,16),(-10,6)])
+NMG={8:[(6.4,12),(10.4,12.8),(15,19),(12.4,22.6),(8,20)],9:[(7.4,10.8),(11.4,12.8),(16.4,20),(11,24),(8.6,18)],10:[(9.4,10.4),(15.6,9.8),(18,13),(17.4,22),(9.4,23)]}
+nbro=lambda f:f.on&(f.col(205,270,.08,1,0,.42)|(f.L<.24))&~f.col(330,20,.3,1,.3)
+def nb2(f):return poli(f,NMG[f.j])&nbro(f)&~nmz(f) if f.k=='A' and f.j in NMG else cero(f)
+def nmz(f):
+    P,H=MZ[f.k,f.j];m=poli(f,H)
+    for a,b in zip(P,P[1:]):m|=seg(f,*a,*b,1.35)
+    return m&f.on&~f.piel&~f.col(330,20,.24,1,.5)
+def nprop(f):return nmz(f) if (f.k,f.j) in MZ else nmart(f)
+CAM['nori']=dict(A={9:8,21:20,22:24,23:24},S={28:27,29:30})
+LIM['nori'].update(prop=nprop,cara={'A':{8:7,9:7,10:7}},propcab=lambda f:(f.k,f.j) in MZ or f.k=='S' and 16<=f.j<=25,prop2=lambda f,p:p&((f.X>20)|(f.Y<f.ych)) if de(f,'A',12,24) else p,ropa=lambda f:REG['nori']['ropa'](f)|nb2(f),frenteA=lambda f,q:(q['ropa']|q['lin'])&nb2(f)&f.A_)
+# ---- Mika: aro de estrellas por delante, cuerpo completo debajo
+def mkfx(f):
+    if de(f,'A',1,2):return f.on&(f.X>24.2)
+    b=f.col(34,62,.25,1,.8)&(f.k=='S') if de(f,'S',28,31) else REG['mika']['fx'](f)
+    if f.k=='S':b&=~((np.hypot(f.X-8.6,f.Y-8.4)<4)|f.H_&f.col(15,45,.3,1,.6)&(f.Y<11)&(f.X>17)&(f.X<25))
+    return b
+CAM['mika']=dict(S={6:5,7:8})
+LIM['mika'].update(fx=mkfx,cara={'S':{8:12,9:12,10:12,11:12}})
+
+def mkdeb(f):
+    if not de(f,'S',7,22):return cero(f)
+    return poli(f,[(6.4,f.ych+2),(21,f.ych+1),(20.4,f.ych+13.4),(8.6,f.ych+13.4)])
+LIM['mika'].update(debajo=mkdeb)
