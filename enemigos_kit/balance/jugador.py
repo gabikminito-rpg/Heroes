@@ -25,9 +25,9 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
  const pot=id=>RD[id].atk*F[RD[id].r]*(1+.05*s.own[id].c)*Math.pow(1.05,2*s.own[id].c)*(1+.03*s.own[id].c);
  B.team=()=>{const L=own().sort((a,b)=>pot(b)-pot(a)),h=L.filter(i=>RD[i].type==='heal'),d=L.filter(i=>RD[i].type!=='heal');const t=d.slice(0,h.length?2:3);if(h.length)t.push(h[0]);s.team=t.slice(0,3);W.build()};
  B.claim=()=>{for(const q of E('DQ'))act('dq',{k:q.k});for(let i=0;i<5;i++)if(E('dChOk')(i))act('dqbox',{i});act('dqall');for(const q of E('WQ'))act('wq',{k:q.k});for(let i=0;i<5;i++)if(E('wChOk')(i))act('wqbox',{i});
-  for(const q of E('ACH'))for(let i=0;i<4;i++)act('ach',{k:q.k});for(let i=0;i<6;i++)act('reg');for(let d=1;d<8;d++)for(let j=0;j<4;j++)act('nvt',{d,j});for(let i=0;i<5;i++)if(E('nvBoxOk')(i)&&!s.nv.bx.includes(i))act('nvbox',{i});
-  for(let q=0;q<3;q++){for(let j=0;j<4;j++)act('cht',{j});act('chend')}act('passall');
-  const FS=E('FS');for(const f of FS)for(let i=0;i<f.lim;i++)act('fbuy',{k:f.k})};
+  for(const q of E('ACH'))for(let i=0;i<4;i++)act('ach',{k:q.k});for(let i=0;i<6;i++)act('reg');for(let d=1;d<8;d++)for(let j=0;j<4;j++)act('nvt',{d,j});for(let i=0;i<5;i++)if(E('unlOk')('m_guide')&&E('nvBoxOk')(i)&&!s.nv.bx.includes(i))act('nvbox',{i});
+  if(E('unlOk')('m_story'))for(let q=0;q<3;q++){for(let j=0;j<4;j++)act('cht',{j});act('chend')}act('passall');
+  const FS=E('FS');if(E('unlOk')('m_fair'))for(const f of FS)for(let i=0;i<f.lim;i++)act('fbuy',{k:f.k})};
  B.spend=()=>{ // reclutar
   let g=0;while((s.tix.n>=10||s.gems>=900)&&g++<60)E('pull')(10);while(s.tix.p>=1&&g++<200)E('pull')(1,1);
   // copias y esencia
@@ -39,20 +39,20 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   // equipo, reliquias, laboratorio
   if(s.stage>=7){E('eqBest')();act('iscrall');for(let q=0;q<80;q++){const L=s.team.flatMap(id=>E('EQSL').map(z=>E('eqIt')(id,z))).filter(i=>i&&i.l<15).sort((a,b)=>E('upC')(a)-E('upC')(b));const it=L.find(i=>s.scrap>=E('upC')(i));if(!it)break;{s.scrap-=E('upC')(it);it.l++;if(it.l%3===0)E('eqMile')(it);E('eqDirty')()}}}
   s.rel=s.rel||{};for(const id of s.team)if(E('relHas')(id)){const a=(s.rel[id]||[]).slice();E('RELL').forEach((L,i)=>{if(s.own[id].l>=L)a[i]=1});s.rel[id]=a}
-  if(s.stage>=11)for(let q=0;q<40;q++){const L=['atk','sk','cr','hp','boss','ult','spd'].map(k=>[k,E('labC')(k),E('LAB').find(x=>x.k===k).max]).filter(x=>!x[2]||s.lab[x[0]]<x[2]).sort((a,b)=>a[1]-b[1]);if(!L.length||s.cores<L[0][1])break;act('lab',{k:L[0][0]})}};
+  if(E('unlOk')('m_lab'))for(let q=0;q<40;q++){const L=['atk','sk','cr','hp','boss','ult','spd'].map(k=>[k,E('labC')(k),E('LAB').find(x=>x.k===k).max]).filter(x=>!x[2]||s.lab[x[0]]<x[2]).sort((a,b)=>a[1]-b[1]);if(!L.length||s.cores<L[0][1])break;act('lab',{k:L[0][0]})}};
  B.day=async(maxF,off)=>{const o={f:0};window.__off+=864e5;E('newDay()');if(s.wk!==E('weekId()'))E('newWeek()');B.n=0;
   // oro sin conexión
   const secs=off.reduce((a,h)=>a+Math.min(8,h)*3600,0),kps=Math.min(1,E('teamDps()')/E('enemyHp()'));const g0=secs*kps*E('goldKill()')*(E('ENE.ofl')||.2);s.gold+=g0;o.off=g0;
   act('cal');E('addStat')('ads');B.claim();B.spend();
   let fails=0;while(o.f<maxF&&fails<2){const a=s.stage;s.dif=0;const r=await B.fight(()=>{s.kills=15;s.bossFail=false;W.start()});if(!r){o.e='no abrió';break}o.f++;if(s.stage===a)fails++;else{fails=0;if(o.f%4===0||s.stage<12)B.spend()}}
-  for(const d of[1,2]){let q=0;if(s.stage<11||!E('difOk')(d))continue;s.dst=s.dst||{};while(o.f<maxF+10&&q<1&&!E('difDone')(d)){const a=s.dst[d]||1;s.dif=d;const r=await B.fight(()=>{s.kills=15;E('difIn()');W.start()});s.dif=0;if(!r)break;o.f++;if((s.dst[d]||1)===a)q++}}
-  s.dif=0;if(s.stage>=6){let q=0,m=0;while(q<1&&m++<8){const a=s.tower;await B.fight(()=>E('startTower()'));o.f++;if(s.tower===a)q++;for(const [n,r] of E('twPend()')){s.twc=(s.twc||[]).concat(n);E('grant')({hero:{UR:'carmin',LR:'lubu',LIM:'rider'}[r]})}}}
+  for(const d of[1,2]){let q=0;if(!E('unlOk')('dif')||!E('difOk')(d))continue;s.dst=s.dst||{};while(o.f<maxF+10&&q<1&&!E('difDone')(d)){const a=s.dst[d]||1;s.dif=d;const r=await B.fight(()=>{s.kills=15;E('difIn()');W.start()});s.dif=0;if(!r)break;o.f++;if((s.dst[d]||1)===a)q++}}
+  s.dif=0;if(E('unlOk')('torre')){let q=0,m=0;while(q<1&&m++<8){const a=s.tower;await B.fight(()=>E('startTower()'));o.f++;if(s.tower===a)q++;for(const [n,r] of E('twPend()')){s.twc=(s.twc||[]).concat(n);E('grant')({hero:{UR:'carmin',LR:'lubu',LIM:'rider'}[r]})}}}
   // Torre Hardcore: hasta perder
   if(E('hcOpen')(E('hcN()'))&&E('hcN()')<=30){let q=0,m=0;while(q<1&&m++<3){const a=E('hcN()');await B.fight(()=>E('startHC')(a));if(E('hcN()')===a)q++;o.f++}}
   // Titanes: 3 victorias al día; al perder prueba con otro
   if(s.stage>=91){let bad={};for(let z=0;z<4;z++){const S=E('ttSt()');if(S.n>=3)break;const k=['rider','mary','centella'].filter(k=>!bad[k]).sort((a,b)=>(s.team.includes(b)?1:0)-(s.team.includes(a)?1:0)||E('ttLvl')(a)-E('ttLvl')(b))[0];if(!k)break;const n=S.n;await B.titan(k);o.f++;if(E('ttSt()').n===n)bad[k]=1}}
-  o.dun={};for(const [k,u] of[['gold',8],['cores',11],['gems',21]])if(s.stage>=u){let n=0;while(s.dkeys[k]>0&&n++<3){const l=(s.dl&&s.dl[k])||1;const kk=s.dkeys[k];await B.fight(()=>E('startDungeon')(k));if(s.dkeys[k]===kk)s.dkeys[k]--;o.f++}}
-  if(B.evd==null||B.dn%3===0){B.evd={};for(const k of E('EVK')){const r=await B.fight(()=>E('evStart')(k));B.evd[k]=r?E('evTier')(r.d):0;if(r)B.evm=Math.max(k===E('EVK')[0]?0:B.evm||0,r.d)}}else for(const k of E('EVK')){s.ess=(s.ess||0)+E('evEss')(B.evd[k],k)}
+  o.dun={};for(const [k,u] of[['gold','mazmorra'],['cores','boveda'],['gems','horda']])if(E('unlOk')(u)){let n=0;while(s.dkeys[k]>0&&n++<3){const l=(s.dl&&s.dl[k])||1;const kk=s.dkeys[k];await B.fight(()=>E('startDungeon')(k));if(s.dkeys[k]===kk)s.dkeys[k]--;o.f++}}
+  if(!E('unlOk')('m_evb')){}else if(B.evd==null||B.dn%3===0){B.evd={};for(const k of E('EVK')){const r=await B.fight(()=>E('evStart')(k));B.evd[k]=r?E('evTier')(r.d):0;if(r)B.evm=Math.max(k===E('EVK')[0]?0:B.evm||0,r.d)}}else for(const k of E('EVK')){s.ess=(s.ess||0)+E('evEss')(B.evd[k],k)}
   B.claim();B.spend();B.dn=(B.dn||0)+1;
   return Object.assign(o,{st:s.stage,team:s.team.map(i=>RD[i].n+' '+RD[i].r+' Nv'+s.own[i].l+' c'+s.own[i].c),dst:s.dst,tower:s.tower-1,hc:(s.hc||1)-1,tomo:Object.entries(s.tomo||{}).map(([k,t])=>k[0]+t.l).join(''),dl:s.dl,gold:s.gold,gems:s.gems,pulls:s.st.pulls,ess:s.ess,lab:s.lab,kills:s.dq.kills,ev:B.evm,tier:Object.values(B.evd||{}).join(''),dqc:s.dqc.length,wqc:s.wqc.length,cores:s.cores,scrap:s.scrap,eq:s.team.map(id=>E('EQSL').map(z=>{const i=E('eqIt')(id,z);return i?i.r+'+'+i.l:'-'}).join(',')).join(' '),err:B.err,n:B.n,nlim:own().filter(i=>RD[i].r==='LIM').length,nlr:own().filter(i=>RD[i].r==='LR').length,nur:own().filter(i=>RD[i].r==='UR').length})};
 }"""

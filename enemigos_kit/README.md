@@ -39,6 +39,7 @@ Correr todo dentro de `enemigos_kit/cap41_60/`. No depende de las carpetas anter
 
 Todo se mueve con los números de `ENE` en `index.html`:
 
+- `DFO`: cuántas etapas más adelante pelean Normal (+45) y Difícil (+95).
 - `cv`: capítulos 1 a 3 (etapas 1 a 30) suben como siempre; de la 31 a la 600 cada vez más despacio. `h` vida, `a` daño, `g` oro, `d` vida de mazmorras y horda: más alto = sube más.
 - `aj`: ajuste por tramos `[etapa, cuánto]`. `h` vida: los capítulos 1 y 2 van rápidos (2 a 5 rondas) y del 4 al 35 sube un poco por el equipo de 6 piezas. `a` golpe: más suave hasta la etapa 36.
 - `lv`: todas las heroínas llegan a nivel 60 con oro (+1 de tope por copia, hasta 70). Del nivel 36 en adelante cada nivel cuesta bastante más, para que el 60 llegue ya cerca del final de la campaña.
@@ -55,7 +56,8 @@ Al agregar algo que dé fuerza (tomos, etc.), correr los dos y, si queda fácil,
 
 ## Guía, lecciones y Libreta (en `index.html`)
 
-- `UNL`: en qué etapa se abre cada cosa, una por etapa. `UNLN`: el nombre que sale al ganar.
+- `UNL`: en qué etapa se abre cada cosa, repartido del capítulo 1 al 30 (Gabriel pidió que no salga todo en los primeros 5). `UNLN`: el nombre que sale al ganar. `UNL0`/`s.ug`: lo que ya tenía abierto quien jugaba antes; no se le cierra.
+- `CPS3`: heroína a elegir al terminar los capítulos 40, 50 y 60. `ttU`: los titanes se abren de 3 en 3.
 - `TUT`: guía principal, de la 1-1 a la 2-1. Es paso a paso y con manita.
 - `LEC`: una lección corta por cada cosa que se abre después (`n` = etapa) y otras que salen cuando ya te sirven (`on`): copias, mejorar, fusionar, reforjar, reliquias, tomos, pisos malditos...
 - `LIB`: la Libreta de Pip, todo el juego explicado. Se abre en Ajustes y con el `?` de cada pantalla (`t`).
