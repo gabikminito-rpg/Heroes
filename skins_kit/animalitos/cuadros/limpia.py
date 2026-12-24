@@ -574,3 +574,8 @@ def brmano(f):
     if de(f,'U',44,71):return f.b(-3,f.ych+1.6,9,f.ych+10)&f.on&(f.al>200)&~f.col(338,10,.55,1,.2)&~f.col(155,215,.06,1,.62)&~f.col(4,26,.4,.9,.2,.66)
     return cero(f)
 LIM['brisa'].update(nofx=brmano,ropa2=brmano)
+# ---- repaso final
+CAM['brigid']['A'].update({8:12,9:12,10:12,11:12});CAM['brigid']['U'].update({19:18,20:18,21:18,22:18,23:26,24:26,25:26})
+CAM['garra']['A'].update({19:18});CAM['astra']['U'].update({5:4,6:4,7:9,8:9})
+def ascian2(f):return (f.col(165,204,.3,1,.6)|f.col(30,165,.08,1,.7)|f.gri(.14,.86))&(f.X>27.6)&(Y(f)>-10)&(Y(f)<4)&~(f.A_|f.H_)&bool(de(f,'A',27,42))
+LIM['astra'].update(fx=lambda f:REG['astra']['fx'](f)|ascian(f)|ascian2(f),prop=lambda f:ascet(f)&~ascian(f)&~ascian2(f))

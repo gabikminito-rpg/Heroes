@@ -268,6 +268,11 @@ def viste(i,k,j,fx=True,det=None):
         n,l,st,_=cv2.connectedComponentsWithStats((a[...,3]==0).astype(np.uint8),connectivity=4);ch=np.zeros(n,bool);ch[1:]=st[1:,4]<=max(6,c*c*2);q=ch[l]
         if q.any():
             _,lb=cv2.distanceTransformWithLabels(q.astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);yk,xk=np.nonzero(~q);mp=np.zeros((lb.max()+1,2),int);mp[lb[yk,xk]]=np.c_[yk,xk];w=mp[lb[q]];a[q]=a[w[:,0],w[:,1]]
+    # puntitos flotando: basura del recorte, no efecto
+    n,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>40).astype(np.uint8),connectivity=8);ch=np.zeros(n,bool);lim=120 if k=='I' and i not in('centella','cipria','adama') else 9;ch[1:]=st[1:,4]<lim
+    if k=='I' and i=='centella':
+        Lz=np.bincount(l.ravel(),(a[...,:3].astype(np.float32)@np.array([.3,.59,.11],np.float32)/255).ravel(),minlength=n)/np.maximum(st[:,4],1);ch|=(st[:,4]<120)&(Lz<.72)
+    a[ch[l]]=0;a[(a[...,3]>0)&(a[...,3]<=40)&~dil(a[...,3]>40,2)]=0
     if det is not None:det.append(f)
     return a
 def pelo_corte(f,lin,llab,ks,prop,kbr,c):   # lineas de pelo que ya no esta
