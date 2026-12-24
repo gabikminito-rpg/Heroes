@@ -273,7 +273,18 @@ def viste(i,k,j,fx=True,det=None):
     if k=='I' and i=='centella':
         Lz=np.bincount(l.ravel(),(a[...,:3].astype(np.float32)@np.array([.3,.59,.11],np.float32)/255).ravel(),minlength=n)/np.maximum(st[:,4],1);ch|=(st[:,4]<120)&(Lz<.72)
     a[ch[l]]=0;a[(a[...,3]>0)&(a[...,3]<=40)&~dil(a[...,3]>40,2)]=0
+    motas(f,a,g.get('mota',14 if not fina else 7))
     if det is not None:det.append(f)
     return a
 def pelo_corte(f,lin,llab,ks,prop,kbr,c):   # lineas de pelo que ya no esta
     return lin&(llab==3)&~dil(ks,c+1)
+
+def motas(f,a,lim):   # puntito negro rodeado de color claro que no viene en el dibujo original: se tapa con el color de al lado
+    op=a[...,3]>200;Q=np.array([.3,.59,.11],np.float32);L=(a[...,:3].astype(np.float32)@Q)/255;d=op&(L<.2);n,l,st,_=cv2.connectedComponentsWithStats(d.astype(np.uint8),connectivity=8)
+    ch=np.flatnonzero(st[:,4]<=lim);ch=ch[ch>0]
+    if not len(ch):return
+    osc=dil((f.o[...,3]>120)&((f.o[...,:3].astype(np.float32)@Q)/255<.32),2)
+    for q in ch:
+        x,y,w,h=st[q,:4];s=np.s_[max(0,y-2):y+h+2,max(0,x-2):x+w+2];k=l[s]==q
+        if (osc[s]&k).any() or (f.A_[s]&k).any() or not op[s].all() or (L[s][~k]>.3).mean()<.75:continue
+        c=a[s][~k][:,:3];v,z=np.unique(c,axis=0,return_counts=True);b=a[s];b[k,:3]=v[z.argmax()]
