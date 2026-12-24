@@ -157,11 +157,12 @@ def flor(f):
     return f.on&(np.abs(f.X-14)>8.4)&(Y(f)>-14)&(f.gri(.2,.3,.8))&(f.X>17)|f.col(20,50,.3,1,.3)&(f.X>8)
 
 RAM=dict(mary='8a4a0a e8941a ffc93a fff0a8',rider='4a1240 b01e4a ff4a5e ffd8dc',lana='3a4a8a 8098e0 d8e4ff ffffff',brisa='1e5aa8 4a9ee8 a8dcff ffffff',astra='b02a6a ff6aa0 ffb4d0 fff0f6',garra='2a6ab8 6ac0f0 c0f0ff ffffff',ovillo='c85a1a ff9a3a ffd08a fff4e0',brigid='1a6a9a 3ab4dc a0ecf4 ffffff',centella='b8500a ff8a1a ffc83a fff4c0',lienza='3a1250 8a2e7a f0609a ffd0dc',atena='6c4228 c08a3a ffd87a fff6d0',lubu='8a1a0a e8501a ffb03a fff0b0',kagura='2a6a2a 5ab83a b0ec6a f4ffd8',thordis='2a4ac8 5a9aff b8dcff ffffff',zenobia='d0708a ffb0c0 ffe0e6 ffffff',cipria='d83a5a ff7a86 ffb4b4 fff0ea',apolonia='c24a0a ff8a1a ffc04a fff2c0',adama='b88a10 f4c81e ffe86a fffbd0',susanoa='1e6a2a 4ac83a b0f45a f4ffd0',sora='0e3a8a 2a7ae0 7ac8ff ffffff',rin='2a2ac8 4a8aff 9ae0ff ffffff',yuzu='c8881a ffc82e ffec7a fffbe0',tama='2a7a5a 5ac090 b4ecc8 f4fff8',mika='2a8a4a 6ad04a c8f47a fbffe0',pip='4a5a7a 9aacc8 dfe8f4 ffffff',nori='d06a8a ffa0b8 ffd8e2 ffffff',kiko='c86a1a ffa83a ffdc8a fffbe8')
+TR={}   # rango fijo de luz por hoja: que el efecto no cambie de tono entre cuadros
 def tinte(f,X):
     R_=[[int(c[i:i+2],16) for i in(0,2,4)] for c in RAM[f.i].split()];m=X[...,3]>0
     if f.i=='brisa':m&=~((f.h>30)&(f.h<72)&(f.s>.12))
     if not m.any():return X
-    L=X[...,:3].astype(float)@np.array([.3,.5,.2])/255;v=L[m];a,b=(np.percentile(v,4),np.percentile(v,97)) if m.sum()>400 else (.2,.95);u=np.clip((L-a)/max(.15,b-a),0,1);u=np.round(u*6)/6
+    L=X[...,:3].astype(float)@np.array([.3,.5,.2])/255;v=L[m];a,b=TR[f.i,f.k] if (f.i,f.k) in TR else (np.percentile(v,4),np.percentile(v,97)) if m.sum()>400 else (.2,.95);u=np.clip((L-a)/max(.15,b-a),0,1);u=np.round(u*6)/6
     for c in range(3):X[...,c][m]=np.interp(u,[0,.36,.7,1],[q[c] for q in R_])[m]
     return X
 for q in REG:REG[q]['tinte']=tinte

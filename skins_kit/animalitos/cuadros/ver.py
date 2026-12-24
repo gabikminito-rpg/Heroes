@@ -1,4 +1,4 @@
-import sys;sys.path.insert(0,'/home/claude/w/an')
+import sys
 from motor import *
 from concurrent.futures import ProcessPoolExecutor
 def uno(t):

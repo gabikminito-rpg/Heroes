@@ -1,5 +1,5 @@
 # hojas completas en memoria: cuadro nativo por heroina/hoja, incluye B (pose de ulti) 
-import sys;sys.path.insert(0,'/home/claude/w')
+import sys
 from lib import *
 import re
 _t=None

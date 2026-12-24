@@ -1,5 +1,5 @@
 """Corre los disenos aprobados y guarda cada pieza por separado en px del cuadro (lienzo del cuadro 0 de reposo con margen M)."""
-import sys;sys.path.insert(0,'/home/claude/w')
+import sys
 import kg,pickle
 from kg import *
 from hojas_c import *
@@ -55,4 +55,4 @@ if __name__=='__main__':
     D={}
     for i in sys.argv[1:] or IDS:
         D[i]=corre(i);print(i,D[i]['u'],[round(v,1) for v in D[i]['o']],'ych',D[i]['ych'],[(n,o['z'],o['cap'],o['m'] or '-','ORIG' if o['orig'] else '',o['b']) for n,o in enumerate(D[i]['ops'])])
-    pickle.dump(D,open('piezas.pkl','wb'))
+    lzma.open(DATOS+'piezas.pkl.xz','wb',preset=1).write(pickle.dumps(D,4))

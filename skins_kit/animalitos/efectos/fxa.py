@@ -1,22 +1,26 @@
 """efectos propios de las skins de animalitos. python3 fxa.py <id> [ver]"""
 import os,sys
-K_=os.environ.get('FXKIT','/home/claude/heroes/fx_kit/');_c=os.getcwd();os.chdir(K_);__file__=K_+'kit.py';exec(open('kit.py').read());exec(open('tajo.py').read());os.chdir(_c)
+AQ=os.environ.get('AQFX') or os.path.dirname(os.path.abspath(sys.argv[0] if 'fxs' in sys.argv[0] else __file__))+'/';K_=os.environ.get('FXKIT',AQ+'../../../fx_kit/');_c=os.getcwd();os.chdir(K_);__file__=K_+'kit.py';exec(open('kit.py').read());exec(open('tajo.py').read());os.chdir(_c)
 import pickle
-PEL=pickle.load(open('/home/claude/w/fx/peluche.pkl','rb'))
+PEL=pickle.load(open(AQ+'peluche.pkl','rb'))
 def hx(c):return tuple(int(c[i:i+2],16) for i in(0,2,4))
 def PA(s):return [hx(c) for c in s.split()]
 def T5(p):return [p[0],p[1],p[2],p[3],WH]
 def T6(p):return [p[0],tuple((np.array(p[0])*.35+np.array(p[1])*.65).astype(int)),p[1],p[2],p[3],WH]
 def suelo(q):   # q 0..1 rebote suave
     return 1-(1-cl(q))**3
-def s2x(a):
+def s2x(a,pr=None):   # pr: zona que se deja tal cual, sin redondear
     p=np.pad(a,((1,1),(1,1),(0,0)));v=(p[...,0].astype(int)<<24)|(p[...,1].astype(int)<<16)|(p[...,2].astype(int)<<8)|p[...,3];E=v[1:-1,1:-1];B,D_,F,H_=v[:-2,1:-1],v[1:-1,:-2],v[1:-1,2:],v[2:,1:-1];o=np.zeros((E.shape[0]*2,E.shape[1]*2),np.int64);c=(B!=H_)&(D_!=F)
+    if pr is not None:   # tampoco donde cruzan dos diagonales: ahi salian motitas de tablero
+        k=(E[:-1,:-1]==E[1:,1:])&(E[1:,:-1]==E[:-1,1:])&(E[:-1,:-1]!=E[1:,:-1]);z=np.zeros(E.shape,bool)
+        for a_,b_ in((0,0),(0,1),(1,0),(1,1)):z[a_:a_+k.shape[0],b_:b_+k.shape[1]]|=k
+        c&=~(pr|z)
     o[::2,::2]=np.where(c&(D_==B),D_,E);o[::2,1::2]=np.where(c&(B==F),F,E);o[1::2,::2]=np.where(c&(D_==H_),D_,E);o[1::2,1::2]=np.where(c&(H_==F),F,E)
     return np.stack([(o>>24)&255,(o>>16)&255,(o>>8)&255,o&255],-1).astype(np.uint8)
 _g={}
 def cab(i,t,ab):   # t: ch, gr, gi
     if t=='gi':
-        if (i,ab) not in _g:_g[i,ab]=s2x(PEL[i]['gr'][0 if ab else 1])
+        if (i,ab) not in _g:_g[i,ab]=s2x(PEL[i]['gr'][0 if ab else 1],PEL[i]['pr'])
         return _g[i,ab]
     return PEL[i][t][0 if ab else 1]
 def blit(im,s,x,y,sx=1.,sy=1.,fl=0,pie=0,osc=None):   # centro (o pie) en x,y ; aplastado por renglones sin suavizar

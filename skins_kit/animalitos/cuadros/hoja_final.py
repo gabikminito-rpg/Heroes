@@ -1,6 +1,6 @@
 import sys,json
 from PIL import Image,ImageDraw
-S='/home/claude/w/an/sal/'
+from rutas import SAL as S
 def cuadros(i,k,js):
     d=json.load(open(f'{S}{i}_{k}.json'));im=Image.open(S+d['f']).convert('RGBA');return [im.crop((j%d['c']*d['w'],j//d['c']*d['h'],j%d['c']*d['w']+d['w'],j//d['c']*d['h']+d['h'])) for j in js],d
 if __name__=='__main__':

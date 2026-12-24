@@ -1,10 +1,10 @@
 """Viste un cuadro cualquiera con las piezas del diseno aprobado."""
-import sys;sys.path.insert(0,'/home/claude/w');sys.path.insert(0,'/home/claude/w/an')
+import sys
 from hojas_c import *
 import cv2,pickle,math
 from kg import K,mix
 OL='#161a24';M=100;G=90
-D=pickle.load(open('/home/claude/w/an/piezas.pkl','rb'));P=pickle.load(open('/home/claude/w/an/pista.pkl','rb'))
+D=carga('piezas.pkl');P=carga('pista.pkl')
 try:
     from ajustes import AJ
 except ImportError:AJ={}
@@ -54,7 +54,7 @@ def punta(f,b,g):
         if st[q,4]<f.c**2*2:continue
         m=l==q;t=d[m].max();o|=m&(d>t-g.get('lmano',3.2))&(d>5.5)
     return o
-try:COL=pickle.load(open('/home/claude/w/an/colas.pkl','rb'))
+try:COL=carga('colas.pkl')
 except Exception:COL={}
 def COLA(R,n):   # piezas de atras que nacen del cuerpo (colas), no alas
     o=R['ops'][n];return (n,) if o['z']=='t' and o['cap']=='b' else ()
