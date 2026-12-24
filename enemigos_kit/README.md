@@ -55,6 +55,12 @@ Para medir:
 
 Al agregar algo que dé fuerza (tomos, etc.), correr los dos y, si queda fácil, subir `h`.
 
+Torre, Hardcore, Titanes, Jefes de la semana y Cruzada, con todos los bonos y sin navegador (Node + jsdom):
+
+- `node enemigos_kit/balance/modos/medir.js torre "c20 LR,c60 LIM" 2` (también `hardcore`, `titanes`, `jefes`, `cruzada`). Los equipos por capítulo están en `modos/perfiles.js`.
+- Hasta dónde debe llegar cada quien: Torre piso 90 en el capítulo 10, 150 en el 20, 200 en el 30, 250 en el 40, 280 en el 50 y 300 en el 60. Hardcore 1 a 10 entre los capítulos 15 y 40; del 11 al 30, después del 60.
+- Torre: `TWHP` (vida), `TWPW` (poder que se recomienda) y `TWDU` (golpe en los duelos). Hardcore: el tercer número de `HCF`.
+
 ## Guía, lecciones y Libreta (en `index.html`)
 
 - `UNL`: en qué etapa se abre cada cosa, repartido del capítulo 1 al 30 (Gabriel pidió que no salga todo en los primeros 5). `UNLN`: el nombre que sale al ganar. `UNL0`/`s.ug`: lo que ya tenía abierto quien jugaba antes; no se le cierra.

@@ -8,7 +8,7 @@ Copiar esta carpeta a `/home/claude/titan` (los scripts usan esa ruta) y crear `
 
 En `index.html` todo empieza en `/* ===== TITANES`:
 - `TTK` (lista), `TTD` (textos, truco, ataques), `TMD` (tomos), `TTG` (medidas), `ttMove` (qué hace en su turno), `ttAct` (golpes y efectos), `ttTake` (trucos al recibir daño), `tmUse` (tomos en batalla).
-- Dificultad: `TTHP` y `TTAT` (vida y ataque por nivel 1 a 5). Son fijos, no suben con la etapa.
+- Dificultad: `TTHP` y `TTAT` (vida y ataque por nivel 1 a 5, un renglón por cada grupo de 3 titanes). Son fijos, no suben con la etapa.
 - Guardado: `s.tit` (victorias del día y por titán) y `s.tomo` (nivel, páginas y si está puesto).
 
 ## Lana, Freya (garra) y Astra
