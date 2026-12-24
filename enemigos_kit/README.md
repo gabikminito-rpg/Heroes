@@ -50,6 +50,7 @@ Para medir:
 
 - `python3 enemigos_kit/balance/medir.py`: hasta qué etapa llega cada equipo.
 - `python3 enemigos_kit/balance/inicio.py 4 14`: un jugador nuevo; dice rondas y segundos de cada etapa.
+- `python3 enemigos_kit/balance/todo.py`: capítulos 20 a 60 con todo lo que da fuerza (nivel, copias, equipo, reliquias, laboratorio, Colección, títulos, tomos). Los títulos ganados suman todos a la vez.
 - `python3 enemigos_kit/balance/jugador.py casual 60 12`: un jugador de prueba juega 60 días a 12 peleas por día, con todos los modos.
 
 Al agregar algo que dé fuerza (tomos, etc.), correr los dos y, si queda fácil, subir `h`.
