@@ -130,6 +130,12 @@ def viste(i,k,j,fx=True,det=None):
     else:
         kk=comp(Kc,g.get('kcel',3))|Kc&Pc;q=Kc&~kk&d8(Sc)&~Hc;Sc|=q;Kc&=kk
     Sc=comp(Sc,g.get('celmin',3 if not fina else 14))
+    # agujeritos sueltos dentro del traje (salian como puntitos negros)
+    for _ in range(2):
+        n,l,st,_c=cv2.connectedComponentsWithStats((~(Sc|Kc|Hc)).astype(np.uint8),connectivity=4);z=st[:,4]<=(g.get('hoyo2',3) if not fina else g.get('hoyo2',16));z[0]=0;hz=z[l]
+        if not hz.any():break
+        n2_=np.bincount(l[d4(Sc)&hz],minlength=n);n3_=np.bincount(l[d4(Kc&Pc)&hz],minlength=n);hz&=(n2_>n3_)[l];Sc|=hz;q=e.up(hz);fxm=fxm&~q;f.fxm=fxm;f.FX[q]=0
+        if fina:Sc=liso(Sc,1,2)&~Kc|hz&False
     fc=e.c(fr&zona)>.5;fc&=Sc   # celdas del traje que van enfrente de la capucha
     # ---- contorno
     vis=Sc|Kc|(Hc&~fc)|(nfx>.5);E=~vis;dl=e.c(lin&zona)

@@ -224,25 +224,33 @@ def ovfx(f):
     if de(f,'U',12,71):
         if de(f,'U',38,50):b|=f.on&(f.X>(30.6 if f.j<44 else 34))&(Y(f)<8)
         b&=~((Y(f)>16)&(f.al>225));b=halo(f,b)|b
+        if f.j>47:b|=~dil(ovb(f)[0],6,el)&f.on&f.b(2,25.4,11,34)&(f.col(285,350,.06,1,.55)|(f.s<.16)&(f.v>.75))&~((f.v>.7)&(f.h>8)&(f.h<50))
     return b
+def ovpalo(f,w=1.7):   # baston de la habilidad, por linea
+    j=f.j;P=[(4,6.6),(6.2,18),(10,33.6)] if j<8 else [(2.4,6.2),(5.5,18),(9.2,33)] if j<12 else [(1.6,5.6),(5,18),(8.8,32.6)] if j<14 else [(-4,8.6),(4,21),(12.4,32.6)] if j<15 else [(31.8,6.6),(30.7,16),(28.6,22),(25.4,33.8)] if j<37 else [(35,6.6),(33,16),(30,22),(26,34)]
+    m=cero(f)
+    for a,b in zip(P,P[1:]):m|=seg(f,*a,*b,w)
+    return m
 def ovp(f):
     from motor import cc,dil
     ma=f.col(8,34,.38,.92,.13,.9)&(Y(f)<14.8);x=f.X
-    ma&=((x<12)|((x>22.4)&(x<27)&(f.Y<27)&(Y(f)>.6) if f.k=='U' and f.j<12 else cero(f))) if f.k in "IUA" or f.j<15 else (tramo(f,31.6,7,25.2,34,3.2) if f.j<36 else tramo(f,35.4,6,25.4,34,3.4)|(Y(f)>2)*de(f,"S",36,42)*(x<20))
+    ma&=((x<12)|((x>22.4)&(x<27)&(f.Y<27)&(Y(f)>.6) if f.k=='U' and f.j<12 else cero(f))) if f.k in "IUA" or f.j<15 else ovpalo(f)
     o,c,r=ovb(f);p=ma|o
     if c is not None and not (f.k=='U' and f.j>11):
         d=np.hypot(x-c[0],f.Y-c[1]);la=(x<c[0]+.6) if c[0]<13 else (x>c[0]-.2);p|=f.on&(d<r+6)&(d>r-1)&la&(f.Y<c[1]-1)&~f.col(228,325,.09)&~((x>10.6)&(x<21.6))&(Y(f)>-3.4)
-    p=cc(p,40)[0]
+    if de(f,'S',6,65):p&=ovpalo(f,2)|o
+    p&=~f.col(165,210,.25);p=cc(p,40)[0]
     if c is not None:   # la mano que sostiene el estambre: misma mano, en color de patita
         m=ovmano(f)
         if m.any():
             for q,col in ((m&(f.L>.72),(255,246,234)),(m&(f.L<=.72),(222,203,192))):f.o[q,:3]=col
             p=p|cc(m,20)[0]
-    return p|dil(p,3)&f.on&(f.L<.3)&~f.col(228,325,.09)
+    return p|dil(p,3)&f.on&(f.L<.3)&~f.col(228,325,.09)&(ovpalo(f,3) if de(f,'S',6,65) else f.on)
 def ovmano(f):
     o,c,r=ovb(f)
     return f.piel&(np.hypot(f.X-c[0],f.Y-c[1])<r+.8)&(f.Y>c[1]-.5) if c is not None else cero(f)
-LIM['ovillo']=dict(r1=5,r2=4,brazos=1,manopiel=1,sinlin=1,prop=ovp,fxatras=lambda f:de(f,'U',12,71)*np.ones_like(f.on)>0,suelto=lambda f:((f.X<8.4)|(f.X>25.4))&(f.Y>12)|((f.X<6.4)|(f.X>28))&(f.Y>6.4),
+CAM['ovillo']=dict(S={15:17,16:17})
+LIM['ovillo']=dict(cara={'S':{j:34 for j in range(36,50)}},r1=8,r2=4,brazos=1,manopiel=1,sinlin=1,prop=ovp,fxatras=lambda f:de(f,'U',12,71)*np.ones_like(f.on)>0,suelto=lambda f:(((f.X<8.4)|(f.X>25.4))&(f.Y>12)|((f.X<6.4)|(f.X>28))&(f.Y>6.4))&~((f.X>22)&((f.X<29.6)&(f.Y>17) if f.k=='S' else (f.Y>21))&bool(de(f,'S',15,43) or de(f,'U',38,48))),
  pelo=lambda f:f.col(245,300,.08,.6,.4)&((f.Y<f.ych+1.4)|(f.X<10.4)|(f.X>24.4))&~((f.X>29)&de(f,'U',38,50)),fx=ovfx,
  ropa=lambda f:REG['ovillo']['ropa'](f)|f.on&(f.v<.55)&(Y(f)>12)&(np.abs(f.X-15)<14)&~f.col(235,320,.2)|f.col(8,46,.05,.42,.55)&(Y(f)>-.2)|f.col(2,40,.05,.6,.45)&(Y(f)>-3)&(f.X>20)&(f.k=='U')&(f.j>12))
 # ---- Cipria: sin mechones sueltos sobre las alas; rosas pegadas a la capucha
