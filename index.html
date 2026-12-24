@@ -2598,6 +2598,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 #mbox .libb .lbg .no{background:#e9dcbc;color:#6b5a3c}
 #mbox .libb p{margin:0 0 10px;font:500 15.5px/1.38 Fredoka,sans-serif;color:#3a2a14;text-align:left}
 #mbox .libb .sg{padding:9px 11px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;font-weight:600}
+#mbox .vsg2{margin:8px 4px 2px;padding:8px 11px 10px;border:3px solid #17110a;border-radius:13px;background:#fff4dc}#mbox .vsg2 p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px;color:#17110a;font:400 16px/1.1 "Lilita One",sans-serif}#mbox .vsg2 b{font-weight:400;text-align:left}#mbox .vsg2 span{flex:none;font:600 13.5px/1.1 Fredoka,sans-serif;color:#7b5a30}
 #mbox .nnt.vun{display:inline-block;padding:7px 14px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;color:#17110a;font:400 18px/1.15 "Lilita One",sans-serif}
 
 </style><!--nu-->
@@ -7945,6 +7946,8 @@ const LECU={l_shop:'m_shop',l_nov:'m_guide',l_torre:'torre',l_maz:'mazmorra',l_b
 if(!s.tut.lc){s.tut.lc=1;if(s.tut.d)for(const q of LEC)if(q.n&&(q.n<=s.stage||s.ug[LECU[q.k]]))s.tut.tp[q.k]=1}
 /* lo que se abre al llegar a la etapa n, si no lo tenía ya */
 const unlNew=n=>/^Elige/.test(UNLN[n]||'')||Object.keys(UNL).some(k=>UNL[k]===n&&!(s.ug&&s.ug[k]))?UNLN[n]||'':'';
+/* barrita de la victoria: lo que se abre después y cuántas etapas faltan */
+const unlSig=()=>{const K=Object.keys(UNLN).map(Number).sort((a,b)=>a-b),n=K.find(x=>x>s.stage&&unlNew(x));if(!n)return'';const a=K.filter(x=>x<=s.stage).pop()||1,f=n-s.stage,e=/^Elige/.test(UNLN[n]);return `<div class="vsg2"><p><b>Sigue: ${e?UNLN[n].replace('Elige','elegir'):UNLN[n]}</b><span>${f===1?'Falta 1 etapa':'Faltan '+f+' etapas'}</span></p>${nbar(Math.max(6,(s.stage-a)/(n-a)*100),'#f0a81c')}</div>`};
 let tutLec=null,lecT=0;
 const lecPend=()=>s.tut.d&&(LEC.some(q=>lecHoy(q))||cpPend().some(c=>cpAsk!==c[0]));
 /* en el inicio: primero lo que se acaba de abrir; lo demás, una cosa a la vez y con descanso */
@@ -8610,7 +8613,7 @@ vicWin=function(first,wq){const o=VST;if(!VIC||!o||mode!=='farm')return;wq=wq||0
   const n=Math.ceil(o.cs/10),L=vicList(o),mv=L.length&&L[0][1]>0&&RD[L[0][0]]?L[0]:null,miss=[o.c[1]?'':'terminar con más de la mitad de la vida',o.c[2]?'':'ganar en '+o.lim+' rondas'].filter(Boolean),tut=!s.tut.d||lecPend(),un=!o.dd&&s.stage===o.cs+1&&unlNew(o.cs+1)||'',
     sub=o.chap?`¡Capítulo ${n} completo!`:`Etapa ${stLabelOf(o.cs)} en ${o.rr} ${o.rr===1?'ronda':'rondas'}`,
     nt=o.chap&&!o.dd?`Sigue: ${escH(regName(n))}`:miss.length?'Te faltó '+miss.join(' y '):mv?`La mejor fue ${escH(RD[mv[0]].n)}: ${fmt(mv[1])} de daño`:'';
-  showModal(`<div class="rsw nvic">${nuConf(34)}<h2>¡Ganaste!</h2>${nuSt(o.st,first)}${nuTeam(o.tm,170)}<div class="nrb"><b>${sub}${o.dd?' · '+DIFN[o.dd]:''}</b></div>${un?`<p class="nnt vun">${/^Elige/.test(un)?un:'Se abrió: '+un}</p>`:nt?`<p class="nnt">${nt}</p>`:''}<div class="obg">${o.rw}</div><button class="nlk" data-m="vst">Ver daño</button></div>`,tut?[['Seguir','vlb']]:[['Volver a casa','vlb'],['Siguiente etapa','vnx']],
+  showModal(`<div class="rsw nvic">${nuConf(34)}<h2>¡Ganaste!</h2>${nuSt(o.st,first)}${nuTeam(o.tm,170)}<div class="nrb"><b>${sub}${o.dd?' · '+DIFN[o.dd]:''}</b></div>${un?`<p class="nnt vun">${/^Elige/.test(un)?un:'Se abrió: '+un}</p>`:nt?`<p class="nnt">${nt}</p>`:''}<div class="obg">${o.rw}</div>${o.dd?'':unlSig()}<button class="nlk" data-m="vst">Ver daño</button></div>`,tut?[['Seguir','vlb']]:[['Volver a casa','vlb'],['Siguiente etapa','vnx']],
     {vst:()=>vicStats(),vlb:()=>{VIC=0},vnx:()=>{VIC=0;ULK=1;stGo()}})};
 /* mazmorras, Torre, Horda y Titanes usan la misma pantalla; si pierdes, sin confeti */
 resWin=function(title,st,rw,btns,acts,note){obtQ=[];SFX.play('reward');for(let i=0;i<st;i++)setTimeout(()=>SFX.play('star'),350+i*230);
@@ -8878,7 +8881,7 @@ NUA.rkam=()=>{RKV.f=1;setTab('m_rk')};NUA.foc=()=>{const i=$('#ntIn');if(i)i.foc
 NU.menu={};
 LAY.menu=()=>{const tg=(on,n,at,pa,tx)=>`<button class="ntgl${on?' on':''}" ${at}><svg viewBox="0 0 64 64" width="48" height="48"><path d="${pa}"/></svg><span><b>${n}</b>${tx||(on?'Prendido':'Apagado')}</span></button>`;
   return `<div class="nu n-aju"><div class="najb"></div><div class="najk">${uk('chat',250,230)}</div><div class="najh"><i></i><strong>Ajustes</strong><div class="najg">${tg(s.snd,'Sonido','data-act="snd"','M10 24h8l10-9v34l-10-9h-8zM36 22c7 6 7 14 0 20M43 14c13 11 13 25 0 36')}${vibOk()?tg(s.vib!==0,'Vibrar','data-act="vib"','M22 12h20v40H22zM12 22v20M52 22v20'):''}${unlOk('x2')?tg(s.spd>1,'Batalla x'+(s.spd>1?s.spd:2),'data-nu="vel"','M12 14l18 18-18 18zM32 14l18 18-18 18z',s.spd>1?'Prendida':'Apagada'):''}</div>
-  <div class="najl"><button data-nu="tit"><b>Tu título</b><span>${curTit().n}</span></button><button data-act="albopen"><b>Laboratorio de ataques</b></button><button data-act="aptest"><b>Probar electrodomésticos</b></button><button data-nu="lib"><b>Libreta de Pip</b><span>Todo el juego explicado</span></button>${s.tut.d?'<button data-act="tutrp"><b>Repetir la guía</b></button>':''}</div><p class="nrow"><button data-act="reset">Borrar progreso</button><span>Se guarda solo en este teléfono</span></p></div></div>`};
+  <div class="najl"><button data-nu="tit"><b>Tu título</b><span>${curTit().n}</span></button><button data-act="albopen"><b>Laboratorio de ataques</b></button><button data-nu="lib"><b>Libreta de Pip</b><span>Todo el juego explicado</span></button>${s.tut.d?'<button data-act="tutrp"><b>Repetir la guía</b></button>':''}</div><p class="nrow"><button data-act="reset">Borrar progreso</button><span>Se guarda solo en este teléfono</span></p></div></div>`};
 NUA.vel=()=>{s.spd=s.spd>=3?1:s.spd+1;togs();save();setTab('menu')};NUA.tit=()=>{subT.col='tit';setTab('m_col')};
 /* ---- piezas para listas de tareas ---- */
 Object.assign(NUQ,{stage:'p-map',xin:'s-gift',xwel:'s-gift',xsk:'p-rec'});
