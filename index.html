@@ -9986,6 +9986,8 @@ const gn0=gNewShow;gNewShow=function(q){gn0.apply(this,arguments);try{if(!jgAll(
 setTimeout(()=>['s-gem','s-gear','s-pot'].forEach(jgIco),400);
 /* ---- Ajustes > Efectos: todos o pocos ---- */
 {const l0=LAY.menu;LAY.menu=function(){const h=l0.apply(this,arguments),on=s.jg!==0,b=`<button class="ntgl${on?' on':''}" data-nu="jgfx"><svg viewBox="0 0 64 64" width="48" height="48"><path d="M32 8l6 16 18 2-14 11 5 18-15-10-15 10 5-18L8 26l18-2z"/></svg><span><b>Efectos</b>${on?'Todos':'Pocos'}</span></button>`,i=h.indexOf('</div>',h.indexOf('class="najg"'));return i<0?h:h.slice(0,i)+b+h.slice(i)}}
+/* la ventana de Ajustes que abre el inicio */
+{const o0=setOpen;setOpen=function(){o0.apply(this,arguments);try{const g=$('#mbox .setg');if(!g)return;const b=document.createElement('button');b.className='setb';b.dataset.ef='1';b.textContent='Efectos: '+(s.jg!==0?'todos':'pocos');b.onclick=()=>{s.jg=s.jg===0?1:0;save();setOpen();if(s.jg)jgBum($('#mbox [data-ef]'))};g.insertBefore(b,g.querySelector('[data-m=albopen]'))}catch(e){}}}
 NUA.jgfx=()=>{s.jg=s.jg===0?1:0;save();setTab('menu');if(s.jg)jgBum($('#panel [data-nu=jgfx] svg'))};
 }
 }
