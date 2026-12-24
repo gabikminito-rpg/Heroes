@@ -457,3 +457,31 @@ def kgpal(f):
         return seg(f,*P[0],*P[1],1.15)&f.on&~f.piel
     return cero(f)
 LIM['kagura']=dict(prop=lambda f:REG['kagura']['prop'](f)|kgpal(f),propcab=lambda f:f.k=='B' and 5<=f.j<=16)
+# ---- Thordis
+_tfx=REG['thordis']['fx']
+def thfx(f):
+    b=_tfx(f)&~f.A_ if f.k=='S' else _tfx(f)
+    if de(f,'A',9,12):b&=~f.b(19,f.ych+1,31,f.ych+11)
+    return b
+def thpre(f):   # motitas sueltas que salian como puntito azul
+    if de(f,'A',9,12):borra(f,(f.X<-2)&(f.Y<9)&(f.al>0))
+    if f.k=='I' or f.k=='A' and f.j<4 or f.k=='B' and f.j<17:
+        n,l,st,_=cv2.connectedComponentsWithStats((f.al>0).astype(np.uint8),connectivity=8)
+        if n>2:mx=1+st[1:,4].argmax();borra(f,(l>0)&(l!=mx))
+        n,l,st,_=cv2.connectedComponentsWithStats((f.al>40).astype(np.uint8),connectivity=4);z=np.flatnonzero(st[:,4]<4*f.c*f.c);z=z[z>0];borra(f,np.isin(l,z)&(f.X<9)&(Y(f)>-6))
+LIM['thordis'].update(fx=thfx,pre=thpre,cara={'S':{j:28 for j in range(6,28)}})
+CAM['thordis']=dict(B={6:5,7:5,8:10,9:10,16:15})
+LIM['atena']=dict(velo=60)
+def thg(f):return f.b(20.3,f.ych-2,30.4,f.ych+(4 if f.j>17 else 3.6))&(f.al>150)&~f.A_&bool(de(f,'B',17,35))
+_tg,_tr2=LIM['thordis']['guante'],LIM['thordis']['ropa2']
+LIM['thordis'].update(guante=lambda f:(_tg(f)&~(f.X>18) if de(f,'B',17,35) else _tg(f))|thg(f)&(f.X>20.8),ropa2=lambda f:_tr2(f)|thg(f))
+# ---- Atena: lanza de luz completa, por delante
+def atlan(f):
+    if f.k!='A' or not 3<=f.j<=22:return cero(f)
+    j=f.j;y=f.col(30,90,.03,1,.72)|f.gri(.2,.8)
+    if j==3:return seg(f,4.2,4,4.2,31,1.1)|poli(f,[(4,2.6),(7,8),(7,12),(1,12),(1,8)])&y
+    if j<9:return seg(f,4.7,10,4.7,37.4,1.05)|poli(f,[(4.7,-5),(7.6,6),(6.6,13),(3,13),(1.8,6)])
+    if j==9:return seg(f,-4.6,33,8,11,1.2)|poli(f,[(15,-1.6),(15,2),(10.6,12.6),(6,14),(5,10)])
+    if j==10:return seg(f,-6,28.6,15,19.6,1.15)|poli(f,[(14.4,16.8),(28.8,13.4),(19,22.4),(16,23.8),(13.4,21)])
+    return seg(f,-5.4,26.2,16,21.4,1.15)|poli(f,[(14,20),(21,18.6),(28.6,18),(28.6,22.4),(23,24.4),(15,23)])
+LIM['atena'].update(fx=lambda f:REG['atena']['fx'](f)|atlan(f)&(f.al>0))
