@@ -2669,7 +2669,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 const mem={},st={getItem:k=>k in mem?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear(){for(const k in mem)delete mem[k]},key:i=>Object.keys(mem)[i]||null,get length(){return Object.keys(mem).length}};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:()=>st})}catch(e){}
 if(window.localStorage!==st){document.title='NO SE PUDO SEPARAR LA PARTIDA';document.documentElement.innerHTML='';window.stop();return}
-document.title='DEMO v16 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
+document.title='DEMO v17 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
 if(!/^ritmo/.test(nm)){let z=nm.length*7919+nm.charCodeAt(0)*31;Math.random=()=>{z|=0;z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,90)));addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason);if(!/sin red/.test(m))errs.push(m.slice(0,90))});
 const RIT=/^ritmo(\d)$/.exec(nm),rR=requestAnimationFrame.bind(window),rT=setTimeout.bind(window),rP=performance.now.bind(performance);
@@ -2741,15 +2741,15 @@ const vivo=`foes.some(e=>!e.dead)`,D={
  tomo:F(`s.auto=true;s.spd=3;for(const id of s.team)s.own[id].l=60;s.stage=300;s.tit={d:today(),n:0,w:{rider:0},b:{rider:0}};ttStart('rider');for(const e of foes){e.hp*=.02}`,`!!mbox.querySelector('.ttwb')&&modal.classList.contains('show')`,470),
 };
 window.__demo=E=>{const run=x=>{if(!x)return;if(x.tap)return tap(x.tap,x.n);E(x)},X=D[nm];
- if(RIT){E(B+`s.jg=${RIT[1]==='1'?0:1};s.kills=15;s.stage=64;s.auto=true;s.spd=2;startBoss()`);if(RIT[1]==='0')E('jgOff()');let n=0,js=0,mx=0,l=rP(),t0=rP(),L=[];const r0=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>r0(t=>{const a=rP();f(t);js+=rP()-a});
-  const m=t=>{const d=t-l;l=t;if(t-t0>4000){n++;L.push(d);if(d>mx)mx=d}if(t-t0<24000)r0(m);else{L.sort((a,b)=>a-b);document.title=`RITMO ${RIT[1]} cuadro ${(L.reduce((a,b)=>a+b,0)/L.length).toFixed(1)} ms, p95 ${L[Math.floor(L.length*.95)].toFixed(0)} ms, código ${(js/(t-t0)*L.reduce((a,b)=>a+b,0)/L.length).toFixed(1)} ms, err ${errs.length} ${errs[0]||''}`}};r0(m);return}
+ if(RIT){E(B+`s.jg=${RIT[1]==='1'?0:1};s.kills=15;s.stage=141;s.spd=2`);if(RIT[1]==='0')E('jgOff()');document.fonts.ready.then(()=>setTimeout(()=>{E('s.auto=true;startBoss()');setInterval(()=>E('s.auto=true'),500);mide()},2500));const mide=()=>{let n=0,js=0,mx=0,l=rP(),t0=rP(),L=[];const r0=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>r0(t=>{const a=rP();f(t);js+=rP()-a});
+  const m=t=>{const d=t-l;l=t;if(t-t0>4000){n++;L.push(d);if(d>mx)mx=d}if(t-t0<24000)r0(m);else{L.sort((a,b)=>a-b);document.title=`RITMO ${RIT[1]} cuadro ${(L.reduce((a,b)=>a+b,0)/L.length).toFixed(1)} ms, p95 ${L[Math.floor(L.length*.95)].toFixed(0)} ms, código ${(js/(t-t0)*L.reduce((a,b)=>a+b,0)/L.length).toFixed(1)} ms, err ${errs.length} ${errs[0]||''}`}};r0(m)};return}
  if(!X){document.title='NO HAY '+nm;return}
  let ph=0,p0=0,g=0;const go=()=>{if(stop)return;rR(go);
   if(infl>0&&rP()-ult<9000)return;
   try{if(ph===0){for(let i=0;i<20;i++)step(16.7);E(B);step(16.7);E(X.a);ph=1;p0=rP();g=vt}
   else if(ph===1){/* deja que baje el arte */if(vt-g<(X.f?120:2600))for(let i=0;i<4;i++)step(16.7);else if(rP()-ult>1300&&rP()-p0>2500||rP()-p0>14000){ph=2;if(X.b)run(X.b);g=vt;p0=rP()}}
   else if(ph===2){for(let i=0;i<4&&ph===2;i++){step(16.7);if(X.f&&!X.m)E('s.auto=true');if(!X.u||E(X.u)){ph=3;g=vt}else if(rP()-p0>70000){errs.push('no llegó');ph=3;g=vt}}}
-  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v16 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
+  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v17 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
 })();
 </script>
 <script>
@@ -10031,7 +10031,7 @@ const jgMon=(p,n,k)=>{const im=k==='coin'?'coin':jgIco(k);if(im)for(let i=jgN(n)
 const ki0=kill;kill=function(e){const v=e&&!e.dead;ki0.apply(this,arguments);if(!v||!e.dead||!jgPel())return;try{const x=e.x+(e.pl||0),p=jgB(x,e.y),ult=jgFin2(),big=e.boss||ult;jgRing(p.x,p.y,'#fff4dc',big?110:54,big?.5:.34);jgCh(x,e.y,big?22:12,['#ffffff','#ffd23f','#ff9a2e'],big?330:220);jgSpk(p.x,p.y,big?22:8,{v:big?320:190});
   if(mode==='dun'||mode==='vcore')jgMon(p,8,mode==='dun'?'coin':'s-pot');else if(mode==='horde')jgMon(p,1,'s-gem');
   /* último golpe de la pelea: se detiene un instante y la cámara se acerca */
-  if(ult&&!JB.ps){JB.ps=1;HSTOP=Math.max(HSTOP,e.boss?.42:.3);shk=Math.max(shk,1);fx.push({k:'flash',t:.16,c:'#ffffff'});vib(e.boss?60:35);const r=cv.getBoundingClientRect();if(cv.animate)cv.animate([{scale:'1'},{scale:'1.06',offset:.14},{scale:'1.05',offset:.5},{scale:'1'}],{duration:e.boss?900:680,easing:'ease-out'});cv.style.transformOrigin=Math.round(p.x-r.left)+'px '+Math.round(p.y-r.top)+'px';jgImg(p.x,p.y,10,'estr',{v:300,up:120,d:1.2});
+  if(ult&&!JB.ps){JB.ps=1;HSTOP=Math.max(HSTOP,e.boss?.42:.3);shk=Math.max(shk,1);fx.push({k:'flash',t:.16,c:'#ffffff'});vib(e.boss?60:35);const r=cv.getBoundingClientRect();if(cv.animate)cv.animate([{scale:'1'},{scale:'1.06',offset:.14},{scale:'1.05',offset:.5},{scale:'1'}],{duration:e.boss?900:680,easing:'ease-out'}).onfinish=()=>{if(cv.offsetWidth&&Math.abs(W-cv.offsetWidth)>3)size()};cv.style.transformOrigin=Math.round(p.x-r.left)+'px '+Math.round(p.y-r.top)+'px';jgImg(p.x,p.y,10,'estr',{v:300,up:120,d:1.2});
    s.team.forEach((id,i)=>{if(id&&hhAlive(id))setTimeout(()=>{jgH(id).tu=jgNow()},620+i*130)})}
   if(foes.some(f=>!f.dead))JB.ps=0}catch(x){}};
 /* golpe recibido */
