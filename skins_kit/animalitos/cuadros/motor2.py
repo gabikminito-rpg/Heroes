@@ -194,7 +194,8 @@ def viste(i,k,j,fx=True,det=None):
         if 'mueve' in g:
             q=g['mueve'](f,n)
             if q is not None:ox,oy=q
-        if n in g.get('enmano',{}):
+        else:q=None
+        if n in g.get('enmano',{}) and q is None:
             q=enmano(f,brazo,g['enmano'][n])
             if q is None:continue
             ox,oy=q
@@ -228,7 +229,7 @@ def viste(i,k,j,fx=True,det=None):
     for t in pieles:T2=e.up(t);m=(T2[...,3]>0)&~(prop&Kn)&~fcu;a[m]=T2[m]
     m=kf&~fcu;frn=kf|fcu
     hd=f.lz(R['hood']);m=(hd[...,3]>0)&~frn;a[m]=hd[m];f.a=a
-    hu=A&(a[...,3]==0);pinta(f,hu,R['hueco'])
+    hu=A&(a[...,3]==0)&(f.Y<ych+g.get('hueY',99));pinta(f,hu,R['hueco'])
     for n,o in enumerate(R['ops']):
         if o['orig'] or o['z']!='h' or n in g.get('quita',()):continue
         t=f.lz(o['a']);m=t[...,3]>0

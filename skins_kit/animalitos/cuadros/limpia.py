@@ -460,8 +460,9 @@ LIM['kagura']=dict(prop=lambda f:REG['kagura']['prop'](f)|kgpal(f),propcab=lambd
 # ---- Thordis
 _tfx=REG['thordis']['fx']
 def thfx(f):
+    if f.k=='I':return cero(f)
     b=_tfx(f)&~f.A_ if f.k=='S' else _tfx(f)
-    if de(f,'A',9,12):b&=~f.b(19,f.ych+1,31,f.ych+11)
+    if de(f,'A',5,14):b&=~f.b(9,f.ych+1,31 if 8<f.j<13 else 20,f.ych+16)
     return b
 def thpre(f):   # motitas sueltas que salian como puntito azul
     if de(f,'A',9,12):borra(f,(f.X<-2)&(f.Y<9)&(f.al>0))
@@ -485,3 +486,40 @@ def atlan(f):
     if j==10:return seg(f,-6,28.6,15,19.6,1.15)|poli(f,[(14.4,16.8),(28.8,13.4),(19,22.4),(16,23.8),(13.4,21)])
     return seg(f,-5.4,26.2,16,21.4,1.15)|poli(f,[(14,20),(21,18.6),(28.6,18),(28.6,22.4),(23,24.4),(15,23)])
 LIM['atena'].update(fx=lambda f:REG['atena']['fx'](f)|atlan(f)&(f.al>0))
+# ---- Cipria: las alas son sus brazos; fuera manos y mechones sueltos encima de las alas
+def cipre(f):
+    der=de(f,'A',11,20) or de(f,'B',25,35);m=((f.X<7.7)|((f.X>20.9) if not der else cero(f)))&(Y(f)>-1.4)&~f.A_&~f.H_&(f.al>0)&(np.abs(f.X-14.4)<16)
+    m&=(f.L<.32)|f.col(10,62,.05,1,.3)|f.gri(.13,.4)&(f.k!='S');borra(f,m)
+LIM['cipria'].update(pre=cipre)
+# ---- Adama: brazos al frente son traje; hojas = efecto
+AD={4:[(8.6,18),(16,18),(23,14),(26.4,15),(25,21),(20,22.6),(8.6,22.6)],14:[(13,19.4),(25,17.6),(25,23.4),(13,22.8)]}
+for j in (5,6,7):AD[j]=[(7.2,9.6),(12.2,9.4),(14.6,20),(10.2,21.4)]
+for j in range(8,14):AD[j]=[(2.6,12.6),(7.4,11.2),(14.2,20),(9.8,21.6)]
+def adP(f):d=0 if f.j<15 else 1.8;return [(13.2,19+d*.6),(18.8,18.4+d*.6),(19.4,16.2+d),(20.4,14.6+d),(30.4,14.4+d),(30.4,20.4+d),(19.8,20.8+d),(13.2,22.4+d*.5)]
+def adarm(f):
+    if de(f,'A',6,16):d=0 if f.j<15 else 1.8;P=adP(f)
+    elif f.k=='S' and f.j in AD:P=AD[f.j]
+    else:return cero(f)
+    return poli(f,P)&f.on&~adhoj(f)
+def adhoj(f):
+    if not(de(f,'A',7,18) or de(f,'B',11,35)):return cero(f)
+    m=f.col(52,130,.16,1,.22,.85)&((f.X>19.4)|(Y(f)>5)&(f.X>15.6)&(f.k=='A'))
+    if f.k=='B':m&=(f.X>21)|(f.X<-3)
+    m&=~(f.H_|f.A_)
+    if de(f,'A',6,16):m&=~poli(f,adP(f))
+    return cc(m,6)[0]
+def admue(f,n):
+    if n==7 and de(f,'A',6,15):hy=17.6+(1.8 if f.j>14 else 0);return int(round(f.dx+(28.4-20.6)*f.u)),int(round(f.dy+(hy-28.6)*f.uv))
+LIM['adama']=dict(hueY=-1,cara={'A':{j:6 for j in range(7,15)},'B':{j:20 for j in(12,16,17,18,19)}},mueve=admue,ropa2=adarm,frenteA=lambda f,q:(q['ropa']|q['lin'])&adarm(f),fx=lambda f:adhoj(f)|dil(adhoj(f),2)&(f.L<.42)&(f.X>19.4)&~adarm(f)&~f.A_ if (f.k=='A') else adhoj(f))
+CAM['adama']=dict(S={5:4},B={13:12,14:12,15:16})
+# ---- Apolonia: brazo al frente es traje
+def aparm(f):
+    if de(f,'A',11,21):P=[(8.6,18.5),(19.6,18.5),(20.8,13),(25.8,13),(25.6,20.8),(20.4,22.8),(8.6,22.2)]
+    elif de(f,'A',22,23):P=[(8.6,18.8),(14,20.4),(20.4,20.6),(22,16.4),(26.2,16.8),(26.2,22.2),(20.6,24.2),(8.6,22.8)]
+    elif de(f,'B',26,35):P=[(8,19),(19.6,18.9),(21.4,12.4),(26.8,12.4),(27.4,20),(24,22.8),(8.6,22.6)]
+    elif de(f,'B',24,25):P=[(9,19),(14.6,13.4),(15.4,7),(19.6,7),(19.6,12),(23.4,13),(23,17),(17,20.4),(9,22)]
+    else:return cero(f)
+    return poli(f,P)&f.on&(f.al>150)
+_afx=REG['apolonia']['fx']
+LIM['apolonia']=dict(ropa2=aparm,frenteA=lambda f,q:(q['ropa']|q['lin'])&aparm(f),
+ suelto=lambda f:REG['apolonia']['suelto'](f)&~((f.X<-1)&(f.Y<19)&(f.k=='A'))&~aparm(f))
