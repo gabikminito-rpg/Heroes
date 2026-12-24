@@ -2669,7 +2669,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 const mem={},st={getItem:k=>k in mem?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear(){for(const k in mem)delete mem[k]},key:i=>Object.keys(mem)[i]||null,get length(){return Object.keys(mem).length}};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:()=>st})}catch(e){}
 if(window.localStorage!==st){document.title='NO SE PUDO SEPARAR LA PARTIDA';document.documentElement.innerHTML='';window.stop();return}
-document.title='DEMO v15 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
+document.title='DEMO v16 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
 if(!/^ritmo/.test(nm)){let z=nm.length*7919+nm.charCodeAt(0)*31;Math.random=()=>{z|=0;z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,90)));addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason);if(!/sin red/.test(m))errs.push(m.slice(0,90))});
 const RIT=/^ritmo(\d)$/.exec(nm),rR=requestAnimationFrame.bind(window),rT=setTimeout.bind(window),rP=performance.now.bind(performance);
@@ -2712,7 +2712,7 @@ const vivo=`foes.some(e=>!e.dead)`,D={
  torre:T('m_tower',`s.tower++;setTab('m_tower')`,850),
  titanes:T('m_tit','',400),
  jefes:T('m_evb','',370),
- cruzada:T('m_cru',`crS().st++;setTab('m_cru')`,560,`{const c=crS();c.on=1;c.st=4;crFill(c)}`),
+ cruzada:T('m_cru',`crS().st++;setTab('m_cru')`,560,`{const c=crS();c.on=1;c.st=5;for(let i=0;i<6&&crNeed(c);i++){const id=c.op[c.pre.length][0];c.pre.push(id);c.hp[id]=1}c.st=4;crFill(c)}`),
  reclutar:T('rec','',330),
  cartas:{a:`sheet.classList.add('open');setTab('rec');for(const r of ROSTER)if(ART[r.id])s.own[r.id]=s.own[r.id]||{l:1,c:0,p:0}`,w:1,b:`pull(10);pkOpen()`,u:`!!G&&G.cards.filter(c=>c.open).length>=7`,z:120},
  nueva:{a:`sheet.classList.add('open');setTab('rec')`,w:1,b:`pull(10);pkOpen()`,u:`!!document.getElementById('gnew')`,z:520},
@@ -2749,7 +2749,7 @@ window.__demo=E=>{const run=x=>{if(!x)return;if(x.tap)return tap(x.tap,x.n);E(x)
   try{if(ph===0){for(let i=0;i<20;i++)step(16.7);E(B);step(16.7);E(X.a);ph=1;p0=rP();g=vt}
   else if(ph===1){/* deja que baje el arte */if(vt-g<(X.f?120:2600))for(let i=0;i<4;i++)step(16.7);else if(rP()-ult>1300&&rP()-p0>2500||rP()-p0>14000){ph=2;if(X.b)run(X.b);g=vt;p0=rP()}}
   else if(ph===2){for(let i=0;i<4&&ph===2;i++){step(16.7);if(X.f&&!X.m)E('s.auto=true');if(!X.u||E(X.u)){ph=3;g=vt}else if(rP()-p0>70000){errs.push('no llegó');ph=3;g=vt}}}
-  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v15 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
+  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v16 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
 })();
 </script>
 <script>
@@ -9953,6 +9953,8 @@ const jgEsc=(L,m)=>{let n=0;for(const [q,f,g,d] of L)for(const [i,e] of $$(q).en
 const jgCar=t=>{const o=Object.assign({},subT);delete o.maps;delete o.lab;delete o.ach;try{return[t,JSON.stringify(o),NUR.al,NUR.tt,NUR.ev,NUR.lk,TTSEL,recV,HCV,CRSO.r,t==='m_tal'?TAL.id:'',STV.list,NUR.calle].join('|')}catch(e){return t}};
 const jgEst=()=>({lab:Object.values(s.lab||{}).reduce((a,b)=>a+(+b||0),0),tw:s.tower,hc:s.hc||1,st:s.stage,cst:s.cru&&s.cru.on?s.cru.cp*100+s.cru.st:0,att:s.att?s.att.n:0,sq:s.team.join(),dq:(s.dqc||[]).length+(s.wqc||[]).length,ps:s.pass?s.pass.cf.length+s.pass.cp.length:0,ac:Object.values(s.ach||{}).reduce((a,b)=>a+(+b||0),0),nv:s.nv?(s.nv.c||[]).length:0,ch:s.ch?(s.ch.c||[]).length+s.ch.i*9:0});
 const JT={op:0,sig:'',e:jgEst(),q:[],oc:[],w:0,lob:null,mk:'',mv:0,f:0};
+/* espera ms y, si hay una ventana abierta, aguarda a que se cierre para no tapar su texto */
+const jgLib=(f,ms)=>setTimeout(()=>{if(modal.classList.contains('show'))JT.oc.push(f);else f()},ms);
 /* estallidos de cada pantalla cuando algo avanzó: a = antes, e = ahora */
 const JGH={
  m_lab:(a,e)=>{if(e.lab>a.lab){const c=jgC($('.ntub.on')),i=$('.ntub.on i'),col=i?i.style.getPropertyValue('--c'):'';if(c){jgA($('.ntub.on'),JE.hop,{duration:460,fill:'none'});jgSpk(c.x,c.t+10,26,{a:-1.57,ab:1.1,v:260,w:10,c:[col||'#7ff3ff','#ffffff'],g:300});jgRing(c.x,c.y,col||'#7ff3ff',60,.45)}$$('.nlbt strong').forEach((x,i)=>jgA(x,JE.lat,{delay:i*90}))}},
@@ -9963,9 +9965,9 @@ const JGH={
  m_guide:(a,e)=>{if(e.nv>a.nv)$$('.ntk.done').slice(0,4).forEach((x,i)=>jgA(x.querySelector('.nok'),JE.slam,{delay:i*70}))},
  m_story:(a,e)=>{if(e.ch>a.ch)$$('.nbkl .got .nok').forEach((x,i)=>jgA(x,JE.slam,{delay:i*70}))},
  sq:(a,e)=>{if(e.sq!==a.sq){const x=$('.ncar.ne')||$('.ncar'),c=jgC(x);if(c){jgA(x,JE.slam);setTimeout(()=>{jgSpk(c.x,c.b-20,20,{v:230,w:c.w*.35,c:['#fff4dc','#d8b98a','#ffffff'],a:-1.57,ab:2.6});jgA($('.ncrs'),JE.tem,{duration:200,fill:'none'})},170)}}},
- m_tower:(a,e)=>{if(e.tw>a.tw||e.hc>a.hc){const L=$$('.nvi2.ok'),x=L[L.length-1],em=x&&x.querySelector('em');if(em){jgA(em,JE.slam,{duration:460,delay:420});setTimeout(()=>jgBum(em),640)}}},
- m_map:(a,e)=>{if(e.st>a.st){const x=$('.nest .on');jgA(x,JE.slam,{delay:380});setTimeout(()=>jgBum(x),560)}},
- m_cru:(a,e)=>{if(e.cst>a.cst){const L=$$('.crn.ok');const x=L[L.length-1];setTimeout(()=>{if(x&&x.isConnected){jgA(x,JE.slam,{duration:420});jgBum(x,{col:'#ffd23f'})}},260);setTimeout(()=>{const y=$('.crn.cu');jgA(y,JE.hop,{duration:480,fill:'none'})},1300)}}};
+ m_tower:(a,e)=>{if(e.tw>a.tw||e.hc>a.hc)jgLib(()=>{const L=$$('.nvi2.ok'),x=L[L.length-1],em=x&&x.querySelector('em');if(em){jgA(em,JE.slam,{duration:460});setTimeout(()=>jgBum(em),220)}},420)},
+ m_map:(a,e)=>{if(e.st>a.st)jgLib(()=>{const x=$('.nest .on');if(x){jgA(x,JE.slam);setTimeout(()=>jgBum(x),180)}},380)},
+ m_cru:(a,e)=>{if(e.cst>a.cst)jgLib(()=>{const L=$$('.crn.ok'),x=L[L.length-1];if(!x)return;jgA(x,JE.slam,{duration:420});jgBum(x,{col:'#ffd23f'});setTimeout(()=>{const y=$('.crn.cu');if(y)jgA(y,JE.hop,{duration:480,fill:'none'})},1040)},260)}};
 JGH.m_week=JGH.m_quest;
 /* feria: el globo truena cuando le llega el dardo */
 function jgGlobos(){if(!NUR.fd)return;$$('.ngl.hit').forEach(g=>setTimeout(()=>{const c=jgC(g);if(!c)return;const el=g.querySelector('ellipse'),col=el?el.getAttribute('fill'):'#ff8fc8';jgSpk(c.x,c.y,26,{v:300,c:[col,col,'#ffffff'],r:6,g:520});jgRing(c.x,c.y,col,58,.3);jgA($('.ngw'),JE.tem,{duration:180,fill:'none'})},(.42+(parseFloat(g.style.getPropertyValue('--d'))||0))*1000))}
