@@ -7884,7 +7884,7 @@ const TUT=[
  {t:'Reclama el de hoy y vuelve mañana por el siguiente. El del día 7 trae una pieza Legendaria y 2 tickets dorados.',look:1},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=10},
- {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,at:'#fgo',on:inLob,w:()=>mode==='boss'||s.stage>=11},
+ {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,at:'#fgo',on:()=>inLob()&&!PRP.on,w:()=>mode==='boss'||s.stage>=11},
  {h:1,w:()=>s.stage>=11},
  {t:'¡Capítulo 1 completado! De aquí en adelante cada capítulo te abre algo nuevo. Yo te enseño cada cosa cuando toque.',on:inLob},
  {t:'Vamos a la etapa 2-1. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob,do0:()=>{s.tut.sc=1;s.dif=0}},
