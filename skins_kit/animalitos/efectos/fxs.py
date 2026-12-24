@@ -1,4 +1,5 @@
-exec(open('/home/claude/w/fx/fxa.py').read())
+import os,sys
+AQ=os.path.dirname(os.path.abspath(__file__))+'/';os.environ['AQFX']=AQ;exec(open(AQ+'fxa.py').read())
 Q=lambda s:PA(s)
 def cen(*L):   # junta piezas
     def fn(im,j):
@@ -186,16 +187,17 @@ def rueda(t):
     id,z=t;w,h,n,k,fn,c=S[id][z][:6];ax,ay=(S[id][z]+(None,None))[6:8];size(w,h);fr=[]
     for j in range(n):
         im=new();fn(im,j)
-        if z!='b':dissolve(im,(j-(n-7))/7)
         fr.append(im)
     R=resplandor(fr,RES) if (w,h)!=(132,88) else resplandor(fr,(110,40));A=np.zeros((h*-(-n//c),w*c,4),np.uint8)
+    if z!='b':   # se va aclarando completo; antes se deshacia en puntitos
+        for j in range(max(0,n-6),n):R[j][...,3]=(R[j][...,3].astype(float)*(n-j)/7).round().astype(np.uint8)
     for i,q in enumerate(R):A[i//c*h:i//c*h+h,i%c*w:i%c*w+w]=q
-    im=Image.fromarray(A);im=im.resize((im.width*k,im.height*k),0) if k>1 else im;p=os.environ.get('SAL','/home/claude/w/fx/game/')+f'px_{id}_animal_{z}.webp';im.save(p,lossless=True,quality=80,method=4)
+    im=Image.fromarray(A);im=im.resize((im.width*k,im.height*k),0) if k>1 else im;p=os.environ.get('SAL',AQ+'sal_fx/')+f'px_{id}_animal_{z}.webp';im.save(p,lossless=True,quality=80,method=4)
     if k==1:json.dump([w,h,w//2 if ax is None else ax,h//2 if ay is None else ay,n,c],open(p[:-4]+'json','w'))
     m=8 if w*8<=1900 else 1900//w;o=Image.new('RGB',(w*m,h),(86,92,120))
     ks=[int((q+.6)*n/m) for q in range(m)]
     for q,j in enumerate(ks):g=Image.fromarray(R[min(n-1,j)]);o.paste(g,(q*w,0),g);ImageDraw.Draw(o).text((q*w+2,1),f'{id} {z}{j}',fill='yellow')
-    o.save(f'/home/claude/w/fx/v_{id}_{z}.png');return f'{id} {z} {w*k}x{h*k} n{n} {os.path.getsize(p)//1024}KB'
+    o.save(f'{AQ}../cuadros/fotos/v_{id}_{z}.png');return f'{id} {z} {w*k}x{h*k} n{n} {os.path.getsize(p)//1024}KB'
 if __name__=='__main__':
     from concurrent.futures import ProcessPoolExecutor
     ids=sys.argv[1].split(',') if len(sys.argv)>1 and sys.argv[1]!='*' else list(S);zs=sys.argv[2] if len(sys.argv)>2 else None;L=[(i,z) for i in ids for z in S[i] if not zs or z in zs.split(',')]
