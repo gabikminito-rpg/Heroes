@@ -18,7 +18,7 @@ function perfil(g,p){const{E,s,w}=g;const B=JSON.parse(JSON.stringify(g.base));f
   const A=E('ROSTER').filter(r=>E('ART')[r.id]).map(r=>r.id);for(const id of A)if(!s.own[id]&&Object.keys(s.own).length<p.own)s.own[id]={l:1,c:0,p:0};
   s.stage=p.stage;s.dif=0;s.tower=p.tower||1;s.hc=p.hc||1;s.tits=p.tits||(p.stage>=200?['graduada','guardiana'].concat(p.stage>=400?['leyenda']:[]):p.stage>=60?['graduada']:[]);
   s.st.kills=p.stage*12;s.st.bosses=Math.floor(p.stage/5);s.tomo={};if(p.tomo)for(const id of p.tm)if(E('TMD')[id])s.tomo[id]={l:p.tomo,e:1,p:0};
-  for(const i of Object.keys(E('HH')))delete E('HH')[i];for(const id of p.tm)E('hs')(id).m=0;s.hst={};E('hp=maxHp()')}
+  for(const i of Object.keys(E('HH')))delete E('HH')[i];for(const i of Object.keys(E('hst')))delete E('hst')[i];/* si no, las de cuerpo a cuerpo siguen pegándole al enemigo de la pelea anterior (en el juego lo limpia el dibujo) */for(const id of p.tm)E('hs')(id).m=0;s.hst={};E('hp=maxHp()')}
 /* juega hasta que termine. fin(): ¿ya acabó? */
 function corre(g,fin,o={}){const{E,s}=g,up=E('update'),max=o.max||40000,paso=E("(fin)=>{for(let k=0;k<25&&!fin();k++){if(HSTOP>0)HSTOP=0;if(USM>0)USM=0;hstop=0;update(1/25)}}");let n=0,mn=1;
   while(n<max&&!fin()){s.auto=true;s.spd=1;paso(fin);n+=25;g.reloj(1000);const v=E('hp/maxHp()');if(v<mn)mn=v;if(o.tick)o.tick()}
@@ -39,4 +39,7 @@ function titan(g,k,lv,listo,mul){const{E,s}=g;if(listo&&!g.tb0){g.tb0=E('tbAuto'
   s.tit={d:E('today()'),n:0,w:{[k]:lv-1},b:{[k]:lv-1}};s.stage=Math.max(s.stage,300);E('ttStart')(k);arr(E);if(E('mode')!=='boss')return{err:E('mode')};
   const x=E('foes')[0];if(mul){x.hp*=mul[0];x.max*=mul[0];x.atk*=mul[1]}const T=x.max;let lh=1;const f=E('(()=>!TTN||TTN.done)');const r=corre(g,f);const win=!!(x.hp<=0||x.dead||x.dgd);const o=res(g,r,{win,T,q:+(1-Math.max(0,x.hp)/x.max).toFixed(3)});for(let i=0;i<4;i++)g.reloj(1000);return o}
 function evento(g,k){const{E,s}=g;s.evb=null;E('evStart')(k);arr(E);if(E('mode')!=='boss')return{err:E('mode')};let d=0;const r=corre(g,E('(()=>!EVB)'),{tick:()=>{const v=E('EVB?EVB.dmg:-1');if(v>=0)d=v}});d=(s.evb&&s.evb.best[k])||d;return Object.assign(res(g,r,{}),{d,tier:E('evTier')(d)})}
-module.exports={nuevo,perfil,corre,arr,info,etapa,torre,hard,titan,evento,res};
+/* Mazmorra de oro (gold), Bóveda (cores) y Horda (gems), nivel l: 30 s en tiempo real */
+function mazmorra(g,k,l){const{E,s}=g;s.dl={gold:1,cores:1,gems:1,[k]:l};s.dkeys[k]=3;E('mode="farm"');const g0=s.gems,o0=s.gold,c0=s.cores;E('startDungeon')(k);arr(E);if(E('mode')==='farm')return{err:'no empezó'};let q=0;
+  const r=corre(g,E('(()=>mode==="farm")'),{max:3000,tick:()=>{const v=E('dunFoe?1-Math.max(0,dunFoe.hp)/dunFoe.max:0');if(v>q)q=v}});return{win:s.dl[k]>l,q,mn:r.mn,n:r.n,gm:s.gems-g0,oro:s.gold-o0,nu:s.cores-c0}}
+module.exports={nuevo,perfil,corre,arr,info,etapa,torre,hard,titan,evento,mazmorra,res};
