@@ -2669,7 +2669,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 const mem={},st={getItem:k=>k in mem?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear(){for(const k in mem)delete mem[k]},key:i=>Object.keys(mem)[i]||null,get length(){return Object.keys(mem).length}};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:()=>st})}catch(e){}
 if(window.localStorage!==st){document.title='NO SE PUDO SEPARAR LA PARTIDA';document.documentElement.innerHTML='';window.stop();return}
-document.title='DEMO v8 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
+document.title='DEMO v9 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
 const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,90)));addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason);if(!/sin red/.test(m))errs.push(m.slice(0,90))});
 const RIT=/^ritmo(\d)$/.exec(nm),rR=requestAnimationFrame.bind(window),rT=setTimeout.bind(window),rP=performance.now.bind(performance);
 /* reloj propio: cada captura sale siempre en el mismo instante */
@@ -2714,10 +2714,10 @@ const vivo=`foes.some(e=>!e.dead)`,D={
  reclutar:T('rec','',330),
  cartas:{a:`sheet.classList.add('open');setTab('rec');gachaShow(ROSTER.filter(r=>ART[r.id]).slice(4,14).map((r,i)=>({id:r.id,r:r.r,nw:false,nu:false})),10)`,w:1,b:{tap:'#gskip'},z:330},
  ranking:T('m_rk','',360,`netTop=async()=>['Muestra 1','Muestra 2','Muestra 3','Muestra 4','Muestra 5','Muestra 6'].map((n,i)=>({id:'m'+i,name:n,hero:['rider','kiko','nori','yuzu','tama','pip'][i],power:98000-i*9100,stage:240-i*21}));netPush=async()=>({power:0});netRank=async()=>null;NET.st={uid:'x'}`),
- golpes:F(`s.kills=15;s.stage=61;s.auto=true;s.spd=1;startBoss()`,`JB0().n>=8`,70),
- ultimo:F(`s.kills=15;s.stage=60;s.auto=true;s.spd=2;startBoss()`,`JB0().ps===1`,150),
- critico:F(`s.kills=15;s.stage=63;s.auto=true;startBoss()`,`nums.some(n=>n.cr&&n.t>.66)`,50),
- ptorre:F(`s.auto=true;s.spd=1;startTower();{const h=hold;hold=null;if(h&&h.go)h.go()}twGo()`,`JB0().n>=5`,60),
+ golpes:F(`s.kills=15;s.stage=141;s.spd=1;startBoss()`,`JB0().n>=6`,70),
+ ultimo:F(`s.kills=15;s.stage=140;s.auto=true;s.spd=2;startBoss()`,`JB0().ps===1`,150),
+ critico:F(`s.kills=15;s.stage=143;s.auto=true;startBoss()`,`nums.some(n=>n.cr&&n.t>.66)`,50),
+ ptorre:F(`s.auto=true;s.tower=74;s.spd=1;startTower();{const h=hold;hold=null;if(h&&h.go)h.go()}twGo()`,`JB0().n>=4`,60),
  phard:F(`s.auto=true;s.tower=160;s.spd=1;startHC(3)`,`JB0().n>=5`,60),
  pmazmorra:F(`startDungeon('gold')`,`JB0().n>=9`,220),
  pboveda:F(`startDungeon('cores')`,`JB0().n>=9`,220),
@@ -2725,7 +2725,7 @@ const vivo=`foes.some(e=>!e.dead)`,D={
  ptitan:F(`s.auto=true;s.stage=300;s.tit={d:today(),n:0,w:{rider:0},b:{rider:0}};ttStart('rider')`,`JB0().n>=5`,60),
  pjefe:F(`s.auto=true;s.evb=null;evStart('zeus')`,`JB0().n>=6`,60),
  pcruzada:F(`tab='m_cru';{const c=crS();c.on=1;for(let i=0;i<6&&crNeed(c);i++){const id=c.op[c.pre.length][0];c.pre.push(id);c.hp[id]=1}crFill(c);s.auto=true;crStart()}`,`JB0().n>=4`,60),
- ulti:F(`s.kills=15;s.stage=60;s.auto=false;startBoss()`,`(TB.uc={rider:3,pip:3,kiko:3},TB.ph==='hero')&&!!$('#tbmini [data-tb=ult]')`,420,'',1),
+ ulti:F(`s.kills=15;s.stage=140;s.auto=false;startBoss()`,`(TB.uc={rider:3,pip:3,kiko:3},TB.ph==='hero')&&!!$('#tbmini [data-tb=ult]')`,420,'',1),
  victoria:F(`s.kills=15;s.stage=61;s.auto=true;s.spd=3;startBoss()`,`!!mbox.querySelector('.nvic')&&modal.classList.contains('show')`,1130),
  monedas:F(`s.kills=15;s.stage=61;s.auto=true;s.spd=3;startBoss()`,`document.querySelectorAll('.jgc').length>5`,420),
  cofre:{a:`closeSheet()`,w:1,b:`obtQ=[obC(obI(''),'+48K oro','',48000),obC(obI('gm'),'+30 gemas','',30),obC(tkIco('n'),'1 ticket'),obC(obI('co'),'3 núcleos')];obtWin('¡Premio de la torre!','Piso 25','',1)`,z:1250},
@@ -2740,7 +2740,7 @@ window.__demo=E=>{const run=x=>{if(!x)return;if(x.tap)return tap(x.tap,x.n);E(x)
   try{if(ph===0){for(let i=0;i<20;i++)step(16.7);E(B);step(16.7);E(X.a);ph=1;p0=rP();g=vt}
   else if(ph===1){/* deja que baje el arte */if(vt-g<(X.f?120:2600))for(let i=0;i<4;i++)step(16.7);else if(rP()-ult>1300&&rP()-p0>2500||rP()-p0>14000){ph=2;if(X.b)run(X.b);g=vt;p0=rP()}}
   else if(ph===2){for(let i=0;i<4&&ph===2;i++){step(16.7);if(X.f&&!X.m)E('s.auto=true');if(!X.u||E(X.u)){ph=3;g=vt}else if(rP()-p0>70000){errs.push('no llegó');ph=3;g=vt}}}
-  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v8 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
+  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v9 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
 })();
 </script>
 <script>
