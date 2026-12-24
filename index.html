@@ -6192,13 +6192,42 @@ function showAd(cb){let n=3;mbox.innerHTML=`<h2>Anuncio</h2><p class="note">Marc
   const iv=setInterval(()=>{n--;const el=document.getElementById('adn');if(el)el.textContent=n;if(n<=0){clearInterval(iv);modal.classList.remove('show');cb();addStat('ads');save()}},1000)}
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
 
-function offline(){const secs=Math.min(8*3600,(Date.now()-s.last)/1000);if(secs<60)return;
-  const kps=Math.min(1,teamDps()/enemyHp()),g=secs*kps*goldKill()*ENE.ofl;if(g<1)return;
-  const h=Math.floor(secs/3600),m=Math.floor(secs%3600/60);
-  showModal(`<h2>Mientras no estabas</h2><p>Tu escuadrón peleó ${h?h+' h ':''}${m} min.</p><p><span class="ico"></span> +${fmt(g)} oro</p><p class="note">Máximo 8 horas.</p>`,[['Recoger','take'],['x2 con anuncio','take2']],
-    {take:()=>{s.gold+=g;save()},take2:()=>showAd(()=>{s.gold+=g*2})})}
-
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else offline()});
+/* ===== saco de botín: se llena solo (hasta 8 horas) y se cobra desde el inicio ===== */
+const LOOT={max:8*3600,sc:4,co:1,eq:4};/* piezas y núcleos por hora, y cada cuántas horas cae una pieza de equipo */
+function lootGet(){return s.loot||(s.loot={at:s.last||Date.now(),t:0,g:0,sc:0,co:0,e:0,it:[]})}
+const lootRate=()=>Math.min(1,teamDps()/enemyHp())*goldKill()*ENE.ofl;
+function lootTick(){if(ALB.on||KBT||APT||RPL||CRB)return;const L=lootGet(),n=Date.now(),d=Math.min(LOOT.max-L.t,(n-L.at)/1000);L.at=n;
+  if(d>0){const h=d/3600;L.t+=d;L.g+=d*lootRate();if(unlOk('eq')){L.sc+=h*LOOT.sc;L.e+=h;while(L.e>=LOOT.eq){L.e-=LOOT.eq;L.it.push(rollItem(0,'farm'))}}if(unlOk('boveda'))L.co+=h*LOOT.co}
+  lootUI()}
+/* saco pixel: k = 0 casi vacío, 1 a medias, 2 lleno */
+const lootPix=(()=>{const M={};return k=>{if(M[k])return M[k];const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=28;const R=(x,y,w,h,q)=>{g.fillStyle=q;g.fillRect(x,y,w,h)},O='#3a2410',
+  B=[[4,5,6,7,7,8,8,8,7],[5,6,7,8,9,9,10,10,10,10,9],[5,7,8,9,10,11,11,12,12,12,12,12,11]][k],y0=26-B.length,coin=(x,y)=>{R(x+1,y,3,5,O);R(x,y+1,5,3,O);R(x+1,y+1,3,3,'#ffd23f');R(x+1,y+1,1,1,'#fff4b0')};
+  if(k===2){coin(6,y0-5);coin(17,y0-5);coin(11,y0-8)}
+  /* cuello y moño */
+  const n=k===2?7:4;R(14-n,y0-5,n*2,4,O);R(15-n,y0-4,n*2-2,3,k===2?'#ffd23f':'#e6b877');if(k===2)for(let x=16-n;x<13+n;x+=3)R(x,y0-4,1,1,'#fff4b0');
+  B.forEach((w,i)=>{const y=y0+i;R(14-w-1,y,w*2+2,1,O);R(14-w,y,w*2,1,'#d29a56');R(14-w,y,Math.max(1,w>>2),1,'#eec48a');R(14+w-Math.max(2,w>>2),y,Math.max(2,w>>2),1,'#a56c36')});
+  const wl=B[B.length-1];R(14-wl,26,wl*2,1,O);R(14-wl+1,25,wl*2-2,1,'#a56c36');
+  R(9,y0-1,10,3,O);R(10,y0,8,1,'#e8452f');
+  /* carita */
+  const f=y0+Math.floor(B.length*.55);R(10,f-1,2,3,O);R(16,f-1,2,3,O);R(13,f+1,2,1,O);R(8,f+2,2,1,'#f08a7a');R(18,f+2,2,1,'#f08a7a');
+  return M[k]=c.toDataURL()}})();
+const lootK=()=>{const p=lootGet().t/LOOT.max;return p>=.75?2:p>=.25?1:0};
+function lootUI(){const b=$('#lootb');if(!b)return;const L=lootGet(),v=s.stage>=4,f=L.t>=LOOT.max,k=[v,lootK(),fmt(Math.floor(L.g)),f,Math.floor(L.t/LOOT.max*50)].join('|');if(b.dataset.k===k)return;b.dataset.k=k;b.hidden=!v;b.classList.toggle('dot',f);
+  b.querySelector('img').src=lootPix(lootK());b.querySelector('u').style.width=Math.max(4,L.t/LOOT.max*100)+'%';b.querySelector('b').textContent=f?'¡Lleno!':fmt(Math.floor(L.g))}
+function lootOpen(){lootTick();const L=lootGet(),m=Math.floor(L.t/60),h=Math.floor(m/60),f=L.t>=LOOT.max,g=Math.floor(L.g),sc=Math.floor(L.sc),co=Math.floor(L.co),any=g>0||sc>0||co>0||L.it.length;obtQ=[];
+  const x=(g?obC(obI(''),fmt(g)+' oro'):'')+(sc?obC(obI('sc'),sc+(sc===1?' pieza':' piezas')):'')+(co?obC(obI('co'),co+(co===1?' núcleo':' núcleos')):'')+eqObt(L.it);
+  showModal(`<div class="nlst lootm"><img src="${lootPix(lootK())}" alt=""><h2>Saco de botín</h2><div class="lootp"><u style="width:${Math.max(3,L.t/LOOT.max*100)}%"></u><b>${f?'¡Lleno! 8 h':(h?h+' h ':'')+m%60+' min de 8 h'}</b></div>${any?`<div class="obg">${x}</div>`:'<p class="nld">Todavía está vacío. Vuelve en un ratito.</p>'}<p class="nld">Junta ${fmt(Math.round(lootRate()*3600))} de oro por hora${f?'. Vacíalo para que siga juntando.':'.'}</p></div>`,
+    any?[['Cerrar','close'],['Recoger','take'],...(g?[['Oro x2 con anuncio','take2']]:[])]:[['Cerrar','close']],{take:()=>lootTake(1),take2:()=>showAd(()=>lootTake(2))})}
+function lootTake(q){lootTick();const L=lootGet(),g=Math.floor(L.g),sc=Math.floor(L.sc),co=Math.floor(L.co);s.gold+=g*q;s.scrap+=sc;s.cores+=co;const lost=L.it.filter(it=>!gainItem(it)).length;
+  L.g-=g;L.sc-=sc;L.co-=co;L.it=[];L.t=0;SFX.play('reward');toast(lost?'Inventario lleno: el equipo se hizo piezas':'¡Botín guardado!');save();lootUI()}
+{const b=document.createElement('button');b.id='lootb';b.hidden=true;b.setAttribute('aria-label','Saco de botín');b.innerHTML='<img alt=""><b></b><i><u></u></i>';b.onclick=e=>{e.stopPropagation();lootOpen()};$('#lobby').appendChild(b);
+ const c=document.createElement('style');c.textContent=`#lootb{display:none}#app.lob #lootb:not([hidden]){position:absolute;left:var(--lx,8px);top:var(--ly,60%);z-index:4;width:calc(var(--u,1)*74px);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;-webkit-touch-callout:none;user-select:none}
+#lootb img{width:calc(var(--u,1)*70px);height:calc(var(--u,1)*70px);image-rendering:pixelated;filter:drop-shadow(0 3px 0 #17110a33)}#lootb b{margin-top:-3px;color:#fff;font:400 calc(var(--u,1)*14px)/1 "Lilita One",Fredoka,sans-serif;white-space:nowrap;text-shadow:-1.6px 0 #17110a,1.6px 0 #17110a,0 -1.6px #17110a,0 1.6px #17110a,-1.2px -1.2px #17110a,1.2px 1.2px #17110a,-1.2px 1.2px #17110a,1.2px -1.2px #17110a}
+#lootb i{display:block;width:calc(var(--u,1)*52px);height:8px;margin-top:3px;border:2px solid #17110a;border-radius:5px;background:#fff4dc;overflow:hidden}#lootb u{display:block;height:100%;background:#ffc93f}#lootb.dot u{background:#5ac87a}
+#lootb.dot::after{content:"";position:absolute;right:4px;top:6px;width:14px;height:14px;border:2px solid #fff;border-radius:50%;background:#f0304a}
+.lootm{text-align:center}.lootm>img{display:block;width:112px;height:112px;margin:0 auto -4px;image-rendering:pixelated}.lootp{position:relative;box-sizing:border-box;height:26px;margin:8px 12px 12px;border:3px solid #17110a;border-radius:12px;background:#ecdcb8;overflow:hidden}.lootp u{position:absolute;left:0;top:0;bottom:0;background:#ffc93f}#mbox .lootp b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#17110a;font:400 13.5px/1 "Lilita One",Fredoka,sans-serif}#modal #mbox .lootm h2{text-align:center!important}#modal #mbox:has(.lootm) .acts [data-m=close]{background:#fff!important}`;document.head.appendChild(c)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lootTick();save()}else lootTick()});
+setInterval(lootTick,5000);
 setInterval(save,3000);
 
 
@@ -8237,6 +8266,7 @@ const LEC=[
  {k:'c_mej',on:()=>s.stage>=9&&!!lEq(i=>i.l<6&&s.scrap>=upC(i)),L:[lIr('Ya puedes mejorar tu equipo. Te llevo al taller.',LSQ,lTal(i=>i.l<6&&s.scrap>=upC(i))),lVe('m_tal','Mejorar gasta piezas sueltas. Cada 3 niveles la pieza gana un atributo o sube uno que ya tiene. El tope es +15.','#panel [data-nu="tup"]')]},
  {k:'c_lim',on:()=>s.stage>=13&&s.tix.p>0,L:[lIr('Tienes tickets dorados. Solo sirven en Reclutar, en Limitada, donde salen las heroínas más fuertes. Cada 30 tiradas hay una segura.','nav [data-tab="rec"]','rec')]},
  {k:'c_set',on:()=>s.stage>=16&&!!lEq(()=>true),L:[lIr('Hablemos de los sets de equipo.',LSQ,lTal(()=>true)),lVe('m_tal','Aquí ves los 10 sets, qué bono da cada uno y en qué modo sale. A quien pega le van Arquera o Hechicera; a quien cura, Pastelera.','#panel [data-nu="tse"]')]},
+ {k:'c_loot',on:()=>s.stage>=4,L:[lIr('Este es tu saco de botín. Se llena solo, aunque no juegues, hasta 8 horas. Tócalo para ver qué llevas y recogerlo.','#lobby #lootb')]},
  {k:'c_perf',on:()=>s.stage>=20,L:[lIr('Este es tu perfil: cambia tu nombre, tu foto y tu marco.','#lbProf'),lIr('Y aquí eliges qué heroína sale en tu inicio.','#lobby .lbb[data-lh]')]},
  {k:'c_rel',on:()=>lTeam().some(relCan),L:[lIr(()=>{const id=lTeam().find(relCan);return'¡'+(id?RD[id].n:'Tu heroína')+' puede abrir una Reliquia! Es un bono para siempre. Abre su ficha y toca Reliquias. Hay una al nivel 20, otra al 40 y otra al 60.'},LSQ,'sq')]},
  {k:'c_skn',on:()=>s.stage>=24&&Object.keys(s.own).some(id=>RD[id]&&SKINA[id]),L:[lIr('Tus heroínas tienen skins. Abre una ficha y toca Skins para probárselas. Cambian cómo se ven y sus efectos, no su fuerza.',LSQ,'sq')]},
@@ -8404,7 +8434,7 @@ var SFX=(()=>{let A=null,M=null;const last={};
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)SFX.play('btn')},true);
 const LPT={tab:{m_quest:'Misiones: tareas del día y de la semana con premios.',sq:'Escuadrón: sube de nivel, equipa y elige a tus héroes.',rec:'Reclutar: consigue héroes nuevos con gemas o tickets.',modes:'Modos: mazmorras, torre, bóveda y horda para ganar oro, núcleos y gemas.',menu:'Menú: ajustes, mapa, logros y más.'},
   go:{m_cal:'Eventos: premio de 7 días, feria, pase y guía del novato.',m_shop:'Tienda: gemas, ofertas y cosas útiles.'},
-  id:{lbProf:'Tu perfil: tu nombre, tu foto y tus números.',fgo:'¡Batalla!: empieza a pelear en tu etapa.',fmap:'Mapa: regiones y premios por avanzar.',home:'Casa: regresa al inicio.',boss:'Jefe: vence al jefe para pasar a la siguiente etapa.',gold:'Oro: sirve para subir de nivel y mejorar.',gems:'Gemas: sirven para reclutar y comprar.'},
+  id:{lbProf:'Tu perfil: tu nombre, tu foto y tus números.',fgo:'¡Batalla!: empieza a pelear en tu etapa.',fmap:'Mapa: regiones y premios por avanzar.',lootb:'Saco de botín: se llena solo hasta 8 horas.',home:'Casa: regresa al inicio.',boss:'Jefe: vence al jefe para pasar a la siguiente etapa.',gold:'Oro: sirve para subir de nivel y mejorar.',gems:'Gemas: sirven para reclutar y comprar.'},
   ev:{m_xm:'Navidad: junta esferas y gana las 7 skins de Navidad.',m_guide:'Novato: misiones de tus primeros días con premios.',m_cal:'7 días: entra cada día y reclama un premio.',m_fair:'Feria: junta boletos y truena globos con dardos.',m_pass:'Pase: sube de nivel jugando y reclama premios.'}};
 function lpText(b){if(!b)return '';const d=b.dataset||{};if(d.tab&&LPT.tab[d.tab])return LPT.tab[d.tab];if(d.lh)return 'Héroe: elige quién sale en tu celular.';if(d.go&&LPT.go[d.go])return LPT.go[d.go];if(d.ev&&LPT.ev[d.ev])return LPT.ev[d.ev];if(b.id&&LPT.id[b.id])return LPT.id[b.id];return ''}
 const LP={tm:0,el:null,sup:0,tip:null,x:0,y:0};
@@ -8413,7 +8443,7 @@ function lpShow(b,txt){lpHide();if(!document.body||!b.getBoundingClientRect)retu
   const vw=window.innerWidth||390,w=Math.min(240,vw-20),x=Math.max(10,Math.min(vw-w-10,r.left+r.width/2-w/2)),up=r.top>120;t.style.width=w+'px';t.style.left=x+'px';
   if(up)t.style.bottom=((window.innerHeight||800)-r.top+10)+'px';else t.style.top=(r.bottom+10)+'px';LP.tip=t;vib(12);SFX.play('btn')}
 if(typeof window!=='undefined'&&window.addEventListener){
-  const SEL='nav button,#lobby .lbb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res';
+  const SEL='nav button,#lobby .lbb,#lootb,#lbProf,#fgo,#fmap,#home,#boss,#evRail button,header .res';
   window.addEventListener('pointerdown',e=>{lpHide();const b=e.target&&e.target.closest?e.target.closest(SEL):null;if(!b)return;const txt=b.closest('header .res')?(b.querySelector('#gems')?LPT.id.gems:LPT.id.gold):lpText(b);if(!txt)return;
     clearTimeout(LP.tm);LP.el=b;LP.x=e.clientX;LP.y=e.clientY;LP.tm=setTimeout(()=>{if(LP.el===b){lpShow(b,txt);LP.sup=Date.now()}},450)},true);
   window.addEventListener('pointermove',e=>{if(LP.el&&Math.hypot(e.clientX-LP.x,e.clientY-LP.y)>12){clearTimeout(LP.tm);LP.el=null}},true);
@@ -8938,6 +8968,7 @@ function nuLob(){if(!LOB.on)return;const now=new Date(),h=now.getHours(),hr=(h%1
     const rec=q('nav [data-tab=rec]'),lbb=x=>q('#lobby .lbb[data-go='+x+']'),p1=61*u;
     [lbb('m_cal'),lbb('m_rk'),lbb('m_evb'),lbb('m_fr')].forEach((e,i)=>put(e,35*u+i*p1,y1,p1,'nla nlo',ti));
     [ml.hidden?null:ml,q('#lobby .lbb[data-lh]'),q('nav [data-tab=menu]')].filter(Boolean).reverse().forEach((e,i)=>put(e,W-28*u-i*43*u,y1+2,44*u,'nla nls',ts));
+    A.style.setProperty('--lx',Math.round(M-($('#lobby').getBoundingClientRect().left-R.left))+'px');A.style.setProperty('--ly',Math.round(yb-39-104*u-($('#lobby').getBoundingClientRect().top-R.top))+'px');
     if(xm)put(xm,W-68*u,y1+ti+Math.round(34*u),Math.round(116*u),'nlx');put(rec,M+(W-M*2-wb-gp)/2,yb,W-M*2-wb-gp,'nlg');
     [q('nav [data-tab=sq]'),q('nav [data-tab=m_quest]'),q('nav [data-tab=modes]'),$('#fmap'),lbb('m_shop')].forEach((e,i)=>put(e,M+(W-M*2)/5*(i+.5),yc,(W-M*2)/5,'nla nlc',tc));
     q('#lobby .lbb[data-lh]').style.setProperty('--ic',`url(${ART[hid].P})`,'important');
@@ -9554,7 +9585,7 @@ const LIB=[
  {k:'jefes',n:'Jefes',p:['Hay jefe en la etapa 5 y en la 10 de cada capítulo. El de la 10 es mucho más fuerte.','Si pierdes, no se gasta nada. Sube de nivel, mejora el equipo o cambia a una heroína y vuelve.','Compara tu poder con el recomendado antes de empezar: en verde vas bien.']},
  {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 y 2 con enemigos mucho más fuertes: en Normal pelean como en el capítulo 5 al 7, y en Difícil como en el 10 al 12.','Normal paga 50% más y Difícil paga el doble. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
  {k:'mapa',n:'Mapa',u:'map',t:['m_map'],l:'l_map',p:['Son 60 capítulos de 10 etapas. Toca una etapa para ver quién te espera.','Al terminar un capítulo cobras un premio aquí. Las etapas ganadas se repiten sin premio, para probar equipos.','Al terminar el capítulo 40 eliges una UR, en el 50 una LR y en el 60 una Limited.']},
- {k:'offline',n:'Oro sin entrar',p:['Mientras no juegas, tu escuadrón junta oro, hasta 8 horas. Mientras más lejos y más fuerte vayas, más junta.']}]],
+ {k:'offline',n:'Saco de botín',p:['El saco del inicio se llena solo, juegues o no, hasta 8 horas. Junta oro, y después también piezas, equipo y núcleos.','Tócalo para ver cuánto llevas y recogerlo. Mientras más lejos y más fuerte vayas, más oro junta.']}]],
 ['Tus heroínas',[
  {k:'equipo3',n:'Armar tu equipo',t:['sq'],u:'sq',p:['Llevas 3 heroínas. Una buena base es 2 que peguen y 1 que cure o proteja.','Mejor trío escoge por ti a las que más poder suman.','Toca a una heroína para abrir su ficha: ahí subes su nivel, su equipo y todo lo demás.']},
  {k:'nivel',n:'Subir de nivel',u:'sq',p:['Se sube con oro. Todas llegan al nivel 60, y cada copia +1 agrega un nivel más, hasta 70.','Del nivel 36 en adelante cuesta bastante más. Reparte el oro entre tus 3 titulares.']},
@@ -9616,7 +9647,7 @@ NUA.lib=()=>libOpen();
  const st0=setTab;setTab=function(t){const r=st0.apply(this,arguments);try{pon()}catch(e){}return r}}
 
 /*<NU*/
-buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);
+buildSkills();togs();setTab('sq');lootTick();save();requestAnimationFrame(loop);
 {const TI={m_quest:'scroll',m_ach:'trophy',m_inv:'bag',m_lab:'flask',m_col:'book',m_pass:'ticket',m_guide:'star',m_fair:'coin',m_shop:'cart',m_cal:'cal',m_map:'map'};
 const mk=(g,c)=>{const i=document.createElement('i');i.className='gi '+(c||'');i.style.setProperty('--g','var(--i-'+g+')');return i};
 function gdDeco(root){
