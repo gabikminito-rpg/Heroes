@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PRUEBA · Escuadrón Mochi</title><meta name="robots" content="noindex">
+<title>PRUEBA · World Pixel Heroes</title><meta name="robots" content="noindex">
 <meta name="claude:search" content="Prototipo web jugable de un RPG idle vertical: un escuadrón de chicas en pixel art dispara solo a oleadas de alienígenas con espada, martillo, arco y más, usa habilidades, se mejora con oro, recluta personajes con gemas y reta jefes por etapa. Ciudad de noche con enemigos de formas de color. Parecido a los idle RPG de móvil tipo auto-battler con reclutamiento gacha.">
 
 
@@ -155,7 +155,7 @@
 #tbmini button.tbtm b{color:#ffd23f}#tbmini button.tbtm::before{content:""!important;width:12px;height:13px;margin-right:-1px;background:linear-gradient(90deg,#8a2a1a 3px,#ffd23f 3px,#ffd23f 4px,#d84a3a 4px);border:1.5px solid #17110a;border-radius:2px;box-sizing:border-box}
 .heqb.tmb0{color:#17110a}.hsb.t{--c1:#ffe9b0;--c2:#b0702a}
 .hb2.tmsb .hbi img{width:30px;height:34px;object-fit:cover;object-position:50% 40%;image-rendering:pixelated}.hb2.tmsb.no .hbi img{filter:brightness(0) opacity(.45)}
-/* navidad mochi */
+/* navidad pixel */
 .xmw{display:flex;flex-direction:column;gap:7px;padding:2px 0 8px}
 .xmst{position:relative;height:250px;border:3px solid #17110a;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #ffd23f,0 4px 0 #17110a;background:#17110a}
 .xmst canvas{display:block;width:100%;height:100%}
@@ -180,7 +180,7 @@
 .xmh{margin-top:7px;text-align:left}.xmh b{display:block;font:400 18px/1.1 "Lilita One",sans-serif;color:#ffd23f}.xmh small{font:600 12.5px Fredoka,sans-serif;color:#f4e6c8}
 .xmw .gqc{margin:0;text-align:left}.xmw .gqbt{min-width:70px}.gqr .ch.xmn{padding:1px 7px}
 .vsk.lkd i::after{content:"🔒";position:absolute;right:3px;top:3px;font:15px/1 sans-serif;font-style:normal}
-/* fin navidad mochi css */
+/* fin navidad pixel css */
 .evbw{padding:2px 0 8px}
 .evbh{position:relative;height:84px;border:3px solid #17110a;border-radius:14px;overflow:hidden;box-shadow:0 4px 0 #17110a;background:linear-gradient(120deg,#2b1250,#14204a 55%,#3a1430)}
 .evbh canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
@@ -2623,7 +2623,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 </style>
 </head>
 <body>
-<div id="boot"><div id="cgs"><div class="cgl"><b>Clemente</b><span>GAMES</span></div><small>presenta</small><em>Toca para empezar</em></div><div class="bt-logo"><b>ESCUADRÓN</b><b class="m">MOCHI</b><small>IDLE RPG</small></div><canvas id="btcv"></canvas><div class="bt-load"><div class="bt-bar"><i></i></div><span id="bttx">Cargando a tu escuadrón…</span></div><button id="btgo">Toca para empezar</button></div>
+<div id="boot"><div id="cgs"><div class="cgl"><b>Clemente</b><span>GAMES</span></div><small>presenta</small><em>Toca para empezar</em></div><div class="bt-logo"><b>WORLD</b><b class="m">PIXEL</b><b>HEROES</b><small>IDLE RPG</small></div><canvas id="btcv"></canvas><div class="bt-load"><div class="bt-bar"><i></i></div><span id="bttx">Cargando a tu escuadrón…</span></div><button id="btgo">Toca para empezar</button></div>
 <div id="app"><div id="gjd"></div>
   <header>
     <div class="res"><span class="ico"></span><span id="gold">0</span></div>
@@ -4308,7 +4308,7 @@ function setHv(m){document.querySelectorAll('#mbox [data-hv]').forEach(x=>x.clas
 
 
 /* correo: se abre al pasar la etapa 1-9; el primero es el regalo de bienvenida */
-const MAILS={welcome:{t:'¡Bienvenido al Escuadrón Mochi!',f:'El equipo de Clemente Games',b:'¡Gracias por jugar! Ya pasaste tus primeras etapas y nos dio mucho gusto verte llegar hasta aquí. Para que tu escuadrón siga creciendo, te mandamos un regalo: 1,000 de oro, 1,000 gemas y a Cipria, la heroína de los pétalos, que se une a tu equipo. ¡Mucha suerte en tu aventura!',g:{gold:1000,gems:1000,hero:'cipria'}}};
+const MAILS={welcome:{t:'¡Bienvenido a World Pixel Heroes!',f:'El equipo de Clemente Games',b:'¡Gracias por jugar! Ya pasaste tus primeras etapas y nos dio mucho gusto verte llegar hasta aquí. Para que tu escuadrón siga creciendo, te mandamos un regalo: 1,000 de oro, 1,000 gemas y a Cipria, la heroína de los pétalos, que se une a tu equipo. ¡Mucha suerte en tu aventura!',g:{gold:1000,gems:1000,hero:'cipria'}}};
 function mailSync(){s.mail=s.mail||{};if(s.stage>=10&&!s.mail.welcome)s.mail.welcome={c:0,t:Date.now()};const b=document.querySelector('nav [data-tab="mail"]');if(b){const on=Object.keys(s.mail).length>0;b.hidden=!on;b.classList.toggle('mon',on);b.classList.toggle('dot',Object.values(s.mail).some(m=>!m.c))}}
 /* mapa de capítulos (diseño C) */
 const mpBg=i=>{const f=bgCh(i).f;return typeof f==='string'?f:(f&&f.src)||''};const MAPN=60;
@@ -6950,7 +6950,7 @@ function vsCards(){const v=VSW,c=mbox.querySelector('.vsc');if(!c)return;const o
  mbox.style.setProperty('--ac',q.ac);c.querySelectorAll('.vsk').forEach(b=>{b.classList.toggle('on',b.dataset.k===v.nk);b.classList.toggle('eq',b.dataset.k===on);b.classList.toggle('lkd',skLk(v.id,b.dataset.k))});
  const b=c.querySelector('.vsk.on');if(b)c.scrollTo({left:b.offsetLeft-c.clientWidth/2+b.offsetWidth/2,behavior:'smooth'});
  mbox.querySelector('#vsN').textContent=q.n;mbox.querySelector('#vsT').textContent=q.tt;
- const g=mbox.querySelector('.vzg'),own=!!s.own[v.id],eq=v.nk===on,lk=skLk(v.id,v.nk);const ev=skEv(v.id,v.nk),eo=ev&&xmOpen();g.disabled=ev?!eo:!own||eq||lk;g.textContent=ev?(eo?'Ganarla en Navidad Mochi':xmOn()?unlMsg('m_xm'):'Vuelve el 20 de diciembre'):lk?`Se gana en el piso ${SKINA[v.id][v.nk].lk} de Hardcore`:!own?`Te falta ${RD[v.id].n}`:eq?'Ya está puesta':v.nk?'Usar esta skin':'Usar la original'}
+ const g=mbox.querySelector('.vzg'),own=!!s.own[v.id],eq=v.nk===on,lk=skLk(v.id,v.nk);const ev=skEv(v.id,v.nk),eo=ev&&xmOpen();g.disabled=ev?!eo:!own||eq||lk;g.textContent=ev?(eo?'Ganarla en Navidad Pixel':xmOn()?unlMsg('m_xm'):'Vuelve el 20 de diciembre'):lk?`Se gana en el piso ${SKINA[v.id][v.nk].lk} de Hardcore`:!own?`Te falta ${RD[v.id].n}`:eq?'Ya está puesta':v.nk?'Usar esta skin':'Usar la original'}
 function vsWear(){const v=VSW,id=v.id;if(skEv(id,v.nk)){if(!xmOpen())return;VSW=null;mbox.style.removeProperty('--ac');modal.classList.remove('show');if(mode!=='farm'||fighting)return toast('Termina la pelea y entra a Eventos');xmGo(id);return}if(!s.own[id]||v.nk===vsNow(id)||skLk(id,v.nk))return;s.skn=s.skn||{};s.skn[id]=v.nk;skinApply(id);save();buildSkills();try{hudT=99;if(sheetOpen())setTab(tab)}catch(e){}
  mbox.querySelectorAll(`.vzh [data-h="${id}"] img`).forEach(i=>i.src=vsP(id,v.nk));v.sp=1;SFX.play('equip');vib(20);vsCards();toast(v.nk?`${RD[id].n} ya trae ${vsOf(id,v.nk).n}`:`${RD[id].n} volvió a su ropa original`)}
 /* --- ventana --- */
@@ -7305,7 +7305,7 @@ function passHtml(){const L=passLv(),xp=s.pass.xp%100,n=passClaimable(),S=passSe
   const cols=Array.from({length:30},(_,k)=>{const i=k+1;return `<div class="bpn${i===L+1||L===30&&i===30?' now':''}">${i}</div>`+[0,1].map(p=>{const r=passRew(i,p),f=pRewInfo(r);
     return `<button class="bpcd${p?' pr':''}${r.hero?' big':''}${i>L?' off':''}${passGot(i,p)?' got':''}${passCan(i,p)?' can':''}${S.i===i&&S.p===p?' sel':''}" data-act="psel" data-i="${i}" data-p="${p}"><canvas data-pi="${i}" data-pp="${p}"></canvas><span class="bnm">${f.n}</span>${r.hero?'':`<span class="q">${f.q}</span>`}<i class="bt" style="background:${f.c}"></i>${p&&!pr?LOCK:''}</button>`}).join('')}).join('');
   return `<div class="bp">
-  <div class="bph"><div class="bplv">Nv<b>${L}</b></div><div class="bpt"><h3>PASE MOCHI</h3><div class="bpd"><span class="tm">⏱ ${passDays()} días</span><span>Temporada de la noche</span></div><div class="bpx"><span>EXP</span><i><u style="width:${L>=30?100:xp}%"></u></i><span>${L>=30?'MÁX':xp+'/100'}</span></div></div><button class="btn bpc" data-act="passall" ${n?'':'disabled'}>Reclamar${n?' '+n:''}</button></div>
+  <div class="bph"><div class="bplv">Nv<b>${L}</b></div><div class="bpt"><h3>PASE PIXEL</h3><div class="bpd"><span class="tm">⏱ ${passDays()} días</span><span>Temporada de la noche</span></div><div class="bpx"><span>EXP</span><i><u style="width:${L>=30?100:xp}%"></u></i><span>${L>=30?'MÁX':xp+'/100'}</span></div></div><button class="btn bpc" data-act="passall" ${n?'':'disabled'}>Reclamar${n?' '+n:''}</button></div>
   <div class="bpsh"><div class="bphw"><canvas id="bpcv"></canvas><span class="bpgt">PREMIO DEL PASE</span><div class="bphn"><b>${PH.n}</b><small>${PH.r} · ${PH.role}</small><span>${passGot(30,1)?'¡Ya es tuya!':'Nivel 30 · Premium'}</span></div></div><div class="bpi"><div class="bpit"><canvas id="bpsi"></canvas><span class="tg${S.p?' pr':''}">Nv ${S.i} · ${S.p?'Premium':'Gratis'}</span></div><h4>${inf.n}</h4><span class="rr" style="color:${inf.c}">${inf.sub}</span><p>${inf.d}</p><span class="st">${st}</span>${passCan(S.i,S.p)?`<button class="btn bpc" data-act="pclaim">Reclamar</button>`:''}</div></div>
   <div class="bpl"><div class="bpk"><span></span><div class="fr"><svg viewBox="0 0 20 20"><path d="M10 2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="#fff" stroke="#0b0820" stroke-width="1.5"/></svg>GRATIS</div><div class="pm">${pr?'<svg viewBox="0 0 20 20"><path d="M3 15h14l1-9-4.5 3L10 3 6.5 9 2 6z" fill="#fff" stroke="#2a1a00" stroke-width="1.5"/></svg>':LOCK.replace('class="lk"','')}PREMIUM</div></div><div class="bpr"><div class="bpg">${cols}</div></div></div>
   <div class="bpu">${pr?'<button class="btn bpm on" disabled>Premium activo</button>':`<span class="dc">-70%</span><button class="btn bpm" data-act="offer" data-k="pase">MEJORAR · $4.99<s>$16.99</s></button>`}</div>
@@ -7525,7 +7525,7 @@ function difUI(){const w=$('#fdif');if(!w)return;const v=unlOk('dif');if(w.hidde
 /* ===== historia entre capítulos (escenas tipo diálogo) ===== */
 const STOB=['caza','hoja','renta','ofe','ser','cab'];
 const STO={
-'1a':[['kiko','¿Oyeron eso? El ropero se movió solo.'],['pip','Y la cama me gruñó. No pienso dormir aquí.'],['B','¡Bienvenidas a MI casa! Aquí los muebles mandan.'],['nori','¿Una casa con corona? Esto no es normal…'],['kiko','¡Escuadrón Mochi, a ordenar este desastre!']],
+'1a':[['kiko','¿Oyeron eso? El ropero se movió solo.'],['pip','Y la cama me gruñó. No pienso dormir aquí.'],['B','¡Bienvenidas a MI casa! Aquí los muebles mandan.'],['nori','¿Una casa con corona? Esto no es normal…'],['kiko','¡World Pixel Heroes, a ordenar este desastre!']],
 '1b':[['B','Llegaron hasta el último cuarto… nada mal.'],['pip','Tus muebles pegan fuerte, pero se rompen fácil.'],['B','¡Ninguna inquilina sale de aquí sin pagar la renta!'],['nori','Nosotras no rentamos nada. ¡Ni firmamos!'],['kiko','¡A la carga!']],
 '1c':[['B','Imposible… mi casa… mi corona…'],['B','Esto no termina aquí. En la oficina ya firmaron su despido.'],['nori','¿Despido? Pero si ni trabajamos ahí.'],['kiko','Entonces vamos a la oficina a averiguarlo.']],
 '2a':[['pip','Huele a café frío y a juntas que pudieron ser un correo.'],['B','Firmen aquí, aquí y aquí. Están despedidas.'],['kiko','¡Ni siquiera nos contrataste!'],['B','Detalles. Mis grapas se encargan del resto.']],
@@ -8114,7 +8114,7 @@ const LEC=[
  {k:'l_rk',n:5,g:1,L:[lIr('¡Se abrieron el Ranking y los Amigos! Aquí ves tus marcas y las de los demás.','#lobby .lbb[data-go="m_rk"]'),lIr('En Amigos está tu código. Pásalo para que te agreguen.','#lobby .lbb[data-go="m_fr"]')]},
  {k:'l_eq',n:7,g:1,L:[lIr('¡Se abrió el Equipo! Te llevo al taller.',LSQ,()=>talOpen(s.team[0])),lVe('m_tal','Cada heroína lleva 6 piezas. Las del mismo set dan bonos al juntar 2, 4 y 6.','#panel .tkgs'),lVe('m_tal','Lo mejor le pone de un toque lo que más le conviene.','#panel [data-nu="tbs"]')]},
  {k:'l_cal',n:9,g:1,L:[lIr('¡Se abrieron los Regalitos! Hay un premio por cada día que entras.',LRE,'m_cal'),lVe('m_cal','El del día 7 trae una pieza Legendaria y 2 tickets dorados.')]},
- {k:'l_xm',n:10,si:()=>xmOn(),L:[lIr('¡Es Navidad Mochi! El evento termina el 6 de enero.','#lobby .lbb[data-go="m_xm"]','m_xm'),lVe('m_xm','Haz las misiones para juntar esferas. Con 100 esferas ganas una skin de Navidad, y hay 7.')]},
+ {k:'l_xm',n:10,si:()=>xmOn(),L:[lIr('¡Es Navidad Pixel! El evento termina el 6 de enero.','#lobby .lbb[data-go="m_xm"]','m_xm'),lVe('m_xm','Haz las misiones para juntar esferas. Con 100 esferas ganas una skin de Navidad, y hay 7.')]},
  {k:'l_shop',n:14,L:[lIr('¡Se abrió la Tienda!','#lobby .lbb[data-go="m_shop"]','m_shop'),lVe('m_shop','Cambia gemas por oro, tickets, llaves, núcleos y piezas. También hay gemas gratis 5 veces al día.')]},
  {k:'l_nov',n:17,L:[lIr('¡Se abrió la Guía del novato! Está en Regalitos, en las flechas de abajo. Te llevo.',LRE,'m_guide'),lVe('m_guide','Son 7 días con 4 tareas cada uno. Varias ya las cumpliste: cóbralas. Al completarla ganas 1,000 gemas, 2 tickets dorados y un título.')]},
  {k:'l_torre',n:21,L:[lIr('¡Se abrieron los Modos! Ahí consigues recursos extra, y empezamos con la Torre.',LMO,'modes'),lVe('modes','La Torre tiene un jefe cada 5 pisos. No gasta llaves y da gemas, oro, núcleos y equipo. Sube uno cada vez que puedas.',lCar('torre'))]},
@@ -8662,7 +8662,7 @@ const NTA={
 #lobby .lbb[data-go=m_rk]{left:8px;right:auto;top:calc(22% + 80px);transform-origin:top left;--ic:var(--i-star)!important}
 #lobby .lbb[data-go=m_fr]{left:8px;right:auto;top:calc(22% + 160px);transform-origin:top left;--ic:var(--i-shield)!important}`;document.head.appendChild(css)}
 
-/* ===== Navidad Mochi: evento del 20 de diciembre al 6 de enero (se prende solo cada año). Misiones cortas dan esferas y cada skin de Navidad cuesta 100 ===== */
+/* ===== Navidad Pixel: evento del 20 de diciembre al 6 de enero (se prende solo cada año). Misiones cortas dan esferas y cada skin de Navidad cuesta 100 ===== */
 const XMS=['astra','mary','lana','brisa','garra','ovillo','brigid'],XMC=100;
 for(const h of XMS)SKINA[h].navi.ev=1;   /* ev = se gana en este evento (la de Rider ya era libre y así se queda) */
 const xmYr=()=>{const d=new Date(),m=d.getMonth()+1,q=d.getDate();return m===12&&q>=20?d.getFullYear():m===1&&q<=6?d.getFullYear()-1:0};
@@ -8677,7 +8677,7 @@ const xmGot=h=>xmSt().sk.includes(h),xmHas=h=>!!s.adm||xmGot(h);
 const XMD=[{k:'xin',n:'Entra al evento',g:1,e:20},{k:'bosses',n:'Gana 3 etapas',g:3,e:10},{k:'kills',n:'Derrota 15 enemigos',g:15,e:10},{k:'duns',get n(){return unlOk('mazmorra')?'Juega 1 mazmorra':'Gana 1 etapa'},g:1,e:10},{k:'ups',n:'Sube 5 niveles',g:5,e:10}];
 const XMG=[{k:'xwel',n:'Regalo de bienvenida',g:1,e:40},{k:'xsk',n:'Gana 5 etapas con una skin de Navidad puesta',g:5,e:40},{k:'bosses',n:'Gana 30 etapas',g:30,e:40},{k:'kills',n:'Derrota 200 enemigos',g:200,e:40},{k:'duns',get n(){return unlOk('mazmorra')?'Juega 10 mazmorras':'Gana 10 etapas'},g:10,e:40},{k:'ups',n:'Sube 40 niveles',g:40,e:40}];
 const XMP=[{k:'tp',n:'Ticket dorado',d:'Para el banner Limitada',e:40,lim:5,r:{tp:1}},{k:'gm',n:'150 gemas',d:'Para reclutar',e:20,lim:5,r:{gm:150}}];
-Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Mochi';
+Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Pixel';
 const xmV=(q,big)=>{const x=xmSt();if(q.k==='xin'||q.k==='xwel')return 1;const v=q.k==='xsk'?x.p.xsk||0:big?(s.st[q.k]||0)-(x.b[q.k]||0):s.day===today()?s.dq[q.k]||0:0;return Math.max(0,Math.min(q.g,v))};
 const xmCan=(q,big)=>xmV(q,big)>=q.g&&!xmSt()[big?'g':'c'].includes(q.k);
 const xmRdy=()=>XMD.filter(q=>xmCan(q,0)).length+XMG.filter(q=>xmCan(q,1)).length;
@@ -8701,7 +8701,7 @@ function xmAnim(){if(xmRaf)return;let la=performance.now();const step=now=>{cons
  if(v.id!==XMSEL){v.cu=Math.min(1,v.cu+dt/.2);if(v.cu>=1)v=XMV=xmMk(XMSEL)}else if(v.cu>0&&vsOk(v.im.I))v.cu=Math.max(0,v.cu-dt/.36);
  if(v.sp){v.sp=0;for(let i=0;i<40;i++){const a=vRnd(i)*6.283,p=70+vRnd(i+9)*170;v.pt.push({x:v.hx||150,y:(v.fy||180)-90,vx:Math.cos(a)*p,vy:Math.sin(a)*p-70,t:.6+vRnd(i+3)*.5,g:1})}}
  for(const p of v.pt){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt}v.pt=v.pt.filter(p=>p.t>0);try{vsPaint(v,c)}catch(e){console.error(e)}};xmRaf=requestAnimationFrame(step)}
-function xmHtml(){if(!xmOn())return `<p class="note">La Navidad Mochi ya terminó. Vuelve el 20 de diciembre.</p>`;
+function xmHtml(){if(!xmOn())return `<p class="note">La Navidad Pixel ya terminó. Vuelve el 20 de diciembre.</p>`;
  const x=xmSt(),h=xmSel(),q=VSI[h].navi,sub=subT.xm||'skins',n=x.sk.length,rd=xmRdy(),got=xmGot(h),own=!!s.own[h],on=s.skn&&s.skn[h]==='navi',mis=XMC-x.es;
  const top=`<div class="xmst"><canvas id="xmcv"></canvas><span class="xmt">${xmLeft()}</span></div>
   <div class="xmb" style="--c:${q.ac}"><div><b>${q.n}</b><small>${RD[h].n}</small></div><span>${xmEsf()}<b>${fmt(x.es)}</b></span></div>
@@ -8731,7 +8731,7 @@ setTimeout(()=>{Object.assign(NTA,{
 /* la lección de Navidad sale una vez por año, y solo si no ha empezado el evento */
 {const q=LEC.find(q=>q.k==='l_xm');q.k='l_xm'+(xmYr()||0);q.si=()=>xmOn()&&!xmSt().g.length}
 xmSt();
-/* fin Navidad Mochi */
+/* fin Navidad Pixel */
 /*NU>*/
 /* ===== interfaz nueva: un diseño por pantalla (Inicio: celular, Escuadrón: carteles, Ficha A, Reclutar B, Misiones A, Modos C, Tienda A, Mapa C, Jefes B, Regalos B, Pase A, Torre C, Titanes A, Colección A, Inventario C, Laboratorio A, Logros B, Ranking A, Amigos A, Ajustes C, Batalla A, Victoria A, Feria C, Historia A, Guía A, Navidad B) =====
    Todas usan la misma letra, botones amarillos y contorno #17110a. Cada pantalla es una función de LAY que regresa <div class="nu n-xxx">. */
@@ -8834,7 +8834,7 @@ function nuLob(){if(!LOB.on)return;const now=new Date(),h=now.getHours(),hr=(h%1
     [q('nav [data-tab=sq]'),q('nav [data-tab=m_quest]'),q('nav [data-tab=modes]'),$('#fmap'),lbb('m_shop')].forEach((e,i)=>put(e,M+(W-M*2)/5*(i+.5),yc,(W-M*2)/5,'nla nlc',tc));
     q('#lobby .lbb[data-lh]').style.setProperty('--ic',`url(${ART[hid].P})`,'important');
     if(!rec.querySelector('.uh')){const a=document.createElement('span');a.className='nlf';a.innerHTML=uh('kagura',88,84);rec.prepend(a)}
-    if(xm&&!xm.querySelector('.uh')){const a=document.createElement('span');a.className='nlf';a.innerHTML=uh('mika',92,88);xm.prepend(a);const m=document.createElement('em');m.textContent='Mochi';xm.querySelector('.tg2').after(m)}
+    if(xm&&!xm.querySelector('.uh')){const a=document.createElement('span');a.className='nlf';a.innerHTML=uh('mika',92,88);xm.prepend(a);const m=document.createElement('em');m.textContent='Pixel';xm.querySelector('.tg2').after(m)}
     const ft=n=>n===1?'1 ticket':fmt(n)+' tickets';rec.querySelector('small').textContent=s.tix.n?`Tienes ${ft(s.tix.n)}`:'Trae heroínas nuevas';
     if(xm)xm.querySelector('small').textContent=xmLeft().replace(/ \d+ h$/,'').replace(/^Termina en (\d+) d$/,(m,a)=>a==='1'?'Queda 1 día':'Quedan '+a+' días');}}
 
@@ -8975,7 +8975,7 @@ NUA.evat=d=>{const D=EVD[d.k],st={slow:'Alenta',vul:'Deja vulnerable',stun:'Atur
 NU.m_cal={};
 const NUPW='<svg class="npw" viewBox="0 0 11 11" shape-rendering="crispEdges"><path d="M4 5h3v1h1v1h1v3H7V9H4v1H2V7h1V6h1zM1 3h2v2H1zM3 1h2v2H3zM6 1h2v2H6zM8 3h2v2H8z"/></svg>';
 LAY.m_cal=()=>{const d=calDone(),can=calCan(),tx=o=>{const L=[];if(o.gm)L.push(o.gm+' gemas');if(o.goldK)L.push('oro');if(o.co)L.push(o.co+' núcleos');if(o.sc)L.push(o.sc+' piezas');if(o.it!=null)L.push('equipo '+RAR[o.it].n);if(o.tn)L.push(o.tn+' tickets');if(o.tp)L.push(o.tp+' tickets dorados');return L.join(' y ')},nx=CAL[Math.min(6,d)],o7=CAL[6];
-  return `<div class="nu n-cal" style="background-image:url(${fhSrc('moka')})">${ncur(nGm(),nGo())}<div class="ncrd"><strong class="nh3">Café Mochi</strong><p>Ven 7 días y te regalamos equipo</p><div class="nsel">${[0,1,2,3,4,5].map(k=>{const r=nRw(CAL[k]),g=k<d,n=can&&k===d;return `<div class="${g?'got':''}${n?' now':''}"><span>${r[0]}<b>${r[1]}</b></span>${g?NUPW:''}</div>`}).join('')}</div><div class="nd7${d>=7?' got':can&&d===6?' now':''}">${ux('s-crown',50)}<span><b>Día 7: ${o7.it!=null?'equipo '+RAR[o7.it].n:tx(o7)}</b>${o7.tp?`y ${o7.tp} tickets dorados`:''}</span>${d>=7?NUPW:''}</div></div>
+  return `<div class="nu n-cal" style="background-image:url(${fhSrc('moka')})">${ncur(nGm(),nGo())}<div class="ncrd"><strong class="nh3">Café Pixel</strong><p>Ven 7 días y te regalamos equipo</p><div class="nsel">${[0,1,2,3,4,5].map(k=>{const r=nRw(CAL[k]),g=k<d,n=can&&k===d;return `<div class="${g?'got':''}${n?' now':''}"><span>${r[0]}<b>${r[1]}</b></span>${g?NUPW:''}</div>`}).join('')}</div><div class="nd7${d>=7?' got':can&&d===6?' now':''}">${ux('s-crown',50)}<span><b>Día 7: ${o7.it!=null?'equipo '+RAR[o7.it].n:tx(o7)}</b>${o7.tp?`y ${o7.tp} tickets dorados`:''}</span>${d>=7?NUPW:''}</div></div>
   <div class="ncf2"><div class="nmo">${uh('moka',220,190)}</div><div><p class="nbub">${can?`Aquí está tu sello de hoy: ${tx(nx)}.`:d>=7?'¡Llenaste la tarjeta! Mañana te doy otra.':`Ya sellaste hoy. Mañana te toca ${tx(CAL[d]||CAL[0])}.`}</p>${nb(can?'Sellar':'Sellado',`data-act="cal" ${can?'':'disabled'}`,'big')}</div></div></div>`};
 
 /* ---- Pase: banda de sushi ---- */
@@ -8997,7 +8997,7 @@ LAY.m_tower=()=>{const H=HCV,F=H?hcN():s.tower,cf=H?Math.min(30,F):F,mx=H?30:1e9
     return `<button class="nvi2${w} lk twr${bo?' bs':''}" data-act="${act}" data-f="${f}"><canvas data-f="${f}"></canvas><b>Piso ${f}</b>${q?`<i style="--c:${q.c}">${q.n}</i>`:''}</button>`},fl=()=>{const o=pr;pr=[];return o.map(f=>cell(f,o.length)).join('')};
   for(const f of L){if(f===cf){row+=fl();row+=cell(f,1)}else{pr.push(f);if(pr.length===2)row+=fl()}}row+=fl();
   setTimeout(()=>{if(!TWV.raf)TWV.raf=requestAnimationFrame(twLoop)},0);
-  return `<div class="nu n-tow${H?' hc':''}"><div class="nttk"><b>${H?'Hardcore':'Torre Mochi'}</b><span>tomo ${H?1:Math.ceil(F/50)}</span></div>${unlOk('torre')?`<div class="nhcs"><button class="${H?'':'on'}" data-act="hcv" data-v="0">Torre</button><button class="${H?'on':''}" data-act="hcv" data-v="1">Hardcore</button></div>`:''}
+  return `<div class="nu n-tow${H?' hc':''}"><div class="nttk"><b>${H?'Hardcore':'Torre Pixel'}</b><span>tomo ${H?1:Math.ceil(F/50)}</span></div>${unlOk('torre')?`<div class="nhcs"><button class="${H?'':'on'}" data-act="hcv" data-v="0">Torre</button><button class="${H?'on':''}" data-act="hcv" data-v="1">Hardcore</button></div>`:''}
   <div class="nvin" id="twv">${row}</div><div class="nrow nct"><p>${H?(hcOpen(1)?`${Math.max(0,F-1)} de 30 pisos vencidos`:'Se abre al pasar el piso 150 de la Torre'):nx?`En el piso ${nx[0]} te dan ${TWRN[nx[1]]}`:'Ya no hay techo: rompe tu récord'}<br><span class="${P>=R?'si':'no'}">Pide ${fmt(R)} de poder, tienes ${fmt(P)}</span></p><strong>Continuará...</strong></div>
   ${r?`<p class="nmal" style="--c:${r.c}"><b>${r.n}</b>${r.d}</p>`:''}<div class="ntwb">${pe.length?nb('Elegir heroína del piso '+pe[0][0],`data-act="twsel" data-f="${pe[0][0]}"`):''}<div>${nb('Equipo','data-act="twteam"','c')}${H?nb(op?(F>30?'Repetir el piso 30':'Pelear el piso '+cf):'Cerrado',`data-act="hcgo" data-f="${cf}" ${op?'':'disabled'}`,'r big'):nb('Pelear el piso '+F,'data-act="twgo"','r big')}</div></div></div>`}}
 
@@ -9018,7 +9018,7 @@ LAY.m_col=()=>{const A=ROSTER.filter(r=>ART[r.id]),own=A.filter(r=>s.own[r.id]).
   if(subT.col==='tit'){const ct=curTit().id;return `<div class="nu n-col tit">${nttl('Títulos')}<div class="nalb"><div class="ntls">${[...TIT].sort((a,b)=>(ct===b.id)-(ct===a.id)||b.ok()-a.ok()).map(x=>{const ok=x.ok(),on=ct===x.id;return `<div class="${ok?'':'lk'}${on?' on':''}"><span><b>${x.n}</b>${x.d}<em>${bonTxt(x.b)}</em></span>${nb(on?'En uso':ok?'Usar':'Falta',`data-act="tit" data-id="${x.id}" ${ok&&!on?'':'disabled'}`,'s')}</div>`}).join('')}</div></div><div class="nalf">${nb('Volver al álbum','data-act="sub" data-g="col" data-k="chicas"')}</div></div>`}
   const pg=[];let nn=0;for(const R of ['LIM','LR','UR','SSR','SR','R']){const L=A.filter(r=>r.r===R).map(r=>[r,++nn]);for(let i=0;i<L.length;i+=9)pg.push([R,L.slice(i,i+9),Math.floor(i/9)+1,Math.ceil(L.length/9)])}
   const p=Math.max(0,Math.min(pg.length-1,NUR.al||0)),[R,L,pi,pt]=pg[p],h=L.filter(x=>s.own[x[0].id]).length,C=NUAL[R];
-  return `<div class="nu n-col">${nttl('Álbum Mochi')}${ncur([ux('p-hero',16),`${own} de ${A.length}`])}<div class="nalb"><div class="nalh" style="background:${C[0]};--t:${C[1]}"><strong>${R==='LIM'?'Limited':R}</strong><span>${h===L.length?'¡Página completa!':`Llevas ${h} de ${L.length}<br>en esta página`}</span></div><div class="nalg">${L.map(([r,n],i)=>s.own[r.id]?`<button class="nst2" data-act="hero" data-id="${r.id}" style="--r:${[-2,1,2,-1,0,3,-2,0,1.5][i]}deg"><i style="background-image:url(${FHN[r.id]&&fhK(r.id)===r.id?`a/lim_${r.id}_bg.webp`:fhSrc(r.id)})">${uh(r.id,112,104)}</i><span><b>${r.n}</b><em>${n}</em></span></button>`:`<div class="nst2 no"><b>${n}</b><small>${r.n}</small><small>Te falta</small></div>`).join('')}</div></div>
+  return `<div class="nu n-col">${nttl('Álbum Pixel')}${ncur([ux('p-hero',16),`${own} de ${A.length}`])}<div class="nalb"><div class="nalh" style="background:${C[0]};--t:${C[1]}"><strong>${R==='LIM'?'Limited':R}</strong><span>${h===L.length?'¡Página completa!':`Llevas ${h} de ${L.length}<br>en esta página`}</span></div><div class="nalg">${L.map(([r,n],i)=>s.own[r.id]?`<button class="nst2" data-act="hero" data-id="${r.id}" style="--r:${[-2,1,2,-1,0,3,-2,0,1.5][i]}deg"><i style="background-image:url(${FHN[r.id]&&fhK(r.id)===r.id?`a/lim_${r.id}_bg.webp`:fhSrc(r.id)})">${uh(r.id,112,104)}</i><span><b>${r.n}</b><em>${n}</em></span></button>`:`<div class="nst2 no"><b>${n}</b><small>${r.n}</small><small>Te falta</small></div>`).join('')}</div></div>
   <div class="nalf">${`<button class="nb c" data-nu="alb" data-d="-1" ${p?'':'disabled'} aria-label="Página anterior">‹</button>`}<button class="nb" data-act="sub" data-g="col" data-k="tit">Tu álbum da +${Math.round(colBonus()*100)}% de ataque</button><button class="nb c" data-nu="alb" data-d="1" ${p<pg.length-1?'':'disabled'} aria-label="Página siguiente">›</button></div></div>`};
 NUA.alb=d=>{NUR.al=Math.max(0,(NUR.al||0)+ +d.d);setTab('m_col')};
 
@@ -9121,7 +9121,7 @@ netRkLoad=function(){const c=RKV.c,f=RKV.f,K=RKC.find(x=>x[0]===c),t0=++NET.ld;(
 /* ---- Amigos: chat del grupo (los mensajes salen de los datos reales de cada amigo) ---- */
 NU.m_fr={};
 const nuMsg=(f,i)=>[`¡Ya voy en la etapa ${stLabelOf(Math.max(1,f.stage||1))}!`,f.tower>0?`Llegué al piso ${f.tower} de la Torre`:'Apenas voy a entrar a la Torre',`Mi escuadrón ya tiene ${fmt(f.power||0)} de poder`][(String(f.id).charCodeAt(2)+i)%3];
-LAY.m_fr=()=>{const p=prof();setTimeout(()=>{if(netOn())netFrLoad();else nuFrFill([],'Sin conexión al servidor por ahora.')},0);return `<div class="nu n-ami"><div class="nath">${nttl('La banda Mochi')}<div class="nats" id="nats"><span class="nadd">+</span></div></div><div class="nchat" id="netl"><p class="nsys">Buscando a tus amigos…</p></div>
+LAY.m_fr=()=>{const p=prof();setTimeout(()=>{if(netOn())netFrLoad();else nuFrFill([],'Sin conexión al servidor por ahora.')},0);return `<div class="nu n-ami"><div class="nath">${nttl('La banda Pixel')}<div class="nats" id="nats"><span class="nadd">+</span></div></div><div class="nchat" id="netl"><p class="nsys">Buscando a tus amigos…</p></div>
   <div class="nami"><p>Tu código: <b>${escH(p.id)}</b>${nb('Copiar','data-act="ntcopy"','s')}</p><div><input id="ntIn" inputmode="numeric" maxlength="12" placeholder="Código de tu amigo" autocomplete="off" aria-label="Código de tu amigo">${nb('Agregar',`data-act="ntadd" ${netOn()?'':'disabled'}`)}</div>${nb('Ver quién va ganando','data-nu="rkam"','c')}</div></div>`};
 function nuFrFill(f,m){if(tab!=='m_fr')return;const e=document.getElementById('nats');if(e)e.innerHTML=f.slice(0,6).map(x=>npt(nHe(x.hero),46)).join('')+'<button class="nadd" data-nu="foc" aria-label="Agregar amigo">+</button>';const me=pwr(),P=prof();
   netFill('m_fr',(f.length?f.map((x,i)=>`<div class="nmsg">${npt(nHe(x.hero),46)}<div><b>${escH(x.name)}</b><p>${nuMsg(x,i)}</p><button data-act="ntdel" data-id="${x.id}" data-n="${escH(x.name)}">Quitar del grupo</button></div></div>${i===0?`<div class="nmsg yo"><div><p>${(x.power||0)>me?'¡Qué envidia! Yo tengo '+fmt(me):'Yo ya llevo '+fmt(me)+' de poder'}</p></div>${npt(nHe(P.a),46)}</div>`:''}`).join(''):`<div class="nmsg"><img class="npt" src="${ART.pip?ART.pip.P:''}" alt="" style="width:46px;height:46px"><div><b>Pip</b><p>${m||'Aquí van a salir tus amigos y cómo les va. Pásales tu código o escribe el de ellos abajo.'}</p></div></div>`))}
@@ -9194,7 +9194,7 @@ if(typeof xmHtml==='function'){NU.m_xm={if:()=>xmOn()};const old=LAY.m_xm;
 const nCal=(k,on,g)=>`<button class="ncal${on?' on':''}${g?' got':''}" data-act="xmsel" data-k="${k}" aria-label="${VSI[k].navi.n}, ${RD[k].n}${g?', ya es tuya':''}"><svg viewBox="0 0 56 92"><path d="M10 14H42V54Q54 60 53 72Q52 88 34 87L18 84Q8 80 10 66Z" fill="${on||g?VSI[k].navi.ac:'#8a8078'}" stroke="#17110a" stroke-width="5" stroke-linejoin="round"/><rect x="5" y="5" width="42" height="17" rx="6" fill="#fffdf6" stroke="#17110a" stroke-width="5"/></svg><img src="${SKINA[k].navi.P}" alt="">${g?'<em>Tuya</em>':''}</button>`;
 const nGui=`<svg class="ngui" viewBox="0 0 390 44" preserveAspectRatio="none"><path d="M-6 8Q60 44 130 20T260 20T396 8" fill="none" stroke="#17110a" stroke-width="17"/><path d="M-6 8Q60 44 130 20T260 20T396 8" fill="none" stroke="#2f8a4a" stroke-width="9"/>${Array.from({length:14},(_,i)=>`<circle cx="${14+i*28}" cy="${[20,30,31,28,20,18,24,24,18,20,22,22,18,12][i]}" r="6" fill="${['#e8452f','#ffc93f','#4ff0ff'][i%3]}" stroke="#17110a" stroke-width="3" style="--n:${i%3}"/>`).join('')}</svg>`;
 LAY.m_xm=()=>{if(!xmOn())return old();const x=xmSt(),id=xmSel(),q=VSI[id].navi,got=xmGot(id),own=!!s.own[id],on=!!(s.skn&&s.skn[id]==='navi'),mis=XMC-x.es,rd=xmRdy(),n=x.sk.length,PN=$('#panel'),W=PN.clientWidth||innerWidth/.9,H=(PN.clientHeight||(innerHeight-54)/.9)-150,k=W*1.385/180,hh=Math.round(Math.max(150,Math.min(300,H*.41))),fy=Math.round(Math.max(196+hh*.72,H*.74)),sy=Math.round(fy-101*k);
-  const room=`<div class="nxro" style="top:${sy}px;left:${Math.round(W*-.245)}px;width:${Math.round(180*k)}px;height:${Math.round(280*k)}px;background-image:url(a/fh_ovillo_navi.webp)"><canvas data-es="ovillo_navi" width="180" height="280"></canvas></div>`,top=`${ncur([xmEsf(),fmt(x.es)])}${nttl('Navidad Mochi')}`;
+  const room=`<div class="nxro" style="top:${sy}px;left:${Math.round(W*-.245)}px;width:${Math.round(180*k)}px;height:${Math.round(280*k)}px;background-image:url(a/fh_ovillo_navi.webp)"><canvas data-es="ovillo_navi" width="180" height="280"></canvas></div>`,top=`${ncur([xmEsf(),fmt(x.es)])}${nttl('Navidad Pixel')}`;
   if(subT.xm==='mis'){const L=(Q,big)=>[...Q].sort((a,b)=>{const f=z=>xmSt()[big?'g':'c'].includes(z.k)?2:xmCan(z,big)?0:1;return f(a)-f(b)}).map(z=>{const v=xmV(z,big);return nTk({k:z.k,n:z.n,p:v/z.g*100,v:`${fmt(v)} de ${fmt(z.g)}`,can:xmCan(z,big),done:xmSt()[big?'g':'c'].includes(z.k),rw:xmEsf()+z.e,act:`data-act="${big?'xmg':'xmd'}" data-k="${z.k}"`})}).join('');
     return `<div class="nu n-nav mis">${top}${nGui}<div class="nxli"><div class="nrow"><b>Hoy</b><span>60 esferas cada día</span></div>${L(XMD,0)}<div class="nrow"><b>Todo el evento</b><span>Una sola vez</span></div>${L(XMG,1)}<div class="nrow"><b>Si te sobran esferas</b></div>${XMP.map(p=>{const c=x.py[p.k]||0,o=c>=p.lim;return `<div class="ntk${o?' done':''}"><span class="nti">${p.k==='tp'?tkIco('p'):ux('s-gem',28)}</span><div class="ntn"><b>${p.n}</b><small>${o?'Ya no quedan':'Quedan '+(p.lim-c)}</small></div>${nb(o?'Agotado':`Canjear ${xmEsf()}${p.e}`,`data-act="xmpz" data-k="${p.k}" ${o||x.es<p.e?'disabled':''}`,'s')}</div>`}).join('')}</div>
     <div class="nxfo">${nb('Ver skins','data-act="sub" data-g="xm" data-k="skins"','c')}${nb(rd?`Cobrar todo (${rd})`:'Nada por cobrar',`data-act="xmall" ${rd?'':'disabled'}`,'big')}</div></div>`}
@@ -9488,7 +9488,7 @@ const LIB=[
  {k:'novato',n:'Guía del novato',u:'m_guide',t:['m_guide'],l:'l_nov',p:['7 días con 4 tareas cada uno y 5 cofres. Completa da 1,000 gemas, 2 dorados y el título Graduada.']},
  {k:'feria',n:'Feria nocturna',u:'m_fair',t:['m_fair'],l:'l_fer',p:['Un dardo gratis al día. Los globos dan premios y boletos que cambias por equipo, gemas, núcleos y un título.']},
  {k:'pase',n:'Pase mensual',u:'m_pass',t:['m_pass'],p:['Sube de nivel jugando, hasta 30. La fila gratis da premios en cada nivel y la premium trae a '+(RD[PASS_HERO]||{n:'Thordis'}).n+' en el 30.']},
- {k:'navidad',n:'Navidad Mochi',u:'m_xm',t:['m_xm'],p:['Del 20 de diciembre al 6 de enero. Las misiones dan esferas y cada skin de Navidad cuesta 100.']},
+ {k:'navidad',n:'Navidad Pixel',u:'m_xm',t:['m_xm'],p:['Del 20 de diciembre al 6 de enero. Las misiones dan esferas y cada skin de Navidad cuesta 100.']},
  {k:'tienda',n:'Tienda',u:'m_shop',t:['m_shop'],p:['Cambia gemas por oro, tickets, llaves, núcleos o piezas. Lo que más rinde: tickets y llaves extra.','Hay gemas gratis 5 veces al día.']}]],
 ['Tú',[
  {k:'perfil',n:'Perfil y marcos',t:['menu'],p:['Toca tu foto en el inicio para cambiar tu nombre, foto, logros y marco. La Torre da marcos nuevos.','Con el botón Héroe eliges quién sale en tu inicio.']},

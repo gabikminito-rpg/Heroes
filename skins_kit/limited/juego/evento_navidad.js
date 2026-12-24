@@ -1,4 +1,4 @@
-/* ===== Navidad Mochi: evento del 20 de diciembre al 6 de enero (se prende solo cada año). Misiones cortas dan esferas y cada skin de Navidad cuesta 100 ===== */
+/* ===== Navidad Pixel: evento del 20 de diciembre al 6 de enero (se prende solo cada año). Misiones cortas dan esferas y cada skin de Navidad cuesta 100 ===== */
 const XMS=['astra','mary','lana','brisa','garra','ovillo','brigid'],XMC=100;
 for(const h of XMS)SKINA[h].navi.ev=1;   /* ev = se gana en este evento (la de Rider ya era libre y así se queda) */
 const xmYr=()=>{const d=new Date(),m=d.getMonth()+1,q=d.getDate();return m===12&&q>=20?d.getFullYear():m===1&&q<=6?d.getFullYear()-1:0};
@@ -13,7 +13,7 @@ const xmGot=h=>xmSt().sk.includes(h),xmHas=h=>!!s.adm||xmGot(h);
 const XMD=[{k:'xin',n:'Entra al evento',g:1,e:20},{k:'bosses',n:'Gana 3 etapas',g:3,e:10},{k:'kills',n:'Derrota 15 enemigos',g:15,e:10},{k:'duns',n:'Juega 1 mazmorra',g:1,e:10},{k:'ups',n:'Sube 5 niveles',g:5,e:10}];
 const XMG=[{k:'xwel',n:'Regalo de bienvenida',g:1,e:40},{k:'xsk',n:'Gana 5 etapas con una skin de Navidad puesta',g:5,e:40},{k:'bosses',n:'Gana 30 etapas',g:30,e:40},{k:'kills',n:'Derrota 200 enemigos',g:200,e:40},{k:'duns',n:'Juega 10 mazmorras',g:10,e:40},{k:'ups',n:'Sube 40 niveles',g:40,e:40}];
 const XMP=[{k:'tp',n:'Ticket dorado',d:'Para el banner Limitada',e:40,lim:5,r:{tp:1}},{k:'gm',n:'150 gemas',d:'Para reclutar',e:20,lim:5,r:{gm:150}}];
-Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Mochi';
+Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Pixel';
 const xmV=(q,big)=>{const x=xmSt();if(q.k==='xin'||q.k==='xwel')return 1;const v=q.k==='xsk'?x.p.xsk||0:big?(s.st[q.k]||0)-(x.b[q.k]||0):s.day===today()?s.dq[q.k]||0:0;return Math.max(0,Math.min(q.g,v))};
 const xmCan=(q,big)=>xmV(q,big)>=q.g&&!xmSt()[big?'g':'c'].includes(q.k);
 const xmRdy=()=>XMD.filter(q=>xmCan(q,0)).length+XMG.filter(q=>xmCan(q,1)).length;
@@ -37,7 +37,7 @@ function xmAnim(){if(xmRaf)return;let la=performance.now();const step=now=>{cons
  if(v.id!==XMSEL){v.cu=Math.min(1,v.cu+dt/.2);if(v.cu>=1)v=XMV=xmMk(XMSEL)}else if(v.cu>0&&vsOk(v.im.I))v.cu=Math.max(0,v.cu-dt/.36);
  if(v.sp){v.sp=0;for(let i=0;i<40;i++){const a=vRnd(i)*6.283,p=70+vRnd(i+9)*170;v.pt.push({x:v.hx||150,y:(v.fy||180)-90,vx:Math.cos(a)*p,vy:Math.sin(a)*p-70,t:.6+vRnd(i+3)*.5,g:1})}}
  for(const p of v.pt){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt}v.pt=v.pt.filter(p=>p.t>0);try{vsPaint(v,c)}catch(e){console.error(e)}};xmRaf=requestAnimationFrame(step)}
-function xmHtml(){if(!xmOn())return `<p class="note">La Navidad Mochi ya terminó. Vuelve el 20 de diciembre.</p>`;
+function xmHtml(){if(!xmOn())return `<p class="note">La Navidad Pixel ya terminó. Vuelve el 20 de diciembre.</p>`;
  const x=xmSt(),h=xmSel(),q=VSI[h].navi,sub=subT.xm||'skins',n=x.sk.length,rd=xmRdy(),got=xmGot(h),own=!!s.own[h],on=s.skn&&s.skn[h]==='navi',mis=XMC-x.es;
  const top=`<div class="xmst"><canvas id="xmcv"></canvas><span class="xmt">${xmLeft()}</span></div>
   <div class="xmb" style="--c:${q.ac}"><div><b>${q.n}</b><small>${RD[h].n}</small></div><span>${xmEsf()}<b>${fmt(x.es)}</b></span></div>

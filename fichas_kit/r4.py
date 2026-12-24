@@ -152,7 +152,7 @@ def _():   # estadio lleno
     for x in(10,90,170):
         f(lambda l:(l.r(x-1,8,x+1,24,'#8a90a8'),l.r(x-9,2,x+9,10,'#c8ccdc'),[l.r(x-8+q*4,3+p*3,x-6+q*4,4+p*3,'#fffbe0') for q in range(5) for p in(0,1)]));f.halo(x,6,34,24,'#fffbe0',.4)
     f.halo(42,40,40,36,'#fff',.35);banderines(f,0,24,W,24,('#ff4d4d','#fff'),24,2)
-    f(lambda l:(l.r(0,58,W,67,'#e8343a'),l.r(0,58,W,58,'#ff8a80'),[txt(l,x,60,s,'#fff',1) for x,s in((22,'GOL!'),(62,'MOCHI'),(110,'GOL!'),(154,'MOCHI'))]))
+    f(lambda l:(l.r(0,58,W,67,'#e8343a'),l.r(0,58,W,58,'#ff8a80'),[txt(l,x,60,s,'#fff',1) for x,s in((22,'GOL!'),(62,'PIXEL'),(110,'GOL!'),(154,'PIXEL'))]))
     def g(X,Z,x,y,t):o=col(X.shape,'#5fbf58');o[(np.floor(Z*4)%2==0)]=K('#52ae4e');return o
     f.piso(g);f.motas(120,('#7ad070','#48a046'));[f.sobre(q,'#fff') for q in([(-140,1.34),(200,1.34),(200,1.39),(-140,1.39)],[(-3,.4),(3,.4),(3,1.34),(-3,1.34)])];l=C();l.aro(90,190,70,2,'#fff',20);f.pon(l,None)
     f(lambda l:([l.ln([(118+q*5,72),(124+q*5,100)],'#c8d4e4') for q in range(11)],[l.ln([(118+q,72+q*4.6),(180,72+q*4.6)],'#c8d4e4') for q in range(7)]),o=None);f(lambda l:(l.r(114,68,117,104,'#fff'),l.r(114,68,180,71,'#fff'),l.r(117,71,117,104,'#c8ccdc')),som=(1,1,.8))

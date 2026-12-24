@@ -1,4 +1,4 @@
-"""KIT DE EFECTOS "ACABADO PINCEL" - Escuadron Mochi
+"""KIT DE EFECTOS "ACABADO PINCEL" - World Pixel Heroes
 Reglas: color plano (3-4 tonos) + orilla de color contrario, cuadro de impacto blanco/negro, golpe grande en 2-4 cuadros,
 final que se ahueca -> ganchitos -> puntos, y resplandor por escalones (nunca desenfoque).
 Cada efecto recibe: im, posicion, tamano, j (cuadro) y una paleta P('fuego') etc. Se combinan entre si."""

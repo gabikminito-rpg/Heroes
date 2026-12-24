@@ -2,8 +2,8 @@ P='/home/claude/heroes/index.html';t=open(P,encoding='utf8').read()
 def rep(a,b,n=1):
     global t
     assert t.count(a)==n,(t.count(a),a[:110]);t=t.replace(a,b)
-A='/* ===== Navidad Mochi:';Z='/* fin Navidad Mochi */\n';J=open('/tmp/x/ev.js',encoding='utf8').read()+Z;C=open('/tmp/x/ev.css',encoding='utf8').read()
-CA='/* navidad mochi */\n';CZ='/* fin navidad mochi css */\n'
+A='/* ===== Navidad Pixel:';Z='/* fin Navidad Pixel */\n';J=open('/tmp/x/ev.js',encoding='utf8').read()+Z;C=open('/tmp/x/ev.css',encoding='utf8').read()
+CA='/* navidad pixel */\n';CZ='/* fin navidad pixel css */\n'
 if A in t:
     i=t.index(A);k=t.index(Z,i)+len(Z);t=t[:i]+J+t[k:];i=t.index(CA);k=t.index(CZ,i)+len(CZ);t=t[:i]+CA+C+CZ+t[k:]
 else:
@@ -12,7 +12,7 @@ else:
     # candado: lk = piso de Hardcore, ev = evento de Navidad
     rep("const skLk=(id,k)=>!!(k&&SKINA[id][k].lk&&(s.hc||1)<=SKINA[id][k].lk);","const skEv=(id,k)=>!!(k&&SKINA[id][k].ev&&!xmHas(id)),skLk=(id,k)=>!!(k&&SKINA[id][k].lk&&(s.hc||1)<=SKINA[id][k].lk)||skEv(id,k);")
     rep("b.classList.toggle('eq',b.dataset.k===on)});","b.classList.toggle('eq',b.dataset.k===on);b.classList.toggle('lkd',skLk(v.id,b.dataset.k))});")
-    rep("g.disabled=!own||eq||lk;g.textContent=lk?`Se gana","const ev=skEv(v.id,v.nk),eo=ev&&xmOpen();g.disabled=ev?!eo:!own||eq||lk;g.textContent=ev?(eo?'Ganarla en Navidad Mochi':xmOn()?unlMsg('m_xm'):'Vuelve el 20 de diciembre'):lk?`Se gana")
+    rep("g.disabled=!own||eq||lk;g.textContent=lk?`Se gana","const ev=skEv(v.id,v.nk),eo=ev&&xmOpen();g.disabled=ev?!eo:!own||eq||lk;g.textContent=ev?(eo?'Ganarla en Navidad Pixel':xmOn()?unlMsg('m_xm'):'Vuelve el 20 de diciembre'):lk?`Se gana")
     rep("function vsWear(){const v=VSW,id=v.id;","function vsWear(){const v=VSW,id=v.id;if(skEv(id,v.nk)){if(!xmOpen())return;VSW=null;mbox.style.removeProperty('--ac');modal.classList.remove('show');if(mode!=='farm'||fighting)return toast('Termina la pelea y entra a Eventos');xmGo(id);return}")
     # Eventos
     rep("const EVT=[['m_evb'","const EVT=[['m_xm','xm','Navidad'],['m_evb'")

@@ -1,6 +1,6 @@
 # fx_kit: efectos pixel art hechos con código
 
-Genera las láminas `.webp` de los ataques de Escuadrón Mochi. Se corre **dentro de esta carpeta** (`cd fx_kit`) y necesita `numpy` y `Pillow`.
+Genera las láminas `.webp` de los ataques de World Pixel Heroes. Se corre **dentro de esta carpeta** (`cd fx_kit`) y necesita `numpy` y `Pillow`.
 
 ```
 python3 demo.py             # muestra 12 efectos del kit (k0.png y k1.png)
