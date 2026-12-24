@@ -426,3 +426,34 @@ def mkdeb(f):
     if not de(f,'S',7,22):return cero(f)
     return poli(f,[(6.4,f.ych+2),(21,f.ych+1),(20.4,f.ych+13.4),(8.6,f.ych+13.4)])
 LIM['mika'].update(debajo=mkdeb)
+# ---- Mary: mangas levantadas son traje; las alas no
+MM={5:([(5.5,24),(13.5,25.6),(14.6,28.6),(6,30.4)],[(22,25.6),(31,24.6),(31.4,30.4),(22,30.4)]),6:([(5.2,21.4),(14,25.4),(14.8,28.8),(4.6,27.8)],[(22.6,25.2),(30.4,21.8),(31.8,27.2),(22.4,29.8)]),7:([(4.2,20.4),(8,21.2),(14.6,25.8),(14.2,29.2),(3.4,25.8)],[(22.6,25.8),(30.4,19.2),(33.2,24.2),(22.6,29.8)]),
+ 8:([(3.2,18.8),(6.6,18.2),(14.2,25.8),(14.2,29),(3.8,24.4)],[(22.6,25.8),(31,17.8),(34.2,22.8),(23,28.8)]),9:([(3.8,17.8),(7.8,16.2),(13.8,24.4),(14.8,28.2),(4.8,22)],[(25,22.8),(31.4,15.4),(32.8,20.8),(24,28.2)])}
+for j in range(10,21):MM[j]=([(4.8,17.4),(8.8,13.8),(15.2,24.6),(15.4,28.2),(12,27),(5.2,19.6)],[(28,20.4),(29.2,14.4),(32.2,15.2),(32,19.8),(27,25.8)])
+for j in range(21,36):MM[j]=([(25.6,24.8),(31.6,24.2),(32.2,30.6),(25.6,30.6)],)
+def mrman(f):
+    q=MM.get(f.j) if f.k=='B' else None
+    if not q:return cero(f)
+    m=cero(f)
+    for P in q:m|=poli(f,P)
+    return m&f.on&(f.gri(.26,.4)|f.col(18,62,.02,.6,.5)|(f.L<.3))&~mrpiel(f)&~(f.col(30,68,.1,1,.9)&(f.j>20))
+def mrpiel(f):return f.col(340,40,.1,.52,.62)&(f.Y>6)|mrhand(f)&f.on&(f.L>.3)&(f.h<60)|mrhand(f)&f.on&(f.L>.5)
+MH={5:[(0,22,5.6,29),(31,22,36,29)],6:[(-1,18,4.6,25),(30.6,18,36.4,25)],7:[(-3,15,4.6,21.6),(31,15,38,22)],8:[(-2,13,4,20.6),(30.6,13,37.4,20)],9:[(-1,10,5.6,17.4),(29.4,10,36.4,17)]}
+for j in range(10,21):MH[j]=[(2,8,9.4,15.4),(28,8,35,15.4)]
+def mrhand(f):
+    m=cero(f)
+    for b in (MH.get(f.j,[]) if f.k=='B' else []):m|=f.b(*b)
+    return m
+def mrropa(f):
+    m=REG['mary']['ropa'](f)
+    if f.k=='B' and 3<f.j<21:m&=(f.X>12.4)&(f.X<24.2)
+    return m
+LIM['mary'].update(prop=lambda f:REG['mary']['prop'](f)&~mrpiel(f)&~mrhand(f),ropa2=mrman,ropa=mrropa,piel=mrpiel,frenteA=lambda f,q:(q['ropa']|q['lin'])&mrman(f),brazo=lambda f:(f.Y>f.ych-1.5)|((f.X<6)|(f.X>27))&(f.k=='A' or f.k=='B' and f.j>20)|mrhand(f),alzada=lambda f:(f.Y<f.ych+1)&(f.k!='B')|mrhand(f))
+# ---- Kagura: palo de la sombrilla
+def kgpal(f):
+    if de(f,'A',1,8):return f.on&(f.X<(6.6 if f.j<7 else 12))&(f.Y>(10 if f.j<8 else -4))&f.col(8,50,.12,.75,.2,.66)
+    if f.k=='B' and 5<=f.j<=16:
+        P=((15.4,-.6),(17.2,21.4)) if f.j<8 else ((13.4,1),(16.4,21.6)) if f.j<16 else ((13.4,5),(14.8,24))
+        return seg(f,*P[0],*P[1],1.15)&f.on&~f.piel
+    return cero(f)
+LIM['kagura']=dict(prop=lambda f:REG['kagura']['prop'](f)|kgpal(f),propcab=lambda f:f.k=='B' and 5<=f.j<=16)
