@@ -523,3 +523,21 @@ def aparm(f):
 _afx=REG['apolonia']['fx']
 LIM['apolonia']=dict(ropa2=aparm,frenteA=lambda f,q:(q['ropa']|q['lin'])&aparm(f),
  suelto=lambda f:REG['apolonia']['suelto'](f)&~((f.X<-1)&(f.Y<19)&(f.k=='A'))&~aparm(f))
+# ---- Susanoa: brillo completo (sin corte recto) y espada sin teñir
+_sfx,_spr=REG['susanoa']['fx'],REG['susanoa']['prop']
+def ssfx(f):
+    if f.k=='S' and 3<=f.j<=20:
+        lu=f.col(165,300,.08,1,.62)
+        if f.j<8:return (lu|f.gri(.2,.8))&((f.Y<4)|(f.X<3)|(f.X<9)&(Y(f)>-1)|(f.X>21)&~f.H_)&~f.A_&(f.al>0)|glo(f)&~f.A_&~(f.H_&(f.Y>4))
+        b=(lu|f.gri(.2,.9))&(f.X>(17 if f.j<13 else 21))
+        if f.j>12:b&=f.col(165,215,.2,1,.5)|f.col(215,300,.35,1,.6)|(f.X>24)&~dil(cc(f.on&(f.L<.3)&(f.X>20),20)[0],int(f.c*1.6),el)
+        return b&~f.A_
+    return _sfx(f)
+def sspie(f):return f.on&(Y(f)>13)&(f.k in 'AB')&(f.X>9)
+LIM['susanoa'].update(fx=ssfx,ropa2=sspie,cara={'S':{j:18 for j in (3,10,11,12,13,14,15)}},fxatras=lambda f:f.H_&(f.k=='S')&(f.j>12))
+# ---- Tama: el remolino del vaso conserva su lila original (antes salia mitad verde, mitad lila)
+def tmfx(f):
+    b=REG['tama']['fx'](f)
+    if de(f,'S',3,5) or de(f,'S',17,22):b|=(f.gri(.2,.8)|f.col(180,340,.03,.4,.8))&(Y(f)>4.4)&(Y(f)<13.4)&~f.b(10.4,20,19,28)&(f.al>0)
+    return b
+LIM['tama'].update(fx=tmfx,tinte=lambda f,X:X)
