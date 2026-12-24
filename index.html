@@ -8999,7 +8999,9 @@ const CRR=15,CRCH=3,CRHEAL=.4,CRHK=5.5,CRCAP=8,CRCO5=3,
 const crMp=c=>CRMP[((c.cp||1)-1)%CRMP.length],crMi=c=>((c.cp||1)-1)%CRMP.length+1;
 const crRk=id=>LPL[id]?'PLUS':RD[id].r;
 /* cada nivel pide 25% más de poder; la vida de los clones sale de ese poder */
-const crRec=(lv,st)=>Math.round(3000*1.25**(lv-1)*CRPQ[st-1]),crHV=lv=>CRHK*3000*1.25**(lv-1);
+const crRec=(lv,st)=>Math.round(3000*1.25**(lv-1)*CRPQ[st-1]),crHV=lv=>CRHK*3000*1.25**(lv-1)*crBon(1,lv);
+/* lo que el poder no cuenta (críticos, sets, reliquias, laboratorio, tomos), por nivel del capítulo: [nivel, vida, golpe] de los clones */
+const CRBN=[[1,1,1],[17,1.2,1],[24,2.2,1.1],[27,3,1.2],[30,4.2,1.6],[36,5.2,2.6],[39,8,3],[46,12,3.4]],crBon=(k,lv)=>{const L=CRBN.map(r=>[r[0],r[k]]);return twLg(L,Math.min(lv,46))};
 const crEmb=(st,lv)=>Math.round((CREM[st-1]+(CRCF[st]?CRCF[st].em:0))*(1+.04*(lv-1)));
 /* emblema: escudo rojo con estrella */
 const CREMG=['..KKKKKKKKK..','.KYYYYYYYYYK.','KYRRRRWRRRRYK','KYRRRRWRRRRYK','KYRWWWWWWWRYK','KYRRWWWWWRRYK','KYRRRWWWRRRYK','KYRRWWRWWRRYK','.KYRWRRRWRYK.','.KYRRRRRRRYK.','..KYRRRRRYK..','...KYRRRYK...','....KYRYK....','.....KYK.....','......K......'],
@@ -9048,7 +9050,7 @@ function crStart(){const c=crS();if(mode!=='farm'){toast('Termina la pelea actua
   save();if(!s.tb)s.tb=1;TB.on=0;TB.ph='wait';TB.cur=null;const bk={t:s.team,o:null};CRB={st:c.st,lv:c.lv,bg:crMp(c).b[c.st-1]-1,done:0,bk,tg:null,tm:c.tm.slice(),fo:[]};bk.o=crIn(c);s.team=c.tm.slice();for(const q in EVS)delete EVS[q];tmReset();
   try{closeSheet()}catch(e){}trn();bstReset();mode='boss';timer=100;foes=[];shots=[];hp=maxHp();hhSync();for(const id of s.team)HH[id]=hhMax(id)*crHp(c,id);hp=hhSum();buildSkills();
   /* cuánto pegan: parte de la vida base de tu equipo, según tu poder contra el que se pide; la vida extra de equipo y laboratorio sí te protege */
-  const V=crHV(c.lv),A=CRA[c.st-1]*maxHp()/((1+accHp()+tBon('hp'))*(1+.05*(s.lab.hp||0)))*Math.max(.4,Math.min(2.5,(crRec(c.lv,c.st)/Math.max(1,pwr()))**.6));
+  const V=crHV(c.lv),A=CRA[c.st-1]*maxHp()/((1+accHp()+tBon('hp'))*(1+.05*(s.lab.hp||0)))*Math.max(.4,Math.min(2.5,(crRec(c.lv,c.st)/Math.max(1,pwr()))**.6))*crBon(2,c.lv);
   const cpt=!!CRCPS[c.st],nk=c.riv[c.st-1].filter(Boolean).length;
   c.riv[c.st-1].forEach((id,i)=>{if(!id)return;warmHero(id);const K=crKit(id);for(const k of[K.s.k,K.u.k,'px_'+id+'_a','px_rider_s2','px_rider_s3'])if(VX[k]&&(k.includes('_'+id+'_')))limg(VX[k].src);const z=SLX[PFX[id]||id];if(z)z.im;
     if(!(c.eh[i]>0))return;const f=crFt(i),cap=cpt&&i===1,m=V*CRV[c.st-1]*(cpt?cap?.42:.29:1/nk);if(cap)f.x-=16;const e={hr:id,ci:i,cap:cap?1:0,X:f.x,fy:f.y,x:W+70,y:f.y-30,hp:m*c.eh[i],max:m,atk:A*(cap?1.3:1),spd:0,slow:0,at:9,r:15,boss:false,ng:1,ph:0,sl:0,apk:1,arr:0,at0:0,lbl:RD[id].n,tsp:Math.max(80,tbHb(id)-(cap?0:4)),ch:cap?1:0,cd:1,S:{m:0,t:0,it:i*.7,D:0,F:.5,j:-1,hurt:0},td:1};
