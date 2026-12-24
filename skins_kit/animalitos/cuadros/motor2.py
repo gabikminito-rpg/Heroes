@@ -62,6 +62,7 @@ def viste(i,k,j,fx=True,det=None):
     if not g.get('chispas'):   # punto de brillo pegado a la figura = ruido, no efecto
         n,l,st,_=cv2.connectedComponentsWithStats(fxm.astype(np.uint8),connectivity=8);nb=np.bincount(l[fxm&dil(f.on&~fxm,1)],minlength=n);z=(st[:,4]<c*c*g.get('chis',1.6))&(nb>=st[:,4]*.3);z[0]=0;fxm&=~z[l]
     fxm&=~enc
+    if 'nofx' in g:fxm&=~g['nofx'](f)
     f.fxm=fxm
     prop=(g['prop'](f) if 'prop' in g else np.zeros_like(f.on))&~fxm
     if 'prop2' in g:prop=g['prop2'](f,prop)&~fxm

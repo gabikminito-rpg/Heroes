@@ -541,3 +541,30 @@ def tmfx(f):
     if de(f,'S',3,5) or de(f,'S',17,22):b|=(f.gri(.2,.8)|f.col(180,340,.03,.4,.8))&(Y(f)>4.4)&(Y(f)<13.4)&~f.b(10.4,20,19,28)&(f.al>0)
     return b
 LIM['tama'].update(fx=tmfx,tinte=lambda f,X:X)
+# ---- Lana: mangas azules, botas, baston y remolinos
+CAM['lana']=dict(A={2:1,3:1,4:5,15:14,16:14,47:46,48:46,49:53,50:53,51:53,52:53},S={14:13,28:30,29:30},U={30:29,31:33,32:33})
+def Yc(f,h):return f.ych+h
+def lnaz(f):return f.col(192,234,.2,1,.3)
+def lnman(f):   # manga que cruza la cabeza
+    if de(f,'S',9,23):z=(f.Y>10)&(f.X>19)
+    elif de(f,'S',24,27):z=(f.Y>15.4)
+    elif de(f,'S',28,51):z=(f.X>21.6)&(f.Y>12)&~f.b(10,10,24.4,19)
+    elif de(f,'U',36,71):z=(f.X<12.6)&(f.Y>8)&(f.X>3.6)
+    else:return cero(f)
+    m=cc(lnaz(f)&z,24)[0];return cv2.morphologyEx((m|dil(m,2)&(f.L<.3)&f.on).astype(np.uint8),cv2.MORPH_CLOSE,el(5))*f.on>0
+def lnbota(f):
+    if de(f,'S',9,27):return f.col(0,34,.3,.9,.1,.62)&(Y(f)>9.4)&(f.X>8)&(f.X<(30 if f.j<24 else 24))&~seg(f,20,Yc(f,-6),34.6,Yc(f,9.6),1.4)|f.b(20,f.ych+3,28.6,f.ych+11.5)&f.on&(f.gri(.2,.2))&bool(13<f.j<24)
+    return f.col(5,30,.3,.85,.12,.62)&(Y(f)>(12 if f.k!='S' else 9.6))&(f.X>8)&(f.X<30)&~cayado(f)&~ove2(f) if f.k in 'SU' else cero(f)
+LNP={33:[(-8,21),(-1,20),(24,27.4)],34:[(-8,21),(-1,20),(24,27.4)],35:[(0,11),(20.4,29.8)],36:[(0,11),(20.4,29.8)]}
+def lnpal(f):
+    m=cero(f);P=LNP.get(f.j,[]) if f.k=='U' else []
+    if f.k=='S' and f.j in(15,16):P=[(20,13.4),(38.6,14)] if f.j==16 else [(20,12.6),(34,21)]
+    for a,b in zip(P,P[1:]):m|=seg(f,*a,*b,1.5)&f.on&((f.L<.42)|f.col(0,110,.3,1,.15,.8))
+    return m
+def lnfx(f):
+    b=REG['lana']['fx'](f)
+    if de(f,'A',17,31):b|=(f.gri(.12,.3)|f.col(190,260,.02,.2,.5))&((f.X>26.5)|(f.X<6)&(Y(f)>4))&~(f.H_|f.A_)|(f.X>30.4)&(Y(f)<5.6)&f.on
+    if de(f,'U',33,42):b|=f.gri(.3,.72)&((f.X<2)|(f.X<9)&(Y(f)>4)&(f.j>36)&f.col(150,200,.04,1,.6))
+    return b&~lnpal(f)
+_lnr=LIM['lana']['ropa'];_lnp=LIM['lana']['prop']
+LIM['lana'].update(fx=lnfx,nofx=lambda f:dil(ove2(f),2)&f.on&~f.col(150,205,.12,1,.5)|lnpal(f)|lnbota(f),prop=lambda f:(_lnp(f)|lnpal(f))&~lnbota(f),ropa2=lambda f:lnman(f)|lnbota(f),frenteA=lambda f,q:(q['ropa']|q['lin'])&dil(lnman(f),2))
