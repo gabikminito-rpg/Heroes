@@ -1,8 +1,7 @@
-# Limpieza de las 27 skins de animalitos: TERMINADA (falta su "súbelo")
+# Limpieza de las 27 skins de animalitos: TERMINADA y en main (23 dic 2026)
 
-23 dic 2026, rama `limpieza-animalitos`. Las 98 hojas, 27 retratos, los peluches y 85 láminas de efectos ya están rehechos dentro de `a/` y las medidas de `index.html` al día, **solo en esta rama**. `main` y el juego publicado siguen con las viejas hasta que Gabriel diga "súbelo".
+23 dic 2026, rama `limpieza-animalitos`. Las 98 hojas, 27 retratos, los peluches y 85 láminas de efectos ya están rehechos dentro de `a/` y las medidas de `index.html` al día. Gabriel dio el visto bueno y se subió a `main`.
 
-**Para subirlo:** `git fetch origin main`, fusionar `main` en esta rama, correr otra vez `cuadros/pon.py` si `index.html` chocó, probar (`pruebas/`) y llevarla a `main` sin force push.
 
 ## Cómo quedó
 
