@@ -601,8 +601,19 @@ LIM['astra']['r2']=lambda f:2 if de(f,'U',19,20) else 5
 _afx2=LIM['astra']['fx']
 def asfx(f):   # brillo encerrado en el pelo es pelo, no efecto (salian manchitas rosas)
     b=_afx2(f)
-    if not f.k=='U':return b
+    if f.k not in 'US':return b
     n,l,st,_=cv2.connectedComponentsWithStats(b.astype(np.uint8),connectivity=4)
     if n<2:return b
     bo=b&dil(~f.on,1);c=np.bincount(l[bo],minlength=n);z=(c<np.sqrt(np.maximum(st[:,4],1))*.9)&(st[:,4]<420);z[0]=0;return b&~z[l]
 LIM['astra']['fx']=asfx
+# ---- detalles vistos en las fotos de comparacion
+def lnpie(f):return (f.b(6,f.ych+(9 if f.j in(19,20) else 10.4),27.4,f.ych+22)&f.on&~dil(ove2(f),2)&~(f.gri(.25,.55)|f.col(195,232,.12,1,.5))) if de(f,'S',9,27) else cero(f)
+def kkvaso(f):   # vaso de boba completo, con la mano que lo sostiene
+    if f.k!='I':return cero(f)
+    z=f.b(19,f.ych-1.4,29.6,f.ych+10.6)&f.on&~f.A_&~f.H_;m=z&(f.L>.24)&~f.col(212,268,.16,1,0,.6);m=cc(m,20)[0];return m|dil(m,int(f.c*1.1),el)&z&(f.L<.26)&~f.col(212,268,.3,1,.2,.6)
+_kp,_kpr2,_kr=REG['kiko']['prop'],LIM['kiko']['prop2'],LIM['kiko']['ropa']
+LIM['kiko'].update(prop=lambda f:_kp(f)|kkvaso(f),prop2=lambda f,p:_kpr2(f,p)|kkvaso(f),ropa=lambda f:_kr(f)&~kkvaso(f))
+_yr=LIM['yuzu']['ropa2'];LIM['yuzu']['ropa2']=lambda f:_yr(f)|(f.b(10,f.ych-1.8,16,f.ych+1)&(f.piel|(f.L>.5))&~f.A_ if de(f,'S',3,14) else cero(f))
+def yucu(f):return f.b(10,f.ych-.3,17,f.ych+1.4)&f.on&~f.col(150,205,.15,1,.2) if de(f,'S',5,14) else cero(f)   # cuello: puntito de piel entre pelo y traje
+_yr3,_yfa=LIM['yuzu']['ropa2'],LIM['yuzu']['frenteA']
+LIM['yuzu'].update(ropa2=lambda f:_yr3(f)|yucu(f),frenteA=lambda f,q:_yfa(f,q)|(q['ropa']|q['lin'])&yucu(f))

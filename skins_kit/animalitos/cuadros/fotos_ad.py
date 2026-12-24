@@ -3,11 +3,11 @@ import json
 from cuenta import *
 from hojas_c import *
 N=dict(mary='Mary',rider='Rider',lana='Lana',brisa='Brisa',astra='Astra',garra='Freya',ovillo='Aurora',brigid='Bridget',centella='Centella',lienza='Lienza',atena='Atena',lubu='Lubu',kagura='Kagura',thordis='Thordis',zenobia='Zenobia',cipria='Cipria',apolonia='Apolonia',adama='Adama',susanoa='Susanoa',sora='Sora',rin='Rin',yuzu='Yuzu',tama='Tama',mika='Mika',pip='Pip',nori='Nori',kiko='Kiko')
-E_=[('garra','U',31),('centella','U',18),('rider','B',8),('rin','A',10),('lubu','B',14),('sora','A',8),('brigid','S',35),('ovillo','S',38),('astra','S',28),('lienza','S',27),('brisa','U',46),('lana','S',20),('mary','B',6),('kagura','B',12),('atena','A',13),('thordis','B',18),('zenobia','B',16),('cipria','B',12),('apolonia','A',19),('adama','A',9),('susanoa','S',10),('yuzu','S',8),('tama','S',4),('mika','S',8),('pip','A',24),('nori','A',9),('kiko','I',4)]
+E_=[('garra','U',31),('centella','U',18),('rider','B',8),('rin','A',10),('lubu','B',14),('sora','A',8),('brigid','S',35),('ovillo','S',38),('astra','S',28),('lienza','U',11),('brisa','U',46),('lana','S',20),('mary','B',6),('kagura','B',12),('atena','A',13),('thordis','B',18),('zenobia','B',16),('cipria','B',12),('apolonia','A',19),('adama','A',9),('susanoa','S',10),('yuzu','S',8),('tama','S',4),('mika','S',8),('pip','A',24),('nori','A',9),('kiko','I',4)]
 def par(i,k,j):
     F,q=skin(i,k);a=np.asarray(F[j]);d=json.load(open(f'{SAL}{i}_{k}.json'));b=cuad(np.array(Image.open(SAL+d['f']).convert('RGBA')),d['w'],d['h'],d['c'],d['n'])[j];o=[]
     for z,ax,ay in((a,q['ax'],q['ay']),(b,d['ax'],d['ay'])):   # misma ventana alrededor de los pies
-        w=np.zeros((236,206,4),np.uint8);x0,y0=int(round(ax))-103,int(round(ay))-226
+        w=np.zeros((236,206,4),np.uint8);x0,y0=int(round(ax))-103,int(round(ay))-226-(34 if (i,k,j)==('garra','U',31) else 0)
         for y in range(236):
             s=y+y0
             if 0<=s<z.shape[0]:u,v=max(0,x0),min(z.shape[1],x0+206);w[y,u-x0:v-x0]=z[s,u:v]
