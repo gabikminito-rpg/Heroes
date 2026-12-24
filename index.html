@@ -1021,6 +1021,7 @@ nav button.lk::after{content:attr(data-lk);position:absolute;top:2px;right:3px;f
 #tut{position:fixed;inset:0;z-index:30;pointer-events:none;display:none}
 #tut.on{display:block}
 #tut.full{background:#0f0a04b3}
+#tut.full.tip{background:none}
 #tut .tring{position:fixed;border-radius:14px;display:none;box-shadow:0 0 0 9999px #0f0a04a8,0 0 0 3px #ffd23f,0 0 16px 5px #ffd23f99;transition:left .15s,top .15s,width .15s,height .15s}
 #tut.ring .tring{display:block}
 #tut.tip .tring{box-shadow:0 0 0 3px #ffd23f,0 0 16px 5px #ffd23f99}
@@ -7883,7 +7884,7 @@ const TUT=[
  {t:'Reclama el de hoy y vuelve mañana por el siguiente. El del día 7 trae una pieza Legendaria y 2 tickets dorados.',look:1},
  {t:'Cierra y sigamos.',at:'#scrBack',w:()=>!sheetOpen()},
  {h:1,w:()=>s.stage>=10},
- {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,w:()=>mode==='boss'||s.stage>=11},
+ {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,at:'#fgo',on:inLob,w:()=>mode==='boss'||s.stage>=11},
  {h:1,w:()=>s.stage>=11},
  {t:'¡Capítulo 1 completado! De aquí en adelante cada capítulo te abre algo nuevo. Yo te enseño cada cosa cuando toque.',on:inLob},
  {t:'Vamos a la etapa 2-1. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob,do0:()=>{s.tut.sc=1;s.dif=0}},
@@ -7982,7 +7983,7 @@ function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=6;tutTxt=
 function tutSkipAsk(){showModal(`<h2>¿Saltar la guía?</h2><p>${s.tut.rp?'Terminas el repaso.':'Te doy los regalos que faltaban. Lo que no se ha abierto se sigue abriendo al avanzar etapas.'} La puedes repetir en Ajustes.</p>`,[['Seguir la guía','close'],['Saltar','tskip']],{tskip:tutSkip})}
 function tutSkip(){if(s.tut.d)return;let tx=[];if(!s.tut.rp)for(let i=s.tut.s;i<TUT.length;i++){const st=TUT[i];if(st.g)tx.push(grant(st.g).replace(/<[^>]+>/g,''))}
   s.tut.d=1;s.tut.rp=0;s.tut.mu=0;for(const q of LEC)if(q.n<=s.stage)s.tut.tp[q.k]=1;tutEl.className='';tutBlock=false;tutUnZ();save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
-let tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0,tutTip=null,tutD0=0;
+let tutOff=0,tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0,tutTip=null,tutD0=0;
 function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!rp)st.do();if(st&&st.g&&!rp){const tx=grant(st.g);toast('Regalo de Pip: '+tx.replace(/<[^>]+>/g,''))}
   s.tut.s++;tutN=0;tutTxt='';tutWait=0;tutD0=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
   if(!n||(st&&st.end)){s.tut.d=1;lecT=Date.now();for(const q of LEC)if(q.g)s.tut.tp[q.k]=1;s.eqNews=2;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
@@ -8006,7 +8007,9 @@ function tutTick(){if(!tutEl)return;unlUI();lecOut();
   let el=at?document.querySelector(at):null;if(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)el=null}
   const miss=!!(at&&!el);if(miss&&!st.h)at=null;
   if(miss&&st.look){tutTV++;if(tutTV>20){tutTV=0;if(st===tutTip)tutTipEnd();else tutGo();return}}else tutTV=0;
-  if(txt!==tutTxt){tutTxt=txt;tutN=0;tutWait=0}
+  if(txt!==tutTxt){tutTxt=txt;tutN=0;tutWait=0;tutOff=0}
+  /* avisos en plena pelea, sin botón que señalar: se van solos (unos 5 s) o al tocar */
+  if(tip&&!at&&fighting&&!st.md){if(tutN>=txt.length)tutOff++;if(tutOff>80){tutEl.className='';tutUnZ();return}}
   tutN=Math.min(txt.length,tutN+3);tutEl.querySelector('.ttx p').textContent=txt.slice(0,tutN);{const pf=st.pf||'pip';if(tutEl.dataset.pf!==pf){tutEl.dataset.pf=pf;const R=ROSTER.find(r=>r.id===pf)||ROSTER.find(r=>r.id==='pip');tutEl.querySelector('.tpf').innerHTML=face(R);tutEl.querySelector('.ttx b').textContent=R.n}}
   if(st.w&&(miss||el&&el.disabled))tutWait++;
   tutNext=!st.h&&(!st.w||tutWait>60||!!s.tut.rp);
@@ -8021,7 +8024,7 @@ function tutTick(){if(!tutEl)return;unlUI();lecOut();
 function tutUnZ(){if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null}
 document.body.insertAdjacentHTML('beforeend',`<div id="tut"><div class="tring"></div><div class="thand"></div><div class="tbx"><button id="tutSk">Saltar guía ⏭</button><div class="tpf">${face(ROSTER.find(r=>r.id==='pip'))}</div><div class="ttx"><b>Pip</b><p></p><small class="tnx">Toca para seguir</small></div></div></div>`);
 tutEl=$('#tut');$('#tutSk').onclick=()=>{if(tutLec)lecEnd();else if(!s.tut.d)tutSkipAsk()};
-document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock&&!tutTo&&fighting&&tutEl.classList.contains('tip')){if(tutN<tutTxt.length)tutN=tutTxt.length;else tutOff=999;return}if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
   if(tutTxt&&tutN<tutTxt.length){tutN=tutTxt.length;tutEl.querySelector('.ttx p').textContent=tutTxt;if(!(tutTo&&tutTo.contains(e.target))||(st&&(st.look||st.lk))){e.stopPropagation();e.preventDefault()}return}
   const adv=()=>{if(st===tutTip)tutTipEnd();else tutGo()};
   if(tutTo&&tutTo.contains(e.target)){if(st&&(st.look||st.lk)){e.stopPropagation();e.preventDefault();setTimeout(adv,0);return}if(st&&!st.w)setTimeout(adv,0);return}
