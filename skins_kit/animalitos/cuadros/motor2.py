@@ -255,6 +255,10 @@ def viste(i,k,j,fx=True,det=None):
             _,lb=cv2.distanceTransformWithLabels((~(fxm&(f.FX[...,3]>200))).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);yk,xk=np.nonzero(fxm&(f.FX[...,3]>200))
             if len(yk):mp=np.zeros((lb.max()+1,2),int);mp[lb[yk,xk]]=np.c_[yk,xk];w=mp[lb[q]];f.FX[q]=f.FX[w[:,0],w[:,1]];fxm=fxm|q
     F=f.FX.astype(np.float32);af=F[...,3:]/255;B=a.astype(np.float32);ab=B[...,3:]/255;ao=af+ab*(1-af);co=(F[...,:3]*af+B[...,:3]*ab*(1-af))/np.maximum(ao,1e-6);m=fxm;a[m]=np.dstack([co,ao*255]).round().clip(0,255).astype(np.uint8)[m]
+    if not g.get('sinhoyos'):   # rendijas de un punto entre capucha, cara y efecto: se cierran con el color de al lado
+        n,l,st,_=cv2.connectedComponentsWithStats((a[...,3]==0).astype(np.uint8),connectivity=4);ch=np.zeros(n,bool);ch[1:]=st[1:,4]<=max(6,c*c*2);q=ch[l]
+        if q.any():
+            _,lb=cv2.distanceTransformWithLabels(q.astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL);yk,xk=np.nonzero(~q);mp=np.zeros((lb.max()+1,2),int);mp[lb[yk,xk]]=np.c_[yk,xk];w=mp[lb[q]];a[q]=a[w[:,0],w[:,1]]
     if det is not None:det.append(f)
     return a
 def pelo_corte(f,lin,llab,ks,prop,kbr,c):   # lineas de pelo que ya no esta

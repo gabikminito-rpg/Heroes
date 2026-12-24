@@ -23,6 +23,7 @@ for q in ('lana','brisa','astra','garra','ovillo','brigid'):LIM.setdefault(q,{})
 LIM['astra'].update(r1=7,r2=5)
 from espada import espada
 from motor2 import casco,ero,K
+from motor import cc,dil,el
 import cv2
 def poli(f,P):
     m=np.zeros(f.on.shape,np.uint8);cv2.fillPoly(m,[np.array([[x*f.u+0+Gx(f),y*f.uv+Gy(f)] for x,y in P],np.int32)],1);return m>0
@@ -38,16 +39,34 @@ def careta2(f):
     return f._ca
 LIM['brigid']=dict(quita=(5,),enc=lambda f:espada(f,.8,2.3),prop=lambda f:careta2(f),limpia=lambda f:f.b(8,f.ych,21,f.ych+13),sinlin=1,propcab=lambda f:1)
 # ---- Rider
+def seg(f,x0,y0,x1,y1,w):
+    dx,dy=x1-x0,y1-y0;t=np.clip(((f.X-x0)*dx+(f.Y-y0)*dy)/(dx*dx+dy*dy),0,1);return np.hypot(f.X-x0-t*dx,f.Y-y0-t*dy)<=w
+RB={5:[(1.2,19.8,7,23.4),(23.4,30.8,29.6,33.6)],6:[(2.2,21.8,9,25),(23.4,30.4,31,33)],7:[(2.4,22.2,9,25.2),(23,29.8,31,32.6)],8:[(2.6,22.6,9,25.2),(22.6,29.2,31,32.4)],14:[(1.4,21.2,7.5,24)],15:[(-1.4,16.8,11.6,24.6)]}
+for j in range(9,14):RB[j]=[(3,23.2,9.4,25.4),(23.4,29.8,31,32.2)]
+def sable(f):   # la katana es sable + tsuba + mano: no es efecto
+    if de(f,'U',17,28):
+        q=f.b(-30,11.6,-3.6,19.6)&f.on&~((f.s>.55)&(f.v>.6)&((f.h>335)|(f.h<22)))&(f.al>200)
+        return q&(np.abs(f.Y-15.4-(f.X+12)*.12)<(3.6 if True else 0))
+    if de(f,'U',8,12):return f.on&(f.X>22.6)&(Y(f)>-7)&(np.abs(f.Y-23.5+(f.X-22)*.3)<3.4)&~((f.s>.5)&(f.v>.6)&((f.h>335)|(f.h<22)))
+    if de(f,'U',13,13):return seg(f,10,27.6,47,25.4,1.1)&f.on
+    m=espada(f,1.1 if de(f,'U',57,62) else 1.0)
+    if f.k=='B' and f.j in RB:
+        for q in RB[f.j]:m=m|seg(f,*q,1.2)&f.on
+    return m
 def rfx(f):
-    r=((f.h>335)|(f.h<22))&(f.s>.45)&(f.v>.55)&(f.al>0)
-    if de(f,'A',8,12) or de(f,'A',18,22):return f.gri(.2,.8)
-    if de(f,'U',9,27):return r|f.gri(.24,.86)&(Y(f)>2)&(Y(f)<12)|glo(f)
-    if de(f,'U',28,58):return (r&(np.abs(f.X-15)>17)|glo(f))
+    r=((f.h>335)|(f.h<22))&(f.s>.45)&(f.v>.55)&(f.al>0);t=f.b(5,f.ych-1,23,f.ych+11)
+    if de(f,'U',9,31):r&=~t|(f.v>.84)
+    if de(f,'A',8,12) or de(f,'A',18,22):return cc(f.gri(.2,.8),16*f.c*f.c)[0]
+    if de(f,'U',9,27):return (r|f.gri(.24,.86)&(Y(f)>2)&(Y(f)<12)&~f.b(10,f.ych-1,21.6,f.ych+5.6)|glo(f)|(f.al>0)&(Y(f)>5)&de(f,'U',15,18))&~sable(f)
+    if de(f,'U',28,31):return r&(f.v>.84)&~f.A_&~f.b(-9,10,25,f.ych+16)|r&(np.abs(f.X-15)>17)|glo(f)
+    if de(f,'U',32,58):return (r&(np.abs(f.X-15)>17)|glo(f))
     if de(f,'B',16,18):return f.gri(.35,.7)&(np.abs(f.X-14)>7)|f.col(150,215,.1)
     if de(f,'B',25,26):return ((f.h>335)|(f.h<80))&(f.s>.45)&f.on&(f.X>19)&((f.v>.5)|(f.X>24))
     if de(f,'B',27,35):return f.on&((f.h>335)|(f.h<80))&(f.s>.5)&((np.abs(f.X-15)>8.4)|(f.Y<1))
     return cero(f)
-LIM['rider']=dict(enc=lambda f:espada(f,1.0),propcab=lambda f:1,prop=lambda f:f.gri(.2,.42)&(Y(f)>4)&(f.X>25)&de(f,'B',5,15),fx=rfx,
+TR['rider','U']=(.2,.9)
+CAM['rider']=dict(A={9:10},U={55:54,56:57})
+LIM['rider']=dict(cara={'B':{j:30 for j in range(31,36)}},enc=sable,prop=cero,propcab=lambda f:1,isla=14,fx=rfx,fxatras=lambda f:~f.A_&(Y(f)<-1)&(f.k in 'UA'),
  ropa=lambda f:REG['rider']['ropa'](f)|(f.gri(.3,.4)|f.col(335,20,.3,1,.2))&(Y(f)>-.5))
 # ---- Rin: guitarra
 GR={0:([(1,6,11.5,13)],[(13.5,12.6),(17,13),(20,12.2),(23,16.6),(27,20.2),(21,21.8),(19.5,27.6),(15.6,22),(13.2,17)]),1:([(4,4,14.5,14.5)],[(14.6,14),(18,13),(21,12.4),(23,17),(27.4,23),(21,23),(19.6,28),(16,23)]),
@@ -218,7 +237,7 @@ LIM['thordis']=dict(fx=lambda f:tfx(f)|(f.on&(f.X>18.6)&(Y(f)>3.2)&(Y(f)<9.6) if
  guante=lambda f:tgu(f)|f.on&(f.L<.42)&f.col(0,48,.12,1,.1,.62)&(Y(f)>-9)&(Y(f)<12)&((f.X>18)&~((Y(f)>4)&(f.X<20))|(Y(f)<-1)|(f.X<7)&(Y(f)<9)&~de(f,'A',5,22)*1>0),
  ropa=lambda f:(REG['thordis']['ropa'](f)|f.col(8,45,.2,1,.1,.62)&(Y(f)>-1)|f.on&(f.v<.6)&~((f.s>.58)&(f.v>.25))&(f.X<8)&(Y(f)>0)&(Y(f)<9)&de(f,'B',17,36))&~((f.X>20.6)&(Y(f)>3.4)&de(f,'A',5,22)),ropa2=tgu,frenteA=lambda f,m:tgu(f),alzada=lambda f:(f.Y<f.ych+1)&(f.k=='B') if f.k=='B' else cero(f))
 # ---- Centella
-CAM['centella']=dict(S={13:12},U={14:13,15:16})
+CAM['centella']=dict(S={13:12},U={6:7,14:13,15:16})
 def borra(f,m):
     f.on=f.on&~m;f.al=np.where(m,0,f.al).astype(f.al.dtype);f.o=f.o.copy();f.o[m]=0;f.a=f.a.copy();f.a[m]=0
 def cepre(f):   # la punta del liston rojo que cuelga a la izquierda no va con la capucha
@@ -228,9 +247,12 @@ def cefx(f):
     if f.k in 'US':b|=f.A_&f.col(50,100,.12,1,.35)&(f.X>f.R['op'][0]+5.6)
     return b
 def cefin(f):   # dedos de la garra gigante
-    if not de(f,'U',13,22):return
-    e=f.e_;c=f.c;w=f.piel.astype(np.float32)*(f.X<9.6);b=cv2.blur(f.L*w,(c*4,c*4))/(cv2.blur(w,(c*4,c*4))+1e-6);li=(w>0)&(f.L<b-.045)&ero(w>0,int(c*.8))
-    m=(e.c(li)>=.3)&f.Sc&~f.ring;m=comp2(m,2);t=e.up(m)&(f.a[...,3]>0)&(f.a[...,0]>200)&(f.a[...,2]>150);f.a[t]=(*K(f.R['mano'][1]),255)
+    if not de(f,'U',15,22):return
+    e=f.e_;c=f.c;p=np.array(K(f.R['mano'][0]));z=(np.abs(f.a[...,:3].astype(int)-p).max(-1)<9)&(f.a[...,3]>0)&(f.X<9.6)&(Y(f)<3)&(Y(f)>-14)
+    z=cc(z,60*c)[0];h=~z;z|=h&~cc(h,4*c*c)[0]
+    if not z.any():return
+    f.a[z]=(*p,255);w=(ero(z,c)&f.on).astype(np.float32);k=(4*c|1,)*2
+    li=(w>0)&(f.L<cv2.blur(f.L*w,k)/(cv2.blur(w,k)+1e-6)-.05);m=comp2(e.c(li)>=.34,2);f.a[e.up(m)&ero(z,c)]=(*K(f.R['mano'][1]),255)
 def comp2(m,n):
     from motor2 import comp
     return comp(m,n,4)

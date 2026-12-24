@@ -43,7 +43,10 @@ for j in range(27,36):ES['rider','B',j]=((6,17),(9.4,6.6),(12.4,-.4),(18.6,-10.6
 for j in range(20,57):
     l=T.get(('rider','U',j))
     if l and l[2]<4:ES['rider','U',j]=((l[0],l[1]),(l[2]+5.6,l[3]+(l[3]-l[1])/(l[2]-l[0])*5.6))
-for j in(57,58,59,60,61,62):ES['rider','U',j]=((-14.6,18.4),(20,31.6)) if j<61 else ((-4,20),(28,34))
+for j in(57,58):ES['rider','U',j]=((-14.6,19.8),(-4,24.8),(15,29))
+for j in(59,60):ES['rider','U',j]=((-14.2,19),(-4,23.4),(19,31))
+for j in(61,62):ES['rider','U',j]=((-4,18.6),(5,23.4),(26,34.2))
+ES['rider','A',8]=((0,19.6),(9,20.8),(31,25.8));ES['rider','A',22]=((14,25.8),(31.4,33.2))
 def espada(f,w=1.05,wg=2.2):
     """mascara de la espada del cuadro"""
     q=ES.get((f.i,f.k,f.j));m=np.zeros_like(f.on)
