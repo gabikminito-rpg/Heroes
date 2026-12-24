@@ -2669,7 +2669,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 const mem={},st={getItem:k=>k in mem?mem[k]:null,setItem:(k,v)=>{mem[k]=String(v)},removeItem:k=>{delete mem[k]},clear(){for(const k in mem)delete mem[k]},key:i=>Object.keys(mem)[i]||null,get length(){return Object.keys(mem).length}};
 try{Object.defineProperty(window,'localStorage',{configurable:true,get:()=>st})}catch(e){}
 if(window.localStorage!==st){document.title='NO SE PUDO SEPARAR LA PARTIDA';document.documentElement.innerHTML='';window.stop();return}
-document.title='DEMO v10 '+nm;addEventListener('DOMContentLoaded',()=>document.body.setAttribute('aria-hidden','true'));const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
+document.title='DEMO v11 '+nm;const f0=window.fetch.bind(window);window.fetch=(u,o)=>/^(https?:)?\/\//.test(String(u&&u.url||u))?Promise.reject(new Error('sin red')):f0(u,o);
 const errs=[];addEventListener('error',e=>errs.push(String(e.message).slice(0,90)));addEventListener('unhandledrejection',e=>{const m=String(e.reason&&e.reason.message||e.reason);if(!/sin red/.test(m))errs.push(m.slice(0,90))});
 const RIT=/^ritmo(\d)$/.exec(nm),rR=requestAnimationFrame.bind(window),rT=setTimeout.bind(window),rP=performance.now.bind(performance);
 /* reloj propio: cada captura sale siempre en el mismo instante */
@@ -2679,8 +2679,8 @@ if(!RIT){performance.now=()=>vt;window.setTimeout=(f,ms,...a)=>{const i=id++;Q.s
  try{new PerformanceObserver(()=>{ult=rP()}).observe({type:'resource'})}catch(e){}}
 const step=dt=>{vt+=dt;for(const[i,q]of[...Q])if(q.at<=vt&&Q.has(i)){if(q.ev)q.at=vt+q.ev;else Q.delete(i);try{typeof q.f==='function'&&q.f(...q.a)}catch(e){errs.push(String(e.message).slice(0,90))}}const r=R.splice(0);for(const f of r)try{f(vt)}catch(e){errs.push(String(e.message).slice(0,90))}
  for(const a of document.getAnimations()){let o=AN.get(a);if(o==='x')continue;if(o==null){a.pause();o=vt;AN.set(a,o)}let en=1e9;try{en=a.effect.getComputedTiming().endTime}catch(e){}if(vt-o>=en&&isFinite(en)){AN.set(a,'x');try{a.finish()}catch(e){}}else a.currentTime=vt-o}};
-const B=`s.tut.d=1;s.tut.sc=2;s.tut.rp=1;s.tb=1;s.spd=1;s.snd=0;s.vib=0;s.auto=false;s.eqNews=2;s.stage=141;for(const q of LEC)s.tut.tp[q.k]=1;lecTry=()=>{};s.calPop=today();s.tower=23;s.hc=3;s.dif=0;s.gold=1284500;s.gems=8640;s.scrap=5230;s.cores=164;s.tix={n:12,p:12};s.day=today();s.wk=weekId();
- for(const r of ROSTER)if(ART[r.id]){s.own[r.id]={l:30+(r.id.charCodeAt(0)*7+r.id.length*5)%30,c:r.id.length%4,p:0};s.got[r.id]=1}
+const B=`s.tut.d=1;s.tut.sc=2;s.tut.rp=1;s.tb=1;s.spd=1;s.snd=0;s.vib=0;s.auto=false;s.eqNews=2;s.stage=141;for(const q of LEC)s.tut.tp[q.k]=1;lecTry=()=>{};s.calPop=today();s.tower=23;s.hc=3;s.dif=0;s.gold=64284500;s.gems=8640;s.scrap=5230;s.cores=164;s.tix={n:12,p:12};s.day=today();s.wk=weekId();
+ for(const r of ROSTER)if(ART[r.id]&&/^(rider|pip|kiko|nori|yuzu|tama|lana|perla|pixie|lubu|centella|mary|sora|rin|mika|moka|thordis|aurora|kagura)$/.test(r.id)){s.own[r.id]={l:30+(r.id.charCodeAt(0)*7+r.id.length*5)%30,c:r.id.length%4,p:0};s.got[r.id]=1}
  s.team=['rider','pip','kiko'];s.inv=[];s.eq={};for(const id of ['rider','pip','kiko','nori','yuzu','tama']){s.eq[id]={};for(const sl of EQSL){const it=eqMk('sam',sl,3,9);s.inv.push(it);s.eq[id][sl]=it.u}}for(let i=0;i<18;i++)s.inv.push(eqMk('arq',EQSL[i%6],i%4,i%7));eqDirty();
  Object.assign(s.lab,{atk:6,hp:5,boss:4,sk:3,cr:4,ult:1,spd:2,gd:0});s.st.kills=900;s.st.bosses=12;s.fair.tk=140;s.dl={gold:7,cores:7,gems:5};s.dkeys={gold:3,cores:3,gems:3};s.lastT=Date.now();s.cru=null;hp=maxHp();bootOn=false;{const b=$('#boot');if(b)b.remove()}modal.classList.remove('show');closeSheet();VIC=0;togs();buildSkills();`;
 const tap=(q,n)=>{const L=[...document.querySelectorAll(q)].filter(e=>e.getBoundingClientRect().width),e=L[n||0];if(!e){errs.push('no está '+q);return}const r=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2,button:0,isPrimary:true,pointerType:'mouse'};for(const[t,C]of[['pointerdown',PointerEvent],['pointerup',PointerEvent],['click',MouseEvent]])e.dispatchEvent(new C(t,o))};
@@ -2731,7 +2731,7 @@ const vivo=`foes.some(e=>!e.dead)`,D={
  cofre:{a:`closeSheet()`,w:1,b:`obtQ=[obC(obI(''),'+48K oro','',48000),obC(obI('gm'),'+30 gemas','',30),obC(tkIco('n'),'1 ticket'),obC(obI('co'),'3 núcleos')];obtWin('¡Premio de la torre!','Piso 25','',1)`,z:1250},
  tomo:F(`s.auto=true;s.spd=3;for(const id of s.team)s.own[id].l=60;s.stage=300;s.tit={d:today(),n:0,w:{rider:0},b:{rider:0}};ttStart('rider');for(const e of foes){e.hp*=.02}`,`!!mbox.querySelector('.ttwb')&&modal.classList.contains('show')`,470),
 };
-window.__demo=E=>{document.body.setAttribute('aria-hidden','true');const run=x=>{if(!x)return;if(x.tap)return tap(x.tap,x.n);E(x)},X=D[nm];
+window.__demo=E=>{const run=x=>{if(!x)return;if(x.tap)return tap(x.tap,x.n);E(x)},X=D[nm];
  if(RIT){E(B+`s.jg=${RIT[1]==='1'?0:1};s.kills=15;s.stage=64;s.auto=true;s.spd=2;startBoss()`);if(RIT[1]==='0')E('jgOff()');let n=0,js=0,mx=0,l=rP(),t0=rP(),L=[];const r0=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>r0(t=>{const a=rP();f(t);js+=rP()-a});
   const m=t=>{const d=t-l;l=t;if(t-t0>4000){n++;L.push(d);if(d>mx)mx=d}if(t-t0<24000)r0(m);else{L.sort((a,b)=>a-b);document.title=`RITMO ${RIT[1]} cuadro ${(L.reduce((a,b)=>a+b,0)/L.length).toFixed(1)} ms, p95 ${L[Math.floor(L.length*.95)].toFixed(0)} ms, código ${(js/(t-t0)*L.reduce((a,b)=>a+b,0)/L.length).toFixed(1)} ms, err ${errs.length} ${errs[0]||''}`}};r0(m);return}
  if(!X){document.title='NO HAY '+nm;return}
@@ -2740,7 +2740,7 @@ window.__demo=E=>{document.body.setAttribute('aria-hidden','true');const run=x=>
   try{if(ph===0){for(let i=0;i<20;i++)step(16.7);E(B);step(16.7);E(X.a);ph=1;p0=rP();g=vt}
   else if(ph===1){/* deja que baje el arte */if(vt-g<(X.f?120:2600))for(let i=0;i<4;i++)step(16.7);else if(rP()-ult>1300&&rP()-p0>2500||rP()-p0>14000){ph=2;if(X.b)run(X.b);g=vt;p0=rP()}}
   else if(ph===2){for(let i=0;i<4&&ph===2;i++){step(16.7);if(X.f&&!X.m)E('s.auto=true');if(!X.u||E(X.u)){ph=3;g=vt}else if(rP()-p0>70000){errs.push('no llegó');ph=3;g=vt}}}
-  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v10 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
+  else{step(16.7);if(vt-g>=X.z){stop=1;document.title='LISTO v11 '+nm+' t'+Math.round(vt)+' err'+errs.length+' '+errs.slice(0,3).join(' / ')}}}catch(e){errs.push(String(e.message).slice(0,120));document.title='FALLO '+nm+' '+errs.join(' / ');stop=1}};rR(go)};
 })();
 </script>
 <script>
