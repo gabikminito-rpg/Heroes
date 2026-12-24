@@ -25,6 +25,7 @@
 .bt-bar i{display:block;height:100%;background:linear-gradient(#fff6c2,#ffd23f 60%,#e0a62c);transform-origin:left;transform:scaleX(.04);animation:btl 9s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes btl{to{transform:scaleX(.92)}}
 #boot.ready .bt-bar i{animation:none;transform:scaleX(1);transition:transform .3s}
+#btslow{margin-top:12px;text-align:center}#btslow p{margin:0 0 8px;color:#fff;font:600 14px/1.25 Fredoka,sans-serif}#btslow button{margin:0 4px;padding:9px 14px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;color:#17110a;font:400 16px/1 "Lilita One",sans-serif}#btslow .b{background:#fff4dc}
 #bttx{display:block;margin-top:6px;font:600 13px Fredoka,sans-serif;color:#cfc8ff}
 #btgo{position:relative;z-index:1;display:none;padding:12px 28px;border:3px solid #17110a;border-radius:16px;background:linear-gradient(#fffefa,#f0dba4);color:#17110a;font:400 22px "Lilita One",Fredoka,sans-serif;box-shadow:0 5px 0 #17110a;animation:btp 1.2s ease-in-out infinite}
 @keyframes btp{50%{transform:scale(1.06)}}
@@ -7741,6 +7742,7 @@ function preFirst(){const L=[],add=x=>{if(!x)return;const im=typeof x==='string'
   try{if(typeof MU!=='undefined'){add(MU.A);add(MU.B)}if(typeof RU!=='undefined')add(RU.A)}catch(e){}
   try{const BX=bgCh(regIdx());add(BX.f);add(BGX[6].s);add(BGX[6].g)}catch(e){}
   try{const c=Math.ceil(s.stage/10);for(const n of CHK.concat(CH2K,APK,c===4?CH4K:c===5?CH5K:c===6?CH6P:c>6&&chD(c)?chD(c).k:[]))for(const st in SLM[n])if(st.length===1)add('a/sl_'+n+'_'+st+((SLV[n]||{})[st]||'')+'.webp')}catch(e){}
+  try{for(const u of ['34e2cc649f.webp','8c8c3e4bee.webp','cba6c41d63.webp','f72c118c08.webp','i_chat.png','i_jefe.png','i_mail.png'])add('a/'+u);for(const id of s.team)if(id&&RD[id]){const m=/a\/[\w.\-]+\.(?:webp|png)/.exec(face(RD[id])||'');if(m)add(m[0])}}catch(e){}
   return L}
 function preRest(){try{if(navigator.connection&&navigator.connection.saveData)return}catch(e){}
   const html=document.documentElement.innerHTML+[...document.scripts].map(x=>x.textContent).join('');const Q=[...new Set(html.match(/a\/[\w.\-]+\.(?:webp|png|jpg|gif)/g)||[])].filter(u=>!PREL.has(new URL(u,location.href).href));
@@ -7749,10 +7751,18 @@ function preRest(){try{if(navigator.connection&&navigator.connection.saveData)re
 (function(){const B=document.getElementById('boot');if(!B||!B.classList){bootOn=false;return}
   {const L=preFirst(),bar=B.querySelector('.bt-bar i'),tx=document.getElementById('bttx'),n=L.length||1;let done=0,fin=false;
     if(bar){bar.style.animation='none'}
-    const tick=()=>{done++;const f=Math.min(1,done/n);if(bar)bar.style.transform='scaleX('+(.04+.96*f).toFixed(3)+')';if(tx)tx.textContent='Cargando a tu escuadrón… '+Math.round(f*100)+'%'};
-    const end=()=>{if(fin)return;fin=true;B.classList.add('ready');setTimeout(preRest,1500)};
-    Promise.all(L.map(im=>(im.decode?im.decode():new Promise(r=>{if(im.complete)r();else{im.onload=r;im.onerror=r}})).catch(()=>{}).then(tick))).then(end);
-    setTimeout(end,25000)}
+    /* solo entra cuando TODO cargó: lo que falla se vuelve a pedir; si de plano no hay señal, el jugador decide */
+    let last=performance.now(),bad=[];
+    const show=()=>{const f=Math.min(1,done/n);if(bar)bar.style.transform='scaleX('+(.04+.96*f).toFixed(3)+')';if(tx)tx.textContent='Cargando a tu escuadrón… '+Math.floor(f*100)+'%'};
+    const end=()=>{if(fin)return;fin=true;clearInterval(iv);const q=document.getElementById('btslow');if(q)q.remove();B.classList.add('ready');setTimeout(preRest,1500)};
+    const tick=()=>{done++;last=performance.now();const q=document.getElementById('btslow');if(q)q.remove();show();if(done>=L.length)end()};
+    const got=im=>new Promise(r=>{if(im.complete)return r(im.naturalWidth>0);im.addEventListener('load',()=>r(true),{once:true});im.addEventListener('error',()=>r(false),{once:true})});
+    const one=async(im,k)=>{const u=im.src;for(let q=0;q<k;q++){if(q){await new Promise(r=>setTimeout(r,600*q));im.src=u}if(await got(im)){try{await(im.decode&&im.decode())}catch(e){}return tick()}}bad.push(im)};
+    const again=()=>{const b=bad;bad=[];last=performance.now();L.forEach(im=>{if(!im.complete&&!b.includes(im))im.src=im.src});b.forEach(im=>one(im,3))};
+    const slow=()=>{if(fin||!tx||document.getElementById('btslow'))return;const d=document.createElement('div');d.id='btslow';d.innerHTML='<p>Tu internet está lento. Faltan '+(n-done)+' imágenes.</p><button>Reintentar</button><button class="b">Entrar así</button>';const[x,y]=d.querySelectorAll('button');x.onclick=()=>{d.remove();again()};y.onclick=end;tx.after(d)};
+    const iv=setInterval(()=>{if(bad.length+done>=L.length||performance.now()-last>20000)slow()},1000);
+    window.addEventListener('online',()=>{if(!fin)again()});
+    show();if(L.length)L.forEach(im=>one(im,4));else end()}
   const c=document.getElementById('btcv'),g=c.getContext('2d'),rk={LIM:6,LR:5,UR:4,SSR:3,SR:2,R:1};
   const pick=Object.keys(s.own).filter(id=>ART[id]&&RD[id]).sort((a,b)=>rk[RD[b].r]-rk[RD[a].r]).slice(0,3);
   const ord=[1,2,0].filter(i=>i<pick.length),t0=performance.now();
