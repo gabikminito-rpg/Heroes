@@ -579,3 +579,30 @@ CAM['brigid']['A'].update({8:12,9:12,10:12,11:12});CAM['brigid']['U'].update({19
 CAM['garra']['A'].update({19:18});CAM['astra']['U'].update({5:4,6:4,7:9,8:9})
 def ascian2(f):return (f.col(165,204,.3,1,.6)|f.col(30,165,.08,1,.7)|f.gri(.14,.86))&(f.X>27.6)&(Y(f)>-10)&(Y(f)<4)&~(f.A_|f.H_)&bool(de(f,'A',27,42))
 LIM['astra'].update(fx=lambda f:REG['astra']['fx'](f)|ascian(f)|ascian2(f),prop=lambda f:ascet(f)&~ascian(f)&~ascian2(f))
+# ---- segundo repaso
+LIM['cipria'].setdefault('cara',{}).update(A={j:4 for j in range(5,12)},B={j:14 for j in range(15,25)})   # las manos sobre la boca quedaban como manchas negras
+_cp=LIM['cipria']['pre']
+def cipre2(f):
+    _cp(f)
+    if f.k=='B' or f.k=='A':
+        z=((f.X<7.7)|(f.X>20.9)&(not(de(f,'A',11,20) or de(f,'B',25,35))))&(Y(f)>-1.4)&(np.abs(f.X-14.4)<16)&(f.al>0)&~f.A_&~f.H_
+        n,l,st,_=cv2.connectedComponentsWithStats(z.astype(np.uint8),connectivity=8);q=np.flatnonzero(st[:,4]<1.6*f.c*f.c);borra(f,np.isin(l,q[q>0]))
+LIM['cipria']['pre']=cipre2
+LIM['thordis']['cara']['B']={5:4}
+def brdeb(f):return poli(f,[(8,f.ych+2),(20,f.ych+1),(20.6,f.ych+9),(21,f.ych+14.4),(7,f.ych+14.4),(7.4,f.ych+8)]) if de(f,'A',15,16) else cero(f)
+LIM['brisa'].update(debajo=brdeb)
+_lnf=LIM['lana']['nofx'];LIM['lana']['nofx']=lambda f:_lnf(f)|(f.b(9,f.ych+1,22,f.ych+13.4)&f.on if de(f,'U',37,41) else cero(f))
+def lnpie(f):return (f.b(6,f.ych+10.4,27.4,f.ych+22)&f.on&~dil(ove2(f),2)&~(f.gri(.25,.55)|f.col(195,232,.12,1,.5))) if de(f,'S',9,27) else cero(f)   # botas completas, con su contorno
+_lp2,_lr2b=LIM['lana']['prop'],LIM['lana']['ropa2']
+LIM['lana'].update(prop=lambda f:_lp2(f)&~lnpie(f),ropa2=lambda f:_lr2b(f)|lnpie(f))
+CAM['astra']['U'].update({29:28,30:28,31:28})
+for j in (19,20):AB['U',j]=([(9.6,10.4),(11.4,10.2),(12.4,14),(14.6,14),(15.2,11.6),(16.4,14),(17.2,20),(12,21),(11,17)],(13.4,-1,14.2,11.4))
+LIM['astra']['r2']=lambda f:2 if de(f,'U',19,20) else 5
+_afx2=LIM['astra']['fx']
+def asfx(f):   # brillo encerrado en el pelo es pelo, no efecto (salian manchitas rosas)
+    b=_afx2(f)
+    if not f.k=='U':return b
+    n,l,st,_=cv2.connectedComponentsWithStats(b.astype(np.uint8),connectivity=4)
+    if n<2:return b
+    bo=b&dil(~f.on,1);c=np.bincount(l[bo],minlength=n);z=(c<np.sqrt(np.maximum(st[:,4],1))*.9)&(st[:,4]<420);z[0]=0;return b&~z[l]
+LIM['astra']['fx']=asfx

@@ -127,7 +127,7 @@ def viste(i,k,j,fx=True,det=None):
     ho=~(Sc|Kc|(Hc&~(nz>.3)))&(nfx<.5);n,l,st,_=cv2.connectedComponentsWithStats(ho.astype(np.uint8),connectivity=4);bo=np.zeros(n,bool);bo[np.unique(np.r_[l[0],l[-1],l[:,0],l[:,-1]])]=1;z=(st[:,4]<=(g.get('hoyo',4) if not fina else g.get('hoyo',30)))&~bo;z[0]=0;hz=z[l]
     if hz.any():n2_=np.bincount(l[d4(Sc)&hz],minlength=n);n3_=np.bincount(l[d4(Kc&Pc)&hz],minlength=n);Sc|=hz&(n2_>n3_)[l]
     if fina:
-        kk=Kc&(Pc|(e.c(ks)>.3)|(e.c(brazo)>.3));kk=comp(kk,g.get('kfin',14));s2=liso(Sc|Kc&~kk&d8(Sc),g.get('r1',3),g.get('r2',2))&~kk&(nfx<.5);Sc=s2|Sc&d4(kk)&False;Kc&=~Sc
+        kk=Kc&(Pc|(e.c(ks)>.3)|(e.c(brazo)>.3));kk=comp(kk,g.get('kfin',14));s2=liso(Sc|Kc&~kk&d8(Sc),g.get('r1',3),g['r2'](f) if callable(g.get('r2')) else g.get('r2',2))&~kk&(nfx<.5);Sc=s2|Sc&d4(kk)&False;Kc&=~Sc
         Kc=comp(Kc,g.get('kfin',14))|Kc&Pc
     else:
         kk=comp(Kc,g.get('kcel',3))|Kc&Pc;q=Kc&~kk&d8(Sc)&~Hc;Sc|=q;Kc&=kk
