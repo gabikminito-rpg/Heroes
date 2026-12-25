@@ -30,10 +30,11 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   const FS=E('FS');if(E('unlOk')('m_fair'))for(const f of FS)for(let i=0;i<f.lim;i++)act('fbuy',{k:f.k})};
  B.spend=()=>{ // reclutar
   let g=0;while((s.tix.n>=10||s.gems>=900)&&g++<60)E('pull')(10);while(s.tix.p>=1&&g++<200)E('pull')(1,1);
-  // copias y esencia
-  for(const id of own()){const o=s.own[id];while(o.c<10&&o.p>=E('cpNeed')(id)){o.p-=E('cpNeed')(id);o.c++}}
-  B.team();for(const id of s.team){const c=E('ESSC')[E('cpR')(id)];while((s.ebuy||0)<5&&(s.ess||0)>=c&&s.own[id].p<E('cpLeft')(id)){s.ess-=c;s.ebuy=(s.ebuy||0)+1;if(E('frN')(id))E('frAdd')(id,10);else s.own[id].p++}
-   const o=s.own[id];while(o.c<10&&o.p>=E('cpNeed')(id)){o.p-=E('cpNeed')(id);o.c++}}
+  // estrellas y esencia
+  for(const id of own())while(E('esSube')(id));
+  B.team();for(const id of s.team){const c=E('ESSC')[E('cpR')(id)];while((s.ebuy||0)<5&&(s.ess||0)>=c&&E('esFalta')(id)>0){s.ess-=c;s.ebuy=(s.ebuy||0)+1;s.own[id].p++}while(E('esSube')(id));}
+  // libros: lo mas barato primero, la habilidad antes que el basico
+  for(let q=0;q<90;q++){let b=null;for(const id of s.team)for(const i of[1,2,0])if(E('haPuede')(id,i)){const c=E('haPide')(id,i)*(i?1:1.6);if(!b||c<b[2])b=[id,i,c]}if(!b)break;E('haSube')(b[0],b[1])}
   // niveles parejos
   for(let q=0;q<900;q++){let b=null;for(const id of s.team)if(s.own[id].l<E('lvCap')(id)&&(!b||s.own[id].l<s.own[b].l))b=id;if(!b)break;const c=E('lvCost')(b);if(s.gold<c)break;s.gold-=c;s.own[b].l++;E('addStat')('ups')}
   // equipo, reliquias, laboratorio
@@ -54,7 +55,7 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   o.dun={};for(const [k,u] of[['gold','mazmorra'],['cores','boveda'],['gems','horda']])if(E('unlOk')(u)){let n=0;while(s.dkeys[k]>0&&n++<3){const l=(s.dl&&s.dl[k])||1;const kk=s.dkeys[k];await B.fight(()=>E('startDungeon')(k));if(s.dkeys[k]===kk)s.dkeys[k]--;o.f++}}
   if(!E('unlOk')('m_evb')){}else if(B.evd==null||B.dn%3===0){B.evd={};for(const k of E('EVK')){const r=await B.fight(()=>E('evStart')(k));B.evd[k]=r?E('evTier')(r.d):0;if(r)B.evm=Math.max(k===E('EVK')[0]?0:B.evm||0,r.d)}}else for(const k of E('EVK')){s.ess=(s.ess||0)+E('evEss')(B.evd[k],k)}
   B.claim();B.spend();B.dn=(B.dn||0)+1;
-  return Object.assign(o,{st:s.stage,team:s.team.map(i=>RD[i].n+' '+RD[i].r+' Nv'+s.own[i].l+' c'+s.own[i].c),dst:s.dst,tower:s.tower-1,hc:(s.hc||1)-1,tomo:Object.entries(s.tomo||{}).map(([k,t])=>k[0]+t.l).join(''),dl:s.dl,gold:s.gold,gems:s.gems,pulls:s.st.pulls,ess:s.ess,lab:s.lab,kills:s.dq.kills,ev:B.evm,tier:Object.values(B.evd||{}).join(''),dqc:s.dqc.length,wqc:s.wqc.length,cores:s.cores,scrap:s.scrap,eq:s.team.map(id=>E('EQSL').map(z=>{const i=E('eqIt')(id,z);return i?i.r+'+'+i.l:'-'}).join(',')).join(' '),err:B.err,n:B.n,nlim:own().filter(i=>RD[i].r==='LIM').length,nlr:own().filter(i=>RD[i].r==='LR').length,nur:own().filter(i=>RD[i].r==='UR').length})};
+  return Object.assign(o,{st:s.stage,team:s.team.map(i=>RD[i].n+' '+RD[i].r+' Nv'+s.own[i].l+' '+E('esDe')(i)+'* h'+(s.own[i].h||[1,1,1]).join('/')),dst:s.dst,lib:s.lib,tower:s.tower-1,hc:(s.hc||1)-1,tomo:Object.entries(s.tomo||{}).map(([k,t])=>k[0]+t.l).join(''),dl:s.dl,gold:s.gold,gems:s.gems,pulls:s.st.pulls,ess:s.ess,lab:s.lab,kills:s.dq.kills,ev:B.evm,tier:Object.values(B.evd||{}).join(''),dqc:s.dqc.length,wqc:s.wqc.length,cores:s.cores,scrap:s.scrap,eq:s.team.map(id=>E('EQSL').map(z=>{const i=E('eqIt')(id,z);return i?i.r+'+'+i.l:'-'}).join(',')).join(' '),err:B.err,n:B.n,nlim:own().filter(i=>RD[i].r==='LIM').length,nlr:own().filter(i=>RD[i].r==='LR').length,nur:own().filter(i=>RD[i].r==='UR').length})};
 }"""
 def play(cfg,days,maxF,off,cv=None,tag='',every=1):
     with sync_playwright() as p:

@@ -2,7 +2,7 @@
    UR, LR, Limited, Plus y Claude, y los efectos de los enemigos desde el capitulo 20 de la Campaña. Usa lo de estados.js. */
 Object.assign(EFN,{jui:.5,tor:.3,flo:.25,mal:.3,moj:.3,ven:.18,venM:5,frg:.6,dor:.25,fur:.5,ref:.8,reb:1.2,met:2,emp:.6,esp:.4,
  /* enemigos: probabilidad de poner su efecto y lo que hace cada uno */
- en:.35,enE:.5,enJ:.6,venH:.035,deb:EFN.deb,debH:.25,rob:.06,furR:.2});
+ en:.35,enE:.5,enJ:.6,venH:.035,deb:EFN.deb,debH:.25,rob:.06,furR:.15});
 Object.assign(STI,{ven:{n:'Veneno',c:'#9fe05a'},flo:{n:'Flotando',c:'#a8c8ff'},mal:{n:'Maldito',c:'#c08aff'},moj:{n:'Mojado',c:'#5ab8ff'},dor:{n:'Dormido',c:'#9fd0ff'},esp:{n:'Protección',c:'#7fc8ff'},inm:{n:'Inmune',c:'#fff0a0'},ref:{n:'Reflejo',c:'#d8e8ff'},mud:{n:'Silencio',c:'#e0b0ff'},deb:{n:'Debilitada',c:'#c8a08a'},hir:{n:'Herida',c:'#ff7a9a'},fur:{n:'Furia',c:'#ff5a3a'}});
 Object.assign(EFI,{ven:['..#####..','.#######.','.#..#..#.','.#..#..#.','.#######.','..##.##..','..#####..','..#.#.#..','.........'],
  flo:['....#....','...###...','..#####..','.#######.','....#....','...###...','..#####..','.#######.','.........'],

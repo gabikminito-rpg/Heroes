@@ -3332,7 +3332,8 @@ const ENE={
  base:{hp:28,hpG:1.17,atk:3,atkG:1.15},
  cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
  /* arranque rápido, por tramos [etapa, cuánto]: h = vida, a = golpe. En la 36 ya es la curva normal; de ahí al 440 sube un poco por el equipo de 6 piezas, y del 500 al 600 bastante más porque ya se juntan Colección, títulos, copias y tomos */
- aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.05],[120,1.1],[220,1.08],[350,1.05],[440,1.08],[500,1.2],[540,1.5],[570,1.85],[600,2.5]],a:[[1,.7],[20,.8],[36,1]]},
+ aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.05],[120,1.1],[200,1.2],[230,1.35],[300,1.45],[340,1.6],[400,2.5],[440,2.8],[480,3],[500,3.1],[540,3.3],[570,4.2],[600,6]],a:[[1,.7],[20,.8],[36,1]],
+  k:[[190,1],[300,1.2],[400,1.28],[500,1.3],[600,1.38]]},/* k: del capítulo 20 en adelante sube el tope de lo que puede quitar un golpe (el daño ya va topado, subir a no cambia nada) */
  ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
  lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
@@ -3493,7 +3494,7 @@ function bnDraw(){if(!bn)return;const t=bn.t,inn=Math.min(1,t/.18),out=t>bn.d-.3
   ctx.save();ctx.globalAlpha=a*.85;ctx.fillStyle='#17110a';ctx.fillRect(0,y-23,W,46);ctx.globalAlpha=a;ctx.fillStyle=bn.col;ctx.fillRect(0,y-23,W,2);ctx.fillRect(0,y+21,W,2);
   ctx.translate(W/2,y);ctx.scale(sc,sc);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='400 26px "Lilita One",sans-serif';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#17110a';ctx.strokeText(bn.txt,0,bn.sub?-5:0);ctx.fillStyle=bn.col;ctx.fillText(bn.txt,0,bn.sub?-5:0);
   if(bn.sub){ctx.font='700 11px "Fredoka",sans-serif';ctx.fillStyle='#fbe6a8';ctx.fillText(bn.sub,0,14)}ctx.restore()}
-const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M;return e.atk/(1+e.atk/c)};
+const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M*(EFEN&&mode==='boss'?ajK(ENE.aj.k,s.stage):1);return e.atk/(1+e.atk/c)};
 const goldKill=()=>.48*goldCv()*goldMult()*DFM[DFV].r;
 const stDmg=id=>{const r=RD[id],o=s.own[id]||{l:1,c:0};return r.atk*1.15**(Math.min(o.l,40)-1)*1.05**Math.max(0,o.l-40)*(1+.05*o.c)*atkMult()*(1+wpnB(id)+pkSum('atk',id))};
 const lvCost=id=>40*1.2**(s.own[id].l-1)*Math.min(ENE.lv.m,ENE.lv.x**Math.max(0,s.own[id].l-ENE.lv.n))*(RD[id].r==='LIM'?4:RD[id].r==='LR'?3:RD[id].r==='UR'?2:RD[id].r==='SSR'?1.5:RD[id].r==='SR'?1.2:1);
@@ -11750,7 +11751,7 @@ const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL
    UR, LR, Limited, Plus y Claude, y los efectos de los enemigos desde el capitulo 20 de la Campaña. Usa lo de estados.js. */
 Object.assign(EFN,{jui:.5,tor:.3,flo:.25,mal:.3,moj:.3,ven:.18,venM:5,frg:.6,dor:.25,fur:.5,ref:.8,reb:1.2,met:2,emp:.6,esp:.4,
  /* enemigos: probabilidad de poner su efecto y lo que hace cada uno */
- en:.35,enE:.5,enJ:.6,venH:.035,deb:EFN.deb,debH:.25,rob:.06,furR:.2});
+ en:.35,enE:.5,enJ:.6,venH:.035,deb:EFN.deb,debH:.25,rob:.06,furR:.15});
 Object.assign(STI,{ven:{n:'Veneno',c:'#9fe05a'},flo:{n:'Flotando',c:'#a8c8ff'},mal:{n:'Maldito',c:'#c08aff'},moj:{n:'Mojado',c:'#5ab8ff'},dor:{n:'Dormido',c:'#9fd0ff'},esp:{n:'Protección',c:'#7fc8ff'},inm:{n:'Inmune',c:'#fff0a0'},ref:{n:'Reflejo',c:'#d8e8ff'},mud:{n:'Silencio',c:'#e0b0ff'},deb:{n:'Debilitada',c:'#c8a08a'},hir:{n:'Herida',c:'#ff7a9a'},fur:{n:'Furia',c:'#ff5a3a'}});
 Object.assign(EFI,{ven:['..#####..','.#######.','.#..#..#.','.#..#..#.','.#######.','..##.##..','..#####..','..#.#.#..','.........'],
  flo:['....#....','...###...','..#####..','.#######.','....#....','...###...','..#####..','.#######.','.........'],
