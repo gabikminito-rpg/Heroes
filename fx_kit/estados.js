@@ -61,7 +61,7 @@ function efLimpia(L,m){let q=0;for(const h of efViv()){const o=EVS[h];if(!o)cont
   if(e.vault||e.cap){efLab(e,'RESISTE','#cfd6e6');return}
   e.slow=0;tbSet(e,(tbGet(e)||0)+EFN.jefe*1e4/tbSpd(e));efLab(e,'¡RETRASADO!','#a8c8ff')}}
 /* ---- cuentas: los efectos bajan cuando su dueño termina su turno ---- */
-function efBaja(x){if(!x)return;const h=tbIsH(x),E=h?HB[x]:x.ef;if(!E)return;for(const k in E){if(k==='pri'||k==='prov'||k==='ctr'||k==='bom')continue;if(--E[k].n<=0){if(h)delete E[k];else efQuita(x,k)}}}
+function efBaja(x){if(!x)return;const h=tbIsH(x),E=h?HB[x]:x.ef;if(!E)return;for(const k in E){if(['pri','prov','ctr','bom','ref','dor'].includes(k))continue;if(--E[k].n<=0){if(h)delete E[k];else efQuita(x,k)}}}
 {const p0=tbPick;tbPick=function(){const a=TB.efp;TB.efp=null;if(a)efBaja(a);const b=p0();if(!b)return b;TB.efp=b;
   if(tbIsH(b)){const E=HB[b];if(E){delete E.pri;delete E.prov;delete E.ctr;if(E.reg&&hhAlive(b)&&HH[b]<hhMax(b)){const g=Math.min(hhMax(b)-HH[b],hhMax(b)*EFN.reg);HH[b]+=g;hp=hhSum();BST.hl+=g;hbLab(b,'+'+fmt(g),'#7fe3a8')}}return b}
   for(const o of [b]){const E=o.ef;if(!E)break;
@@ -94,7 +94,7 @@ const efFoe=()=>tbOn()&&TB.cur&&typeof TB.cur==='object'&&!TB.cur.dead?TB.cur:nu
   if(E.ceg&&Math.random()<(efJefe(e)?EFN.cegJ:EFN.ceg)){hbLab(id,'¡FALLA!','#cfd6e6');return 0}
   if(B&&B.esq){delete B.esq;hbLab(id,'¡ESQUIVA!',0,'esq');return 0}
   if(E.dom)d*=1-EFN.dom;d=e0(id,d);
-  if(d>0&&d<HH[id]&&B&&B.ctr&&B.ctr.e!==TB.clk){B.ctr.e=TB.clk;LX(.12,()=>{if(e.dead||!hhAlive(id))return;hbLab(id,'¡CONTRAATACA!',0,'ctr');pxImp(e,LR_C[id]||'#fff',6);hitBy=id;hit(e,stDmg(id)*EFN.ctr,false)})}
+  if(d>0&&d<HH[id]&&B&&B.ctr&&B.ctr.e!==TB.clk){B.ctr.e=TB.clk;LX(.12,()=>{if(e.dead||!hhAlive(id))return;hbLab(id,'¡CONTRAATACA!',0,'ctr');pxImp(e,LR_C[id]||'#fff',6);hitBy=id;hit(e,stDmg(id)*EFN.ctr*(B.ctr&&B.ctr.cr?2:1),!!(B.ctr&&B.ctr.cr))})}
   return d}}
 /* ensordecido: sus golpes no ponen efectos */
 {const v0=evHitHeroes;evHitHeroes=function(e){if(!(e.ef&&e.ef.sil))return v0.apply(this,arguments);const b=JSON.stringify(EVS);v0.apply(this,arguments);for(const k in EVS)delete EVS[k];Object.assign(EVS,JSON.parse(b))}}
@@ -109,7 +109,7 @@ const efQuema=(e,id)=>{e.brn=2+haDu();e.bnd=Math.round(stDmg(id)*EFN.brn*2);e.bn
  efSangra=(e,id)=>{e.bld=2+haDu();e.bdd=Math.round(stDmg(id)*EFN.bld*2);e.bby=id;efLab(e,'¡SANGRADO!','#ff3a4a','bld')},
  efDel=(e,q)=>{tbSet(e,(tbGet(e)||0)+(q||.6)*1e4/tbSpd(e));efLab(e,'¡RETRASADO!','#a8c8ff')},
  efMark=(e,id)=>{e.mk=2+haDu();e.mkb=id;e.mkp=0;efLab(e,'¡MARCADO! +30%','#ffd23f','mk')},
- efPlata=e=>{let q=0;for(const k of['esc','esh','era'])if(e[k]>0){e[k]=0;q=1}if(q)efLab(e,'¡SIN MEJORAS!','#e8f0ff')};
+ efPlata=e=>{let q=0;for(const k of['esc','esh','era'])if(e[k]>0){e[k]=0;q=1}if(e.ef&&e.ef.esp){delete e.ef.esp;q=1}if(e.fu>0){e.fu=0;q=1}if(q)efLab(e,'¡SIN MEJORAS!','#e8f0ff')};
 const EFSK={/* a un enemigo, al terminar la Habilidad */
  kiko:efMark,yuzu:lrFrz,brasa:lrFrz,coral:lrFrz,hogaza:urStun,
  sora:(e,id)=>{efDel(e);ef(e,'pes',2,id)},anzuelo:e=>{lPull([e],feet(0).x+90,.5);efDel(e)},clic:(e,id)=>{efDel(e);ef(e,'ceg',2,id)},faro:(e,id)=>{efDel(e);ef(e,'ceg',2,id)},
@@ -124,16 +124,17 @@ const efPrisa=id=>{hb(id,'pri',99);TB.av[id]=(tbGet(id)||0)*EFN.prisa};
 const EFMU={/* a cada enemigo que toca */tama:(e,id)=>ef(e,'ele',2,id),rin:(e,id)=>ef(e,'sil',1,id),confeti:(e,id)=>ef(e,'conf',1,id,{d:stDmg(id)*2})};
 const EFAL={/* al equipo */nori:id=>hb(id,'prov',99),aurelia:id=>hb(id,'prov',99),flora:()=>efViv().forEach(h=>hb(h,'reg',3)),girasol:()=>efViv().forEach(h=>hb(h,'sol',1)),
  moka:()=>efViv().forEach(h=>{hbLab(h,'¡CAFEÍNA!','#ffc890','pri');if(tbGet(h)!=null)TB.av[h]=tbGet(h)*EFN.cafe}),
- curita:()=>efLimpia(['bld','brn'],2),lumina:()=>efLimpia(EFMAL,1),mariposa:()=>{const h=efViv().sort((a,b)=>HH[a]/hhMax(a)-HH[b]/hhMax(b))[0];if(h)hb(h,'esq',3)},mika:()=>{}};
+ curita:()=>efLimpia(['bld','brn','ven'],3),lumina:()=>efLimpia(EFMAL,1),mariposa:()=>{const h=efViv().sort((a,b)=>HH[a]/hhMax(a)-HH[b]/hhMax(b))[0];if(h)hb(h,'esq',3)},mika:()=>{}};
 const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL),'cromo','paleta']);
 /* mio: a quien si le puede fallar el efecto (las que curan o marcan no fallan) */Object.assign(ESH,{mio:(L=>id=>L.has(id))(new Set('yuzu,brasa,coral,hogaza,sora,clic,faro,roxy,tomo,arcana,disco,circa,tama,rin,confeti,reloja'.split(','))),n:efNum,dur:(L=>id=>L.has(id))(new Set('sora,clic,faro,roxy,tomo,estela,kiko,arcana,disco,flecha,chispa,circa,aguja,tama,rin,confeti,flora,girasol'.split(',')))});
 /* tiempos de cada Habilidad (los mismos de antes) */
 {const O={pip:{mid:1,H:[.2]},kiko:{mid:1,H:[.75]},yuzu:{mid:1,H:[.6]},sora:{H:[.8]},roxy:{mid:1,H:[.4]},cronia:{H:[.8]},tomo:{mid:1,H:[.9]},brasa:{mid:1,H:[.8]},vesper:{mid:1,H:[.4]},estela:{mid:1,H:[.9]},faro:{mid:1,H:[.4]},dojo:{mid:1,H:[.4]},disco:{mid:1,fps:12,H:[.58,1.25]},hogaza:{mid:1,H:[.45]},arcana:{mid:1,H:[.8]},anzuelo:{mid:1,H:[.5]},flecha:{mid:1,fps:12,H:[.67,1.42]},reloja:{mid:1,H:[.7]},coral:{mid:1,H:[.6]},clic:{mid:1,H:[.6]},aguja:{mid:1,H:[.35,.9]},chispa:{mid:1,H:[.5]},circa:{mid:1,H:[.45]}};
- for(const id in O)LMX[id].sk=(i,h)=>lrOne(h,Object.assign({},O[id],{fin:e=>EFSK[id](e,id)}));
+ /* los clones de la Cruzada leen los tiempos del texto de la funcion: se deja el de antes */const tx=(id,f)=>{const a=String(LMX[id].sk);f.toString=()=>a;LMX[id].sk=f};
+ for(const id in O)tx(id,(i,h)=>lrOne(h,Object.assign({},O[id],{fin:e=>EFSK[id](e,id)})));
  const pre={brasa:()=>efLimpia(['brn'],1),dojo:id=>LX(.5,()=>hb(id,'ctr',99)),pip:id=>LX(.5,()=>efPrisa(id))};
  /* Pip y Akemi se ponen su efecto aunque el golpe mate */
- for(const id of ['dojo','pip'])LMX[id].sk=(i,h)=>{if(!tbFoes().length)return;lrOne(h,O[id]);pre[id](h)};
- {const b=LMX.brasa.sk;LMX.brasa.sk=(i,h)=>{b(i,h);LX(.8,pre.brasa)}}
+ for(const id of ['dojo','pip'])tx(id,(i,h)=>{if(!tbFoes().length)return;lrOne(h,O[id]);pre[id](h)});
+ {const b=LMX.brasa.sk;tx('brasa',(i,h)=>{b(i,h);LX(.8,pre.brasa)})}
  {const v=LMX.vesper.sk;LMX.vesper.sk=v}
  const l0=lHit;lHit=function(id,e){const r=l0.apply(this,arguments);if(r&&EFMU[id]&&tbOn()&&TB.cur===id&&TB.k==='sk'&&!e.dead)EFMU[id](e,id);return r};
  const n0=nsCast;nsCast=function(i,id){const r=n0(i,id);if(NSN&&EFAL[id]&&tbOn())LX(.35,()=>EFAL[id](id));return r}}
@@ -142,7 +143,7 @@ const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL
  const X={pip:['Prisa: su siguiente turno llega antes.','320% + prisa'],nori:['Provoca: hasta su siguiente turno los enemigos le pegan a ella.','Escudo + provoca'],kiko:['','Marca +30%'],
  yuzu:['Congelar puede fallar '+C+'; a los jefes solo los retrasa.','Daño + congela'],tama:['Electriza 2 turnos '+D+': '+efPc(EFN.ele)+' del daño que recibe salta a otro enemigo.','2 golpes + electriza'],mika:['',''],
  brasa:['Además apaga las quemaduras del equipo. Congelar puede fallar '+C+'; a los jefes solo los retrasa.','Congela + apaga fuego'],flora:['','Cura 8% + regenera'],confeti:['Confunde 1 turno '+D+': puede pegarle a los suyos. No funciona con jefes grandes.','3 pelotas + confunde'],
- girasol:['Sol: +'+efPc(EFN.sol)+' de probabilidad crítica a todas en su siguiente turno.','+25% daño + crítico'],curita:['Quita el sangrado y las quemaduras del equipo.','Cura 15% + venda'],hogaza:['Aturdir puede fallar '+C+'; a los jefes solo los retrasa.','Daño + aturde'],
+ girasol:['Sol: +'+efPc(EFN.sol)+' de probabilidad crítica a todas en su siguiente turno.','+25% daño + crítico'],curita:['Quita el sangrado, el veneno y las quemaduras del equipo.','Cura 15% + venda'],hogaza:['Aturdir puede fallar '+C+'; a los jefes solo los retrasa.','Daño + aturde'],
  anzuelo:['','Jala + retrasa'],moka:['Cafeína: el siguiente turno de todas llega antes.','+25% daño + rapidez'],clic:['Ciega 2 turnos '+D+': puede fallar sus golpes.','Retrasa + ciega'],aguja:['Cose al enemigo con otro 2 turnos: '+efPc(EFN.cos)+' del daño de uno le llega al otro.','2 puntadas + cose'],
  chispa:['Quema 2 turnos.','260% + quema'],mariposa:['La heroína con menos vida esquiva el siguiente golpe.','Cura 14% + esquiva'],
  sora:['Lo deja pesado 2 turnos '+D+': es más lento.','Retrasa + pesadez'],rin:['Ensordece 1 turno '+D+': no puede poner efectos.','2 golpes + ensordece'],aurelia:['Provoca: hasta su siguiente turno los enemigos le pegan a ella.','Escudo + provoca'],

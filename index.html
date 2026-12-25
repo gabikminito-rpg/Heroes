@@ -3422,7 +3422,7 @@ const hhAlive=id=>!(HH[id]<=0);
 function hhSum(){let v=0;for(const id of hhT())v+=Math.max(0,HH[id]);return v}
 function hhSync(){const t=hhT(),M=maxHp();if(!t.length)return;for(const id of t){const m=hhMax(id);if(HH[id]==null||HH[id]>m)HH[id]=m}
   if(hp>=M-1e-6){for(const id of t)HH[id]=hhMax(id);return}
-  let d=hp-hhSum();if(d>1e-6){try{if(TB.ph==='act'&&tbIsH(TB.cur)&&tbOn())d*=1+(eqTot(TB.cur).heal||0)/100}catch(e){}const L=t.filter(hhAlive);let mi=0;for(const id of L)mi+=hhMax(id)-HH[id];if(mi>0){const k=Math.min(1,d/mi);for(const id of L)HH[id]+=(hhMax(id)-HH[id])*k}}
+  let d=hp-hhSum();if(d>1e-6){try{if(TB.ph==='act'&&tbIsH(TB.cur)&&tbOn())d*=1+(eqTot(TB.cur).heal||0)/100}catch(e){}const L=t.filter(hhAlive);let mi=0;for(const id of L)mi+=hhMax(id)-HH[id];if(mi>0){const k=Math.min(1,d/mi);for(const id of L)HH[id]+=(hhMax(id)-HH[id])*k*(EFEN&&EVS[id]&&EVS[id].hir>0?.5:1)}}
   else if(d<-1e-6){let r=-d;for(const id of t.filter(hhAlive).sort((a,b)=>HH[b]-HH[a])){const x=Math.min(r,HH[id]);HH[id]-=x;r-=x;if(r<=0)break}}
   hp=hhSum()}
 function hhDraw(){if(!tbOn())return;s.team.forEach((id,i)=>{if(!id||!RD[id]||HH[id]==null)return;const f=feet(i),m=hhMax(id),q=Math.max(0,Math.min(1,HH[id]/m)),w=34,x=Math.round(f.x-w/2),y=Math.round(f.y+5);
@@ -3528,11 +3528,11 @@ const EQTS=Object.keys(EQT),EQNM={};EQTS.forEach((k,y)=>EQT[k].p.forEach((n,x)=>
 const eqSet=it=>EQT[EQNM[it.nm].k],eqBT=(k,i)=>{const [q,v]=EQT[k].b[i];return q==='shd'?`Escudo de ${v}% de su vida al empezar`:q==='first'?`Primer ataque a cada enemigo +${v}%`:q==='loot'?`${v}% de ganar otra pieza`:q==='regt'?`Cura ${v}% al equipo en su turno`:`${EQK[q]} +${v}%${i&&EQT[k].b[0][0]===q?' más':''}`};
 /* principal: v[rareza] x (1+.1 por nivel). Atributos extra: valor de cada tirada */
 const EQV={red:[1,1.7,2.8,5,8],crit:[1,1.8,3.2,6,10],cd:[.4,.7,1.2,2,3.4],cdmg:[2,4,7,12,20],atk:[1.6,2.8,5,9,14],hp:[1,1.7,2.8,5,8],heal:[.8,1.6,2.8,5,8],res:[3,5,8,12,16]},EQVA={cdmg:[2,4,7,12,20],boss:[2,3,5,8,14],sk:[2,3.5,6,10,16],ult:[2,3.5,6,10,16],heal:[1.2,2.4,4.2,7.2,12],gold:[3,6,10,16,26],hp:[1,1.7,2.8,5,8]};
-/* qué principal puede salir en cada espacio (arma = ataque y casco = vida, siempre). EQRES: la Resistencia a efectos sale hasta que los enemigos tengan efectos (capítulo 20) */
-const EQRES=0,EQMN={c:['red','hp','atk','res'],g:['crit','cdmg','heal','atk'],b:['cd','atk','hp','res'],a:['cdmg','boss','sk','ult','heal']},eqMn=sl=>EQMN[sl].filter(k=>EQRES||k!=='res');
+/* qué principal puede salir en cada espacio (arma = ataque y casco = vida, siempre). la Resistencia a efectos sale desde el capítulo 19, un poco antes de que los enemigos tengan efectos */
+EQMN={c:['red','hp','atk','res'],g:['crit','cdmg','heal','atk'],b:['cd','atk','hp','res'],a:['cdmg','boss','sk','ult','heal']},eqMn=sl=>EQMN[sl].filter(k=>s.stage>180||k!=='res');
 /* la Bufanda siempre cura al equipo cada ronda */
 const EQRG={reg:[.6,1.1,1.8,2.7,4.2]};
-const EQR={atk:[.4,.6,.9,1.4,2.4],hp:[.3,.4,.7,1.1,1.8],crit:[.4,.6,1,1.4,2],cdmg:[.8,1.2,1.8,2.8,4.5],cd:[.15,.2,.3,.45,.7],boss:[.5,.8,1.2,2,3.2],gold:[.6,1,1.6,2.6,4],heal:[.5,.8,1.3,2,3.2],red:[.2,.3,.5,.8,1.3],res:[.6,1,1.5,2.4,3.6]},EQN=[0,1,2,3,4],eqRK=()=>Object.keys(EQR).filter(k=>EQRES||k!=='res');
+const EQR={atk:[.4,.6,.9,1.4,2.4],hp:[.3,.4,.7,1.1,1.8],crit:[.4,.6,1,1.4,2],cdmg:[.8,1.2,1.8,2.8,4.5],cd:[.15,.2,.3,.45,.7],boss:[.5,.8,1.2,2,3.2],gold:[.6,1,1.6,2.6,4],heal:[.5,.8,1.3,2,3.2],red:[.2,.3,.5,.8,1.3],res:[.6,1,1.5,2.4,3.6]},EQN=[0,1,2,3,4],eqRK=()=>Object.keys(EQR).filter(k=>s.stage>180||k!=='res');
 const eq1=v=>Math.round(v*10)/10;
 const itPow=it=>Math.round(RAR[it.r].p*(1+.1*it.l));
 const eqMK=it=>it.sl==='w'?'atk':it.sl==='h'?'hp':it.m||({c:'red',g:'crit',b:'cd'})[it.sl]||'cdmg';
@@ -4731,7 +4731,7 @@ function tbReset(){tmReset();buffN=0;porN=0;TB.shd=0;TB.ap=TBA0;TB.av={};{const 
 function tbReg(){const p=pkSum('reg');if(!(p>0)||!(hp>0))return;const h0=hp;hp=Math.min(maxHp(),hp+maxHp()*p);const g=hp-h0;if(g<1)return;BST.hl+=g;s.team.forEach((h,j)=>{if(!h||!hhAlive(h))return;const f=feet(j);fx.push({k:'ring',x:f.x,y:f.y-20,r:9,t:.5,c:'#7fe3a8'})});const f=feet(0);nums.push({x:Math.max(f.x+30,84),y:f.y-76,t:1.1,txt:'+'+fmt(g)+' VIDA',c:'#7fe3a8'})}
 function tbStart(){TB.t=0;if(HC&&hcTurn())return;if(!tbFoes().length){TB.ph='wait';TB.cur=null;tbUI(1);return}const k=tmNext()||tbPick();TB.cur=k;
   const r=TB.clk<150?1:2+Math.floor((TB.clk-150)/100);if(r!==TB.rnd){TB.rnd=r;tbReg();if(TB.R){timer=TB.T0*Math.max(0,1-(r-1)/TB.R);if(r>TB.R)timer=0}}
-  if(tbIsH(k)){if(TTN)ttTurn();if((EVB||TTN||CRB||MUB)&&evHT(k))return;TB.ph='hero';eqTurn(k);if(TB.sg>0)TB.sg--;TB.cd=TB.cd||{};if(TB.cd[k]>0)TB.cd[k]--;if(twOn('sello'))TB.cd[k]=99;if(buffN>0)buffN--;if(porN>0)porN--;if(TB.shd===k)TB.shd=0;for(const e of foes)if(e.mk>0&&(e.mkb||'kiko')===k)e.mk--}else if(k.stun>0){k.stun--;k.slp=0;fx.push({k:'ring',x:k.x,y:k.y,r:16,t:.7,c:'#a8d8ff'});TB.ph='act';TB.t=0;TB.cur=k;return tbStart()}else{if(k.bld>0&&!k.dead){k.bld--;hitBy=k.bby||'rider';hit(k,Math.max(1,k.bdd||1),false);nums.push({x:k.x,y:k.y-62,t:.9,txt:'¡SANGRADO!',c:'#ff3a4a',big:1});if(k.dead||k.hp<=0){TB.ph='act';TB.t=0;return tbStart()}}if(k.brn>0&&!k.dead){k.brn--;hitBy=k.bnby||'garra';hit(k,Math.max(1,k.bnd||1),false);const fr=k.bnby==='garra'&&grFr();fr?pxImp(k,'#bfeaff',5):fxFire(k.x,k.y,.8);nums.push({x:k.x,y:k.y-62,t:.9,txt:k.bmt?'¡BOOM!':fr?'¡FRÍO!':'¡QUEMADURA!',c:fr?'#8fdcff':'#ff8a3d',big:1});k.bmt=0;if(k.dead||k.hp<=0){TB.ph='act';TB.t=0;return tbStart()}}TB.ph='foe';tmFoeT();if(k.dg){if(HC)hcGo(k);else dgGo(k,dgPick(k))}if(k.kb)kbTurn(k);if(k.hr)crGo(k);else if(!tbSp(k)&&k.atk)tbLn(k)}tbUI(1)}
+  if(tbIsH(k)){if(TTN)ttTurn();if(evOn()&&evHT(k))return;TB.ph='hero';eqTurn(k);if(TB.sg>0)TB.sg--;TB.cd=TB.cd||{};if(TB.cd[k]>0)TB.cd[k]--;if(twOn('sello'))TB.cd[k]=99;if(buffN>0)buffN--;if(porN>0)porN--;if(TB.shd===k)TB.shd=0;for(const e of foes)if(e.mk>0&&(e.mkb||'kiko')===k)e.mk--}else if(k.stun>0){k.stun--;k.slp=0;fx.push({k:'ring',x:k.x,y:k.y,r:16,t:.7,c:'#a8d8ff'});TB.ph='act';TB.t=0;TB.cur=k;return tbStart()}else{if(k.bld>0&&!k.dead){k.bld--;hitBy=k.bby||'rider';hit(k,Math.max(1,k.bdd||1),false);nums.push({x:k.x,y:k.y-62,t:.9,txt:'¡SANGRADO!',c:'#ff3a4a',big:1});if(k.dead||k.hp<=0){TB.ph='act';TB.t=0;return tbStart()}}if(k.brn>0&&!k.dead){k.brn--;hitBy=k.bnby||'garra';hit(k,Math.max(1,k.bnd||1),false);const fr=k.bnby==='garra'&&grFr();fr?pxImp(k,'#bfeaff',5):fxFire(k.x,k.y,.8);nums.push({x:k.x,y:k.y-62,t:.9,txt:k.bmt?'¡BOOM!':fr?'¡FRÍO!':'¡QUEMADURA!',c:fr?'#8fdcff':'#ff8a3d',big:1});k.bmt=0;if(k.dead||k.hp<=0){TB.ph='act';TB.t=0;return tbStart()}}TB.ph='foe';tmFoeT();if(k.dg){if(HC)hcGo(k);else dgGo(k,dgPick(k))}if(k.kb)kbTurn(k);if(k.hr)crGo(k);else if(!tbSp(k)&&k.atk)tbLn(k)}tbUI(1)}
 function tbBusy(id){if(HCZ)return true;const S=hs(id);return S.m!==0||ovs.length||CDH.length||shots.some(b=>b.by===id)||ults.length||late.length||UXA.length||LXQ.length||!!eyeA}
 function tbDo(k){if(!tbOn()||TB.ph!=='hero')return;const id=TB.cur,i=s.team.indexOf(id);if(i<0)return tbStart();if(k==='tm'){tmUse();return}
   haAct(id,k);TB.na=(TB.na||0)+1;TB.cd=TB.cd||{};if(k==='sk'&&(TB.cd[id]||0)>0)return;if(k==='ult'&&!(HU(id)&&(TB.uc[id]||0)>=TBU))return;
@@ -4937,7 +4937,7 @@ function lrTeam(i,id,back,at,fn){ovU=i;cutStart(i,id);lrPose(id,3,()=>{pxTeam(id
 function pxTeam(id,back){{const k='px_'+id+'_u',m=VX[k],c=pxSc(),F=s.team.map((h,j)=>h?feet(j):null).filter(Boolean),x=Math.max(F.reduce((v,f)=>v+f.x,0)/F.length,m.ax*c-24);(back?pxBk:pxFx)(k,x,Math.max(...F.map(f=>f.y))+6,{sc:c});lrHold(k)}}
 function lrAlly(i,id,back,at){lrPose(id,2,()=>{s.team.forEach((h,j)=>{if(!h||tbOn()&&!hhAlive(h))return;const f=feet(j);(back?pxBk:pxFx)('px_'+id+'_s',f.x,f.y+2,{sc:1})});lrHold('px_'+id+'_s');LX(at,()=>{NSN=1;try{nsCast(i,id)}finally{NSN=0}})},ART[id].mel)}
 /* habilidad a un enemigo */
-function lrOne(id,o){const a=tbFoes();if(!a.length)return;const q=nsk(id);lrPose(id,2,()=>{const S=hs(id),e=ART[id].mel&&S.tg&&!S.tg.dead?S.tg:q.full&&tbFoes().find(e=>e.hp>=e.max*.99)||CRB&&crTgt()||tbFoes().reduce((m,e)=>!m||e.hp>m.hp?e:m,null);if(!e)return;const fm=q.full&&e.hp>=e.max*.99?q.full:1;pxFx('px_'+id+'_s',()=>e.x+(e.pl||0),o.mid?e.y:footY(e)+3,{sc:1,fps:o.fps});lrHold('px_'+id+'_s');
+function lrOne(id,o){const a=tbFoes();if(!a.length)return;const q=nsk(id);lrPose(id,2,()=>{const S=hs(id),e=efObj(id)||ART[id].mel&&S.tg&&!S.tg.dead?S.tg:q.full&&tbFoes().find(e=>e.hp>=e.max*.99)||CRB&&crTgt()||tbFoes().reduce((m,e)=>!m||e.hp>m.hp?e:m,null);if(!e)return;const fm=q.full&&e.hp>=e.max*.99?q.full:1;pxFx('px_'+id+'_s',()=>e.x+(e.pl||0),o.mid?e.y:footY(e)+3,{sc:1,fps:o.fps});lrHold('px_'+id+'_s');
   o.H.forEach((t,k)=>LX(t,()=>{shk=Math.max(shk,.5);lHit(id,e,q.m*fm,q.cc);pxImp(e,LR_C[id],4)}));if(o.fin)LX(o.H[o.H.length-1]+(o.d||.02),()=>{if(!e.dead)o.fin(e)})})}
 const lrFrz=e=>{if(lOk(e))e.slow=4;lStun(e,'¡CONGELADO!','#a8d8ff')},lrBind=e=>{if(lOk(e))e.slow=4;lStun(e,'¡ATRAPADO!','#a8e070')},lrMark=e=>{e.mk=2;e.mkb=tbIsH(TB.cur)?TB.cur:'kiko';lLab(e,'¡MARCADO! +30%','#ffd23f')},lrDelay=e=>{tbSet(e,tbGet(e)+.6*1e4/tbSpd(e));lLab(e,'¡RETRASADO!','#a8c8ff')};
 /* jalon de verdad: giran alrededor del hoyo, se los traga y la explosion (segundo B) los avienta a su lugar. Jefes: solo se arrastran y tiemblan */
@@ -5435,7 +5435,7 @@ const EVD={
 const EVTC={einstein:['#c8f6ff','#4ad8ff','#3a2a9a','#6fdcff','#7a4dff','#9ff1ff','#c9a8ff'],zeus:['#fff4b0','#ffc21f','#9a5a00','#ffd23f','#ffd23f','#ffe27a','#9fc4ff'],newton:['#f0dcff','#b07aff','#5a1a8a','#c79bff','#ff4d5e','#ffb0c0','#ff7a8a']};
 const EVTR=[2e6,1e7,4e7,1.5e8,6e8],EVES=[1,2,2,3,4];/* tramos de daño fijos, iguales para todos, y esencia por tramo; cada tramo se cobra una vez al día por jefe */
 const EVTRY=3,EVSEQ=['a1','a2','a3','a1','a4','ult'];
-let EVB=null;const EVS={};const EVBXC={};const EVBXP={einstein:['#2a1d55','#6a4dd0','#2c2060','60,40,120'],zeus:['#3a3a66','#d8c890','#cec8bc','206,200,192'],newton:['#30225a','#5a9a5a','#468046','70,120,70']};
+let EVB=null;const EVS={};let EFEN=0,efObj=()=>null;const evOn=()=>EVB||TTN||CRB||MUB||EFEN&&mode==='boss';/* EFEN: efectos de los enemigos en la Campaña (estados2.js) */const EVBXC={};const EVBXP={einstein:['#2a1d55','#6a4dd0','#2c2060','60,40,120'],zeus:['#3a3a66','#d8c890','#cec8bc','206,200,192'],newton:['#30225a','#5a9a5a','#468046','70,120,70']};
 function evBX(k){if(!EVBXC[k]){const f=new Image();f.src=EVD[k].bg;const P=EVBXP[k];EVBXC[k]={s:f,g:f,f,c1:P[0],c2:P[1],gr:P[2],fog:P[3],px:1}}return EVBXC[k]}
 const evDot=()=>{try{const S=evSt();return EVK.some(k=>S.tr[k]>0)}catch(e){return false}};
 for(const k of EVK){const N=EVN[k],M={},dur={},hit={},mul={},hits={};
@@ -5476,8 +5476,8 @@ function evHT(id){const o=EVS[id];if(!o)return false;const j=s.team.indexOf(id),
 function evPull(i,x,y){if(!EVB||EVB.k!=='einstein')return 0;const e=foes[0];if(!e||!e.evb||e.dgs!=='a4')return 0;const r=e.rt,ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
   const p=ss(.8,1.25,r)*(1-ss(1.85,2.55,r));if(p<=0)return 0;const hx=e.x-205,hy=e.y-44,w=Math.sin(r*30+i*2)*3*p;/* hacia el centro del agujero de gusano */
   return[(hx-x)*.55*p+w,(hy-y)*.55*p]}
-const evSpd=id=>(EVB||TTN||CRB||MUB)&&EVS[id]&&EVS[id].slow>0?.72:1;
-const evVul=id=>(EVB||TTN||CRB||MUB)&&EVS[id]&&EVS[id].vul>0?1.35:1;
+const evSpd=id=>evOn()&&EVS[id]&&EVS[id].slow>0?.72:1;
+const evVul=id=>evOn()&&EVS[id]&&EVS[id].vul>0?1.35:1;
 function evDmg(e,d){if(!EVB||EVB.done)return;EVB.dmg+=d;const n=evTier(EVB.dmg);if(n>EVB.tier){EVB.tier=n;const es=evEss(n,EVB.k)-evEss(n-1,EVB.k);banner('¡TRAMO '+n+'!','#ffd23f',n>EVB.dt?'+'+es+' esencia':'ya cobrado hoy');SFX.play('reward');if(e.dgs==='idle'||e.dgs==='hit')dgGo(e,'ko')}
   else if(e.dgs==='idle'&&Math.random()<.5)dgGo(e,'hit')}
 function evEnd(win){if(!EVB)return false;if(EVB.done)return true;const E=EVB;E.done=1;const k=E.k,S=evSt(),n=evTier(E.dmg),d0=Math.min(n,S.dt[k]||0),es=evEss(n,k)-evEss(d0,k),rec=E.dmg>(S.best[k]||0);S.dt[k]=Math.max(S.dt[k]||0,n);
@@ -6273,7 +6273,7 @@ function stG(g,k,x,y,z){const D=STI[k];if(!D)return;const r=z*.22;g.save();g.tra
   else if(k==='vul'){P([6,9.5,9.5,5.5,7.3,5.5,7.3,2.5,4.7,2.5,4.7,5.5,2.5,5.5])}
   g.restore()}
 const STIU={};function stU(k){if(!STIU[k]){const c=document.createElement('canvas');c.width=c.height=36;stG(c.getContext('2d'),k,0,0,36);STIU[k]=c.toDataURL()}return STIU[k]}
-let stOf=x=>{const L=[];if(tbIsH(x)){if(buffN>0)L.push(['anim',buffN]);if(porN>0)L.push(['aren',porN]);if(TB.shd)L.push(['esc',0]);if(TB.sg>0)L.push(['sg',Math.ceil(TB.sg/Math.max(1,ttLive().length))]);if(x==='garra'&&TB.gr===1)L.push(['gr',0]);if(TTN&&ttMk(x))L.push(['mm',0]);if(tmBf(x))L.push(['bf',TB.bf[x].n]);if(tmTn()&&TB.tn.id===x)L.push(['tn',TB.tn.n]);if(TTN){const te=ttE();if(te&&te.tk==='ovillo'&&te.hilo.length>1&&te.hilo.includes(x))L.push(['hilo',0]);if(te&&te.tk==='brigid'&&te.duel===x)L.push(['duel',0])}{const o=(EVB||TTN||CRB||MUB)&&EVS[x];if(o){if(o.slp>0)L.push(['slp',o.slp]);if(o.bld>0)L.push(['bld',o.bld]);if(o.stun>0)L.push(['stun',o.stun]);if(o.slow>0)L.push(['slow',o.slow]);if(o.vul>0)L.push(['vul',o.vul]);if(o.brn>0)L.push(['brn',o.brn])}}}
+let stOf=x=>{const L=[];if(tbIsH(x)){if(buffN>0)L.push(['anim',buffN]);if(porN>0)L.push(['aren',porN]);if(TB.shd)L.push(['esc',0]);if(TB.sg>0)L.push(['sg',Math.ceil(TB.sg/Math.max(1,ttLive().length))]);if(x==='garra'&&TB.gr===1)L.push(['gr',0]);if(TTN&&ttMk(x))L.push(['mm',0]);if(tmBf(x))L.push(['bf',TB.bf[x].n]);if(tmTn()&&TB.tn.id===x)L.push(['tn',TB.tn.n]);if(TTN){const te=ttE();if(te&&te.tk==='ovillo'&&te.hilo.length>1&&te.hilo.includes(x))L.push(['hilo',0]);if(te&&te.tk==='brigid'&&te.duel===x)L.push(['duel',0])}{const o=evOn()&&EVS[x];if(o){if(o.slp>0)L.push(['slp',o.slp]);if(o.bld>0)L.push(['bld',o.bld]);if(o.stun>0)L.push(['stun',o.stun]);if(o.slow>0)L.push(['slow',o.slow]);if(o.vul>0)L.push(['vul',o.vul]);if(o.brn>0)L.push(['brn',o.brn])}}}
   else{if(x.slp>0)L.push(['slp',1]);else if(x.stun>0)L.push(['stun',x.stun]);if(x.slow>0)L.push(['slow',0]);if(x.bld>0)L.push(['bld',x.bld]);if(x.brn>0)L.push(['brn',x.brn]);if(x.mk>0)L.push(['mk',x.mk]);if(x.esh>0)L.push(['esc',0]);if(x.era>0)L.push(['aren',0]);if(x.vul||x.dz)L.push(['vul',0])}return L};
 function stDesc(k,n){const t=n>0?' · '+n+' t':'';const sh=TB.shd&&RD[TB.shd]?RD[TB.shd].n:'quien lo puso';
   return {anim:'+50% daño'+t,aren:'+25% daño'+t,esc:'-40% daño recibido',stun:'pierde su turno',slow:'actúa más lento',bld:'pierde vida'+t,brn:'pierde vida'+t,mk:'+30% daño recibido'+t,vul:'recibe más daño',sg:'sus golpes dejan sangrando'+t,slp:'pierde su turno',gr:'su siguiente ataque pega mucho más y la cura',mm:'usa su Habilidad o le cae un meteoro',hilo:'el daño de una también le pega a la otra; se corta con su Ultimate',duel:'solo ella le hace daño completo a Bridget',bf:'-'+Math.round((TB.bfv||.4)*100)+'% daño recibido'+t,tn:'los enemigos solo le pegan a ella y les regresa daño'+t}[k]||''}
@@ -8531,6 +8531,7 @@ const LEC=[
  {k:'l_evb',n:111,L:[lIr('¡Llegaron los Jefes de la semana!','#lobby .lbb[data-go="m_evb"]','m_evb'),lVe('m_evb','Einstein, Zeus y Newton no se mueren: hazles todo el daño que puedas en 12 rondas. Son 3 intentos al día con cada uno.'),lVe('m_evb','Mientras más daño, más esencia. La esencia compra repetidas de tus heroínas. El jefe estrella paga doble y suelta el set Rockera.')]},
  {k:'l_sem',n:131,L:[lIr('¡Se abrieron las misiones de la Semana! Te llevo.',LMI,'m_week'),lVe('m_week','Se renuevan cada lunes. La que más suma es llegar a 100 de actividad diaria 4 días.')]},
  {k:'l_ref',n:136,L:[lIr('Ya puedes reforjar piezas de equipo. Te llevo al taller.',LSQ,lTal(i=>i.s.length>0)),lVe('m_tal','Reforjar cambia un atributo que no te sirve por otro al azar. Cuesta núcleos y tú decides con cuál te quedas.','#panel [data-nu="trf"]')]},
+ {k:'l_efen',n:191,L:[lIr('¡Cuidado! Desde el capítulo 20 los enemigos envenenan, queman y dan lentitud. Lleva a alguien que limpie efectos o equipo con Resistencia.',LSQ,'sq')]},
  {k:'l_tit2',n:191,L:[lIr('¡Despertaron 3 titanes más: Lana, Freya y Astra! Cada una guarda su tomo.',LMO,()=>ttOpen('lana'))]},
  {k:'l_tit3',n:291,L:[lIr('¡Despertaron los últimos 3 titanes: Brisa, Aurora y Bridget!',LMO,()=>ttOpen('brisa'))]},
  /* cuando ya te sirven */
@@ -9574,7 +9575,7 @@ function eqTip(id,m){if(m.e>=m.n)return'¡Meta completa!';const EN={c:'un traje'
   if(sl){const ya=s.inv.find(i=>i.sl===sl&&eqMK(i)===m.k&&!ownerOf(i.u)),mx=(sl==='a'?EQVA:EQV)[m.k][4]*2.5;return ya?`Ya tienes ${EN[sl]} con ${EQK[m.k]}: ${ya.nm}. Pruébalo.`:`Busca ${EN[sl]} con ${EQK[m.k]} de principal. Mítico y a +15 da ${eq1(mx)}%.`}
   return `Sube sus piezas a +15 y busca ${EQK[m.k]} como atributo extra.`}
 const eqMbar=m=>`<i class="tkmb"><u style="width:${Math.min(100,m.v/m.to*100)}%"></u></i>`;
-NUA.tmt=()=>{const id=TAL.id,N=eqNum(id),L=eqMetas(id),me=eqMeta(id),R=['atk','crit','cdmg','cd','boss','sk','ult','heal','hp','red','res','gold'].filter(k=>k!=='res'||EQRES);
+NUA.tmt=()=>{const id=TAL.id,N=eqNum(id),L=eqMetas(id),me=eqMeta(id),R=['atk','crit','cdmg','cd','boss','sk','ult','heal','hp','red','res','gold'].filter(k=>k!=='res'||s.stage>180);
   showModal(`<div class="nlst tkmm"><h2>Meta de ${RD[id].n}</h2>${L.map(m=>`<div class="tkmr"><p><b>${EQK[m.k]}</b><span>${m.e>=m.n?'¡Completa!':`${eq1(m.v)}% de ${m.to}%`}</span></p>${eqMbar(m)}</div>`).join('')}<p class="tkmt">${eqTip(id,me)}</p><h3>Todos sus números</h3><div class="tkmn">${R.map(k=>`<p class="${N[k]>.05?'':'no'}"><span>${EQK[k]}</span><b>${eq1(N[k])}%</b></p>`).join('')}</div></div>`,[['Cerrar','close']])};
 LAY.m_tal=()=>{let id=TAL.id;if(!id||!s.own[id]||!ART[id])id=TAL.id=s.team.find(q=>ART[q])||Object.keys(s.own)[0];const sl=TAL.sl,on=eqIt(id,sl),L0=EQSL.map(q=>eqIt(id,q)),x=EQSL.indexOf(sl);
   const val=it=>{const M=L0.slice();M[x]=it;return eqVal(id,M)},v0=val(on),FR=s.inv.filter(i=>i.sl===sl&&i!==on).map(i=>[i,val(i),ownerOf(i.u)]).sort((a,b)=>(a[2]?1:0)-(b[2]?1:0)||b[1]-a[1]);
@@ -10780,7 +10781,7 @@ const LIB=[
  {k:'estrellas',n:'Estrellas y premios',p:['Cada victoria da de 1 a 3 estrellas: una por ganar, otra por terminar con la mitad de la vida y otra por ganar en 8 rondas o menos.','Cada etapa da oro y gemas. Hasta el capítulo 4 también dan 1 ticket cada una. Desde el 5, los tickets los dan los jefes: 1 en la x-5, y 6 más 2 dorados en la x-10.']},
  {k:'auto',n:'AUTO y velocidad',u:'x2',p:['AUTO juega por ti y usa habilidades y ultimates en buen momento. Contra jefes difíciles conviene jugar a mano.','La velocidad va de x1 a x3. También se cambia en Ajustes.']},
  {k:'apz',n:'Autopasar y minimizar',u:'apz',l:'l_apz',p:['Autopasar se enciende en la batalla. Al ganar, empieza sola la siguiente etapa, y se detiene cuando pierdes.','La flechita de arriba minimiza la batalla: sigue peleando mientras subes niveles, reclutas o cobras premios. Al terminar, en el inicio sale si ganaste o perdiste.','Tu equipo no se puede cambiar a media pelea. Deja el juego abierto en la pantalla: si lo cierras o cambias de app, la pelea se pausa.']},
- {k:'estados',n:'Estados',p:['Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
+ {k:'estados',n:'Estados',p:['Desde el capítulo 20 los enemigos también ponen efectos: veneno, quemadura, lentitud, defensa rota, silencio y más. Los jefes traen los suyos.','Contra eso sirven las heroínas que limpian o dan inmunidad, y el equipo con Resistencia a efectos.','Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
  {k:'jefes',n:'Jefes',p:['Hay jefe en la etapa 5 y en la 10 de cada capítulo. El de la 10 es mucho más fuerte.','Si pierdes, no se gasta nada. Sube de nivel, mejora el equipo o cambia a una heroína y vuelve.','Compara tu poder con el recomendado antes de empezar: en verde vas bien.']},
  {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 y 2 con enemigos mucho más fuertes: en Normal pelean como en el capítulo 5 al 7, y en Difícil como en el 10 al 12.','Normal paga 50% más y Difícil paga el doble. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
  {k:'mapa',n:'Mapa',u:'map',t:['m_map'],l:'l_map',p:['Son 60 capítulos de 10 etapas. Toca una etapa para ver quién te espera.','Al terminar un capítulo cobras un premio aquí. Las etapas ganadas se repiten sin premio, para probar equipos.','Al terminar el capítulo 40 eliges una UR, en el 50 una LR y en el 60 una Limited.']},
@@ -11651,7 +11652,7 @@ function efLimpia(L,m){let q=0;for(const h of efViv()){const o=EVS[h];if(!o)cont
   if(e.vault||e.cap){efLab(e,'RESISTE','#cfd6e6');return}
   e.slow=0;tbSet(e,(tbGet(e)||0)+EFN.jefe*1e4/tbSpd(e));efLab(e,'¡RETRASADO!','#a8c8ff')}}
 /* ---- cuentas: los efectos bajan cuando su dueño termina su turno ---- */
-function efBaja(x){if(!x)return;const h=tbIsH(x),E=h?HB[x]:x.ef;if(!E)return;for(const k in E){if(k==='pri'||k==='prov'||k==='ctr'||k==='bom')continue;if(--E[k].n<=0){if(h)delete E[k];else efQuita(x,k)}}}
+function efBaja(x){if(!x)return;const h=tbIsH(x),E=h?HB[x]:x.ef;if(!E)return;for(const k in E){if(['pri','prov','ctr','bom','ref','dor'].includes(k))continue;if(--E[k].n<=0){if(h)delete E[k];else efQuita(x,k)}}}
 {const p0=tbPick;tbPick=function(){const a=TB.efp;TB.efp=null;if(a)efBaja(a);const b=p0();if(!b)return b;TB.efp=b;
   if(tbIsH(b)){const E=HB[b];if(E){delete E.pri;delete E.prov;delete E.ctr;if(E.reg&&hhAlive(b)&&HH[b]<hhMax(b)){const g=Math.min(hhMax(b)-HH[b],hhMax(b)*EFN.reg);HH[b]+=g;hp=hhSum();BST.hl+=g;hbLab(b,'+'+fmt(g),'#7fe3a8')}}return b}
   for(const o of [b]){const E=o.ef;if(!E)break;
@@ -11684,7 +11685,7 @@ const efFoe=()=>tbOn()&&TB.cur&&typeof TB.cur==='object'&&!TB.cur.dead?TB.cur:nu
   if(E.ceg&&Math.random()<(efJefe(e)?EFN.cegJ:EFN.ceg)){hbLab(id,'¡FALLA!','#cfd6e6');return 0}
   if(B&&B.esq){delete B.esq;hbLab(id,'¡ESQUIVA!',0,'esq');return 0}
   if(E.dom)d*=1-EFN.dom;d=e0(id,d);
-  if(d>0&&d<HH[id]&&B&&B.ctr&&B.ctr.e!==TB.clk){B.ctr.e=TB.clk;LX(.12,()=>{if(e.dead||!hhAlive(id))return;hbLab(id,'¡CONTRAATACA!',0,'ctr');pxImp(e,LR_C[id]||'#fff',6);hitBy=id;hit(e,stDmg(id)*EFN.ctr,false)})}
+  if(d>0&&d<HH[id]&&B&&B.ctr&&B.ctr.e!==TB.clk){B.ctr.e=TB.clk;LX(.12,()=>{if(e.dead||!hhAlive(id))return;hbLab(id,'¡CONTRAATACA!',0,'ctr');pxImp(e,LR_C[id]||'#fff',6);hitBy=id;hit(e,stDmg(id)*EFN.ctr*(B.ctr&&B.ctr.cr?2:1),!!(B.ctr&&B.ctr.cr))})}
   return d}}
 /* ensordecido: sus golpes no ponen efectos */
 {const v0=evHitHeroes;evHitHeroes=function(e){if(!(e.ef&&e.ef.sil))return v0.apply(this,arguments);const b=JSON.stringify(EVS);v0.apply(this,arguments);for(const k in EVS)delete EVS[k];Object.assign(EVS,JSON.parse(b))}}
@@ -11699,7 +11700,7 @@ const efQuema=(e,id)=>{e.brn=2+haDu();e.bnd=Math.round(stDmg(id)*EFN.brn*2);e.bn
  efSangra=(e,id)=>{e.bld=2+haDu();e.bdd=Math.round(stDmg(id)*EFN.bld*2);e.bby=id;efLab(e,'¡SANGRADO!','#ff3a4a','bld')},
  efDel=(e,q)=>{tbSet(e,(tbGet(e)||0)+(q||.6)*1e4/tbSpd(e));efLab(e,'¡RETRASADO!','#a8c8ff')},
  efMark=(e,id)=>{e.mk=2+haDu();e.mkb=id;e.mkp=0;efLab(e,'¡MARCADO! +30%','#ffd23f','mk')},
- efPlata=e=>{let q=0;for(const k of['esc','esh','era'])if(e[k]>0){e[k]=0;q=1}if(q)efLab(e,'¡SIN MEJORAS!','#e8f0ff')};
+ efPlata=e=>{let q=0;for(const k of['esc','esh','era'])if(e[k]>0){e[k]=0;q=1}if(e.ef&&e.ef.esp){delete e.ef.esp;q=1}if(e.fu>0){e.fu=0;q=1}if(q)efLab(e,'¡SIN MEJORAS!','#e8f0ff')};
 const EFSK={/* a un enemigo, al terminar la Habilidad */
  kiko:efMark,yuzu:lrFrz,brasa:lrFrz,coral:lrFrz,hogaza:urStun,
  sora:(e,id)=>{efDel(e);ef(e,'pes',2,id)},anzuelo:e=>{lPull([e],feet(0).x+90,.5);efDel(e)},clic:(e,id)=>{efDel(e);ef(e,'ceg',2,id)},faro:(e,id)=>{efDel(e);ef(e,'ceg',2,id)},
@@ -11714,16 +11715,17 @@ const efPrisa=id=>{hb(id,'pri',99);TB.av[id]=(tbGet(id)||0)*EFN.prisa};
 const EFMU={/* a cada enemigo que toca */tama:(e,id)=>ef(e,'ele',2,id),rin:(e,id)=>ef(e,'sil',1,id),confeti:(e,id)=>ef(e,'conf',1,id,{d:stDmg(id)*2})};
 const EFAL={/* al equipo */nori:id=>hb(id,'prov',99),aurelia:id=>hb(id,'prov',99),flora:()=>efViv().forEach(h=>hb(h,'reg',3)),girasol:()=>efViv().forEach(h=>hb(h,'sol',1)),
  moka:()=>efViv().forEach(h=>{hbLab(h,'¡CAFEÍNA!','#ffc890','pri');if(tbGet(h)!=null)TB.av[h]=tbGet(h)*EFN.cafe}),
- curita:()=>efLimpia(['bld','brn'],2),lumina:()=>efLimpia(EFMAL,1),mariposa:()=>{const h=efViv().sort((a,b)=>HH[a]/hhMax(a)-HH[b]/hhMax(b))[0];if(h)hb(h,'esq',3)},mika:()=>{}};
+ curita:()=>efLimpia(['bld','brn','ven'],3),lumina:()=>efLimpia(EFMAL,1),mariposa:()=>{const h=efViv().sort((a,b)=>HH[a]/hhMax(a)-HH[b]/hhMax(b))[0];if(h)hb(h,'esq',3)},mika:()=>{}};
 const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL),'cromo','paleta']);
 /* mio: a quien si le puede fallar el efecto (las que curan o marcan no fallan) */Object.assign(ESH,{mio:(L=>id=>L.has(id))(new Set('yuzu,brasa,coral,hogaza,sora,clic,faro,roxy,tomo,arcana,disco,circa,tama,rin,confeti,reloja'.split(','))),n:efNum,dur:(L=>id=>L.has(id))(new Set('sora,clic,faro,roxy,tomo,estela,kiko,arcana,disco,flecha,chispa,circa,aguja,tama,rin,confeti,flora,girasol'.split(',')))});
 /* tiempos de cada Habilidad (los mismos de antes) */
 {const O={pip:{mid:1,H:[.2]},kiko:{mid:1,H:[.75]},yuzu:{mid:1,H:[.6]},sora:{H:[.8]},roxy:{mid:1,H:[.4]},cronia:{H:[.8]},tomo:{mid:1,H:[.9]},brasa:{mid:1,H:[.8]},vesper:{mid:1,H:[.4]},estela:{mid:1,H:[.9]},faro:{mid:1,H:[.4]},dojo:{mid:1,H:[.4]},disco:{mid:1,fps:12,H:[.58,1.25]},hogaza:{mid:1,H:[.45]},arcana:{mid:1,H:[.8]},anzuelo:{mid:1,H:[.5]},flecha:{mid:1,fps:12,H:[.67,1.42]},reloja:{mid:1,H:[.7]},coral:{mid:1,H:[.6]},clic:{mid:1,H:[.6]},aguja:{mid:1,H:[.35,.9]},chispa:{mid:1,H:[.5]},circa:{mid:1,H:[.45]}};
- for(const id in O)LMX[id].sk=(i,h)=>lrOne(h,Object.assign({},O[id],{fin:e=>EFSK[id](e,id)}));
+ /* los clones de la Cruzada leen los tiempos del texto de la funcion: se deja el de antes */const tx=(id,f)=>{const a=String(LMX[id].sk);f.toString=()=>a;LMX[id].sk=f};
+ for(const id in O)tx(id,(i,h)=>lrOne(h,Object.assign({},O[id],{fin:e=>EFSK[id](e,id)})));
  const pre={brasa:()=>efLimpia(['brn'],1),dojo:id=>LX(.5,()=>hb(id,'ctr',99)),pip:id=>LX(.5,()=>efPrisa(id))};
  /* Pip y Akemi se ponen su efecto aunque el golpe mate */
- for(const id of ['dojo','pip'])LMX[id].sk=(i,h)=>{if(!tbFoes().length)return;lrOne(h,O[id]);pre[id](h)};
- {const b=LMX.brasa.sk;LMX.brasa.sk=(i,h)=>{b(i,h);LX(.8,pre.brasa)}}
+ for(const id of ['dojo','pip'])tx(id,(i,h)=>{if(!tbFoes().length)return;lrOne(h,O[id]);pre[id](h)});
+ {const b=LMX.brasa.sk;tx('brasa',(i,h)=>{b(i,h);LX(.8,pre.brasa)})}
  {const v=LMX.vesper.sk;LMX.vesper.sk=v}
  const l0=lHit;lHit=function(id,e){const r=l0.apply(this,arguments);if(r&&EFMU[id]&&tbOn()&&TB.cur===id&&TB.k==='sk'&&!e.dead)EFMU[id](e,id);return r};
  const n0=nsCast;nsCast=function(i,id){const r=n0(i,id);if(NSN&&EFAL[id]&&tbOn())LX(.35,()=>EFAL[id](id));return r}}
@@ -11732,7 +11734,7 @@ const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL
  const X={pip:['Prisa: su siguiente turno llega antes.','320% + prisa'],nori:['Provoca: hasta su siguiente turno los enemigos le pegan a ella.','Escudo + provoca'],kiko:['','Marca +30%'],
  yuzu:['Congelar puede fallar '+C+'; a los jefes solo los retrasa.','Daño + congela'],tama:['Electriza 2 turnos '+D+': '+efPc(EFN.ele)+' del daño que recibe salta a otro enemigo.','2 golpes + electriza'],mika:['',''],
  brasa:['Además apaga las quemaduras del equipo. Congelar puede fallar '+C+'; a los jefes solo los retrasa.','Congela + apaga fuego'],flora:['','Cura 8% + regenera'],confeti:['Confunde 1 turno '+D+': puede pegarle a los suyos. No funciona con jefes grandes.','3 pelotas + confunde'],
- girasol:['Sol: +'+efPc(EFN.sol)+' de probabilidad crítica a todas en su siguiente turno.','+25% daño + crítico'],curita:['Quita el sangrado y las quemaduras del equipo.','Cura 15% + venda'],hogaza:['Aturdir puede fallar '+C+'; a los jefes solo los retrasa.','Daño + aturde'],
+ girasol:['Sol: +'+efPc(EFN.sol)+' de probabilidad crítica a todas en su siguiente turno.','+25% daño + crítico'],curita:['Quita el sangrado, el veneno y las quemaduras del equipo.','Cura 15% + venda'],hogaza:['Aturdir puede fallar '+C+'; a los jefes solo los retrasa.','Daño + aturde'],
  anzuelo:['','Jala + retrasa'],moka:['Cafeína: el siguiente turno de todas llega antes.','+25% daño + rapidez'],clic:['Ciega 2 turnos '+D+': puede fallar sus golpes.','Retrasa + ciega'],aguja:['Cose al enemigo con otro 2 turnos: '+efPc(EFN.cos)+' del daño de uno le llega al otro.','2 puntadas + cose'],
  chispa:['Quema 2 turnos.','260% + quema'],mariposa:['La heroína con menos vida esquiva el siguiente golpe.','Cura 14% + esquiva'],
  sora:['Lo deja pesado 2 turnos '+D+': es más lento.','Retrasa + pesadez'],rin:['Ensordece 1 turno '+D+': no puede poner efectos.','2 golpes + ensordece'],aurelia:['Provoca: hasta su siguiente turno los enemigos le pegan a ella.','Escudo + provoca'],
@@ -11744,6 +11746,133 @@ const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL
  NSK.flora.d='Regadera: cura 8% de la vida del escuadrón y cada heroína se cura '+efPc(EFN.reg)+' de su vida al empezar sus siguientes 3 turnos.';
  for(const id in X){const q=NSK[id];if(!q){console.error('sin NSK',id);continue}if(X[id][0])q.d+=' '+X[id][0];if(X[id][1])q.lb=X[id][1]}}
 /* fin estados.js */
+/* ===== EFECTOS EN BATALLA, PARTE 2 (fx_kit/estados2.js) =====
+   UR, LR, Limited, Plus y Claude, y los efectos de los enemigos desde el capitulo 20 de la Campaña. Usa lo de estados.js. */
+Object.assign(EFN,{jui:.5,tor:.3,flo:.25,mal:.3,moj:.3,ven:.18,venM:5,frg:.6,dor:.25,fur:.5,ref:.8,reb:1.2,met:2,emp:.6,esp:.4,
+ /* enemigos: probabilidad de poner su efecto y lo que hace cada uno */
+ en:.35,enE:.5,enJ:.6,venH:.035,deb:EFN.deb,debH:.25,rob:.06,furR:.2});
+Object.assign(STI,{ven:{n:'Veneno',c:'#9fe05a'},flo:{n:'Flotando',c:'#a8c8ff'},mal:{n:'Maldito',c:'#c08aff'},moj:{n:'Mojado',c:'#5ab8ff'},dor:{n:'Dormido',c:'#9fd0ff'},esp:{n:'Protección',c:'#7fc8ff'},inm:{n:'Inmune',c:'#fff0a0'},ref:{n:'Reflejo',c:'#d8e8ff'},mud:{n:'Silencio',c:'#e0b0ff'},deb:{n:'Debilitada',c:'#c8a08a'},hir:{n:'Herida',c:'#ff7a9a'},fur:{n:'Furia',c:'#ff5a3a'}});
+Object.assign(EFI,{ven:['..#####..','.#######.','.#..#..#.','.#..#..#.','.#######.','..##.##..','..#####..','..#.#.#..','.........'],
+ flo:['....#....','...###...','..#####..','.#######.','....#....','...###...','..#####..','.#######.','.........'],
+ mal:['.........','.##...##.','#..#.#..#','#.##.##.#','.##...##.','.........','..#####..','.#.....#.','.........'],
+ moj:['....#....','....#....','...###...','..#####..','.#######.','.#######.','.##.####.','..#####..','.........'],
+ dor:['.........','.#####...','....#....','...#.....','..#..###.','.#####.#.','......#..','.....###.','.........'],
+ esp:['.#######.','.#######.','.##...##.','.##...##.','.##...##.','.###.###.','..#####..','...###...','....#....'],
+ inm:['....#....','....#....','...###...','.#######.','..#####..','..#####..','.###.###.','.#.....#.','.........'],
+ ref:['..#####..','.#....##.','.#...#.#.','.#..#..#.','.#.#...#.','.##....#.','..#####..','....#....','...###...'],
+ mud:['.........','..#####..','.#######.','.#.#.#.#.','.##.#.##.','.#.#.#.#.','.#######.','..#####..','.........'],
+ deb:['...###...','...###...','...###...','...###...','.#######.','..#####..','...###...','....#....','.........'],
+ hir:['.........','.##..##..','####.####','###.#####','####.####','.##.####.','..##.##..','...#.#...','.........'],
+ fur:['....#....','...##....','...###...','..####.#.','.#######.','.#######.','.##.#.##.','..#...#..','.........']});
+{const d0=stDesc;stDesc=function(k,n){const t=n>0?' · '+n+' t':'',x={ven:'pierde vida en cada turno; se junta hasta '+EFN.venM+' veces',flo:'recibe '+efPc(EFN.flo)+' más de daño'+t,mal:'pega '+efPc(EFN.mal)+' menos'+t,moj:'los rayos le pegan '+efPc(EFN.moj)+' más'+t,dor:'pierde turnos hasta que la golpeen'+t,esp:'recibe menos daño'+t,inm:'no le ponen efectos malos'+t,ref:'regresa parte del golpe',mud:'no puede poner efectos'+t,deb:'pega '+efPc(EFN.debH)+' menos'+t,hir:'solo se cura la mitad'+t,fur:'pega más en cada ronda'}[k];return x||d0(k,n)}}
+{const f0=stOf;stOf=x=>{const L=f0(x);if(tbIsH(x)){const o=evOn()&&EVS[x];if(o)for(const k of['ven','deb','hir'])if(o[k]>0)L.push([k,o[k]])}else if(x&&x.fu>0)L.push(['fur',0]);return L}}
+EFMAL.push('ven','deb','hir');
+/* ---- herramientas ---- */
+const efAll=f=>efViv().forEach(f),efFuerte=()=>tbFoes().reduce((m,e)=>!m||e.hp>m.hp?e:m,null);
+function efCura(id,p){if(!hhAlive(id))return;const g=Math.min(hhMax(id)-HH[id],hhMax(id)*p*(1+(eqTot(id).heal||0)/100)*(evOn()&&EVS[id]&&EVS[id].hir>0?.5:1));if(!(g>=1))return;HH[id]+=g;hp=hhSum();BST.hl+=g;hbLab(id,'+'+fmt(g),'#7fe3a8')}
+function efVen(e,id,m,ca){if(!tbOn()||e.dead||e.vault)return;if(!ca&&Math.random()>efPr(id,EFN.deb)){efLab(e,'FALLÓ','#cfd6e6');return}const E=e.ef||(e.ef={}),a=E.ven;E.ven={n:3+haDu(),m:Math.min(EFN.venM,(a?a.m:0)+m),d:Math.max(a?a.d:0,stDmg(id)*EFN.ven),id};efLab(e,'¡VENENO x'+E.ven.m+'!',STI.ven.c,'ven')}
+function efDor(e,id){if(!e||e.dead)return;if(!lOk(e)){efDel(e,EFN.jefe);return}if(Math.random()>efPr(id,EFN.ctl)){efLab(e,'FALLÓ','#cfd6e6');return}ef(e,'dor',2);if(e.ef&&e.ef.dor)e.ef.dor.na=TB.na}
+/* sangrado que se junta (Rider): hasta 3 veces */
+const efSanJ=(e,id)=>{const b=Math.round(stDmg(id)*EFN.bld*2);e.bdd=Math.min(b*3,(e.bld>0&&e.bby===id?e.bdd:0)+b);e.bld=2+haDu();e.bby=id;efLab(e,'¡SANGRADO!','#ff3a4a','bld')};
+const efPrT=k=>efAll(h=>{hbLab(h,k,'#8fe8ff','pri');if(tbGet(h)!=null)TB.av[h]=tbGet(h)*EFN.cafe});
+const RAYO=new Set(['tama','thordis','centella','chispa']);
+/* a cada enemigo que toco, cuando ya no le pega mas en esa accion */
+const EFF={apolonia:{sk:efQuema},morgana:{sk:(e,id)=>ef(e,'mal',2,id)},nova:{ult:(e,id)=>ef(e,'rot',2,id)},ancla:{ult:efMark},zumbi:{sk:(e,id)=>efVen(e,id,2),ult:(e,id)=>efVen(e,id,2)},
+ ola:{sk:(e,id)=>ef(e,'moj',2,id),ult:(e,id)=>ef(e,'moj',2,id)},centella:{sk:(e,id)=>ef(e,'ele',2,id)},atena:{sk:e=>efPlata(e),ult:e=>efPlata(e)},lubu:{sk:(e,id)=>ef(e,'rot',2,id)},kagura:{sk:(e,id)=>ef(e,'ceg',2,id)},
+ dakota:{sk:efMark},hiedra:{sk:(e,id)=>efVen(e,id,2)},aramis:{sk:efSangra},sakura:{sk:(e,id)=>{efSangra(e,id);if(e===efFuerte())efDor(e,id)}},rider:{sk:efSanJ},
+ chilena:{sk:(e,id)=>{const o=tbFoes().filter(q=>q!==e).sort((a,b)=>b.hp-a.hp)[0];if(!o)return;const x0=e.x,y0=e.y-20;fx.push({k:'cb',t:.28,T:.28,d:f=>{const u=1-f.t/f.T,x=x0+(o.x-x0)*u,y=y0+(o.y-20-y0)*u-Math.sin(u*Math.PI)*34;ctx.globalAlpha=1;lPx(x,y,'#17110a',9);lPx(x,y,'#ffffff',6);lPx(x,y,'#17110a',2)}});LX(.28,()=>{if(o.dead)return;shk=Math.max(shk,.4);pxImp(o,'#ffffff',5);efLab(o,'¡REBOTE!','#ffffff');efDa(o,stDmg(id)*EFN.reb,id)})}},
+ ovillo:{sk:e=>{const o=tbFoes().filter(q=>q!==e).sort((a,b)=>b.hp-a.hp)[0];if(o){ef(e,'cos',2);ef(o,'cos',2)}},ult:e=>{if(tbFoes().length>1)ef(e,'cos',2)}},
+ astra:{sk:(e,id)=>{if(!(e.n0>0))return;const x=e.x;fx.push({k:'cb',t:.3,T:.3,d:f=>{const u=1-f.t/f.T;ctx.globalAlpha=1;for(let i=0;i<9;i++)lPx(x+(1-u)*70+i*5,e.y-20-(1-u)*130-i*9,i<2?'#fff':i<5?'#ffd23f':'#b48cff',8-i*.6)}});LX(.3,()=>{if(e.dead)return;shk=Math.max(shk,.7);pxImp(e,'#ffd23f',8);efLab(e,'¡METEORO!','#ffd23f');efDa(e,stDmg(id)*EFN.met,id)})}}};
+/* veneno que se junta con cada golpe */
+const EFG={miel:(e,id)=>efVen(e,id,1)};
+/* a ella o al equipo: [segundo, que hace] */
+const EFQ2={cipria:{sk:[.9,id=>{const e=tbFoes().reduce((m,q)=>!m||(q.atk||0)>(m.atk||0)?q:m,null);if(e)lStun(e,'¡ENCANTADO!','#ffb0d8')}]},merengue:{sk:[.9,()=>efPrT('¡AZÚCAR!')]},
+ mei:{sk:[1,id=>hb(id,'esq',3)],ult:[2.6,id=>hb(id,'esq',3)]},carmin:{sk:[1,id=>efCura(id,.15)],ult:[3,id=>efCura(id,.25)]},melodia:{sk:[.9,id=>tbFoes().forEach(e=>ef(e,'mud',1,id))]},
+ tala:{sk:[.8,()=>{const h=efViv().sort((a,b)=>HH[a]/hhMax(a)-HH[b]/hhMax(b))[0];if(h)hb(h,'esp',2,{p:.5})}]},
+ bigotes:{sk:[.9,()=>{const q=h=>EFMAL.filter(k=>EVS[h]&&EVS[h][k]>0).length,h=efViv().sort((a,b)=>q(b)-q(a))[0];if(h&&q(h)){for(const k of EFMAL)EVS[h][k]=0;hbLab(h,'¡LIMPIA!','#bff5ff')}}]},
+ estoque:{sk:[1.1,id=>hb(id,'ctr',99,{cr:1})]},atena:{sk:[1.3,()=>efAll(h=>hb(h,'esp',2,{p:.25}))]},kagura:{sk:[1.5,id=>hb(id,'ref',99)]},solenne:{sk:[.9,()=>efAll(h=>{for(const k of EFMAL)if(EVS[h])EVS[h][k]=0;hb(h,'inm',2)})]},
+ aramis:{sk:[.75,id=>{let k=0;efAll(h=>{if(h===id||h==='claude')return;const t=.18*k++;LX(t,()=>{if(!tbFoes().length||hs(h).m)return;const S=hs(h);S.m=1;S.t=0;S.f=0;hbLab(h,'¡TODAS PARA UNA!','#ffd23f')})})}]},
+ pixie:{sk:[.8,()=>{const D=[h=>hb(h,'sol',2),h=>hb(h,'reg',2),h=>hb(h,'esq',3),h=>hb(h,'inm',2)];const f=D[Math.floor(Math.random()*D.length)];efAll(f)}]},lupa:{sk:[1,id=>hb(id,'esq',3)]},hoplita:{sk:[.8,id=>{hb(id,'prov',99);hb(id,'ctr',99)}]},
+ mary:{sk:[1.2,()=>efLimpia(EFMAL,9)]},rider:{sk:[1.5,id=>{if(foes.some(e=>!e.dead&&e.bld>0))efCura(id,.12)}],ult:[3,id=>efCura(id,.2)]},lana:{sk:[.9,id=>{efAll(h=>hb(h,'reg',2));efDor(efFuerte(),id)}]},brisa:{sk:[1.4,()=>efPrT('¡VIENTO A FAVOR!')],ult:[3,()=>efPrT('¡VIENTO A FAVOR!')]},brigid:{sk:[2,id=>hb(id,'ctr',99)]}};
+for(const L of[Object.keys(EFF),Object.keys(EFG),Object.keys(EFQ2),'thordis,adama,cosmo,patina,ola,tala,chilena,hiedra,lienza,astra,ovillo,zenobia,susanoa,garra'.split(',')])for(const id of L)EFK.add(id);
+{const m0=ESH.mio,d0=ESH.dur,M=new Set('thordis,cipria,adama,cosmo,morgana,nova,miel,melodia,chilena,ola,tala,zumbi,lienza,centella,lubu,kagura,hiedra,sakura,patina,lana,astra,ovillo'.split(',')),D=new Set('apolonia,cosmo,morgana,miel,melodia,ola,zumbi,centella,lubu,kagura,dakota,hiedra,aramis,sakura,lupa,ancla,rider,solenne,lana,atena,tala'.split(','));ESH.mio=id=>m0(id)||M.has(id);ESH.dur=id=>d0(id)||D.has(id)}
+{LMX.cosmo.sk=(i,id)=>lrOne(id,{H:[.7],fin:e=>{lStun(e,'¡FLOTA!','#a8c8ff');ef(e,'flo',2,id)}})}
+/* Zenobia busca al que mas daño ha hecho */
+const efPeor=()=>tbFoes().reduce((m,e)=>(e.dhe||0)>(m?m.dhe||0:0)?e:m,null);
+efObj=id=>id==='zenobia'&&TB.k==='sk'?efPeor():null;
+/* ---- golpes a enemigos ---- */
+{const h0=hit;hit=function(e,d,crit){if(EFX||!tbOn()||!e||e.dead||e.inv||e.tw)return h0(e,d,crit);const by=hitBy||(TB.ph==='act'&&tbIsH(TB.cur)?TB.cur:null),ac=TB.ph==='act'&&by&&by===TB.cur,k=ac?TB.k:'',E=e.ef;
+  if(ac&&e.efa!==TB.na){e.efa=TB.na;e.n0=efNum(e);e.efk=0;e.efd=0}
+  if(E){if(E.esp){if(by==='claude'&&crit||by==='cromo'&&k==='sk'){if(e.pfn!==TB.na){e.pfn=TB.na;efLab(e,'¡PERFORA!','#ffa050')}}else d*=1-EFN.esp}
+   if(E.flo)d*=1+EFN.flo;if(E.moj&&RAYO.has(by))d*=1+EFN.moj;if(E.dor&&E.dor.na!==TB.na){delete E.dor;d*=1+EFN.dor;efLab(e,'¡DESPIERTA!','#9fd0ff','dor')}}
+  if(e.frg&&e.frg!==TB.na){e.frg=0;if(e.stun>0){d*=1+EFN.frg;efLab(e,'¡SE ROMPE EL HIELO!','#bff0ff','slow');pxImp(e,'#bff0ff',7)}}
+  if(by){if(by==='zenobia'&&k==='sk'&&e===efPeor()&&e.dhe>0){d*=1+EFN.jui;efLab(e,'¡JUICIO!','#ffd23f')}
+   if(by==='susanoa'&&e.bld>0&&!crit&&Math.random()<EFN.tor){crit=true;d*=2}
+   if((by==='lubu'||by==='garra')&&HH[by]>0)d*=1+EFN.fur*(1-Math.min(1,HH[by]/hhMax(by)));
+   if(TB.ph==='act'&&TB.cur==='aramis'&&by!=='aramis')d*=EFN.emp}
+  h0(e,d,crit);if(!ac)return;
+  if(e.dead||e.hp<=0){if(by==='centella'&&!TB.xt&&TB.cxr!==TB.rnd){TB.cxr=TB.rnd;TB.xt={id:by,n:1};TB.xf=1;hbLab(by,'¡OTRO TURNO!','#ffe04a','pri')}return}
+  if(EFG[by]&&(k==='sk'||k==='ult'))EFG[by](e,by);
+  const F=EFF[by]&&EFF[by][k];if(F&&!e.efd){const q=++e.efk,n=TB.na;LX(.5,()=>{if(e.dead||e.efk!==q||e.efd||e.efa!==n)return;e.efd=1;F(e,by)})}}}
+/* congelada por Nieves: el siguiente golpe la rompe */
+{const l0=lStun;lStun=(e,t,c)=>{const a=e&&e.stun;l0(e,t,c);if(TB.cur==='patina'&&tbOn()&&e&&!e.dead&&e.stun>0&&!a)e.frg=TB.na}}
+/* el veneno de Melisa pasa a los demas */
+{const k0=kill;kill=function(e){const v=tbOn()&&e.ef&&e.ef.ven&&e.ef.ven.id==='zumbi'&&!e.vps?e.ef.ven:null;k0(e);if(v){e.vps=1;for(const o of foes)if(o!==e&&!o.dead&&!o.dgd&&!o.tw)efVen(o,'zumbi',v.m,1)}}}
+{const d0=tbDo;tbDo=function(k){const id=TB.cur,h=TB.ph==='hero',n=TB.na,r=d0.apply(this,arguments);if(h&&tbOn()&&TB.ph==='act'&&TB.cur===id&&TB.k===k&&TB.na!==n){const Q=EFQ2[id]&&EFQ2[id][k];if(Q)LX(Q[0],()=>{if(tbOn()&&hhAlive(id)&&tbFoes().length)Q[1](id)})}return r}}
+/* el veneno pega cuando termina el turno del enemigo */
+{const t0=tbStart;tbStart=function(){const a=TB.efp;if(a&&!tbIsH(a)&&TB.efvk!==a){TB.efvk=a;const v=a.ef&&a.ef.ven;if(v&&!a.dead&&tbOn()){efLab(a,'¡VENENO!',STI.ven.c,'ven');pxImp(a,STI.ven.c,4);efDa(a,v.d*v.m,v.id)}}return t0.apply(this,arguments)}}
+{const p0=tbPick;tbPick=function(){const b=p0();TB.efvk=null;if(!b)return b;if(tbIsH(b)){if(HB[b])delete HB[b].ref;return b}
+  const E=b.ef;if(E&&E.dor){b.stun=1;efLab(b,'ZZZ','#9fd0ff','dor');if(--E.dor.n<=0)delete E.dor}
+  if(EFEN&&!(b.stun>0))enTurno(b);return b}}
+/* Claude: el monito roba una mejora */
+{const r0=clRecarga;clRecarga=function(i,id){r0(i,id);if(!tbOn())return;LX(.7,()=>{const e=tbFoes().find(q=>q.ef&&q.ef.esp||q.esh>0||q.fu>0);if(!e)return;efPlata(e);hb(id,'esp',2,{p:.3});hbLab(id,'¡ROBADO!','#ffc93f')})}}
+/* ---- golpes a heroinas ---- */
+{const e0=eqTake;eqTake=function(id,d){const e=efFoe(),B=HB[id],fo=e&&TB.ph==='foe';if(fo&&e.ef&&e.ef.mal)d*=1-EFN.mal;if(fo&&e.fu>0)d*=1+e.fu;if(B&&B.esp&&tbOn())d*=1-B.esp.p;d=e0(id,d);if(!tbOn()||!(d>0))return d;
+  if(TB.efht)d=Math.max(0,Math.min(d,HH[id]-1));
+  if(d>=HH[id]&&!TB.mry&&HH[id]>1&&s.team.includes('mary')&&hhAlive('mary')&&s.own.mary){TB.mry=1;d=HH[id]-1;hbLab(id,'¡MILAGRO!','#fff0a0');const i=s.team.indexOf(id),f=feet(i);fx.push({k:'ring',x:f.x,y:f.y-24,r:20,t:.8,c:'#fff0a0'})}
+  if(fo){e.dhe=(e.dhe||0)+d;if(B&&B.ref&&B.ref.e!==TB.clk&&d<HH[id]){B.ref.e=TB.clk;LX(.12,()=>{if(e.dead)return;hbLab(id,'¡REFLEJA!',0,'ref');pxImp(e,'#d8e8ff',5);efDa(e,stDmg(id)*EFN.ref,id)})}
+   if(EFEN&&d<HH[id])enPone(e,id)}
+  return d}}
+/* inmunes y enemigos en silencio: no se quedan los efectos */
+const efGuarda=(f,mu)=>{const I=s.team.filter(h=>h&&HB[h]&&HB[h].inm);if(!mu&&!I.length)return f();const b=JSON.parse(JSON.stringify(EVS)),r=f();for(const k of mu?s.team:I){if(b[k])EVS[k]=b[k];else delete EVS[k];if(!mu)hbLab(k,'¡INMUNE!',0,'inm')}return r};
+{const v0=evHitHeroes;evHitHeroes=function(e){const a=arguments;return efGuarda(()=>v0.apply(this,a),!!(e.ef&&e.ef.mud))}}
+{const c0=crSt;crSt=function(j){const h=s.team[j];if(HB[h]&&HB[h].inm){hbLab(h,'¡INMUNE!',0,'inm');return}const e=efFoe();if(e&&e.ef&&(e.ef.mud||e.ef.sil))return;return c0.apply(this,arguments)}}
+{const d0=dmgRoll;dmgRoll=function(id,m){const r=d0(id,m);if(evOn()&&EVS[id]&&EVS[id].deb>0)r[0]*=1-EFN.debH;return r}}
+{const r0=tbReset;tbReset=function(){const a=EFEN;EFEN=mode==='boss'&&!EVB&&!TTN&&!CRB&&!MUB&&!KBT&&!APT&&!HC&&!TWA&&!DFV&&s.stage>190?Math.min(4,Math.floor((Math.ceil(s.stage/10)-20)/10)+1):0;if(a||EFEN)for(const k in EVS)delete EVS[k];TB.mry=0;TB.cxr=0;TB.efvk=null;TB.efht=0;return r0.apply(this,arguments)}}
+/* ===== ENEMIGOS =====  EFEN: 1 = capitulos 20 a 29, 2 = 30 a 39, 3 = 40 a 49, 4 = 50 a 60 */
+const ENP=[null,['brn','ven','slow'],['vul','hir'],['mud','rob'],['brn','ven','slow','vul','hir','mud','rob']],ENJ=[null,['deb'],['stun'],['deb','rob'],['deb','stun']];
+const ENTX={brn:['¡QUEMADA!','#ff8a3d',2],ven:['¡ENVENENADA!','#9fe05a',3],slow:['¡LENTA!','#8fe0ff',2],vul:['¡DEFENSA ROTA!','#ff5a6e',2],hir:['¡HERIDA!','#ff7a9a',2],mud:['¡SILENCIADA!','#e0b0ff',1],deb:['¡DEBILITADA!','#c8a08a',2],stun:['¡ATURDIDA!','#b07aff',1]};
+const enTipo=e=>{if(e.en)return e.en;const i=Math.max(0,foes.indexOf(e)),J=efJefe(e),P=J?ENJ[EFEN]:ENP[EFEN],n=EFEN===4&&!J?2:1,o=[];for(let k=0;k<n;k++)o.push(P[(s.stage+i+k*3)%P.length]);return e.en=J?P.slice():[...new Set(o)]};
+function enPone(e,id){if(e.ef&&(e.ef.sil||e.ef.mud))return;if(e.enk!==TB.clk){e.enk=TB.clk;e.enh={}}if(e.enh[id])return;e.enh[id]=1;const J=efJefe(e),L=enTipo(e),k=L[Math.floor(Math.random()*L.length)];if(Math.random()>(J?EFN.enJ*(k==='stun'?.6:1):e.elite?EFN.enE:EFN.en))return;
+  if(k==='rob'){const g=e.max*EFN.rob*(J?.4:1);if(e.ef&&e.ef.sel||e.hp>=e.max)return;e.hp=Math.min(e.max,e.hp+g);efLab(e,'¡ROBA VIDA!','#7fe3a8');return}
+  if(HB[id]&&HB[id].inm){hbLab(id,'¡INMUNE!',0,'inm');return}
+  if(Math.random()*100<Math.min(60,eqTot(id).res||0)){hbLab(id,'¡RESISTE!','#cfe8ff');return}
+  const X=ENTX[k],o=EVS[id]||(EVS[id]={});if(k==='mud'){TB.cd=TB.cd||{};TB.cd[id]=Math.min(9,Math.max(1,TB.cd[id]||0)+1)/* su habilidad espera un turno mas */}else if(k==='ven'){o.ven=Math.max(o.ven||0,X[2]);o.venM=Math.min(3,(o.venM||0)+1)}else o[k]=Math.max(o[k]||0,X[2]);hbLab(id,X[0],X[1],k)}
+function enTurno(e){const J=efJefe(e);e.ent=(e.ent||0)+1;const esc=()=>{ef(e,'esp',2)};
+  if(!J){if(e.elite&&EFEN>=2&&e.ent===1)esc();return}
+  if(EFEN===2&&e.ent%3===1)esc();
+  if(EFEN===3&&e.ent%3===0){let q=0;if(e.ef)for(const k in e.ef)if(k!=='esp'){efQuita(e,k);q=1}for(const k of['bld','brn','mk'])if(e[k]>0){e[k]=0;q=1}if(q)efLab(e,'¡SE LIMPIA!','#bff5ff')}
+  if(EFEN===4){const f=Math.min(1,EFN.furR*(TB.rnd-1));if(f>(e.fu||0)&&TB.rnd!==e.fur){e.fur=TB.rnd;e.fu=f;efLab(e,'¡FURIA +'+Math.round(f*100)+'%!',0,'fur')}}}
+{const v0=evHT;evHT=function(id){if(!EFEN)return v0(id);const o=EVS[id];if(!o)return false;const j=s.team.indexOf(id);TB.efht=1;try{if(o.ven>0){o.ven--;hbLab(id,'¡VENENO!',0,'ven');squadHit(hhMax(id)*EFN.venH*(o.venM||1),j);if(!o.ven)o.venM=0}else o.venM=0;for(const k of['deb','hir'])if(o[k]>0)o[k]--;return v0(id)}finally{TB.efht=0}}}
+/* ---- textos ---- */
+{const P=q=>'('+efPc(q)+' de acierto)',C=P(EFN.ctl),D=P(EFN.deb),CT=' puede fallar '+C+'; a los jefes solo los retrasa.';
+ const X={thordis:['Aturdir'+CT,'300% + aturde'],zenobia:['Juicio: busca al enemigo que más daño te ha hecho y le pega '+efPc(EFN.jui)+' más.','240% + juicio'],cipria:['Encanta al enemigo que más pega '+C+': no ataca en su siguiente turno; a los jefes solo los retrasa.','Cura 15% + encanta'],
+ apolonia:['Los quema 2 turnos.','2 golpes + quema'],adama:['Atrapar'+CT,'Daño + atrapa'],susanoa:['Tormenta: contra enemigos que sangran tiene '+efPc(EFN.tor)+' más de crítico.','2 cortes + tormenta'],merengue:['Azúcar: el siguiente turno de todas llega antes.','Cura 15% + rapidez'],
+ cosmo:['Flota: pierde su turno '+C+' y recibe '+efPc(EFN.flo)+' más de daño 2 turnos.','220% + flota'],morgana:['Lo maldice 2 turnos '+D+': pega '+efPc(EFN.mal)+' menos.','Marca + maldición'],nova:['Su Ultimate rompe la defensa de todos 2 turnos '+D+'.','300% de daño'],mei:['Danza: esquiva el siguiente golpe. También con su Ultimate.','2 golpes + esquiva'],
+ carmin:['Roba vida: se cura 15%; con su Ultimate, 25%.','240% + roba vida'],miel:['Cada piquete envenena '+D+'; se junta hasta '+EFN.venM+' veces.','3 piquetes + veneno'],melodia:['Silencia a todos 1 turno '+D+': no pueden poner efectos.','Cura 15% + silencio'],ancla:['Su Ultimate marca a todos.','Marca +30%'],
+ chilena:['Rebota a otro enemigo con '+efPc(EFN.reb)+' de daño. Aturdir'+CT,'300% + aturde + rebota'],ola:['Moja 2 turnos '+D+': los rayos le pegan '+efPc(EFN.moj)+' más. Congelar'+CT,'Congela + moja'],tala:['Un espíritu cuida a la heroína con menos vida: recibe 50% menos de daño 2 turnos. Aturdir'+CT,'Aturde + protege'],
+ bigotes:['Le quita todos los efectos malos a la heroína que tenga más.','Cura 15% + limpia'],zumbi:['Envenena '+D+'. Si el enemigo cae, el veneno pasa a los demás.','2 piquetes + veneno'],estoque:['Contraataque: hasta su siguiente turno devuelve los golpes con crítico.','2 estocadas + contraataque'],
+ lienza:['A los jefes solo los retrasa.','Jala + aturde'],centella:['Electriza 2 turnos '+D+'. Si derrota a alguien, juega otra vez (1 vez por ronda).','3 golpes + electriza'],dakota:['Lo marca 2 turnos: recibe +30% de daño.','Lazo + marca'],solenne:['Quita los efectos malos y nadie los recibe durante 2 turnos.','Cura 19% + inmunidad'],
+ hiedra:['Lo envenena. Atrapar'+CT,'Atrapa + veneno'],aramis:['Lo hace sangrar 2 turnos y las demás atacan con ella ('+efPc(EFN.emp)+' de su daño básico).','2 golpes + ataque en equipo'],sakura:['Los hace sangrar y puede dormir al más fuerte '+C+': pierde turnos hasta que lo golpeen.','3 pétalos + sangra + duerme'],
+ pixie:['Además un deseo al azar para todas: crítico, regeneración, esquivar o inmunidad.','Escudo + deseo'],patina:['El hielo se rompe con el siguiente golpe: '+efPc(EFN.frg)+' más de daño. Congelar'+CT,'Congela + se rompe'],lupa:['Ella esquiva el siguiente golpe.','Marca + esquiva'],hoplita:['Provoca y contraataca hasta su siguiente turno.','Escudo + provoca + contraataque'],
+ lana:['Todas se curan '+efPc(EFN.reg)+' por turno 2 turnos y duerme al más fuerte '+C+'; a los jefes solo los retrasa.','Cura 22% + duerme'],brisa:['El siguiente turno de todas llega antes. También con su Ultimate.','3 remolinos + prisa'],astra:['Si ya tenía un efecto, le cae un meteoro de '+efPc(EFN.met)+'. Aturdir'+CT,'420% + aturde + meteoro'],
+ garra:['Furia: pega más mientras menos vida tenga, hasta '+efPc(EFN.fur)+'.','3 golpes + quema + furia'],ovillo:['Lo une con otro 2 turnos: '+efPc(EFN.cos)+' del daño de uno le llega al otro. Amarrar'+CT,'2 latigazos + amarra + une'],brigid:['Contraataque: hasta su siguiente turno devuelve los golpes.','3 estocadas + contraataque']};
+ for(const id in X){const q=NSK[id];if(!q){console.error('sin NSK',id);continue}q.d+=' '+X[id][0];q.lb=X[id][1]}
+ /* las que no tienen NSK (su Habilidad sale del tipo) */
+ const Y={atena:'Quita escudos y mejoras. Todas reciben 25% menos de daño 2 turnos.',lubu:'Rompe defensas 2 turnos '+D+'. Pega más mientras menos vida tenga, hasta '+efPc(EFN.fur)+'.',kagura:'Ciega 2 turnos '+D+': pueden fallar sus golpes. Hasta su siguiente turno refleja los golpes.',mary:'Quita todos los efectos malos del equipo. Una vez por pelea evita que alguien caiga.',rider:'Hace sangrar y se junta hasta 3 veces. Si hay enemigos sangrando, se cura 12%; con su Ultimate, 20%.'};
+ const l0=skList;skList=function(id){const L=l0(id),q=L.find(z=>z.cl==='s');if(q&&Y[id]&&!q.y2){q.d+=' '+Y[id];q.y2=1}
+  if(id==='claude'&&L[0]&&!L[0].y2){L[0].d=L[0].d.replace('Dorada siempre es crítica.','Dorada siempre es crítica e ignora escudos.').replace(/$/,' Al recargar, el monito le roba una mejora a un enemigo.');L[0].y2=1}return L}}
+/* fin estados2.js */
 }
 </script>
 </body>
