@@ -38,3 +38,6 @@ Los tajos y estocadas de llama están en `tajo.py` (`tajo`, `punta`).
 - `mr.py`: Mary y Rider. `lr*.py`, `ur*.py`, `sr*.py`: las demás. Para las heroínas de `nuevas.py` usa ese archivo, no los viejos.
 
 En el juego, `lVort` es el jalón que hace girar y traga a los enemigos.
+
+## Rareza (`rareza.js`)
+Copia del bloque `RZ` de `index.html`. Capa por rareza en habilidades y ultis (R/SR, SSR, UR, LR, Limited, Limited Plus): las tablas `k`, `dim`, `ch`, `an` y `sh` dicen tamaño, oscuridad, chispas, ondas y sacudida. Todo se dibuja en rejilla de 2 px con el color `LR_C` de cada heroína. Con "pocos efectos" en Ajustes se quitan rayos y cuadros de impacto.
