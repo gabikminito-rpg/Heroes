@@ -2804,8 +2804,8 @@ function lzI(o,k,src){let im=null;Object.defineProperty(o,k,{configurable:true,e
 /* ===== Tienda celestial: cada tirada da plumas y con 300 se consigue a Mary =====
    Para repetirlo: cambia id, héroe y fechas. Las plumas que sobran se guardan para la siguiente edición. */
 const MEV={id:'mary1',h:'mary',need:300,a:new Date(2026,11,24),b:new Date(2027,0,15)};
-const mevOn=()=>{const n=Date.now();return n>=+MEV.a&&n<+MEV.b},mevSt=()=>{const m=s.mev||(s.mev={p:0,by:{}});if(m.id!==MEV.id){m.id=MEV.id;m.by={}}return m},mevDays=()=>Math.max(1,Math.ceil((+MEV.b-Date.now())/864e5)),mevGot=()=>!!mevSt().by.hero,mevDot=()=>mevOn()&&!mevGot()&&mevSt().p>=MEV.need;
-const mevAdd=(n,L)=>{if(!mevOn())return 0;const v=n*(L?3:1);mevSt().p+=v;return v};
+const mevOn=()=>{const n=Date.now();return n>=+MEV.a&&n<+MEV.b},mevSt=()=>{const m=s.mev||(s.mev={p:0,by:{}});if(m.id!==MEV.id){m.id=MEV.id;m.by={};m.t=0}return m},mevDays=()=>Math.max(1,Math.ceil((+MEV.b-Date.now())/864e5)),mevGot=()=>!!mevSt().by.hero,mevDot=()=>mevOn()&&!mevGot()&&mevSt().p>=MEV.need;
+const mevAdd=(n,L)=>{if(!mevOn())return 0;const v=n*(L?3:1),m=mevSt();m.p+=v;m.t=(m.t||0)+v;/* t = ganadas en esta edición, aunque se gasten: sirve para el ranking */return v};
 const LPL={mary:1,rider:1},LPLP=0,rkS=(id,r)=>LPL[id]?'LIMITED PLUS':r,rkT=(id,r,k)=>LPL[id]?`<span class="lpl" aria-label="LIMITED PLUS">${k?'LI':'LIMITE'}<span>${k?'M':'D'}<u>PLUS</u></span></span>`:r;/* k: version corta para etiquetas chicas */
 const FHN={mary:1,rider:1},FHI={},fhK=id=>{const k=s.skn&&s.skn[id]&&id+'_'+s.skn[id];return k&&(FHA[k]||SKINA[id]&&(SKINA[id][s.skn[id]]||{}).ff)?k:id},fhSrc=id=>`a/fh_${fhK(id)}.webp`;   // con skin puesta usa a/fh_<id>_<skin>.webp si existe en FHA o la skin trae ff
 /* ===== movimiento de los fondos de ficha: a/fm_<id>.webp trae lo que se mueve de la escena (FHA) y FHP las particulas de cada una.
