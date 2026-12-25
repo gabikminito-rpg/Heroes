@@ -25,10 +25,20 @@ CF={
   A=P(R(9,20),R(24,66)),S=P(R(7,20),R(23,32),R(34,62)),U=P(R(2,71),R(69,51,-1)),fin='ASU'),
 'solenne':dict(clip=(2070,2071,2072,2074),s=180/366,x0=478,bx=8,ax=83,I=(12,50),
   A=P(R(4,18),R(23,66)),S=P(R(8,22),R(25,70)),U=P(R(4,12),R(17,70)),fin='ASU'),
+'bigotes':dict(clip=(2078,2079,2080,2081),s=180/368,x0=518,bx=8,ax=69,I=(21,60),
+  A=P(R(1,4),R(9,23),R(25,28),R(33,70)),S=P(R(8,38),R(41,64)),U=P(R(3,14),R(17,37),R(41,70)),fin='ASU'),
+'carmin':dict(clip=(2082,2083,2084,2085),s=180/366,x0=516,bx=8,ax=77,I=(18,46),
+  A=P(R(6,24),R(26,64)),S=P(R(1,14),R(15,32),R(34,68)),U=P(R(3,9),R(11,27),R(26,14,-1),R(15,27),R(26,14,-1),R(15,70)),fin='ASU'),
+'cosmo':dict(clip=(2086,2087,2088,2089),s=180/367,x0=516,bx=8,ax=72,I=(23,58),
+  A=P(R(4,12),R(12,36,3),R(37,47),R(49,72)),S=P(R(1,9),R(10,26),R(29,44),R(46,72)),U=P(R(4,19),R(26,36),R(35,27,-1),R(28,36),R(41,68)),fin='ASU'),
+'chilena':dict(clip=(2090,2091,2092,2093),s=180/374,x0=472,bx=8,ax=82,I=(22,51),
+  A=P(R(4,20),R(22,68)),S=P(R(8,24),R(25,72)),U=P(R(3,70)),fin='ASU'),
+'merengue':dict(clip=(2094,2095,2096,2097),s=180/416,x0=486,bx=8,ax=73,fy=554,I=(27,55),
+  A=P(R(4,15),R(16,23),R(26,68)),S=P(R(6,19),R(24,34),R(38,68)),U=P(R(3,9),R(11,66)),fin='ASU'),
 'lupa':dict(clip=(2073,2075,2076,2077),s=180/366,x0=516,bx=8,ax=80,I=(27,55),
   A=P(R(2,12),R(15,22),R(24,64)),S=P(R(2,8),R(9,17),R(21,28),R(31,70)),
   U=P(R(1,25),R(15,25),R(15,25),R(27,42),R(33,42),R(33,70)),fin='ASU')}
-N4=('pixie','sakura','solenne','lupa');SOLO=0;FY=544;AYB=187
+N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue');VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
 def mascara(h,k,i):
@@ -42,14 +52,29 @@ def mascara(h,k,i):
         t=max(0,min(1,(i-33)/7));return rampa(880,1090)*(1-t)+rampa(790,830)*t
     if h=='patina' and k=='A' and i>=49:return rampa(753,759)
     if h=='hoplita':return rampa(1130,1230)
+    if h=='bigotes' and k=='A' and i>=36:return rampa(880,925) if i<49 else rampa(893,905)      # el gatito sale volando: es su proyectil (gato())
+    if h=='chilena':                                                                             # el balon pateado lo pone el juego
+        if k=='A' and 31<=i<48:return rampa(792,822)
+        if k=='S' and 40<=i<58:return rampa(858,884)
+        if k=='U' and 23<=i<42:return rampa(806,814)
+    if h=='cosmo' and k=='S' and i>=38:return rampa(800,850)                                      # la bala que viaja no
     return None
-def tono(q,h):
+def gato(q):
+    """quita de la mano de Camila el gatito que sale lanzado (naranja y su contorno), sin tocar mano ni cabello"""
+    H=cv2.cvtColor(np.clip(q[...,:3]/255,0,1).astype(np.float32),cv2.COLOR_RGB2HSV)
+    m=((H[...,0]>8)&(H[...,0]<42)&(H[...,1]>.42)&(q[...,3]>40)).astype(np.uint8);m[:,:742]=0;m[:292]=0;m[:322,:838]=0
+    K=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17));m=cv2.dilate(cv2.morphologyEx(m,cv2.MORPH_CLOSE,K),K);m[:,:742]=0;m[:318,:838]=0
+    m=np.maximum(m,((cv2.dilate(m,np.ones((25,25),np.uint8))>0)&(H[...,2]<.3)&(X>742)&(np.arange(720)[:,None]>338)).astype(np.uint8))   # restos del contorno
+    q[...,3]*=1-cv2.blur(m.astype(np.float32),(3,3));return q
+def tono(q,h,k=''):
     c=q[...,:3];r,g,b=c[...,0],c[...,1],c[...,2]
     if h=='hiedra':return q
     if h in N4:                                        # brillos: del verde del fondo a su color
-        if h!='pixie':c[...,1]=np.minimum(g,np.maximum(r,b))
+        if h not in VE:c[...,1]=np.minimum(g,np.maximum(r,b))
         H=cv2.cvtColor(np.clip(c/255,0,1).astype(np.float32),cv2.COLOR_RGB2HSV);t,s,v=H[...,0],H[...,1],H[...,2];al=q[...,3]
-        if h=='pixie':m=(t>48)&(t<128)&(s>.58)&(v>.6);t[m]=47;s[m]*=.85
+        if k=='U' and h=='carmin':m=(t>12)&(t<130)&(al<238);t[m]=3;s[m]=np.maximum(s[m],.62)
+        if k in'SU' and h in('bigotes','merengue'):m=(t>42)&(t<(138 if h=='merengue' else 146))&(s>.05)&((al<250)|(v>.72));t[m]=338;s[m]*=.5
+        if h in VE:m=(t>48)&(t<128)&(s>.58)&(v>.6);t[m]=335 if h=='merengue' else 47;s[m]*=.45 if h=='merengue' else .85
         elif h=='sakura':m=(t>14)&(t<80)&(al<225);t[m]=342;s[m]*=.55
         else:m=(t>46)&(t<85)&(s>.12);t[m]=44+np.clip(t[m]-46,0,14)*.2
         q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
@@ -71,7 +96,8 @@ def limpia(q):
 def cuadro(h,k,i,v):
     n=(h,k,i)
     if n in C:return C[n]
-    q=tono(limpia(llave(v[i],h in('hiedra','pixie'),.36 if h=='pixie' else .62)),h);m=mascara(h,k,i)
+    q=tono(limpia(llave(v[i],h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k);m=mascara(h,k,i)
+    if h=='bigotes' and k=='A' and 36<=i<51:q=gato(q)
     if m is not None:q[...,3]*=m
     if h=='sakura' and k=='I' and i!=45:               # pies fijos: el video la hacia dar pasitos
         y=514;q[y:]=cuadro(h,k,45,v)[y:]
@@ -84,7 +110,7 @@ def une(a,b,t):
     """mezcla premultiplicada (para volver al reposo sin brinco)"""
     A,B=a[...,3:]/255,b[...,3:]/255;al=A*(1-t)+B*t;c=(a[...,:3]*A*(1-t)+b[...,:3]*B*t)/np.maximum(al,1e-4);return np.dstack([c,al*255])
 def corre(h):
-    d=CF[h];V={k:lee(n) for k,n in zip('IASU',d['clip'])};s=d['s'];r={}
+    d=CF[h];FY=d.get('fy',544);V={k:lee(n) for k,n in zip('IASU',d['clip'])};s=d['s'];r={}
     a,b=d['I'];rep=[cuadro(h,'I',i,V['I']) for i in R(a,b)]
     for j in R(4):                                       # el final del ciclo se funde con lo que va antes del inicio
         i=a-4+j
