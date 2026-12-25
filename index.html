@@ -5875,7 +5875,7 @@ function ttEnd(win){if(!TTN)return false;if(TTN.done)return true;TTN.done=1;cons
   if(QT){QTT=1;fin();return true}VIC=1;SFX.play(win?'win':'lose');if(!win)banner('DERROTA','#ff5a6e','No gastaste tu intento');setTimeout(fin,win?1900:1300);return true}
 let QTT=0;
 function ttWin(k,lv){const S=ttSt(),D=TTD[k],M=TMD[k];ttTop(k);S.n++;S.w[k]=(S.w[k]||0)+1;const nl=lv>S.b[k]&&lv<TTMXL;S.b[k]=Math.max(S.b[k],lv);if(TTLV[k]===lv&&nl)delete TTLV[k];let t=s.tomo[k],nw=0,up=0;if(!t){t=s.tomo[k]={l:1,p:0,e:1};nw=1}else if(t.l<TTMXL){t.p++;if(t.p>=TMN[t.l]){t.p=0;t.l++;up=1}}
-  const gm=80+30*lv,EL=eqDrop(2,'titan',lv>=3?3:2,1);s.gems+=gm;const lb=libMas(LIBR.tit[0]+LIBR.tit[1]*lv);save();const own=!!s.own[k];
+  const gm=40+15*lv,EL=eqDrop(2,'titan',lv>=3?3:2,1);s.gems+=gm;const lb=libMas(LIBR.tit[0]+LIBR.tit[1]*lv);save();const own=!!s.own[k];
   showModal(`<div class="ttw" style="--tc:${D.c};--tc2:${D.c2}"><div class="ttwh">${nw?'¡TITÁN VENCIDO!':up?'¡TOMO NIVEL '+t.l+'!':'¡TITÁN VENCIDO!'}</div><div class="ttwb"><i></i><img src="a/tomo_${k}.webp" alt=""></div>
     <h2>Tomo de ${D.h}</h2><b class="ttws">${M.n}${t.l>1?' · Nv '+t.l:''}</b><p>${M.d(t.l)}</p>${nw?`<p class="note">${own?'Ya quedó puesto en su ranura de Tomo.':'Consigue a '+D.h+' para poder usarlo.'}</p>`:t.l<TTMXL?tmBar(t):'<p class="note">Ya está al máximo.</p>'}
     <div class="ttwr"><span>+${gm} gemas</span><span>${esI('lib',18)}+${lb} libros</span>${!nw&&!up&&t.l<TTMXL?'<span>+1 página</span>':''}${nl?`<span>Nivel ${lv+1} abierto</span>`:''}${EL.map(it=>`<span class="eqtt">${eqi(it.nm,24)}${it.nm}</span>`).join('')}</div></div>`,[['Salir','ttx'],['Otra vez','tta']],{ttx:()=>ttOpen(''),tta:()=>ttOpen(k)});mbox.dataset.bg='tit'}
@@ -8959,6 +8959,8 @@ const HCF=[
  [['b_taquero','b_pastor'],['gua','fur'],4.5e8],[['b_carrusel','b_pastel'],['laz','cnt'],6.3e8],[['b_cohete','b_experimento'],['gua','rob'],5.7e8],[['b_tormenta','b_nevado'],['laz','fur','cnt'],7.4e8],[['b_trono','b_tiempo'],['gua','laz','cnt'],6.4e8],
  [['b_ambulancia','b_pizarron','b_horno'],['fus'],8.4e8],[['b_locomotora','b_tren','b_expreso'],['laz','fus'],9.8e8],[['b_fogata','b_volcan','b_perfora'],['gua','fus'],7.5e8],[['b_abisal','b_kraken','b_isla'],['laz','rob','fus'],1.2e9],[['b_catrina','b_ataud','b_taquero'],['gua','laz'],8e8],
  [['b_megarobot','b_arcade','b_mecha'],['cnt','fus'],1.5e9],[['b_rex','b_pelicula','b_dragon'],['gua','fur','fus'],1e9],[['b_shogun','b_tormenta','b_trono'],['laz','cnt','fus'],1.7e9],[['b_devorador','b_tiempo','b_nodriza'],['gua','laz','fus'],1.2e9],[['b_viva'],['cnt','rob','inv'],1.4e9]];
+/* del 11 al 30 la vida sube de 1.5 a 2.5 veces: con estrellas y libros el capítulo 60 los pasaba todos de corrido */
+HCF.forEach((q,i)=>{if(i>9)q[2]*=1.5+(i-10)/19});
 const HCX={fr:5,ct:3,br:[.15,.13,.12],mul:[1,.62,.46],mega:2.3,prot:.1,rv:.35,inv:['b_devorador','b_tiempo'],R:[12,14,15,16]};
 let HC=0,HCD=[],HCZ=null,HCT=null,HCS={};
 const hcN=()=>s.hc||1,hcOpen=f=>s.tower>(f<=10?150:300),hcHas=k=>!!HC&&HCF[HC-1][1].includes(k),hcOk=e=>!e.dead&&!e.dgd&&!e.hid&&!(e.inv&&e.dgs!=='in');
