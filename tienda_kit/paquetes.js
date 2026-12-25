@@ -5,7 +5,7 @@
 const PKPAY=0;
 const PKQ=[
  {k:'bien',g:'e',n:'Bienvenida',d:'Un regalo para empezar con todo',p:0,l:[1,'1'],c:'#ff9fc8',h:'sora',r:{hero:'sora',tn:5},eq:['apr',1,2]},
- {k:'ini',g:'e',n:'Primer impulso',d:'El que más rinde por su precio',p:.99,l:[1,'1'],c:'#8fd8a0',i:'s-gift',r:{gm:300,tn:10,it:3}},
+ {k:'ini',g:'e',n:'Primer impulso',d:'Lana (LIMITED) por menos de un dólar',p:.99,l:[1,'1'],c:'#8fd8a0',h:'lana',r:{hero:'lana',gm:300,tn:10,it:3}},
  {k:'mag',g:'e',n:'Noche de brujas',d:'Morgana (UR) con su set completo',p:4.99,l:[1,'1'],c:'#b49af8',h:'morgana',r:{hero:'morgana',gm:800},eq:['mag',2,2]},
  {k:'ley',g:'e',n:'Leyenda',d:'Victoria (LR) con set legendario',p:14.99,l:[1,'1'],c:'#ffb35a',h:'lupa',r:{hero:'lupa',tp:10},eq:['sam',3,3]},
  {k:'pase',g:'e',n:'Pase premium',d:'Abre la fila premium: Thordis (UR) en el nivel 30',p:4.99,l:[1,'1'],c:'#ffd36a',i:'s-crown',r:{},ps:1},
