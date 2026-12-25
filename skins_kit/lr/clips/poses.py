@@ -4,7 +4,8 @@ import sys,json,os
 from PIL import Image
 from corta import *
 PO={'claude':dict(
- E=dict(n=2283,s=(180/406)*406/480,x=641,y=649,cuerda=1,L=P(R(5,16),R(17,28,2),R(28,57))),
+ B=dict(n=2283,s=(180/406)*406/480,x=641,y=649,cuerda=1,L=R(5,16),gr=2),      # en la cuerda, al doble: se ve de cerca
+ E=dict(n=2283,s=(180/406)*406/480,x=641,y=649,L=P([15],R(17,28,2),R(28,57))),
  G=dict(n=2285,L=P(R(4,24),R(24,41,2),R(41,70)),flash=40),
  V=dict(n=2284,L=R(14,36),gr=2))}
 def corre_p(h):
@@ -28,7 +29,7 @@ def corre_p(h):
                     if len(X)<2:break
                     c.append([round(((X[0]-fx)*z)*s0,1),round((X[0]-X[1])/60,3)])
                 o['cu']=c;o['mv']=[]                  # por donde va el cuerpo en el aire: el juego lo mueve parejo entre cuadro y cuadro
-                for j in range(13):
+                for j in range(len(L)):
                     q=L[j].copy() if s==s0 else T[j];m=cv2.morphologyEx((q[...,3]>200).astype(np.uint8),cv2.MORPH_OPEN,np.ones((13,13),np.uint8))>0;ys,xs=np.nonzero(m);a=q[...,:3];b=m&(a[...,2]>a[...,0]*1.5)&(a[...,2]>60);ys,xs=np.nonzero(b);o['mv'].append([round((np.median(xs)-ax0)*s0,1),round((np.median(ys)-fy(h))*s0,1)])
             L=T
         if k=='E':L+=[une(L[-1],rep,t) for t in(.25,.5,.75)]

@@ -12,7 +12,7 @@ LEC.splice(LEC.findIndex(q=>q.k==='l_nov'),0,{k:'l_ssn'+SSN.id,n:15,si:()=>!ssHa
 /* ---- pantalla ---- */
 let SSG=null;
 LAY.m_ssn=()=>{const G=ssGet(),P=ssPts(),got=ssHas(),q=Math.min(1,P/SSN.max),PN=$('#panel'),W=PN.clientWidth||innerWidth,H=Math.max(560,PN.clientHeight||innerHeight-110),h=RD[SSN.h],bx=Math.round(W*.25),yt=236,yb=H-150,yf=Math.round(yb-(yb-yt)*q),me=lobHid();
- SSG={W,H,bx,yt,yb,G,q};setTimeout(ssAnim,0);
+ SSG={W,H,bx,yt,yb,G,q};setTimeout(ssAnim,0);if(typeof clWarm==='function')setTimeout(clWarm,400);
  return `<div class="nu n-ssn" style="height:${H}px"><canvas id="sscv" style="width:${W}px;height:${H}px"></canvas>${nttl(SSN.n)}
  <div class="ssh" style="left:${bx-84}px;top:${yt-22-136}px">${uh(SSN.h,136,168)}</div>
  ${got?'':`<div class="ssm" style="left:${Math.min(bx+6,W-60)}px;top:${Math.max(yt-20,yf-46)}px">${uh(me,52,56)}</div>`}

@@ -1,260 +1,330 @@
-"""efectos de Claude (heroe de temporada, por arriba de las Limited Plus). Cada lamina va con su tamano:
-   python3 claude_fx.py            -> todas, en game/px_claude_*.webp
-   vf vh vr vd = balas en vuelo (loop) · f h r d = golpe de cada bala · x = Explosion · g = Tiro de gracia · u = el galeon de la Andanada"""
-import os,sys,subprocess
-TAM=dict(vf=(132,60),vh=(132,60),vr=(132,60),vd=(132,60),f=(190,210),h=(190,210),r=(190,190),d=(190,210),x=(260,300),g=(280,300),u=(340,230))
-if len(sys.argv)<2 or sys.argv[1] not in TAM:
-    for k in TAM:subprocess.run([sys.executable,__file__,k],check=True,env={**os.environ,'SZ':'%d,%d'%TAM[k]})
-    sys.exit()
-import math,random
-K=sys.argv[1]
-exec(open('kit.py').read())
-size(*TAM[K])
-pi=math.pi;sin,cos=math.sin,math.cos
-FU,HI,LU,HO=P('fuego'),P('hielo'),P('luz'),P('hoja')
-VE=[(18,78,40),(48,156,62),(142,226,88),(242,255,206),(255,214,80),(84,108,84)]                    # verde lima del Rebote
-OR=[(94,44,8),(178,98,14),(236,166,34),(255,212,84),(255,240,168),WH]                                # oro de monedas y calavera
-LIN=(46,20,8)
-def moneda(im,x,y,r,t,cruz=1):
-    """doblon que gira: t = angulo"""
-    a=abs(cos(t))*r;m=np.hypot((X-x)/max(1.2,a),(Y-y)/r)<1;im[grow(m)&~m]=LIN;im[m]=OR[1]
-    n=np.hypot((X-x+a*.12)/max(.9,a*.80),(Y-y+r*.08)/(r*.82))<1;im[n]=OR[3]
-    if a>r*.45 and r>4:im[n&(np.hypot((X-x)/max(1,a*.5),(Y-y)/(r*.5))<1)]=OR[2];im[n&(abs(X-x)<a*.16)&(abs(Y-y)<r*.42)]=OR[4]
-    im[n&(np.hypot(X-x+a*.35,Y-y+r*.4)<r*.24)]=WH
-def calavera(im,x,y,s,p,abre=0,ojo=(255,96,40),panu=1,huesos=1,lin=LIN):
-    """calavera pirata: s = medio ancho del craneo; abre 0..1 = boca que se rie"""
+"""efectos finos de Claude (heroe de temporada): trazos delgados de luz dibujados con cairo y pasados a pixel.
+   python3 claude_fx.py [lamina...]   -> game/cl_<k>.webp y /tmp/cl/fx_<k>.png (muestra)
+   1 pixel de la lamina = 2/3 de pixel del juego (se dibuja con sc 2/3): por eso se ven delgados y nitidos.
+   vf vh vr vd = balas en vuelo · f h r d = golpes · x = Explosion · g, k = rosa de los vientos y su aro de afuera (un cuadro: el juego los gira) · c = destello y chispas de oro que van con ella · s = calavera · u = galeon"""
+import os,sys,math,random,subprocess
+import numpy as np,cv2,cairocffi as cairo
+from PIL import Image
+E=1.5;TAU=2*math.pi;pi=math.pi;sin,cos=math.sin,math.cos
+#        k: ancho, alto (en px del juego), cuadros
+TAM=dict(vf=(150,48,12),vh=(150,48,12),vr=(150,48,12),vd=(150,48,12),f=(200,216,28),h=(200,216,32),r=(200,200,26),d=(200,216,30),x=(290,300,30),g=(300,300,1),k=(300,300,1),c=(300,300,20),s=(156,170,40),u=(340,236,14))
+COL=dict(s=232,u=240,g=232,k=200)      # colores por lamina
+cl=lambda v,a=0.,b=1.:max(a,min(b,v));eo=lambda k,n=3:1-(1-cl(k))**n;ei=lambda k,n=2:cl(k)**n;ss=lambda k:(lambda q:q*q*(3-2*q))(cl(k));hx=lambda s:tuple(int(s[i:i+2],16)/255 for i in(1,3,5))
+#      sombra     cuerpo     claro      nucleo
+FU=[hx(c) for c in('#a8160e','#f2501a','#ffab2e','#fff6cf')]
+HI=[hx(c) for c in('#1b3fae','#2f8cf0','#86e0ff','#ffffff')]
+VE=[hx(c) for c in('#0d6a3c','#23b45c','#a6f06a','#fbffe6')]
+OR=[hx(c) for c in('#8f4a08','#e8961a','#ffd75a','#fffbe2')]
+AZ=[hx(c) for c in('#142a78','#3a62c8','#9cc4f8','#ffffff')]
+class Hoja:
+    """un cuadro: capa de luz (se difumina en escalones) y capa de trazos"""
+    def __init__(s,w,h):
+        s.w,s.h=int(w*E),int(h*E);s.S=cairo.ImageSurface(cairo.FORMAT_ARGB32,s.w,s.h);s.c=cairo.Context(s.S);s.c.scale(E,E);s.L=cairo.ImageSurface(cairo.FORMAT_ARGB32,s.w,s.h);s.l=cairo.Context(s.L);s.l.scale(E,E)
+    def poli(s,P,col,a=1,g=None,ca=1):
+        if len(P)<3 or a<=0:return
+        for c,al in((s.c,a),(s.l,(g or 0)*a)):
+            if al<=0:continue
+            c.move_to(*P[0]);[c.line_to(*p) for p in P[1:]];c.close_path();c.set_source_rgba(*col[:3],cl(al));c.fill()
+    def disco(s,x,y,r,col,a=1,g=0):
+        if r<=0 or a<=0:return
+        for c,al in((s.c,a),(s.l,g*a)):
+            if al>0:c.arc(x,y,r,0,TAU);c.set_source_rgba(*col[:3],cl(al));c.fill()
+    def luz(s,x,y,r,col,a=.6):
+        """resplandor redondo suave"""
+        if r<=0 or a<=0:return
+        G=cairo.RadialGradient(x,y,0,x,y,r)
+        for q,k in((0,1),(.35,.55),(.7,.16),(1,0)):G.add_color_stop_rgba(q,*col[:3],a*k)
+        s.l.set_source(G);s.l.arc(x,y,r,0,TAU);s.l.fill()
+    def cinta(s,P,w,p,a=1,g=.5,fin=(1,1)):
+        """trazo de pincel: P puntos, w ancho (numero o funcion de 0..1); se afila en las puntas y lleva 3 tonos"""
+        n=len(P)
+        if n<3 or a<=0:return
+        N=[]
+        for i in range(n):
+            A,B=P[max(0,i-1)],P[min(n-1,i+1)];dx,dy=B[0]-A[0],B[1]-A[1];L=math.hypot(dx,dy) or 1;N.append((-dy/L,dx/L))
+        def W(u):
+            z=w(u) if callable(w) else w*sin(pi*min(1,max(0,u)))**.75
+            return max(0,z)
+        # filo: la luz va cargada a un lado y la sombra al otro, y las puntas quedan claras
+        for lo,hi,c,al,rec in((-1,1,p[0],.92,0),(-.82,.62,p[1],1,.02),(-.80,.12,p[2],1,.05),(-.70,-.28,p[3],1,.10)):
+            I,D=[],[]
+            for i,(x,y) in enumerate(P):
+                u=i/(n-1);h=W(u)*.5*(cl((u-rec*.5)/.06)*cl((1-rec-u)/.10) if rec else 1);I.append((x+N[i][0]*h*lo,y+N[i][1]*h*lo));D.append((x+N[i][0]*h*hi,y+N[i][1]*h*hi))
+            s.poli(I+D[::-1],c,a*al,g if lo==-1 else 0)
+    def raya(s,x0,y0,x1,y1,w,p,a=1,g=.4):
+        """rayita afilada de las dos puntas"""
+        L=math.hypot(x1-x0,y1-y0)
+        if L<.5 or a<=0:return
+        nx,ny=-(y1-y0)/L*w/2,(x1-x0)/L*w/2;mx,my=x0+(x1-x0)*.62,y0+(y1-y0)*.62
+        s.poli([(x0,y0),(mx+nx,my+ny),(x1,y1),(mx-nx,my-ny)],p[1],a,g);s.poli([(x0+(x1-x0)*.2,y0+(y1-y0)*.2),(mx+nx*.45,my+ny*.45),(x1,y1),(mx-nx*.45,my-ny*.45)],p[3],a)
+    def aro(s,x,y,r,w,p,a=1,sq=1,g=.35,cor=None,rot=0):
+        """circulo fino; cor=(n,lleno) lo parte en n arcos"""
+        if r<=1 or a<=0:return
+        T=[(0,TAU)] if not cor else [(rot+i*TAU/cor[0],rot+(i+cor[1])*TAU/cor[0]) for i in range(cor[0])]
+        for a0,a1 in T:
+            for c,ww,co,al in((s.l,w*2,p[1],g*a),(s.c,w,p[1],a),(s.c,w*.45,p[3],a)):
+                c.save();c.translate(x,y);c.scale(1,sq);c.new_sub_path();c.arc(0,0,r,a0,a1);c.restore();c.set_line_width(ww);c.set_source_rgba(*co,cl(al));c.stroke()
+    def estrella(s,x,y,r,p,a=1,rot=0,n=4,g=.6):
+        if r<.6 or a<=0:return
+        P=[(x+cos(rot+i*pi/n)*(r if i%2==0 else r*.13),y+sin(rot+i*pi/n)*(r if i%2==0 else r*.13)) for i in range(n*2)]
+        s.poli(P,p[2],a,g);s.poli([(x+(q-x)*.62,y+(z-y)*.62) for q,z in P],p[3],a)
+    def listo(s,des=0):
+        A=lambda S:np.frombuffer(S.get_data(),np.uint8).reshape(s.h,s.w,4)[...,[2,1,0,3]].astype(np.float32)/255
+        T=A(s.S);L=A(s.L);G=cv2.GaussianBlur(L,(0,0),2.2*E)*.75
+        g2=cv2.resize(cv2.GaussianBlur(cv2.resize(L,(max(1,s.w//3),max(1,s.h//3)),interpolation=cv2.INTER_AREA),(0,0),2.6*E),(s.w,s.h),interpolation=cv2.INTER_LINEAR);G=np.minimum(1,G+g2*.7)
+        O=T+G*(1-T[...,3:]);al=O[...,3];C=O[...,:3]/np.maximum(al,1e-4)[...,None];y,x=np.mgrid[0:s.h,0:s.w];B=np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])[y%4,x%4]/16-.47
+        d=np.minimum(np.minimum(x+1,s.w-x),np.minimum(y+1,s.h-y))/14;al=al*np.clip(d,0,1)
+        if des>0:al=al*(BR[:s.h,:s.w]>des)
+        q=np.where(T[...,3]>.02,np.round(al*8)/8,np.floor(al*6+.35)/6);q[al>.9]=1;q[q<.1]=0;C=np.clip(np.where((T[...,3]>.02)[...,None],np.round(C*20)/20,np.round(C*9)/9),0,1);return np.dstack([C*(q>0)[...,None],q])
+BR=cv2.resize(np.random.default_rng(3).random((400,400)).astype(np.float32),(800,800),interpolation=cv2.INTER_NEAREST)
+R=lambda sd:random.Random(sd)
+def espiral(x,y,r0,r1,a0,giro,n=34,sq=1):return[(x+cos(a0+giro*u)*(r0+(r1-r0)*u),y+sin(a0+giro*u)*(r0+(r1-r0)*u)*sq) for u in[i/(n-1) for i in range(n)]]
+def chispas(h,x,y,rad,t,p,n,sd,w=1.7,cae=18,l0=.5,arr=0):
+    """lluvia de rayitas finas que salen y se apagan"""
+    q=R(sd)
+    for i in range(n):
+        a=q.uniform(0,TAU);v=rad*q.uniform(.45,1.12);d=q.uniform(0,.12);l=q.uniform(l0,1);u=(t-d)/l
+        if not 0<u<1:continue
+        f=lambda z:(x+cos(a)*v*eo(z*1.15),y+sin(a)*v*eo(z*1.15)+cae*z*z-arr*z);A,B=f(max(0,u-.16*(1-u))),f(u);h.raya(*A,*B,w*(1-u)**.5,p,1-ei(u,4))
+def polvo(h,x,y,rad,t,p,n,sd,arr=30):
+    """motas y estrellitas que flotan"""
+    q=R(sd)
+    for i in range(n):
+        a=q.uniform(0,TAU);r=rad*math.sqrt(q.random());o=q.random()*.35;l=q.uniform(.45,.65);u=(t-o)/l;z=q.random()
+        if not 0<u<1:continue
+        X,Y=x+cos(a)*r+sin(u*5+i)*3,y+sin(a)*r-arr*u*q.uniform(.4,1);b=sin(pi*u)
+        if z<.4:h.estrella(X,Y,(3+5*q.random())*b,p,1)
+        else:h.disco(X,Y,.55+.8*q.random()*b,p[2] if z<.75 else p[3],b,.5)
+# ---------------------------------------------------------------- piezas
+def lengua(h,x,y,al,an,p,f,a=1,lad=1,cur=.5,g=.5):
+    """llama delgada que sube y se enrosca"""
+    P=[(x+lad*(cur*al*.34*sin(u*pi*1.15+f)*u+an*.2*sin(u*7-f*2.2)*u),y-al*u) for u in[i/21 for i in range(22)]];h.cinta(P,lambda u:an*(.42+1.15*sin(pi*min(1,u*1.05+.10))**1.2)*(1-u)**.55,p,a,g)
+def cristal(h,x,y,a,l,w,g=1,al=1):
+    """aguja de hielo de dos caras"""
+    l*=g
+    if l<3:return
+    u,v=cos(a),sin(a);Q=lambda s,t:(x+u*l*s-v*w*t,y+v*l*s+u*w*t);h.poli([Q(0,-.5),Q(.74,-1),Q(1,0),Q(.68,1),Q(0,.5)],HI[0],al,.45);h.poli([Q(0,-.38),Q(.74,-.80),Q(.975,0),Q(.70,.10),Q(0,.06)],HI[2],al);h.poli([Q(0,.06),Q(.70,.10),Q(.975,0),Q(.68,.80),Q(0,.38)],HI[1],al);h.poli([Q(.10,-.30),Q(.72,-.66),Q(.72,-.40),Q(.10,-.14)],HI[3],al);h.raya(*Q(.62,.08),*Q(.99,0),1,HI,al,0)
+def copo(h,x,y,r,g,rot,p,a=1,w=1.7):
+    """copo de nieve de 6 brazos que se va dibujando (g 0..1)"""
+    if g<=0 or a<=0:return
+    for i in range(6):
+        b=rot+i*TAU/6;P=lambda s,o=0:(x+cos(b)*r*s-sin(b)*o,y+sin(b)*r*s+cos(b)*o);G=cl(g*1.5);h.raya(*P(.05),*P(G),w*1.25,p,a,.5)
+        for s,l in((.30,.24),(.50,.34),(.70,.24),(.86,.12)):
+            k=cl((g*1.5-s)/.35)
+            if k>0:
+                for d in(-1,1):A=P(s);z=b+d*pi/3;h.raya(*A,A[0]+cos(z)*r*l*k,A[1]+sin(z)*r*l*k,w,p,a,.3)
+        if g>.55:
+            z=cl((g-.55)/.3);c=P(1.03);h.estrella(*c,6*z,p,a,b)
+            for d in(-1,1):A=P(.26);B=(x+cos(b+d*pi/6)*r*.30,y+sin(b+d*pi/6)*r*.30);h.raya(*A,A[0]+(B[0]-A[0])*z,A[1]+(B[1]-A[1])*z,w*.8,p,a,0)
+def moneda(h,x,y,r,t,a=1):
+    c=abs(cos(t));w=max(.9,r*c)
+    for k,co in((1.18,hx('#5a2a06')),(1,OR[1]),(.80,OR[2])):
+        for C,al in((h.c,a),(h.l,.3*a if k>1.1 else 0)):
+            if al:C.save();C.translate(x,y);C.scale(w*k+(.4 if k>1 else 0),r*k);C.arc(0,0,1,0,TAU);C.restore();C.set_source_rgba(*co,al);C.fill()
+    if c>.35:h.raya(x-w*.35,y-r*.55,x-w*.35,y+r*.3,1.1,[OR[2],OR[3],OR[3],OR[3]],a,0);h.raya(x+w*.12,y-r*.4,x+w*.12,y+r*.42,1.3,[OR[0]]*4,a,0)
+def monedas(h,x,y,t,n,sd,rad=90,alto=120,piso=None):
+    q=R(sd)
+    for i in range(n):
+        a=q.uniform(-pi*.94,-pi*.06);v=q.uniform(.5,1);l=q.uniform(.78,1);o=q.uniform(0,6);r=q.uniform(2.4,4.6);u=t/l
+        if not 0<u<1:continue
+        X=x+cos(a)*rad*v*eo(u*1.3);Y=y+sin(a)*alto*v*u*2.3+alto*2.1*u*u
+        if piso and Y>piso:Y=piso-abs(sin((Y-piso)*.09))*5
+        moneda(h,X,Y,r,o+t*17,1-ei(u,5))
+        if (i*7+int(t*22))%9==0:h.estrella(X+1.5,Y-2,5.5,OR)
+def rosa(h,x,y,r,g,rot,p,a=1,gira=0):
+    """rosa de los vientos en filigrana de oro: aros con marcas, 16 puntas de dos caras; g 0..1 la dibuja"""
+    if g<=0 or a<=0:return
+    k=eo(g*1.25);h.luz(x,y,r*1.05,p[1],.34*a*k)
+    for f,w,c in((.99,1.5,None),(.92,.8,None),(.80,.9,(24,.55)),(.47,1.2,None),(.41,.7,(12,.6))):h.aro(x,y,r*f*k,w,p,a*cl(g*2),1,.3,c,gira*(1 if f>.6 else -1.6))
+    for i in range(72):
+        if i/72>g*1.4:break
+        b=rot+i*TAU/72;L=.055 if i%9 else .0
+        if L:h.raya(x+cos(b)*r*.985*k,y+sin(b)*r*.985*k,x+cos(b)*r*(.955 if i%3 else .925)*k,y+sin(b)*r*(.955 if i%3 else .925)*k,.8,p,a,0)
+    for n,L,w,o in((8,.62,.075,pi/8),(4,.80,.10,pi/4),(4,1.13,.125,0)):
+        G=eo(cl((g-(.10 if n==8 else .18 if o else .26))/.42),4)
+        for i in range(n):
+            b=rot+o+i*TAU/n if n<8 else rot+pi/8+i*TAU/8;T=(x+cos(b)*r*L*G,y+sin(b)*r*L*G)
+            for d,c in((-1,p[2]),(1,p[0])):
+                M=(x+cos(b+d*pi/(8 if n<8 else 16)*.99)*r*w*1.9*G,y+sin(b+d*pi/(8 if n<8 else 16)*.99)*r*w*1.9*G);h.poli([(x,y),M,T],c,a,.35);h.raya(*M,*T,.8,[p[3]]*4 if d<0 else [p[1]]*4,a,0)
+            h.raya(x,y,*T,.8,[p[3]]*4,a,0)
+    h.disco(x,y,r*.075*k,p[0],a,.4);h.disco(x,y,r*.055*k,p[3],a)
+def rayos(h,x,y,r0,r1,n,rot,p,a=1,w=1.6,sd=1):
+    q=R(sd)
+    for i in range(n):b=rot+i*TAU/n;L=q.uniform(.6,1);h.raya(x+cos(b)*r0,y+sin(b)*r0,x+cos(b)*(r0+(r1-r0)*L),y+sin(b)*(r0+(r1-r0)*L),w,p,a,.4)
+def golpe(h,x,y,t,p,r,sd=0):
+    """el instante del impacto: destello delgado en cruz, no una mancha"""
+    if 0<=t<.2:
+        k=t/.2;a=1-k*k;h.luz(x,y,r*.95,p[2],.95*a);h.estrella(x,y,r*(.55+.85*eo(k*2)),p,a,.12);h.estrella(x,y,r*(.35+.4*eo(k*2)),p,a,.12+pi/4);rayos(h,x,y,r*.25+r*.5*k,r*(.7+.75*k),18,sd,p,a,2.2,sd+3)
+# ---------------------------------------------------------------- balas en vuelo (la punta a la derecha)
+def v_(k,h,f):
+    y,x=24,122;w=f/12*TAU
+    p=dict(f=FU,h=HI,r=VE,d=OR)[k];h.luz(x-6,y,20,p[1],.75);h.luz(x-34,y,22,p[1],.35)
+    for i in range(3 if k!='h' else 2):                     # listones que se trenzan atras
+        P=[(x-2-u*106,y+sin(u*9-w+i*TAU/3)*(1.5+9.5*u*(1.25-u*.6))) for u in[z/39 for z in range(40)]];h.cinta(P,lambda u:(3.6 if i==0 else 2.4)*(1-u)**.7*min(1,u*9+.3),p,1-.25*i,.45)
+    h.raya(x-92,y,x+4,y,3.4,p,1,.7)
+    if k=='f':
+        for i in range(5):u=(f/12+i/5)%1;lengua(h,x-8-u*54,y+(3 if i%2 else -3),13*(1-u*.6),4*(1-u),FU,w+i,1-u,1 if i%2 else -1)
+        h.cinta([(x+15,y),(x+8,y-3.5),(x-4,y-5),(x-15,y)],5,FU,1,.6);h.cinta([(x+15,y),(x+8,y+3.5),(x-4,y+5),(x-15,y)],5,FU,1,.6);h.disco(x,y,4.4,FU[2],1,.8);h.disco(x+1,y,2.8,FU[3])
+    elif k=='h':
+        cristal(h,x-24,y,0,48,5.4);cristal(h,x-14,y,.5,17,2.6);cristal(h,x-14,y,-.5,17,2.6)
+        for i in range(4):u=(f/12+i/4)%1;copo(h,x-26-u*72,y+(8+6*u)*(1 if i%2 else -1),5.5*(1-u*.6),1,w*.5+i,HI,1-u,.9)
+    elif k=='r':
+        h.disco(x,y,7,VE[0],1,.8);h.disco(x,y,5.6,VE[1]);h.disco(x+1.4,y-1.2,3.5,VE[2]);h.disco(x+2.4,y-2.2,1.5,VE[3])
+        for i in range(2):h.cinta([(x+cos(a)*11.5*(1 if i else .6),y+sin(a)*11.5*(.6 if i else 1)) for a in[w*2+i*pi+z*.16 for z in range(16)]],2.2,VE,1,.5)
+    else:
+        moneda(h,x+1,y,8.6,.25*sin(w));h.aro(x+1,y,11.5,1,OR,.9,1,.5,(6,.5),w)
+        for i in range(5):u=(f/12+i/5)%1;h.estrella(x-14-u*88,y+sin(i*2.6)*9*(.4+u),6*(1-u),OR,1,w)
+    for i in range(7):u=(f/12*2+i/7)%1;h.disco(x-16-u*98,y+sin(i*5.1)*11*(.3+u),1.1*(1-u)+.3,p[3] if i%2 else p[2],1-u,.4)
+# ---------------------------------------------------------------- golpes: (x,y) = centro, py = piso
+def g_f(h,f):
+    t=f/28;x,y,py=100,128,192;golpe(h,x,y,t,FU,64,1);k=cl((t-.04)/.24);ap=1-ei((t-.45)/.5,1.6) if t>.45 else 1
+    h.luz(x,py,70*k,FU[1],.45*ap);h.luz(x,y,62*k,FU[1],.4*ap)
+    for i,(r,o) in enumerate(((66,0),(50,.05))):h.aro(x,py,r*eo((t-o)/.3),1.5-.5*i,FU,ap,.24,.5,(9,.8) if i else None,t*3)
+    for i in sorted(range(26),key=lambda i:sin(i*TAU/26+.2)): # corona de llamas en el piso, inclinadas todas hacia el mismo lado
+        a=i*TAU/26+.2+t*.7;z=sin(a);q=.55+.45*abs(sin(i*2.7));lengua(h,x+cos(a)*62*eo(t/.25),py+z*15,(44 if z<0 else 32)*q*k*(1-.5*ei((t-.4)/.6)),7.5*q*ap,FU,t*13+i*1.7,ap*(.8 if z<0 else 1),1,.9,.6)
+    for i in range(9):                                       # flor de fuego: listones que giran y suben
+        a=i*TAU/9+t*4.2;u=eo((t-.03)/.4);P=[(x+cos(a+v*2.5)*(5+66*u*v**.85),y+26-52*u*v*.55-34*t*v+sin(a+v*2.5)*(4+42*u*v**.85)) for v in[z/33 for z in range(34)]];h.cinta(P,lambda v,i=i:(12 if i%2 else 7.5)*sin(pi*v**.62)**.9*ap,FU,ap,.5)
+    h.luz(x,y+12,44*k,FU[2],.75*ap)
+    chispas(h,x,y,96,t/.85,FU,38,5,1.9,26,.5,30);polvo(h,x,y+6,72,t,FU,30,9,64);return ei((t-.86)/.14)
+def g_h(h,f):
+    t=f/32;x,y,py=100,104,196;golpe(h,x,y+10,t,HI,60,2);ro=t>.62;b=(t-.62)/.38;k=eo((t-.03)/.22)
+    q=R(8);C=[]
+    for i in range(17):u=(i-8)/8;C.append((x+u*60,py-abs(u)*4+(i%2)*4,-pi/2+u*.80+q.uniform(-.06,.06),(96 if i%2==0 else 60)*(1-.45*abs(u))*q.uniform(.88,1.05),(6.4 if i%2==0 else 4.2),abs(u)*.10))
+    h.luz(x,y+6,84*k,HI[1],.5*(1-ei(b)));h.luz(x,py,70*k,HI[2],.4*(1-ei(b)))
+    if not ro:
+        copo(h,x,y,72,cl((t-.02)/.34),t*.8,HI,1,1.9);h.aro(x,y,77*k,1,HI,.9,1,.3,(12,.6),-t*1.6)
+        h.aro(x,py,70*k,1.5,HI,1,.2,.5);h.aro(x,py,58*k,.8,HI,.8,.2,.2,(16,.5),t)
+        for X,Y,a,l,w,d in sorted(C,key=lambda c:c[1]):cristal(h,X,Y,a,l,w,eo((t-.05-d)/.16,4)*(1+.05*sin(min(1,(t-.05-d)/.3)*pi)))
+        for i in range(9):X,Y,a,l,w,d=C[(i*5+2)%17];z=(t*2.6+i*.37)%1;h.estrella(X+cos(a)*l*(.3+.7*z),Y+sin(a)*l*(.3+.7*z),7*sin(pi*z)*k,HI)
+    else:
+        golpe(h,x,y+14,b*.6,HI,72,4);copo(h,x,y,72+34*eo(b),1,.5+b*.5,HI,1-ei(b,1.3),1.7*(1-b*.5));h.aro(x,y+10,96*eo(b*1.4),1.3,HI,1-b,1,.4);q=R(4)
+        for i in range(34):
+            X,Y,a,l,w,d=C[i%17];s=q.uniform(.3,1);z=a+q.uniform(-.7,.7);v=q.uniform(26,70)*eo(b*1.2);cristal(h,X+cos(a)*l*s+cos(z)*v,Y+sin(a)*l*s+sin(z)*v+46*b*b,z+b*5*(1 if i%2 else -1),l*.24*(1-b*.7),w*.42,1,1-ei(b,3))
+    chispas(h,x,y+10,86,t/.5,HI,22,3,1.5,10);polvo(h,x,y+20,84,t,HI,40,6,40)
+    if ro:chispas(h,x,y+14,98,b,HI,34,8,1.6,34)
+    return ei((t-.9)/.1)
+def g_r(h,f):
+    t=f/26;x,y=100,100;golpe(h,x,y,t,VE,58,3);ap=1-ei((t-.5)/.5,1.5) if t>.5 else 1;h.luz(x,y,88*eo(t/.3),VE[1],.5*ap);h.luz(x,y,34*eo(t/.3),VE[2],.8*ap)
+    for n,r,w,s,o in((9,86,10,1,.02),(9,60,6.5,-1,.07),(6,36,4.5,1,.12)):   # tres flores de listones que giran al reves una de otra
+        u=eo((t-o)/.34)
+        for i in range(n):
+            a=i*TAU/n+s*t*4.4;h.cinta([(x+cos(a+s*v*1.7)*r*u*(.22+.78*v**.8),y+sin(a+s*v*1.7)*r*u*(.22+.78*v**.8)) for v in[z/27 for z in range(28)]],lambda v,w=w:w*sin(pi*v**1.25)**.9*ap,VE if i%3 else [OR[0],OR[1],OR[2],OR[3]],ap,.45)
+    for i in range(3):                                       # ondas de resorte
+        u=(t-.05-i*.10)/.55
+        if 0<u<1:h.aro(x,y,(94-i*8)*eo(u),1.7*(1-u)+.5,VE,1-ei(u),1,.4)
+    q=R(6)
+    for i in range(16):                                      # hojitas
+        a=q.uniform(0,TAU);v=q.uniform(40,96);u=(t-.05)/q.uniform(.6,.95)
+        if 0<u<1:
+            X,Y=x+cos(a+u*1.4)*v*eo(u),y+sin(a+u*1.4)*v*eo(u);b=a+u*8;z=8*(1-u*.6);h.cinta([(X-cos(b)*z,Y-sin(b)*z),(X+sin(b)*z*.22,Y-cos(b)*z*.22),(X+cos(b)*z,Y+sin(b)*z)],4.2*(1-u*.5),VE,1-ei(u,3),.3)
+    chispas(h,x,y,94,t/.8,VE,28,5,1.6,0);polvo(h,x,y,78,t,VE,24,2,12);return ei((t-.88)/.12)
+def g_d(h,f):
+    t=f/30;x,y,py=100,110,196;golpe(h,x,y,t,OR,66,5);ap=1-ei((t-.55)/.45,1.6) if t>.55 else 1
+    rayos(h,x,y,20,96*eo(t/.25),28,t*.7,OR,.75*ap,1.5,4);
+    h.aro(x,py,66*eo(t/.3),1.4,OR,ap,.22,.5);h.aro(x,py,52*eo(t/.36),.8,OR,ap*.8,.22,.2,(14,.55),t*2)
+    monedas(h,x,y,(t-.05)/.95,24,5,92,82,205);chispas(h,x,y,96,t/.75,OR,34,7,1.7,20);polvo(h,x,y,84,t,OR,34,3,40);return ei((t-.9)/.1)
+def g_x(h,f):
+    """fuego y hielo: dos espirales que se persiguen y revientan en un copo en llamas"""
+    t=f/34;x,y,py=145,150,264;golpe(h,x,y,t,FU,104,1);ap=1-ei((t-.52)/.48,1.5) if t>.52 else 1;u=eo((t-.01)/.36)
+    h.luz(x-34,y,104*u,FU[1],.55*ap);h.luz(x+34,y,104*u,HI[1],.55*ap);h.luz(x,y,62*u,(1,1,.96),.95*ap)
+    for i,r in enumerate((122,104)):h.aro(x,py,r*eo(t/.32),1.6-.6*i,HI if i else FU,ap,.2,.5,(14,.6) if i else None,t*2.4)
+    for i in range(13):z=(i-6)/6;cristal(h,x+z*106,py+8-abs(z)*7,-pi/2+z*.75,(58 if i%2==0 else 38)*(1-.25*abs(z)),(6 if i%2==0 else 4),eo((t-.05-abs(z)*.08)/.16,4)*(1-ei((t-.6)/.35)),1)
+    for n in range(12):                                      # doce listones, uno de lumbre y uno de hielo
+        a=n*TAU/12-t*4.6;p=FU if n%2 else HI;h.cinta([(x+cos(a-v*2.7)*122*u*(.10+.90*v**.9),y+sin(a-v*2.7)*112*u*(.10+.90*v**.9)-10*t) for v in[z/43 for z in range(44)]],lambda v,n=n:(17 if n%4<2 else 9)*sin(pi*v**1.05)**.95*ap,p,ap,.5)
+    copo(h,x,y-6,92*eo(t/.3),cl(t/.36),-t*1.1,HI,ap,2)
+    for i in range(3):
+        z=(t-.03-i*.09)/.5
+        if 0<z<1:h.aro(x,y,(140-i*14)*eo(z),2*(1-z)+.5,(FU,HI,FU)[i],1-ei(z),1,.5)
+    chispas(h,x,y,142,t/.8,FU,54,5,2.1,30,.5,24);chispas(h,x,y,138,(t-.04)/.8,HI,50,9,1.9,34);polvo(h,x,y,120,t,FU,36,2,60);polvo(h,x,y,124,t,HI,40,7,30);return ei((t-.88)/.12)
+def g_g(h,f):rosa(h,150,150,122,1,0,OR);return 0
+def g_k(h,f):
+    x=y=150;rayos(h,x,y,112,144,48,0,OR,.85,1.6,6);h.aro(x,y,126,1.2,AZ,1,1,.6,(8,.72));h.aro(x,y,132,.8,OR,.85,1,.3,(48,.4))
+    for i in range(8):a=i*TAU/8+.36;h.estrella(x+cos(a)*126,y+sin(a)*126,11,AZ if i%2 else OR,1,a)
+    return 0
+def g_c(h,f):
+    t=f/20;x=y=150;golpe(h,x,y,t*.8,OR,112,2);chispas(h,x,y,142,t,OR,50,5,1.9,10);polvo(h,x,y,124,t,OR,44,3,34)
+    for o in(0,.12):h.aro(x,y,140*eo((t-o)/.6),2*(1-cl((t-o)/.7))+.3,OR,1-ei((t-o)/.8),1,.5) if o<t<o+.8 else None
+    return ei((t-.9)/.1)
+def craneo(h,x,y,s,abre,p,az,a=1,ojo=1,panu=1,huesos=1):
+    """calavera pirata fina: oro con luz de arriba, contorno delgado y pañoleta con lunares"""
+    lin=hx('#3c1a06');C=h.c
+    def forma(fn,rell,o=1.3,gl=.35):
+        fn(C);C.set_source_rgba(*lin,a);C.set_line_width(o*2);C.set_line_join(cairo.LINE_JOIN_ROUND);C.stroke_preserve();C.set_source(rell);C.fill()
+        if gl:fn(h.l);h.l.set_source_rgba(*p[1],gl*a);h.l.fill()
+    def deg(y0,y1,c):
+        G=cairo.LinearGradient(x-s*.5,y0,x+s*.4,y1);[G.add_color_stop_rgba(q,*k,a) for q,k in c];return G
+    oro=lambda y0,y1:deg(y0,y1,((0,p[3]),(.28,p[2]),(.62,p[1]),(1,p[0])))
     if huesos:
         for d in(-1,1):
-            A,B=(x-d*s*1.75,y+s*1.35),(x+d*s*1.75,y-s*.55);m=seg(A,B,1)[0]<s*.17
-            for q,e in((A,-d),(B,d)):
-                for o in(-1,1):m|=cir(q[0]+e*s*.02+o*s*.10,q[1]+o*s*.17*d,s*.22)
-            im[grow(grow(m)) if s>30 else grow(m)]=lin;sh3(im,m,p,max(1,int(s*.06)),lin)
-    ja=y+s*(.86+.42*abre);m=(np.hypot((X-x)/(s*.56),(Y-ja)/(s*.42))<1)&(Y>ja-s*.22);im[grow(grow(m)) if s>30 else grow(m)]=lin;sh3(im,m,p,max(1,int(s*.07)),lin)
-    c=(np.hypot((X-x)/s,(Y-y)/(s*.90))<1)|((abs(X-x)<s*.62-(Y-y-s*.6)*.18)&(Y>y)&(Y<y+s*1.02));im[grow(grow(c)) if s>30 else grow(c)]=lin;sh3(im,c,p,max(1,int(s*.09)),lin)
-    if abre>.15:im[(abs(X-x)<s*.46)&(Y>y+s*1.0)&(Y<ja-s*.02)]=lin
-    for i in range(-2,3):im[(abs(X-x-i*s*.21)<max(.6,s*.03))&(Y>y+s*.80)&(Y<y+s*1.02)]=lin
-    for i in range(-1,2):im[(abs(X-x-i*s*.21)<max(.6,s*.03))&(Y>ja-s*.2)&(Y<ja+s*.10)]=lin
+            A,B=(x-d*s*1.62,y+s*1.28),(x+d*s*1.62,y-s*.52);b=math.atan2(B[1]-A[1],B[0]-A[0]);L=math.hypot(B[0]-A[0],B[1]-A[1]);w=s*.105
+            def hueso(c):
+                c.save();c.translate(*A);c.rotate(b);c.new_path();c.move_to(0,-w);c.line_to(L,-w);c.arc(L+w*.7,-w*1.25,w*1.35,pi*.75,pi*.35+TAU);c.arc(L+w*.7,w*1.25,w*1.35,-pi*.35,pi*.75+pi*.5);c.line_to(0,w);c.arc(-w*.7,w*1.25,w*1.35,-pi*.25,pi*1.35);c.arc(-w*.7,-w*1.25,w*1.35,pi*.65,pi*1.75+.4);c.close_path();c.restore()
+            forma(hueso,oro(y-s*.7,y+s*1.4))
+    m=abre*s*.36
+    def mand(c):c.new_path();c.move_to(x-s*.52,y+s*.62+m*.5);c.curve_to(x-s*.52,y+s*1.28+m,x-s*.24,y+s*1.36+m,x,y+s*1.36+m);c.curve_to(x+s*.24,y+s*1.36+m,x+s*.52,y+s*1.28+m,x+s*.52,y+s*.62+m*.5);c.close_path()
+    forma(mand,oro(y+s*.3,y+s*1.5+m))
+    def cran(c):c.new_path();c.move_to(x-s*.56,y+s*.94);c.curve_to(x-s*.58,y+s*.72,x-s*.98,y+s*.66,x-s,y+s*.02);c.curve_to(x-s*1.02,y-s*1.12,x+s*1.02,y-s*1.12,x+s,y+s*.02);c.curve_to(x+s*.98,y+s*.66,x+s*.58,y+s*.72,x+s*.56,y+s*.94);c.curve_to(x+s*.3,y+s*1.02,x-s*.3,y+s*1.02,x-s*.56,y+s*.94);c.close_path()
+    if m>1:C.rectangle(x-s*.42,y+s*.9,s*.84,m);C.set_source_rgba(*hx('#2a0c04'),a);C.fill()
+    forma(cran,oro(y-s*.95,y+s*1.05))
+    for i in range(-3,4):
+        X=x+i*s*.145;h.raya(X,y+s*.80,X,y+s*1.0,1.1,[lin]*4,a,0);h.raya(X,y+s*.96+m,X,y+s*1.13+m,1.1,[lin]*4,a,0)
     for d in(-1,1):
-        e=np.hypot((X-x-d*s*.42)/(s*.27),(Y-y-s*.12-(X-x-d*s*.42)*d*-.22)/(s*.30))<1;im[e]=lin
-        if ojo:im[cir(x+d*s*.40,y+s*.14,s*.14)]=ojo;im[cir(x+d*s*.40,y+s*.12,s*.07)]=WH
-    im[pm([(x,y+s*.38),(x-s*.13,y+s*.64),(x+s*.13,y+s*.64)])]=lin
-    if panu:                                             # la panoleta azul de Claude
-        AZ=[(20,34,92),(44,74,164),(84,126,220),(150,188,250),WH,WH];b=c&(Y<y-s*.26+((X-x)/s)**2*s*.16);sh3(im,b,AZ,max(1,int(s*.07)),(12,18,52))
-        for i,(u,v) in enumerate(((-.55,-.42),(-.2,-.6),(.18,-.48),(.52,-.5),(0,-.78),(-.38,-.72),(.36,-.74))):im[cir(x+u*s,y+v*s,max(1,s*.055))&b]=WH
-        for o in(.0,.34):q=pm([(x-s*.86,y-s*.30),(x-s*(1.42-o*.5),y-s*.38+o*s),(x-s*(1.22-o*.6),y+s*.02+o*s)]);im[grow(q)]=(12,18,52);im[q]=AZ[1+(o>0)]
-def cristal(im,x,y,a,l,w,g=1,rot=0):
-    """pico de hielo con dos caras; a = angulo hacia donde crece"""
-    l*=g
-    if l<4:return
-    u,v=cos(a),sin(a);n=(-v,u);Q=lambda s,t:(x+u*l*s+n[0]*w*t,y+v*l*s+n[1]*w*t);T=[Q(0,-.62),Q(.70,-1),Q(1,0),Q(.62,1),Q(0,.62)];m=pm(T);im[grow(m)]=HI[0];im[m]=HI[1]
-    c=pm([Q(0,-.62),Q(.70,-1),Q(1,0),Q(.66,.05),Q(0,0)]);im[c]=HI[2];im[pm([Q(.05,-.40),Q(.66,-.72),Q(.62,-.30),Q(.05,-.12)])]=HI[3];im[pm([Q(.70,-1),Q(1,0),Q(.66,.05)])]=WH
-    q=pm([Q(.62,1),Q(1,0),Q(.66,.05)]);im[q]=HI[2]
-def limpio(im):return ~((im[...,0]==0)&(im[...,1]==255)&(im[...,2]==0))
-def neg(im,j,p,R,cx,cy,sd=0,sq=1):
-    """cuadro de impacto: estrella blanca y luego negra"""
-    q=random.Random(sd);n=13;T=[]
-    for i in range(n*2):a=i*pi/n+sd;l=R*(q.uniform(.95,1.6) if i%2==0 else q.uniform(.36,.52));T.append((cx+cos(a)*l,cy+sin(a)*l*sq))
-    m=pm(T);im[grow(grow(grow(m)))]=p[2];im[grow(m)]=p[3];im[m]=WH if j==0 else NEG
-def aro(im,cx,cy,R,t,p,sq=1,w=.055):
-    if 0<=t<1:
-        r=np.hypot(X-cx,(Y-cy)/sq);Z=R*eo(t)+2;m=(abs(r-Z)<Z*w*(1-t)**.8+.9)&((t<.5)|(NOI<1.5-t*1.4));im[grow(m)&~m]=p[1];im[m]=WH if t<.3 else p[3] if t<.6 else p[2]
-def esquirlas(im,cx,cy,R,t,p,n,sd=0,hielo=0,sube=0):
-    q=random.Random(sd)
-    for i in range(n):
-        a=q.uniform(0,TAU);v=R*q.uniform(.45,1.15);l=q.uniform(.6,1);u=t/l
-        if not 0<=u<1:continue
-        x,y=cx+cos(a)*v*eo(u*1.3),cy+sin(a)*v*eo(u*1.3)*.9+R*.5*u*u-sube*u;z=q.uniform(4,10)*(1-u*.8)
-        if hielo:cristal(im,x,y,a+u*5*(1 if i%2 else -1),z*1.9,z*.45)
-        else:estrella(im,x,y,z,WH if i%2 else p[3],p[1])
-def reflejar(F):return F
-# ------------------------------------------------ balas en vuelo
-def vuelo(k):
-    p=dict(f=FU,h=HI,r=VE,d=LU)[k];F=[]
-    for f in range(12):
-        im=new();x=94
-        cometa(im,x,30,14 if k!='d' else 15,f*1.33,p,sd=dict(f=1,h=4,r=7,d=2)[k],largo=1.0)
-        if k=='f':
-            for i in range(3):a=f*.52+i*TAU/3;poly3(im,[(0,-4),(11,0),(0,4)],[FU[0],FU[1],FU[2],FU[3],WH,WH],1,a,1,x+cos(a)*13,30+sin(a)*13)
-        elif k=='h':
-            cristal(im,x-14,30,0,42,9)
-            for i in range(4):u=(f/12+i/4)%1;cristal(im,x-10-u*62,30+(12+6*u)*(1 if i%2 else -1),pi*(1+.12*(1 if i%2 else -1)),15*(1-u),4*(1-u)+1)
-        elif k=='r':
-            for i in range(2):
-                T=[(x+14-u*86,30+sin(u*8-f*TAU/12+i*pi)*(4+17*u*(1.3-u))) for u in[z/50 for z in range(51)]];m=cinta_m(T,lambda u:2.6*(1-u)+.5);im[grow(m)]=VE[0];im[m]=WH if i else VE[4]
-            im[cir(x+3,30,9)]=VE[0];im[cir(x+3,30,7.6)]=VE[2];im[cir(x+5,28,4.4)]=VE[3];im[cir(x+6,27,2)]=WH
-        else:
-            for i in range(4):u=(f/12+i/4)%1;moneda(im,x-20-u*66,30+(15*sin(i*2.4+u*3)),5.5*(1-u*.6),f*.52+i)
-            calavera(im,x+2,28,12,[OR[0],OR[1],OR[3],OR[4],WH,WH],.2+.2*sin(f*TAU/6),None,0,0)
-            for d in(-1,1):im[cir(x+2+d*5,30,2)]=(255,70,30)
-        F.append(im)
-    return F
-# ------------------------------------------------ golpes
-def g_f():
-    F=[]
-    for j in range(28):
-        im=new();cx,cy,pi_=95,128,178
-        if j>=1:corona(im,cx,pi_,66,j-1,FU,.24,.72,3,20)
-        if j>=2:burbujas(im,cx,cy,47,j-2,FU,5,24,13)
-        if j<2:neg(im,j,FU,54,cx,cy,2)
-        if 1<j:aro(im,cx,cy,84,(j-1)/11,FU)
-        for z in range(4):                                # lenguas que giran hacia arriba
-            t=j-2-z*1.2
-            if 0<=t<14:s=z*1.6;pincel(im,cx,cy-t*2.6,34+z*11,s,s+2.7,t,14,FU,12,4,.72,z+3,2,False)
-        esquirlas(im,cx,cy,88,(j-2)/22,FU,20,4)
-        F.append(im)
-    return F
-def g_h():
-    q=random.Random(8);C=[]
-    for i in range(13):
-        u=(i-6)/6;C.append((95+u*46+q.uniform(-3,3),183-abs(u)*3+(i%2)*4,-pi/2+u*.86+q.uniform(-.08,.08),(112 if i%2==0 else 72)*(1-.42*abs(u))*q.uniform(.9,1.06),(15 if i%2==0 else 10)*(1-.25*abs(u)),abs(u)*2.2))
-    C.sort(key=lambda c:c[1]);F=[]
-    for j in range(32):
-        im=new();fin=j-19
-        if j<3:aro(im,95,180,84,(j+1)/12,HI,.26)
-        if fin<0:
-            m=np.hypot((X-95)/(76*eo((j+1)/4)),(Y-184)/(15*eo((j+1)/4)))<1;im[grow(m)&~m]=HI[1];im[m]=HI[2];im[m&(fbm(X*.10,Y*.3,2)>.52)]=HI[3]
-            for x,y,a,l,w,d in C:cristal(im,x,y,a,l,w,(eo((j-d)/3.2)*(1.10 if j-d<4 else 1)) if j>d else 0)
-            if j in(1,2):neg(im,j-1,HI,46,95,120,3)
-            if j>=3:aro(im,95,180,92,(j-1)/14,HI,.26)
-            for i in range(6):                            # destellos que recorren el hielo
-                x,y,a,l,w,d=C[(i*5+2)%13];t=(j*.13+i*.37)%1
-                if j>4:estrella(im,x+cos(a)*l*(.3+.65*t),y+sin(a)*l*(.3+.65*t),9*sin(pi*t),WH,HI[4])
-            if j>=17:                                     # se cuartea
-                for i in range(7):R_=rayo_pts((95+(i-3)*14,186),(95+(i-3)*24,96+abs(i-3)*18),6,9,i);
-                for i in range(7):
-                    T=rayo_pts((95+(i-3)*14,186),(95+(i-3)*22,92+abs(i-3)*18),6,9,i+3);m=cinta_m(T,1.4);im[m&limpio(im)]=WH if j==18 else HI[0]
-        else:
-            if fin<2:neg(im,fin,HI,66,95,126,5)
-            aro(im,95,128,92,(fin+1)/11,HI);esquirlas(im,95,128,96,(fin+1)/14,HI,30,3,1);esquirlas(im,95,128,80,(fin+1)/13,HI,12,9)
-        F.append(im)
-    return F
-def g_r():
-    F=[]
-    for j in range(24):
-        im=new();cx,cy=95,98
-        if j<2:neg(im,j,VE,50,cx,cy,4)
-        else:
-            impacto(im,cx,cy,52,j,VE,3,22)
-            for z in range(3):                            # resortes: aros que rebotan hacia afuera
-                aro(im,cx,cy,(48,70,92)[z],(j-2-z*2.4)/11,VE if z%2==0 else [VE[0],(200,140,20),VE[4],(255,244,190),VE[4],VE[5]],1,.07)
-            for z in range(3):
-                s=z*TAU/3+j*.10;t=j-2-z
-                if t>=0:pincel(im,cx,cy,58+z*10,s,s+1.9,t,16,VE,13,4,1,z+11,2)
-        esquirlas(im,cx,cy,92,(j-1)/18,VE,18,6)
-        F.append(im)
-    return F
-def g_d():
-    q=random.Random(5);M=[(q.uniform(-pi*.92,-pi*.08),q.uniform(70,150),q.uniform(4.5,8.5),q.uniform(0,6),q.uniform(.75,1.05)) for _ in range(24)];F=[]
-    for j in range(32):
-        im=new();cx,cy=95,120
-        if j<2:neg(im,j,LU,56,cx,cy,1)
-        else:
-            corona(im,cx,186,64,j-2,LU,.22,.6,7,20);impacto(im,cx,cy,50,j,LU,1,20);aro(im,cx,cy,92,(j-1)/11,LU)
-            if j<12:estrella(im,cx,cy,96*(1-(j-2)/10)**.8,WH,LU[2]);estrella(im,cx,cy,60*(1-(j-2)/10)**.8,LU[3],LU[1],1)
-        for a,v,r,o,l in M:
-            u=(j-1)/29/l
-            if 0<=u<1:
-                x=cx+cos(a)*v*.62*eo(u*1.4);y=cy+sin(a)*v*u*2.1+190*u*u
-                if y>196:y=196-abs(sin((y-196)*.08))*6
-                moneda(im,x,y,r*(1 if u<.8 else 1-(u-.8)*4),o+j*.62)
-                if u<.8 and int(o*9+j)%7==0:estrella(im,x+3,y-4,8,WH,OR[3])
-        F.append(im)
-    return F
-# ------------------------------------------------ combos
-def g_x():
-    F=[]
-    for j in range(40):
-        im=new();cx,cy,py=130,160,262
-        if j<2:neg(im,j,FU if j==0 else HI,104,cx,cy,2)
-        else:
-            corona(im,cx,py,104,j-2,FU,.24,.95,5,27)
-            if j<26:                                      # el hielo sale disparado del piso alrededor de la lumbre
-                g=eo((j-1)/3)*(1-cl((j-16)/8))
-                for i in range(11):u=(i-5)/5;cristal(im,cx+u*100,py+10-abs(u)*8,-pi/2+u*.95,(66+22*(i%2))*(1-.2*abs(u)),11,g)
-            burbujas(im,cx,cy-8,88,j-2,FU,9,33,20)
-            for z in range(5):
-                t=j-3-z*1.3
-                if 0<=t<18:s=z*1.35;pincel(im,cx,cy-t*2.4,52+z*15,s,s+2.8*(1 if z%2 else -1),t,18,FU if z%2==0 else HI,17,5,.8,z+2,2,z==1)
-            aro(im,cx,cy,132,(j-1)/12,FU,1,.07);aro(im,cx,cy,128,(j-5)/13,HI,1,.08);aro(im,cx,py,126,(j-3)/14,HI,.24)
-        esquirlas(im,cx,cy,136,(j-2)/26,HI,30,3,1,20);esquirlas(im,cx,cy,130,(j-2)/24,FU,26,8,0,30)
-        if j>33:dissolve(im,(j-33)/7)
-        F.append(im)
-    return F
-def g_g():
-    q=random.Random(12);M=[(q.uniform(-pi*.97,-pi*.03),q.uniform(120,250),q.uniform(6,12),q.uniform(0,6),q.uniform(.7,1.05)) for _ in range(46)];F=[]
-    GO=[OR[1],OR[2],OR[3],OR[4],WH,WH]
-    for j in range(56):
-        im=new();cx,cy,py=140,142,272;R=62
-        if j<2:                                           # la bala parte todo de lado a lado
-            m=abs(Y-cy)<(16 if j==0 else 9)*np.clip(1-abs(X-cx)/142,0,1)**.5;im[grow(grow(m))]=LU[2];im[m]=WH;neg(im,j,LU,92,cx,cy,1)
-        elif j<34:
-            k=j-2;g=eo((k+1.5)/4)*(1+.10*math.exp(-k*.35)*sin(k*1.5));ri=.5+.5*sin(k*1.05) if 5<k<26 else .15
-            corona(im,cx,py,108,k,LU,.22,.8,3,30)
-            for z in range(6):                            # llamas doradas atras de la calavera
-                a=z*TAU/6+k*.07;b=(cx+cos(a)*R*1.05,cy+8+sin(a)*R*.95);w=11+4*sin(k*.9+z*2);m=pm([(b[0]-sin(a)*w,b[1]+cos(a)*w),(b[0]+cos(a)*(34+10*sin(k*1.1+z)),b[1]+sin(a)*(34+10*sin(k*1.1+z))-12),(b[0]+sin(a)*w,b[1]-cos(a)*w)]);im[grow(m)]=LU[0];im[m]=LU[1]
-                m=pm([(b[0]-sin(a)*w*.55,b[1]+cos(a)*w*.55),(b[0]+cos(a)*22,b[1]+sin(a)*22-8),(b[0]+sin(a)*w*.55,b[1]-cos(a)*w*.55)]);im[m]=LU[2]
-            calavera(im,cx,cy-6+3*sin(k*1.05)-(ri*6),R*g,GO,ri,(255,84,30))
-            aro(im,cx,cy,136,(k+1)/11,LU,1,.07);aro(im,cx,py,132,(k-1)/13,LU,.22)
-            if k>1:
-                for z in range(7):t=(k*.09+z*.31)%1;a=z*2.4;estrella(im,cx+cos(a)*R*1.75,cy+sin(a)*R*1.35,16*sin(pi*t),WH,LU[2])
-            if k>=29:                                     # se cuartea antes de tronar
-                for i in range(9):T=rayo_pts((cx,cy-10),(cx+cos(i*.7)*70,cy+sin(i*.7)*70),6,10,i);m=cinta_m(T,1.8);im[m&limpio(im)]=WH
-        else:
-            k=j-34
-            if k<2:neg(im,k,LU,96,cx,cy,3)
-            aro(im,cx,cy,136,(k+1)/12,LU,1,.07);burbujas(im,cx,cy,66,k,LU,3,21,13) if k>0 else 0;esquirlas(im,cx,cy,136,(k+1)/19,LU,26,5)
-        for a,v,r,o,l in M:
-            for t0 in((2,) if r<9 else (34,)):
-                u=(j-t0)/(30 if t0==2 else 22)/l
-                if 0<=u<1:x=cx+cos(a)*v*.62*eo(u*1.35);y=cy+sin(a)*v*u*2+280*u*u;moneda(im,x,min(y,286),r*(1 if u<.8 else 1-(u-.8)*4),o+j*.6)
-        F.append(im)
-    return F
-# ------------------------------------------------ el galeon fantasma de la Andanada: 6 canonazos, uno por bala
-CA=[(28,36,84),(52,72,146),(88,124,204),(150,190,244),(222,240,255),WH];CO=(14,18,52);MA=[(40,30,70),(74,58,112),(116,96,160),(170,150,206),(220,206,240),WH]
-T6=[13+round(i*7/24*20) for i in range(6)];PX=[(98+i*28,163+(1 if i in(0,5) else 3)) for i in range(6)]
-def g_u():
-    F=[]
-    for j in range(66):
-        im=new();nac=cl(j/11);se=cl((j-50)/14);bo=3*sin(j*.17);ca=sum(max(0,1-(j-t)/4)*2.4 for t in T6 if 0<=j-t<4)
-        Q=lambda x,y:(x-ca+.02*(y-150)*sin(j*.17),y+bo+(x-170)*.012*sin(j*.13)*2)
-        B=lambda L:pm([Q(*z) for z in L])
-        def caja(L,p,r=3):m=B(L);im[grow(grow(m))]=CO;sh3(im,m,p,r,CO);return m
-        vi=sin(j*.21)
-        for x,h in((104,96),(170,122),(232,92)):          # palos y vergas
-            m=line(Q(x,150),Q(x,150-h),2.6);im[grow(m)]=CO;im[m]=MA[2]
-        m=line(Q(262,140),Q(322,108),2.6);im[grow(m)]=CO;im[m]=MA[2]
-        for a,b in(((170,30),(262,140)),((170,30),(74,120)),((232,60),(318,110)),((104,56),(66,118))):im[line(Q(*a),Q(*b),.8)]=CO
-        def vela(x,y0,y1,w,p,sk=0):
-            pa=9+3*vi;L=[(x-w,y0)]+[(x-w-pa*.35*sin(pi*u),y0+(y1-y0)*u) for u in(.3,.7)]+[(x-w*1.08,y1)]+[(x+w*(-1.08+2.16*u)+pa*.6,y1-7*sin(pi*u)) for u in(.25,.5,.75)]+[(x+w*1.08+pa*.4,y1)]+[(x+w+pa*sin(pi*u),y1-(y1-y0)*u) for u in(.25,.5,.75)]+[(x+w,y0)]
-            m=caja(L,p,3)
-            for u in(-.45,0,.45):l=line(Q(x+u*w,y0+2),Q(x+u*w*1.1+pa*.5,y1-8),.7);im[l&m]=p[1]
-            v=line(Q(x-w*1.12,y0),Q(x+w*1.12,y0),2);im[grow(v)]=CO;im[v]=MA[3]
-            if sk:cx,cy=Q(x+pa*.3,(y0+y1)/2-4);calavera(im,cx,cy,w*.36,[OR[1],OR[2],OR[3],OR[4],WH,WH],.2+.5*(ca>.6),(255,80,30),0,1)
-        vela(104,58,84,20,CA);vela(104,90,128,27,CA);vela(232,62,86,19,CA);vela(232,92,130,26,CA);vela(170,34,58,22,CA);vela(170,64,126,37,CA,1)
-        fl=[Q(170,14)]+[Q(170-u*30,14+3*sin(u*6-j*.7)) for u in(.33,.66,1)]+[Q(170-u*30,25+3*sin(u*6-j*.7)) for u in(1,.66,.33)]+[Q(170,25)];m=pm(fl);im[grow(m)]=CO;im[m]=(222,52,60);l=line(Q(170,12),Q(170,34),1.4);im[l]=MA[3]
-        caja([(58,106),(98,110),(100,146),(66,150)],MA,3)                                                                          # castillo de popa
-        for i in range(3):cx,cy=Q(70+i*10,122);im[(abs(X-cx)<3.4)&(abs(Y-cy)<4.6)]=CO;im[(abs(X-cx)<2.2)&(abs(Y-cy)<3.4)]=OR[3] if (j//3+i)%4 else OR[4]
-        caja([(56,140),(100,146),(250,146),(284,134),(272,164),(250,196),(92,196),(68,172)],MA,4)                                     # casco
-        for y in(158,172,184):l=line(Q(66,y-3),Q(270-(y-150)*.5,y-2),.8);im[l&limpio(im)]=MA[0]
-        for a,b in(((58,143),(100,149)),((100,149),(250,149)),((250,149),(282,138))):l=line(Q(*a),Q(*b),2);im[grow(l)]=CO;im[l]=OR[3]
-        cx,cy=Q(286,140);calavera(im,cx,cy,8,[OR[1],OR[2],OR[3],OR[4],WH,WH],0,None,0,0)                                             # mascaron
-        for x,y in PX:cx,cy=Q(x,y+4);m=(abs(X-cx)<6.4)&(abs(Y-cy)<6);im[m]=OR[2];im[(abs(X-cx)<4.8)&(abs(Y-cy)<4.6)]=CO;im[cir(cx,cy+1,3.4)]=MA[1];im[cir(cx,cy+1,1.8)]=(6,6,20)
-        w=j*.22                                                                                                                       # neblina en lugar de mar
-        for z,(y,c) in enumerate(((188,CA[1]),(198,CA[2]),(208,CA[3]))):
-            t=y+4*np.sin(X*.055+w*(1.3 if z%2 else -1)+z*2)+3*np.sin(X*.13-w+z);m=(Y>t)&(Y<t+15-z*2)&(abs(X-170)<150-z*14+10*np.sin(Y*.5+z));im[m&(Y<t+2)]=WH if z==2 else CA[4];im[m&(Y>=t+2)]=c
-        for i,(x,y) in enumerate(PX):                                                                                                  # fogonazos y humo
-            k=j-T6[i];cx,cy=Q(x,y+5)
-            if 0<=k<3:neg(im,0 if k<2 else 1,FU,(26,20,10)[k],cx,cy+4,i)
-            if 1<=k<16:burbujas(im,cx,cy+8,15,k-1,[CA[1],CA[2],CA[3],WH,CA[4],CA[2]],i+2,15,6)
-        a=np.minimum(nac*1.35-(210-Y)/230*.9+.0,1.3-se*1.5);im[(BAY*.55+NOI*.45>np.clip(a*1.6,0,1.01))]=G
-        F.append(im)
-    return F
-F=vuelo(K[1]) if K[0]=='v' else globals()['g_'+K]()
-d=np.minimum(np.minimum(X+1,W-X),np.minimum(Y+1,H-Y))/10
-if K[0]!='v':
-    for im in F:im[(d<1)&(d<BAY*.55+NOI*.45)]=G
-game('px_claude_'+K,F,8)
-n=12;c=Image.new('RGB',(W*6,H*2),(96,84,72))
-for j in range(n):
-    im=F[min(len(F)-1,int(j*len(F)/n+(.0 if K[0]=='v' else .4)))].copy();im[~limpio(im)]=(96,84,72);c.paste(Image.fromarray(im),(j%6*W,j//6*H))
-c.save(f'/tmp/cl/fx_{K}.png')
+        def cu(c):c.save();c.translate(x+d*s*.42,y+s*.16);c.rotate(d*.22);c.scale(max(.02,s*.27),max(.02,s*.30));c.new_path();c.arc(0,0,1,0,TAU);c.restore()
+        cu(C);C.set_source_rgba(*hx('#2a0c04'),a);C.fill();h.raya(x+d*s*.18,y-s*.10,x+d*s*.74,y-s*.22,2.2,[p[0]]*4,a,0)
+        if ojo:h.luz(x+d*s*.41,y+s*.18,s*.42,hx('#ff5a1e'),.9*ojo*a);h.disco(x+d*s*.41,y+s*.18,s*.105,hx('#ff7a2a'),a,1);h.disco(x+d*s*.41,y+s*.17,s*.055,(1,1,.9),a)
+        h.cinta([(x+d*s*.66,y+s*.56),(x+d*s*.55,y+s*.62),(x+d*s*.52,y+s*.76)],2,[p[0]]*4,a,0)
+    h.poli([(x,y+s*.40),(x-s*.115,y+s*.64),(x-s*.02,y+s*.60),(x+s*.02,y+s*.60),(x+s*.115,y+s*.64)],hx('#2a0c04'),a)
+    if panu:
+        def pa(c):c.new_path();c.move_to(x-s*1.0,y-s*.10);c.curve_to(x-s*1.06,y-s*1.20,x+s*1.06,y-s*1.20,x+s*1.0,y-s*.10);c.curve_to(x+s*.5,y-s*.46,x-s*.5,y-s*.46,x-s*1.0,y-s*.10);c.close_path()
+        forma(pa,deg(y-s*1.1,y,((0,az[2]),(.35,az[1]),(1,az[0]))),1.2,.2)
+        for u,v in((-.62,-.50),(-.30,-.66),(.04,-.60),(.36,-.66),(.66,-.48),(-.10,-.84),(.22,-.84),(-.46,-.80)):h.disco(x+u*s,y+v*s,max(.9,s*.036),az[3],a)
+        for o in(0,1):h.poli([(x-s*.94,y-s*.22),(x-s*(1.52-.2*o),y-s*(.40-.44*o)+sin(o*2)*2),(x-s*(1.36-.2*o),y-s*(.06-.40*o))],az[o],a,.2)
+def g_s(h,f):
+    """aparece la calavera, se rie y se deshace en luz"""
+    t=f/40;x,y=78,74;k=eo(t/.14,4)*(1+.10*math.exp(-t*22)*sin(t*60));b=(t-.76)/.24;ri=(.5+.5*sin(t*46)) if .2<t<.72 else 0;a=cl(t/.05)*(1-ei(b,1.4) if b>0 else 1);h.luz(x,y+10,74*k,OR[1],.45*a)
+    craneo(h,x,y+3*sin(t*46)*(ri>0)*.6+(b*-16 if b>0 else 0),33*k*(1+.12*cl(b)),ri,OR,AZ,a);return ei(b/1.05,1.2)*.95 if b>0 else 0
+def g_u(h,f):
+    """galeon de luz: 14 cuadros en ciclo; aparecer, irse y los canonazos van por codigo"""
+    w=f/14*TAU;bo=2.2*sin(w);D,M,L,N=hx('#1a2358'),hx('#3f5cb8'),hx('#8fb8f4'),hx('#eef7ff');MD,MM,ML=hx('#2c1c4c'),hx('#5a3f8c'),hx('#9a7cc8');C=h.c;Q=lambda x,y:(x+.012*(y-150)*sin(w)*2,y+bo+(x-170)*.010*sin(w+.8))
+    def fig(P,c0,c1,o=1.1,gl=.25,v=1):
+        P=[Q(*p) for p in P];ys=[p[1] for p in P];C.move_to(*P[0]);[C.line_to(*p) for p in P[1:]];C.close_path();G=cairo.LinearGradient(min(p[0] for p in P),min(ys),max(p[0] for p in P)*.4+min(p[0] for p in P)*.6,max(ys));G.add_color_stop_rgba(0,*c0,1);G.add_color_stop_rgba(1,*c1,1);C.set_line_join(cairo.LINE_JOIN_ROUND);C.set_source_rgba(*hx('#0f1338'),1);C.set_line_width(o*2);C.stroke_preserve();C.set_source(G);C.fill();h.poli(P,M,0);h.l.move_to(*P[0]);[h.l.line_to(*p) for p in P[1:]];h.l.close_path();h.l.set_source_rgba(*L,gl);h.l.fill()
+    def ln(x0,y0,x1,y1,c,g=1):
+        A,B=Q(x0,y0),Q(x1,y1);C.move_to(*A);C.line_to(*B);C.set_source_rgba(*c,1);C.set_line_width(g);C.stroke()
+    h.luz(170,150,150,M,.4)
+    for x,t in((104,94),(170,66),(232,98)):ln(x,152,x,152-t-30,hx('#0f1338'),4.6);ln(x,152,x,152-t-30,MM,2.8);ln(x-.6,152,x-.6,152-t-30,ML,.9)
+    ln(262,140,324,104,hx('#0f1338'),4);ln(262,140,324,104,MM,2.4)
+    for a,b in(((170,58),(320,107)),((232,26),(320,107)),((170,58),(66,120)),((104,30),(62,112)),((232,26),(170,58)),((104,30),(170,58))):ln(*a,*b,hx('#26306e'),.8)
+    for x0,x1 in((104,88),(104,120),(170,150),(170,190),(232,216),(232,248)):ln(x0,60,x1,148,hx('#26306e'),.7)
+    vi=1+.10*sin(w)
+    def vela(x,y0,y1,w0,sk=0):
+        w1=w0*1.13;pa=8*vi;P=[(x-w0+2*w0*u,y0) for u in(0,1)]+[(x+w0+(w1-w0)*u+pa*sin(pi*u)*1.1,y0+(y1-y0)*u) for u in[i/8 for i in range(1,9)]]+[(x+w1-2*w1*u,y1-6*sin(pi*u)*vi) for u in[i/8 for i in range(1,9)]]+[(x-w1+(w1-w0)*u-pa*.25*sin(pi*u),y1+(y0-y1)*u) for u in[i/8 for i in range(1,8)]]
+        fig(P,N if sk else L,M,1.1,.35)
+        for i in range(1,5):u=i/5;ln(x-w0+2*w0*u,y0+2,x-w1+2*w1*u+pa*.5,y1-7*vi,L if not sk else hx('#b8d2fa'),.8)
+        for u in(.34,.68):ln(x-w0-2*u,y0+(y1-y0)*u,x+w1+pa*.8,y0+(y1-y0)*u+1.5,hx('#7ea6ee'),.7)
+        ln(x-w0*1.12,y0,x+w0*1.12,y0,hx('#0f1338'),4);ln(x-w0*1.12,y0,x+w0*1.12,y0,ML,2.2)
+        if sk:X,Y=Q(x+pa*.35,(y0+y1)/2-3);craneo(h,X,Y,w0*.33,.15,OR,AZ,1,.7,1,1)
+    vela(104,56,82,18);vela(104,88,128,26);vela(232,60,86,18);vela(232,92,130,25);vela(170,36,58,20);vela(170,64,126,36,1)
+    for x,y,s in((170,24,1),(104,28,.7),(232,24,.7)):
+        P=[(x,y)]+[(x-26*s*u,y+2.4*sin(u*6-w)*u) for u in(.25,.5,.75,1)]+[(x-20*s,y+5*s+2*sin(5-w))]+[(x-26*s*u,y+10*s+2.4*sin(u*6-w)*u) for u in(1,.75,.5,.25,0)];fig(P,hx('#ff6a70'),hx('#b01c3c'),.9,.2)
+    fig([(58,104),(98,110),(100,146),(66,150)],ML,MD)
+    for i in range(4):X,Y=Q(66+i*9,121);h.poli([(X-2.6,Y+5),(X-2.6,Y-3),(X,Y-5.4),(X+2.6,Y-3),(X+2.6,Y+5)],OR[2],1,.9)
+    fig([(56,140),(100,147),(250,147),(286,132),(276,162),(252,194),(94,194),(68,170)],MM,MD,1.2)
+    for y in(156,165,174,183):ln(64+(y-156)*.7,y-4,274-(y-156)*.8,y-3,hx('#3a2866'),.8)
+    for a,b,c in(((57,142),(100,149),2),((100,149),(250,149),2),((250,149),(284,134),2),((62,154),(98,160),1),((98,160),(254,160),1),((254,160),(280,150),1)):ln(*a,*b,OR[0],c*1.8);ln(*a,*b,OR[2],c)
+    X,Y=Q(290,134);craneo(h,X,Y,6.5,0,OR,AZ,1,.6,0,0)
+    for i in range(6):X,Y=Q(98+i*28,170);h.poli([(X-5.5,Y-5),(X+5.5,Y-5),(X+5.5,Y+5),(X-5.5,Y+5)],OR[1],1,.3);h.poli([(X-4.2,Y-3.8),(X+4.2,Y-3.8),(X+4.2,Y+3.8),(X-4.2,Y+3.8)],hx('#12102c'));h.disco(X,Y,2.7,MM);h.disco(X,Y,1.4,(0,0,.08))
+    for z,(y,c,al) in enumerate(((190,M,.9),(200,hx('#6f9cec'),.85),(210,L,.8))):   # espuma de luz en lugar de mar
+        P=[(x,y+3.4*sin(x*.050+w*(1 if z%2 else -1)+z*2)+1.8*sin(x*.13-w*2+z)) for x in range(18+z*9,326-z*9,4)];h.poli(P+[(x,yy+11-z*2) for x,yy in P[::-1]],c,al,.3);h.cinta(P,2.2,AZ,1,.4)
+    return 0
+def lamina(k):
+    w,H,n=TAM[k];F=[]
+    for f in range(n):
+        h=Hoja(w,H);d=v_(k[1],h,f) if k[0]=='v' else globals()['g_'+k](h,f);F.append(h.listo(d or 0))
+    A=np.stack(F);cw,ch=A.shape[2],A.shape[1];cols=min(n,4090//cw);o=np.zeros((ch*-(-n//cols),cw*cols,4),np.uint8)
+    for i,q in enumerate(A):o[i//cols*ch:i//cols*ch+ch,i%cols*cw:i%cols*cw+cw]=np.round(q*255)
+    os.makedirs('game',exist_ok=True);f=f'game/cl_{k}.webp';Image.fromarray(o).quantize(COL.get(k,144),method=Image.Quantize.FASTOCTREE,dither=0).convert('RGBA').save(f,'webp',lossless=True,quality=95,method=6);print(k,cw,ch,n,cols,os.path.getsize(f)//1024,'KB',flush=True)
+    m=12;c=np.zeros((ch*2,cw*6,3),np.float32);c[:]=np.array([176,150,140])/255 if k!='u' else np.array([70,74,80])/255
+    for j in range(m):q=A[min(n-1,int(j*n/m+(0 if k[0]=='v' else .6)))];s=c[j//6*ch:j//6*ch+ch,j%6*cw:j%6*cw+cw];s[:]=q[...,:3]*q[...,3:]+s*(1-q[...,3:])
+    Image.fromarray((c*255).astype(np.uint8)).save(f'/tmp/cl/fx_{k}.png')
+if __name__=='__main__':
+    for k in sys.argv[1:] or TAM:lamina(k)
