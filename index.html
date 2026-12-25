@@ -3333,7 +3333,7 @@ const ENE={
  cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
  /* arranque rápido, por tramos [etapa, cuánto]: h = vida, a = golpe. En la 36 ya es la curva normal; de ahí al 440 sube un poco por el equipo de 6 piezas, y del 500 al 600 bastante más porque ya se juntan Colección, títulos, copias y tomos */
  aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.08],[90,1.3],[120,1.38],[200,1.38],[230,1.42],[300,1.5],[340,1.6],[400,2.5],[440,2.8],[480,3],[500,3.1],[540,3.3],[570,4.2],[600,6]],a:[[1,.7],[20,.8],[36,1]],
-  c:[[20,1.3],[30,1.5],[50,1.7],[60,1.85],[120,1.85],[150,1.75],[200,1.65],[300,1.5],[400,1.45],[600,1.35]],g:[[20,1],[30,1.1],[60,1.35],[190,1.35],[300,1.2],[600,1.1]],
+  c:[[20,1.3],[30,1.5],[50,1.7],[60,1.9],[120,2.2],[200,2.15],[300,2],[400,1.9],[600,1.7]],g:[[20,1],[30,1.1],[60,1.35],[120,1.5],[190,1.5],[300,1.35],[600,1.25]],
   k:[[190,1],[300,1.2],[400,1.28],[500,1.3],[600,1.38]]},/* c y g: vida y golpe extra del jefe de cada capítulo (x-10): sin equipo ya no alcanza. k: del capítulo 20 en adelante sube el tope de lo que puede quitar un golpe (el daño ya va topado, subir a no cambia nada) */
  ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
  lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
@@ -9430,7 +9430,6 @@ const PKQ=[
  {k:'pase',g:'e',n:'Pase premium',d:'Abre la fila premium: Thordis (UR) en el nivel 30',p:4.99,l:[1,'1'],c:'#ffd36a',i:'s-crown',r:{},ps:1},
  {k:'dia',g:'s',n:'Antojo del día',d:'Chiquito y cambia tu día',p:.99,l:[1,'d'],c:'#ffd36a',i:'s-coins',r:{tn:3,co:15,goldK:300,lb:10}},
  {k:'tal',g:'s',n:'Caja del Taller',d:'Para mejorar equipo',p:1.99,l:[2,'w'],c:'#9ad0f0',i:'s-gear',r:{co:60,sc:150,it:2}},
- {k:'lib',g:'s',n:'Caja de libros',d:'Para subir habilidades',p:1.99,l:[2,'w'],c:'#c9b4ff',i:'lib',r:{lb:100}},
  {k:'sem',g:'s',n:'Despensa semanal',d:'Un poco de todo para la semana',p:4.99,l:[1,'w'],c:'#a8e0b0',i:'s-pot',r:{tn:15,tp:2,co:40,lb:50}},
  {k:'lim',g:'s',n:'Limited segura',d:'30 dorados alcanzan para una garantizada',p:12.99,l:[1,'m'],c:'#ff9a8a',h:'astra',r:{tp:30}}];
 /* gemas: la primera compra de cada una da el doble */
@@ -9454,8 +9453,8 @@ const pzTb=v=>`<div class="pztb"><button data-act="sub" data-g="shop" data-k="ge
 const pzRk={LIM:'LIMITED',LR:'LR',UR:'UR',SSR:'SSR'};
 function pkAp(){const L=PKQ.filter(q=>q.g==='e'&&(q.p||pkLeft(q)>0)),S=L.find(q=>q.k===subT.pke)||L.find(q=>pkLeft(q)>0)||L[0],z=Math.max(150,Math.min(300,Math.round(innerHeight*1.1-500)));
   return `<div class="apw" style="--c:${S.c}">${S.h?`<b>${S.pick?'LIMITED A ELEGIR':pzRk[RD[S.h].r]}</b>${uh(S.h,z,Math.round(z*.95))}`:ux(S.i,Math.round(z*.5))}</div><div class="api"><div class="apr"><span><b>${S.n}</b><small>${pkLim(S)}</small></span>${pkBtn(S)}</div>${S.ps?`<div class="pkr"><span>${S.d}</span></div>`:pkRw(S,19)}</div>
-  <div class="apt">${L.map(q=>`<button class="${q===S?'on':''}${pkLeft(q)<=0?' dn':''}" data-nu="pke" data-k="${q.k}" aria-label="${q.n}">${q.h?npt(q.h,46):q.i==='lib'?esI('lib',42):ux(q.i,46)}${pkLeft(q)<=0?'Listo':pkPr(q.p)}</button>`).join('')}</div>`}
-const pkPq=()=>`<div class="pqb">${['lim','sem','tal','dia'].map(k=>PKQ.find(q=>q.k===k)).map(q=>`<div class="cj${pkLeft(q)<=0?' dn':''}"><div class="cjl">${q.h?uh(q.h,86,78):q.i==='lib'?esI('lib',60):ux(q.i,66)}<div><b>${q.n}</b><small>${q.d}</small>${pkRw(q,16)}</div><em>${pkLim(q)}</em>${pkBtn(q)}</div></div>`).join('')}</div>`;
+  <div class="apt">${L.map(q=>`<button class="${q===S?'on':''}${pkLeft(q)<=0?' dn':''}" data-nu="pke" data-k="${q.k}" aria-label="${q.n}">${q.h?npt(q.h,46):ux(q.i,46)}${pkLeft(q)<=0?'Listo':pkPr(q.p)}</button>`).join('')}</div>`}
+const pkPq=()=>`<div class="pqb">${['lim','sem','tal','dia'].map(k=>PKQ.find(q=>q.k===k)).map(q=>`<div class="cj${pkLeft(q)<=0?' dn':''}"><div class="cjl">${q.h?uh(q.h,86,78):ux(q.i,66)}<div><b>${q.n}</b><small>${q.d}</small>${pkRw(q,16)}</div><em>${pkLim(q)}</em>${pkBtn(q)}</div></div>`).join('')}</div>`;
 const pkGa=()=>`<div class="gam"><h4>GARRA DE GEMAS</h4><p>Tú eliges cuántas. Nada sale al azar.</p><div class="gav"><div class="gap">${Array.from({length:60},(_,i)=>`${ux('s-gem',38,`left:${(i%15)*30+(Math.floor(i/15)%2)*12-6}px;top:${74-Math.floor(i/15)*22+(i*7%9)}px;rotate:${(i*37%50)-25}deg`)}`).join('')}</div><div class="gac">${ux('s-gem',46)}</div></div><div class="gab">${PKGM.map(([g,p],i)=>`<div><b>${pkN(g)}</b><small>1ª vez: ${pkN(g*2)}</small>${nb(pkPr(p),`data-nu="pkgm" data-i="${i}"`)}</div>`).join('')}</div></div>`;
 function pkHtml(){const v=subT.pk||'e';return `<div class="nu pz ${({e:'ap',s:'pq',g:'ga'})[v]}">${ncur(nGm(),nGo())}${v==='e'?pkAp():v==='s'?pkPq():pkGa()}${pzTb(v)}</div>`}
 {const o=LAY.m_shop;LAY.m_shop=()=>subT.shop==='off'?pkHtml():o().replace('>Ofertas</button>','>Paquetes</button>')}
