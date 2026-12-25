@@ -337,6 +337,8 @@ def g_u():
             if r>.6:im[cir(x,y,r)]=HI[3] if i%2 else HI[2]
         F.append(im)
     return F
+KK=K
+if K[0]=='N':K=K[1:];exec(open('claude_navi_dib.py').read())
 F=vuelo(K[1]) if K[0]=='v' else globals()['g_'+K]()
 assert len(F)==TAM[K][2],(K,len(F))
 if K not in('u',) and K[0]!='v':
@@ -344,7 +346,7 @@ if K not in('u',) and K[0]!='v':
     for im in F:im[(d<1)&(d<BAY*.55+NOI*.45)]=G
 cols=8 if W>140 else 12;R=[im if im.shape[2]==4 else im for im in resplandor(F)];S=np.zeros((H*-(-len(R)//cols),W*cols,4),np.uint8)
 for i,A in enumerate(R):S[i//cols*H:i//cols*H+H,i%cols*W:i%cols*W+W]=A
-Image.fromarray(S).save(f'game/cl_{K}.webp',lossless=True,method=6);print(K,os.path.getsize(f'game/cl_{K}.webp')//1024,'KB',flush=True)
+Image.fromarray(S).save(f'game/cl_{KK}.webp',lossless=True,method=6);print(KK,os.path.getsize(f'game/cl_{KK}.webp')//1024,'KB',flush=True)
 n=12;c=Image.new('RGB',(W*6,H*2),(96,84,72))
 for j in range(n):t=Image.fromarray(R[min(len(R)-1,int(j*len(R)/n+(.0 if K[0]=='v' else .4)))]);c.paste(t,(j%6*W,j//6*H),t)
-c.save(f'/tmp/cl/fx_{K}.png')
+c.save(f'/tmp/cl/fx_{KK}.png')

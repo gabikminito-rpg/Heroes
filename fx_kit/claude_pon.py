@@ -17,6 +17,9 @@ if L:
     for f in L:
         k=os.path.basename(f)[3:-5];w,H,n=TAM[k];w,H=int(w*E),int(H*E);V[k]=[pon('cl_'+k,open(f,'rb').read()),w,H,n,Image.open(f).width//w]
     c=re.sub(r'/\*laminas\*/.*?/\*fin\*/',lambda m:'/*laminas*/'+json.dumps(V,separators=(',',':'))+'/*fin*/',c,flags=re.S);open(J,'w',encoding='utf8').write(c)
+n=R+'fx_kit/claude_navi.json'
+if os.path.exists(n):
+    q=json.dumps(json.load(open(n)),separators=(',',':'),ensure_ascii=False);c=re.sub(r'/\*navi\*/.*?/\*fin\*/',lambda m:'/*navi*/'+q+'/*fin*/',c,flags=re.S);open(J,'w',encoding='utf8').write(c)
 x=R+'skins_kit/lr/clips/o/x.json'
 if os.path.exists(x):
     X=json.load(open(x))

@@ -7,6 +7,8 @@ from concurrent.futures import ThreadPoolExecutor
 E=1
 #        k: ancho, alto, cuadros
 TAM=dict(vf=(132,60,12),vh=(132,60,12),vr=(132,60,12),vd=(132,60,12),vn=(132,60,12),f=(210,230,34),h=(210,230,34),r=(200,200,28),d=(210,230,32),x=(300,310,44),g=(300,310,62),c=(300,310,42),u=(340,258,16),p=(220,150,42),b=(84,72,9),n=(110,110,18))
+# skin navidena: los mismos tamanos (claude_navi_dib.py)
+TAM.update({'N'+k:TAM[k] for k in('vf','vh','vr','vd','vn','f','h','r','d','g','u','p','n')})
 def todas(L):
     aqui=os.path.dirname(os.path.abspath(__file__));os.makedirs(aqui+'/game',exist_ok=True);os.makedirs('/tmp/cl',exist_ok=True)
     with ThreadPoolExecutor(2) as ex:list(ex.map(lambda k:subprocess.run([sys.executable,os.path.abspath(__file__),'-1',k],check=True,cwd=aqui,env={**os.environ,'SZ':'%d,%d'%TAM[k][:2]}),L))
