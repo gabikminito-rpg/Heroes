@@ -11337,7 +11337,9 @@ function clProbar(){if(mode!=='farm'||fighting||KBT||APT||RPL||CLX||ALB.on||s.ow
  CLX={team:s.team.slice()};RPL={st:s.stage,k:s.kills,bf:s.bossFail};const l=Math.max(1,...s.team.map(id=>(s.own[id]||{l:1}).l));s.own.claude={l,c:0,p:0};s.team=['claude',...s.team.filter(id=>id!=='claude')].slice(0,Math.max(1,Math.min(TMX,CLX.team.length)));
  closeSheet();warmHero('claude');buildSkills();for(const id of s.team)HH[id]=hhMax(id);hp=hhSum();s.kills=NEED;s.bossFail=false;foes=[];startBoss();if(mode==='boss')fighting=true;else clVuelve()}
 function clVuelve(){if(!CLX)return;s.team=CLX.team;delete s.own.claude;delete HH.claude;CLX=null;if(RPL){s.stage=RPL.st;s.kills=RPL.k;s.bossFail=RPL.bf;RPL=null}buildSkills();hhSync();save();setTab(tab)}
-{const e0=endMode;endMode=function(){const r=e0.apply(this,arguments);if(CLX&&mode==='farm'&&!RPL)clVuelve();return r};
+{const e0=endMode;endMode=function(win){const T=CLX&&s.team.slice(),r=e0.apply(this,arguments);if(CLX&&mode==='farm'&&!RPL){clVuelve();if(win)clGano(T)}return r};
+ /* al ganar la prueba tambien baila; sin recompensas */
+ const clGano=T=>{const t0=s.team;s.team=T;try{resWin('Prueba de Claude',3,'',[['Volver','close'],['Otra vez','clr']],{clr:()=>{modal.classList.remove('show');clProbar()}},'Es heroína de temporada. Pronto será premio del ranking.')}finally{s.team=t0}};
  const q0=LAY.sq;LAY.sq=function(){const h=q0.apply(this,arguments);if(s.own.claude||!s.tut.d)return h;return h.replace('<div class="ntrh',`<button class="clb" data-nu="clp"><i style="background-image:url(a/n_claude_p.webp)"></i><span><b>Claude</b><small>Héroe de temporada · pronto en el ranking</small></span><u>Probar</u></button><div class="ntrh`)};
  NUA.clp=()=>clProbar()}
 {const c=document.createElement('style');c.textContent=`
