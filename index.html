@@ -11060,14 +11060,16 @@ new MutationObserver(()=>{if(!on&&document.querySelector('canvas[data-chj]')){on
 {const c=document.createElement('style');c.textContent=`.ncvc canvas.nrv{image-rendering:pixelated;height:auto!important;max-height:none!important;min-height:0!important;aspect-ratio:16/9;width:108%!important;top:34%!important;bottom:auto!important}#limin{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#17110a;animation:limin .2s}#limin canvas{width:112%;max-width:900px;flex:none;aspect-ratio:16/9;image-rendering:pixelated;border:solid #17110a;border-width:6px 0;transform:rotate(-4deg);box-shadow:0 0 0 100vmax var(--c)}@keyframes limin{from{opacity:0}}`;document.head.appendChild(c);
 const g0=gNewShow;gNewShow=function(q,cb){if(!q||!CHJ.ids.includes(q.id))return g0.apply(this,arguments);const A=arguments,e=document.createElement('div');e.id='limin';e.style.setProperty('--c',CHJ.col(q.id));e.innerHTML=`<canvas width="${CHJ.W}" height="${CHJ.H}" data-chj="${q.id}"></canvas>`;document.body.appendChild(e);limg('a/mini_l.webp');SFX.play('whoosh');let f=0;const a=setTimeout(()=>{SFX.play('ult');vib(40)},950),fin=()=>{if(f++)return;clearTimeout(a);clearTimeout(z);e.remove();if(G)g0.apply(this,A)},z=setTimeout(fin,3000);e.addEventListener('click',ev=>{ev.stopPropagation();fin()})}}
 /* ===== Voces de las heroínas (a/vz_<id>_<frase>.mp3): in entrada, atk, sk, ult, win. Para agregar otra: sus 5 archivos y su id en IDS ===== */
-var VOZ=(()=>{const IDS={mary:1,rider:1,lana:1,brisa:1,astra:1,garra:1,ovillo:1,brigid:1},PR={atk:1,in:2,sk:2,win:3,ult:4},C={};let cur=null,cp=0,li=0;
+var VOZ=(()=>{const IDS={mary:1,rider:1,lana:1,brisa:1,astra:1,garra:1,ovillo:1,brigid:1},PR={atk:1,in:2,sk:2,win:3,ult:4},C={};/* 1 = las 5 frases, 2 = solo ataque, habilidad y ulti */
+  for(const id of 'atena lubu kagura lienza centella dakota solenne hiedra perla aramis sakura marea pixie patina lupa hoplita thordis zenobia cipria apolonia adama susanoa merengue cosmo morgana nova mei carmin miel melodia ancla chilena ola tala bigotes zumbi estoque'.split(' '))IDS[id]=2;
+  let cur=null,cp=0,li=0;
   const au=(id,k)=>{const q=id+'_'+k;if(!C[q]){C[q]=new Audio('a/vz_'+q+'.mp3');C[q].preload='auto'}return C[q]};
   const has=id=>!!IDS[id],ok=()=>s.snd&&s.voz!==0&&!MIN.on&&!MIN.q&&!document.hidden;
   function stop(){if(cur){try{cur.pause()}catch(e){}cur=null}}
   /* una sola voz a la vez: solo la corta otra igual o más importante */
-  function say(id,k,f){if(!has(id)||!f&&!ok())return;if(cur&&!cur.paused&&!cur.ended&&PR[k]<cp)return;try{stop();const a=au(id,k);a.currentTime=0;a.volume=k==='atk'?.7:1;cur=a;cp=PR[k];const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-  const pick=()=>{const L=s.team.filter(id=>has(id)&&hhAlive(id));return L[Math.floor(Math.random()*L.length)]};
-  function ini(){if(!ok())return;const L=s.team.filter(has);if(!L.length)return;for(const id of L)for(const k in PR)au(id,k);const n=Date.now();if(n-li<45e3)return;li=n;setTimeout(()=>{if(mode==='boss'&&ok())say(pick(),'in')},700)}
+  function say(id,k,f){if(!has(id)||IDS[id]===2&&(k==='in'||k==='win')||!f&&!ok())return;if(cur&&!cur.paused&&!cur.ended&&PR[k]<cp)return;try{stop();const a=au(id,k);a.currentTime=0;a.volume=k==='atk'?.7:1;cur=a;cp=PR[k];const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  const pick=()=>{const L=s.team.filter(id=>IDS[id]===1&&hhAlive(id));return L[Math.floor(Math.random()*L.length)]};
+  function ini(){if(!ok())return;const L=s.team.filter(has);if(!L.length)return;for(const id of L)for(const k in PR)if(IDS[id]===1||k!=='in'&&k!=='win')au(id,k);const n=Date.now();if(n-li<45e3)return;li=n;setTimeout(()=>{if(mode==='boss'&&ok())say(pick(),'in')},700)}
   return{say,stop,ini,pick}})();
 {const d0=tbDo;tbDo=function(k){const id=TB.cur,h=TB.ph==='hero';const r=d0.apply(this,arguments);if(h&&TB.ph==='act'&&TB.k===k&&(k!=='atk'||Math.random()<.4))VOZ.say(id,k);return r};
 const b0=startBoss;startBoss=function(){const m=mode,r=b0.apply(this,arguments);if(m==='farm'&&mode==='boss')VOZ.ini();return r};
