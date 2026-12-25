@@ -8584,7 +8584,7 @@ var SFX=(()=>{let A=null,M=null;const last={};
     star:()=>{tone(1319,.18,'triangle',.08,1760);noise(.12,.05,6000)},
     ult:()=>{noise(.4,.14,1100,0,.5);tone(200,.38,'sawtooth',.06,900);[784,1047,1568].forEach((f,k)=>tone(f,.14,'square',.05,null,.14+k*.06))},
     meow:()=>{const b=520+Math.random()*160;tone(b,.16,'triangle',.08,b*1.6);tone(b*1.6,.24,'triangle',.07,b*.9,.14)}};
-  return{play(k){if(!s.snd||!P[k]||MIN.q)return;const now=Date.now(),gap=k==='jgt'?45:k==='hit'?75:k==='crit'?110:k==='btn'?40:120;if(now-(last[k]||0)<gap)return;last[k]=now;if(!ac())return;try{P[k]()}catch(e){}}}})();
+  return{out:()=>ac()&&[A,M],play(k){if(!s.snd||!P[k]||MIN.q)return;const now=Date.now(),gap=k==='jgt'?45:k==='hit'?75:k==='crit'?110:k==='btn'?40:120;if(now-(last[k]||0)<gap)return;last[k]=now;if(!ac())return;try{P[k]()}catch(e){}}}})();
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(b)SFX.play('btn')},true);
 const LPT={tab:{m_quest:'Misiones: tareas del día y de la semana con premios.',sq:'Escuadrón: sube de nivel, equipa y elige a tus héroes.',rec:'Reclutar: consigue héroes nuevos con gemas o tickets.',modes:'Modos: mazmorras, torre, bóveda y horda para ganar oro, núcleos y gemas.',menu:'Menú: ajustes, mapa, logros y más.'},
   go:{m_cal:'Eventos: premio de 7 días, feria, pase y guía del novato.',m_shop:'Tienda: gemas, ofertas y cosas útiles.'},
@@ -11125,9 +11125,24 @@ var VOZ=(()=>{const IDS={mary:1,rider:1,lana:1,brisa:1,astra:1,garra:1,ovillo:1,
   const pick=()=>{const L=s.team.filter(id=>IDS[id]===1&&hhAlive(id));return L[Math.floor(Math.random()*L.length)]};
   function ini(){if(!ok())return;const L=s.team.filter(has);if(!L.length)return;for(const id of L)for(const k in PR)if(IDS[id]===1||k!=='in'&&k!=='win')au(id,k);const n=Date.now();if(n-li<45e3)return;li=n;setTimeout(()=>{if(mode==='boss'&&ok())say(pick(),'in')},700)}
   return{say,stop,ini,pick}})();
-{const d0=tbDo;tbDo=function(k){const id=TB.cur,h=TB.ph==='hero';const r=d0.apply(this,arguments);if(h&&TB.ph==='act'&&TB.k===k&&(k!=='atk'||Math.random()<.4))VOZ.say(id,k);return r};
+{const d0=tbDo;tbDo=function(k){const id=TB.cur,h=TB.ph==='hero';const r=d0.apply(this,arguments);if(h&&TB.ph==='act'&&TB.k===k&&(k==='ult'||!FXS.has(id))&&(k!=='atk'||Math.random()<.4))VOZ.say(id,k);return r};
 const b0=startBoss;startBoss=function(){const m=mode,r=b0.apply(this,arguments);if(m==='farm'&&mode==='boss')VOZ.ini();return r};
 const v0=vicWin;vicWin=function(first){const r=v0.apply(this,arguments);if(first&&VIC===2)VOZ.say(VOZ.pick(),'win');return r}}
+/* ===== Efectos de sonido por heroína (a/fx_<id>_<atk|sk|ult>.mp3), solo Limited, LR y UR. Suenan al salir su dibujo o al primer golpe.
+   HT = segundo del archivo donde pega el básico, para que caiga junto con el golpe. Con estos sonidos la voz solo queda en la Ultimate ===== */
+var FXS=(()=>{const HT={"adama":0.01,"ancla":0.06,"apolonia":0.0,"aramis":0.0,"astra":0.01,"atena":0.17,"bigotes":0.16,"brigid":0.04,"brisa":0.1,"carmin":0.18,"centella":0.06,"chilena":0.0,"cipria":0.08,"cosmo":0.11,"dakota":0.0,"estoque":0.04,"garra":0.04,"hiedra":0.3,"hoplita":0.05,"kagura":0.28,"lana":0.0,"lienza":0.05,"lubu":0.07,"lupa":0.01,"mary":0.02,"mei":0.07,"melodia":0.26,"merengue":0.04,"miel":0.01,"morgana":0.0,"nova":0.02,"ola":0.08,"ovillo":0.12,"patina":0.09,"pixie":0.26,"rider":0.08,"sakura":0.18,"solenne":0.15,"susanoa":0.07,"tala":0,"thordis":0.0,"zenobia":0.02,"zumbi":0.06},C={};let q=null,lg=0;
+  const has=id=>HT[id]!==undefined;
+  function load(id){if(!has(id)||typeof fetch!=='function')return;for(const k of['atk','sk','ult']){const n=id+'_'+k;if(C[n])continue;C[n]={};
+    fetch('a/fx_'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const o=SFX.out();if(!o)throw 0;return new Promise((y,z)=>o[0].decodeAudioData(b,y,z))}).then(b=>{C[n].b=b}).catch(()=>{delete C[n]})}}
+  const team=()=>{if(s.snd)for(const id of s.team)if(id)load(id)};
+  function play(id,k){const c=C[id+'_'+k];if(!s.snd||MIN.on||MIN.q||document.hidden||!c||!c.b)return;try{const o=SFX.out();if(!o)return;const S=o[0].createBufferSource(),g=o[0].createGain();S.buffer=c.b;g.gain.value=k==='atk'?1.2:1.6;S.connect(g);g.connect(o[1]);S.start(0,k==='atk'?Math.max(0,HT[id]-.07):0)}catch(e){}}
+  function go(){const p=q;if(!p)return;q=null;lg++;play(p.id,p.k)}
+  function arm(id,k){if(!has(id))return;const p=q={id,k};LX(k==='sk'?2:k==='ult'?4:2.6,()=>{if(q===p)go()})}
+  return{has,load,team,play,arm,off:()=>{q=null},fx:k=>{if(q&&k.startsWith('px_'+q.id+'_'))go()},hit:()=>{if(q&&(hitBy===q.id||!hitBy&&TB.cur===q.id))go()},n:()=>lg}})();
+{const d0=tbDo;tbDo=function(k){const id=TB.cur,h=TB.ph==='hero';if(h&&k!=='tm'){FXS.team();FXS.arm(id,k)}const r=d0.apply(this,arguments);if(h&&!(TB.ph==='act'&&TB.k===k))FXS.off();return r};
+const p0=pxFx;pxFx=function(k){if(typeof k==='string')FXS.fx(k);return p0.apply(this,arguments)};
+const h0=hit;hit=function(){FXS.hit();return h0.apply(this,arguments)};
+const b0=startBoss;startBoss=function(){FXS.team();return b0.apply(this,arguments)}}
 }
 </script>
 </body>
