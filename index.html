@@ -4297,7 +4297,9 @@ let HAK=null,porX=1.25,buffX=1.5;const HAI={atk:0,sk:1,ult:2};
 const haAct=(id,k)=>{HAK={id,k}},haOn=id=>!!HAK&&HAK.id===id&&tbOn()&&HAI[HAK.k]!=null;
 const haUc=(id,k)=>k==='atk'&&haTi(id,0,'uc')&&Math.random()<.3?1:0,haIni=id=>(s.own[id]&&esDe(id)>=6?1:0)+(haTi(id,2,'ca1')?1:0);
 const haCr=id=>{if(!s.own[id])return 0;let x=esDe(id)>=4&&!ESH.mio(id)?.05:0;if(haOn(id)){const i=HAI[HAK.k];x+=(haTi(id,i,'cr10')?.1:0)+(haTi(id,i,'cr5')?.05:0)}return x};
-function haGol(e,by){if(!by||!s.own[by])return 1;let x=1;if(TB.ph==='act'&&TB.cur===by&&haOn(by))x*=haX(by,HAI[HAK.k]);if(esDe(by)>=5&&ESH.n(e)>0)x*=1.1;return x}
+/* emparejar heroinas: cuanto mas o menos pega cada una en las peleas por turnos (medido con las 81 en la misma pelea) */
+const HBAL={lubu:0.85,pip:1.23,nori:1.67,yuzu:1.48,sora:1.21,thordis:1.65,zenobia:1.84,cipria:1.84,apolonia:1.81,adama:2.35,susanoa:1.85,claude:0.82,rider:0.61,lana:2.11,astra:1.15,ovillo:1.2,dakota:2.4,solenne:1.91,hiedra:2.27,aramis:2.45,sakura:2.1,pixie:2.02,patina:1.91,lupa:2.25,hoplita:2.38,merengue:1.6,cosmo:1.68,morgana:2.07,nova:1.71,mei:2.2,carmin:2.1,miel:2.3,melodia:1.24,ancla:1.8,chilena:2.09,ola:1.91,tala:2.15,bigotes:1.94,zumbi:2.08,estoque:1.93,aurelia:1.29,roxy:1.55,lumina:1.62,cronia:1.36,tomo:1.9,brasa:1.34,flora:1.68,confeti:1.43,vesper:1.55,estela:1.52,dojo:1.42,girasol:1.81,disco:1.84,curita:1.27,cromo:1.65,arcana:1.37,anzuelo:1.61,flecha:1.18,reloja:1.18,paleta:1.2,moka:1.31,coral:1.46,clic:1.17,aguja:1.73,chispa:1.8,mariposa:1.51};
+function haGol(e,by){if(!by||!s.own[by])return 1;let x=HBAL[by]||1;if(TB.ph==='act'&&TB.cur===by&&haOn(by))x*=haX(by,HAI[HAK.k]);if(esDe(by)>=5&&ESH.n(e)>0)x*=1.1;return x}
 const skH=id=>skB(id)*(haOn(id)?haX(id,HAI[HAK.k]):1);
 const haEsc=id=>.6-.01*(haNv(id,1)-1)-(haX(id,1)-1-ESR.dano*(haNv(id,1)-1))*.2,haRal=id=>1.25+(haX(id,1)-1)*.3,haBuf=()=>HAK&&tbOn()&&s.own[HAK.id]?1.5+(haX(HAK.id,2)-1)*.4:1.5;
 const haDu=()=>HAK&&TB.ph==='act'&&HAK.k==='sk'&&haTi(HAK.id,1,'du1')?1:0;

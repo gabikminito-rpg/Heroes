@@ -1,6 +1,6 @@
 // Perfiles por etapa con TODO lo que da fuerza (basados en enemigos_kit/balance/todo.py y medir.py). el: 0 a 15
 const L=(tm,l,c,er,el,rl,lab,own,tower,hc,tomo,stage)=>({tm,l,c,er,el,rl,lab,own,tower,hc,tomo,stage});
-module.exports={
+const P={
  'c03 SR':L(['kiko','rin','nori'],28,4,2,2,1,1,16,10,1,0,30),
  'c06 UR':L(['susanoa','rin','merengue'],36,0,2,3,1,3,26,30,1,0,60),
  'c10 LR':L(['lubu','susanoa','merengue'],42,0,3,4,2,5,32,60,1,0,100),
@@ -20,3 +20,7 @@ module.exports={
  'tope':L(['rider','garra','lana'],65,5,4,15,3,10,75,310,31,5,600),
  'maximo':L(['rider','mary','lana'],70,10,4,15,3,10,83,310,31,5,600),
 };
+// estrellas y nivel de habilidades por capítulo (lo que juntan los 10 jugadores de prueba)
+const EH={c03:[3,1],c06:[3,2],c10:[3,3],c15:[3,4],c20:[3,5],c30:[3,5],c40:[4,6],c50:[4,7],c60:[5,8],top:[5,8],max:[6,10]};
+for(const k in P){const q=EH[k.slice(0,3)];P[k].e=q[0];P[k].h=q[1]}
+module.exports=P;

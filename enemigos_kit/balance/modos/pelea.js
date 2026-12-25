@@ -10,7 +10,7 @@ function nuevo(o={}){const g=J.abre(o),{E,w}=g;
 function perfil(g,p){const{E,s,w}=g;const B=JSON.parse(JSON.stringify(g.base));for(const k in s)if(!(k in B))delete s[k];Object.assign(s,B);
   s.tut.d=1;s.tut.sc=2;s.tut.rp=1;s.auto=true;s.tb=1;s.spd=1;s.inv=[];s.eq={};s.rel={};s.uid=1;s.own={};
   const niv=i=>Array.isArray(p.l)?p.l[i]:p.l,cop=i=>Array.isArray(p.c)?p.c[i]:p.c;
-  p.tm.forEach((id,i)=>{s.own[id]={l:niv(i),c:cop(i),p:0};s.got[id]=1});
+  p.tm.forEach((id,i)=>{s.own[id]={l:niv(i),c:0,p:0};{const o=s.own[id],e=p.e||3,h=p.h||1;o.e=Math.max(E('esIni')(id),Math.min(E('esTop')(id),e));o.h=[h,h,h].map(v=>Math.min(v,E('haTop')(id)));o.c=E('esC')(id)}/* e estrellas, h nivel de habilidades */s.got[id]=1});
   E('mode="farm";VIC=0;TTN=null;EVB=null;CRB=null;HC=0;TWA=null;LXQ.length=0;foes=[];shots=[];fighting=false;hold=null;TB.on=0;QP=0;ovs=[];ults.length=0;late.length=0;UXA.length=0;for(const k in EVS)delete EVS[k]');
   if(p.er>=0)for(const id of p.tm){const z=p.set||(E(`RD['${id}'].type`)==='heal'?'cos':p.er<3?'arq':'sam');s.eq[id]={};for(const sl of E('EQSL')){const it=E(`eqMk('${z}','${sl}',${p.er},${p.el})`);if('cgb'.includes(sl))it.m=(p.mn||{})[sl]||{c:'red',g:'crit',b:'cd'}[sl];if(sl==='a'&&z!=='cos')it.m='cdmg';s.inv.push(it);s.eq[id][sl]=it.u}}
   E('eqDirty()');for(const id of p.tm)s.rel[id]=[0,1,2].map(i=>i<p.rl?1:0);
