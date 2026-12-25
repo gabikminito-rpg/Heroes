@@ -58,9 +58,21 @@ CF={
 'mei':dict(clip=(2116,2117,2118,2119),s=180/366,x0=474,bx=8,ax=89,I=(5,45),
   A=P(R(4,13),R(15,60)),S=P(R(5,24),R(30,32),R(34,62)),U=P(R(6,12),R(20,48),R(30,48),R(48,72)),fin='ASU'),
 'zumbi':dict(clip=(2120,2121,2123,2122),s=180/402,x0=478,bx=8,ax=85,I=(8,51),
-  A=P(R(6,13),R(15,24),R(26,58)),S=P(R(4,7),R(9,20),R(23,29),[30],R(34,62)),U=P(R(3,23),R(25,70)),fin='ASU')}
+  A=P(R(6,13),R(15,24),R(26,58)),S=P(R(4,7),R(9,20),R(23,29),[30],R(34,62)),U=P(R(3,23),R(25,70)),fin='ASU'),
+# SSR: Akemi, Alba, Arcana, Aurelia y Circa
+'dojo':dict(clip=(2147,2148,2154,2149),s=180/376,x0=472,bx=8,ax=76,I=(24,60),
+  A=P(R(5,10),R(11,21),R(23,38),R(39,64)),S=P(R(5,8),R(9,48),R(50,66)),U=P(R(3,13,2),R(14,51),R(27,68)),fin='ASU'),
+'faro':dict(clip=(2150,2151,2152,2153),s=180/366,x0=507,bx=8,ax=78,I=(1,49),
+  A=P(R(6,17),R(19,23),R(25,46),R(46,68)),S=P(R(5,20),R(26,44),R(48,70)),U=P(R(4,20),R(22,70)),fin='ASU'),
+'arcana':dict(clip=(2155,2156,2157,2158),s=180/368,x0=481,bx=8,ax=84,I=(8,46),
+  A=P(R(5,10),R(13,22),R(23,66)),S=P(R(4,28),R(29,36),R(43,68)),U=P(R(4,20),R(23,34),R(35,41),R(47,65)),fin='ASU'),
+'aurelia':dict(clip=(2159,2160,2161,2162),s=180/376,x0=508,bx=8,ax=70,fy=552,I=(25,60),
+  A=P(R(4,13),R(21,46),R(47,66)),S=P(R(6,10),R(12,25),R(26,37),R(37,68)),U=P(R(5,14),R(15,30),R(33,38),R(40,68)),fin='ASU'),
+'circa':dict(clip=(2163,2164,2165,2166),s=180/418,x0=507,bx=8,ax=65,fy=556,I=(18,54),
+  A=P(R(5,8),R(10,22),R(23,52),R(53,66)),S=P(R(14,58),R(59,68)),U=P(R(5,9),R(10,20),R(23,31),R(36,71)),fin='ASU')}
+N6=('dojo','faro','arcana','aurelia','circa')
 N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558}
-N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
+N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5+N6;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
 fy=lambda h:FYH.get(h,FY)
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
@@ -109,6 +121,11 @@ def baja(q,i):
     t=min(1,max(0,(i-9)/6));e=1-.12*t;u=min(1,max(0,(i-15)/9));fy=544+68*u;x=645
     M=np.float32([[e,0,x-e*x],[0,e,544-e*fy]]);p=q.copy();p[...,:3]*=p[...,3:]/255
     p=cv2.warpAffine(cv2.GaussianBlur(p,(0,0),.4),M,(1280,720),flags=cv2.INTER_LINEAR);p[...,:3]/=np.maximum(p[...,3:]/255,1e-3);return np.clip(p,0,255)
+PISO={('dojo','S'):(8,15,43,.9),('dojo','U'):(12,18,12,.97)}
+def piso(q,h,k,i):
+    """en su clip crece y pisa mas abajo: vuelve a su piso y casi a su tamano (i0,i1,cuanto baja,escala)"""
+    a,b,d,e=PISO[h,k];t=min(1,max(0,(i-a)/(b-a)));e=1-(1-e)*t;x=CF[h]['x0']+(CF[h]['ax']-8)/CF[h]['s'];p=q.copy();p[...,:3]*=p[...,3:]/255
+    p=cv2.warpAffine(cv2.GaussianBlur(p,(0,0),.4),np.float32([[e,0,x-e*x],[0,e,544-e*(544+d*t)]]),(1280,720),flags=cv2.INTER_LINEAR);p[...,:3]/=np.maximum(p[...,3:]/255,1e-3);return np.clip(p,0,255)
 def tono(q,h,k=''):
     c=q[...,:3];r,g,b=c[...,0],c[...,1],c[...,2]
     if h=='hiedra':return q
@@ -119,6 +136,8 @@ def tono(q,h,k=''):
         if k in'SU' and h in('bigotes','merengue'):m=(t>42)&(t<(138 if h=='merengue' else 146))&(s>.05)&((al<250)|(v>.72));t[m]=338;s[m]*=.5
         if h in VE:m=(t>48)&(t<128)&(s>.58)&(v>.6);t[m]=335 if h=='merengue' else 47;s[m]*=.45 if h=='merengue' else .85
         elif h=='nova':m=(t>24)&(t<100)&(s<.5)&(np.arange(720)[:,None]>430);s[m]*=.2                   # polvo gris
+        elif h in('dojo','aurelia'):m=(t>36)&(t<110)&(s<.5);s[m]*=.2                                  # polvo y aura blancos
+        elif h=='arcana' and k!='I':m=(t>80)&(t<250)&(s<.6)&(v>.35);t[m]=276;s[m]=np.maximum(s[m],.25)   # destellos morados
         elif h=='sakura':m=(t>14)&(t<80)&(al<225);t[m]=342;s[m]*=.55
         elif h=='estoque':m=al<250;s[m]*=.25
         elif h=='ola':m=(t>120)&(t<186)&(al<240);t[m]=190
@@ -129,7 +148,7 @@ def tono(q,h,k=''):
         else:m=(t>46)&(t<85)&(s>.12);t[m]=44+np.clip(t[m]-46,0,14)*.2
         q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
         if h in N5:al*=np.clip(al/70,.15,1)          # el resplandor se apaga sin dejar orilla
-        q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-6)/44,0,1)
+        q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-(2 if h=='circa' else 6))/(8 if h=='circa' else 44),0,1)
         return q
     c[...,1]=np.minimum(g,np.maximum(r,b))
     if h in('hoplita','patina'):
@@ -168,6 +187,7 @@ def cuadro(h,k,i,v):
     if h=='bigotes' and k=='A' and 36<=i<51:q=gato(q)
     if h=='morgana' and (k in'AS' or k=='U' and (i<34 or i>49)):q=ojosm(q,v[i],k)
     if h=='miel' and k=='A':q=baja(q,i)
+    if (h,k) in PISO:q=piso(q,h,k,i)
     if m is not None:q[...,3]*=m
     if h=='sakura' and k=='I' and i!=45:               # pies fijos: el video la hacia dar pasitos
         y=514;q[y:]=cuadro(h,k,45,v)[y:]
