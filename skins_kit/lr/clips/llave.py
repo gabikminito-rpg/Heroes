@@ -3,17 +3,17 @@ import subprocess,glob,json,re
 import numpy as np,cv2
 U='/mnt/user-data/uploads/'
 def lee(n):
-    f=glob.glob(f'{U}*-1000111{n}.mp4')[0];p=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+    f=glob.glob(f'{U}*-1000111{n}.mp4' if n<1000 else f'{U}*-100011{n}.mp4')[0];p=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
     return np.frombuffer(p,np.uint8).reshape(-1,720,1280,3)
-def llave(a,verde=0):
+def llave(a,verde=0,um=.62):
     """a: uint8 rgb. verde=1: la heroina es verde (se protege lo de adentro)"""
     f=a.astype(np.float32);bg=np.median(np.concatenate([f[:40,:200].reshape(-1,3),f[:40,-200:].reshape(-1,3)]),0);d0=bg[1]-max(bg[0],bg[2])
     m=np.maximum(f[...,0],f[...,2]);d=(f[...,1]-m);al=1-np.clip((d-6)/(d0-14),0,1)
     if verde:
-        sol=(d<d0*.62).astype(np.uint8);k=np.ones((3,3),np.uint8);sol=cv2.morphologyEx(sol,cv2.MORPH_OPEN,k);dent=cv2.erode(sol,k,iterations=2)
+        sol=(d<d0*um).astype(np.uint8);k=np.ones((3,3),np.uint8);sol=cv2.morphologyEx(sol,cv2.MORPH_OPEN,k);dent=cv2.erode(sol,k,iterations=2)
         al=np.where(dent>0,1,al)
         # verdes solidos y oscuros/claros de ella pegados a la orilla: solo se quita lo que de verdad es fondo
-        al=np.where((sol>0)&(d<d0*.42),np.maximum(al,1),al)
+        al=np.where((sol>0)&(d<d0*min(.42,um)),np.maximum(al,1),al)
     al[al<.04]=0;A=np.maximum(al,.04)[...,None];c=np.clip((f-(1-al[...,None])*bg)/A,0,255)
     return np.dstack([c,al*255]).astype(np.float32)
 def achica(q,s,dx,dy,W,H):

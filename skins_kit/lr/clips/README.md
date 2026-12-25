@@ -4,3 +4,5 @@
 - `mascara`: borra lo que sale disparado de la mano (lazo, esfera, hojas) porque de ahi sigue el efecto del juego.
 - `tono`: auras de Helena a dorado y de Nieves a azul hielo. `hiedra_u`: quita las flores gigantes y deja su cuerpo.
 - `sst:1` en `ART` (Helena): la habilidad se hace en su lugar, sin saltar al enemigo.
+- Pixie, Sakura, Solenne y Victoria (`lupa`): clips 1000112062 a 1000112077, mismo proceso. `N4` pasa los brillos verdosos a su color; en el reposo de Sakura los pies quedan fijos.
+- Perla y Marea salieron del juego (24-dic-2026). Sus casillas en `mini_l`/`mini_o` quedan vacias para no mover las demas.

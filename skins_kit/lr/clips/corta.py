@@ -18,8 +18,17 @@ CF={
 'hiedra':dict(clip=(773,774,775,777),s=180/368,x0=488,bx=8,ax=80,I=(31,62),
   A=P(R(5,15),R(20,53)),S=P(R(5,63)),U=P(R(4,15),R(17,28),R(32,60)),fin='ASU'),
 'patina':dict(clip=(776,778,779,780),s=180/368,x0=472,bx=8,ax=91,I=(27,62),
-  A=P(R(11,28),R(33,61)),S=P(R(8,66)),U=P(R(3,71)),fin='SU')}
-SOLO=0;FY=544;AYB=187
+  A=P(R(11,28),R(33,61)),S=P(R(8,66)),U=P(R(3,71)),fin='SU'),
+'pixie':dict(clip=(2062,2063,2064,2065),s=180/366,x0=456,bx=8,ax=90,I=(32,70),
+  A=P(R(10,16),R(20,24),[25],R(26,36),R(37,70)),S=P(R(6,46),R(50,69)),U=P(R(4,10),R(16,70)),fin='ASU'),
+'sakura':dict(clip=(2066,2067,2068,2069),s=180/382,x0=536,bx=8,ax=57,I=(36,66),
+  A=P(R(9,20),R(24,66)),S=P(R(7,20),R(23,32),R(34,62)),U=P(R(2,71),R(69,51,-1)),fin='ASU'),
+'solenne':dict(clip=(2070,2071,2072,2074),s=180/366,x0=478,bx=8,ax=83,I=(12,50),
+  A=P(R(4,18),R(23,66)),S=P(R(8,22),R(25,70)),U=P(R(4,12),R(17,70)),fin='ASU'),
+'lupa':dict(clip=(2073,2075,2076,2077),s=180/366,x0=516,bx=8,ax=80,I=(27,55),
+  A=P(R(2,12),R(15,22),R(24,64)),S=P(R(2,8),R(9,17),R(21,28),R(31,70)),
+  U=P(R(1,25),R(15,25),R(15,25),R(27,42),R(33,42),R(33,70)),fin='ASU')}
+N4=('pixie','sakura','solenne','lupa');SOLO=0;FY=544;AYB=187
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
 def mascara(h,k,i):
@@ -37,6 +46,15 @@ def mascara(h,k,i):
 def tono(q,h):
     c=q[...,:3];r,g,b=c[...,0],c[...,1],c[...,2]
     if h=='hiedra':return q
+    if h in N4:                                        # brillos: del verde del fondo a su color
+        if h!='pixie':c[...,1]=np.minimum(g,np.maximum(r,b))
+        H=cv2.cvtColor(np.clip(c/255,0,1).astype(np.float32),cv2.COLOR_RGB2HSV);t,s,v=H[...,0],H[...,1],H[...,2];al=q[...,3]
+        if h=='pixie':m=(t>48)&(t<128)&(s>.58)&(v>.6);t[m]=47;s[m]*=.85
+        elif h=='sakura':m=(t>14)&(t<80)&(al<225);t[m]=342;s[m]*=.55
+        else:m=(t>46)&(t<85)&(s>.12);t[m]=44+np.clip(t[m]-46,0,14)*.2
+        q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
+        q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-6)/44,0,1)
+        return q
     c[...,1]=np.minimum(g,np.maximum(r,b))
     if h in('hoplita','patina'):
         H=cv2.cvtColor(np.clip(c/255,0,1).astype(np.float32),cv2.COLOR_RGB2HSV);t,s=H[...,0],H[...,1]
@@ -53,8 +71,10 @@ def limpia(q):
 def cuadro(h,k,i,v):
     n=(h,k,i)
     if n in C:return C[n]
-    q=tono(limpia(llave(v[i],h=='hiedra')),h);m=mascara(h,k,i)
+    q=tono(limpia(llave(v[i],h in('hiedra','pixie'),.36 if h=='pixie' else .62)),h);m=mascara(h,k,i)
     if m is not None:q[...,3]*=m
+    if h=='sakura' and k=='I' and i!=45:               # pies fijos: el video la hacia dar pasitos
+        y=514;q[y:]=cuadro(h,k,45,v)[y:]
     C[n]=q;return q
 def hiedra_u(v,i):
     if i<=20:return cuadro('hiedra','U',i,v)
@@ -78,7 +98,7 @@ def corre(h):
     def hoja(ks):
         u=np.zeros((720,1280),bool)
         for k in ks:
-            for q in L[k]:u|=cv2.morphologyEx((q[...,3]>40).astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))>0
+            for q in L[k]:u|=cv2.morphologyEx((q[...,3]>(12 if h in N4 else 40)).astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))>0
         ys,xs=np.nonzero(u);x0,y0,x1,y1=xs.min(),ys.min(),xs.max()+1,ys.max()+1
         ax=round((ax0-x0)*s+3,1);ay=round((FY-y0)*s+3+1,1);W=int(np.ceil((x1-x0)*s))+6;H=int(np.ceil((y1-y0)*s))+7
         return x0,y0,x1,y1,W,H,ax,ay
@@ -100,5 +120,5 @@ if __name__=='__main__':
     J=json.load(open('o/m.json')) if os.path.exists('o/m.json') else {}
     if '--cuadros' in sys.argv:SOLO=1;sys.argv.remove('--cuadros')
     for h in sys.argv[1:] or CF:
-        print(h,flush=True);J[h]=corre(h);json.dump(J,open('o/m.json','w'),indent=1)
+        print(h,flush=True);J[h]=corre(h);json.dump(J,open('o/m.json','w'),indent=1,default=float)
         print('  ',J[h])
