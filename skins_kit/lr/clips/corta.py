@@ -96,12 +96,40 @@ CF={
 'vesper':dict(clip=(2208,2209,2210,2211),s=180/377,x0=468,bx=8,ax=87,I=(20,53),
   A=P(R(5,54)),S=P(R(4,14),R(15,54)),U=P(R(4,23),R(21,14,-1),R(15,23),R(21,14,-1),R(15,68)),fin='ASU'),
 'reloja':dict(clip=(2212,2213,2214,2215),s=180/368,x0=516,bx=8,ax=70,I=(18,50),
-  A=P(R(6,18),R(26,63)),S=P(R(8,14),R(24,42),R(43,68)),U=P(R(3,14),R(16,70)),fin='ASU')}
+  A=P(R(6,18),R(26,63)),S=P(R(8,14),R(24,42),R(43,68)),U=P(R(3,14),R(16,70)),fin='ASU'),
+# SR: Amelia, Clara, Flora, Lola, Lucia, Margarita, Moka, Nerea, Paloma, Renata, Sofia y Valeria (x0 = pie)
+'aguja':dict(clip=(2217,2218,2219,2220),s=180/406,x0=648,bx=8,ax=8,I=(16,58),
+  A=P(R(5,58)),S=P(R(4,24),R(24,35,2),R(35,56)),U=P(R(5,60)),fin='ASU'),
+'clic':dict(clip=(2221,2222,2223,2224),s=180/368,x0=640,bx=8,ax=8,I=(8,47),
+  A=P(R(4,52)),S=P(R(4,28),R(30,44),R(47,58)),U=P(R(4,70)),fin='ASU'),
+'flora':dict(clip=(2225,2226,2227,2228),s=180/368,x0=637,bx=8,ax=8,I=(9,53),
+  A=P(R(6,52)),S=P(R(6,66)),U=P(R(4,8),R(9,62)),fin='ASU'),
+'confeti':dict(clip=(2229,2230,2231,2232),s=180/372,x0=638,bx=8,ax=8,I=(129,161),
+  A=P(R(5,24),R(25,60)),S=P(R(4,14),R(14,36,2),R(36,58)),U=P(R(3,67),R(68,72)),fin='ASU'),
+'curita':dict(clip=(2233,2234,2235,2236),s=180/396,x0=628,bx=8,ax=8,I=(27,59),
+  A=P(R(3,62)),S=P(R(4,24),R(25,62)),U=P(R(2,60)),fin='ASU'),
+'hogaza':dict(clip=(2237,2238,2239,2240),s=180/398,x0=640,bx=8,ax=8,I=(6,61),pi=2,
+  A=P(R(3,6),R(9,15),R(21,24),R(25,58)),S=P(R(4,31),R(33,56),[57]),U=P(R(4,9),R(12,23),R(25,29),R(31,72)),fin='ASU'),
+'moka':dict(clip=(2241,2242,2243,2244),s=180/368,x0=642,bx=8,ax=8,I=(3,46),
+  A=P(R(12,24),R(25,60)),S=P(R(3,12),R(20,35),R(36,60)),U=P(R(10,62)),fin='ASU'),
+'anzuelo':dict(clip=(2245,2246,2247,2248),s=180/366,x0=640,bx=8,ax=8,I=(5,45),
+  A=P(R(4,66)),S=P(R(3,31),R(31,47,2),R(47,60)),U=P(R(4,42),R(40,32,-1),R(33,72)),fin='ASU'),
+'mariposa':dict(clip=(2249,2250,2251,2252),s=180/378,x0=632,bx=8,ax=8,I=(14,61),
+  A=P(R(6,23),R(25,49)),S=P(R(5,31),R(42,58)),U=P(R(8,66)),fin='ASU'),
+'chispa':dict(clip=(2253,2254,2255,2256),s=180/368,x0=644,bx=8,ax=8,I=(14,42),
+  A=P(R(6,16),R(17,54)),S=P(R(2,5),[13,14],R(26,63)),U=P([1,2],R(3,20),R(24,72)),fin='ASU'),
+'girasol':dict(clip=(2257,2258,2259,2260),s=180/368,x0=643,bx=8,ax=8,I=(7,49),
+  A=P(R(7,24),R(26,64)),S=P(R(3,8),R(9,50)),U=P(R(6,13),R(14,43),R(44,66)),fin='ASU'),
+'brasa':dict(clip=(2261,2262,2263,2264),s=180/368,x0=636,bx=8,ax=8,I=(18,60),
+  A=P(R(5,62)),S=P([1,2],R(3,64)),U=P(R(4,66)),fin='ASU')}
+N9=('aguja','clic','flora','confeti','curita','hogaza','moka','anzuelo','mariposa','chispa','girasol','brasa')
+BAJO=('circa','curita','hogaza','confeti','mariposa')      # llegan casi al borde de arriba: ahi solo se difumina la orilla
+VERDE=('aguja','flora','anzuelo','mariposa','girasol')
 N8=('lumina','tomo','cromo','disco','roxy','vesper','reloja')
 N7=('coral','cronia','flecha','estela','paleta')
 N6=('dojo','faro','arcana','aurelia','circa')
 N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558,'coral':556}
-N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5+N6+N7+N8;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
+N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5+N6+N7+N8+N9;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
 fy=lambda h:FYH.get(h,FY)
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
@@ -125,6 +153,13 @@ def mascara(h,k,i):
         if k=='U' and 23<=i<42:return rampa(806,814)
     if h=='nova' and k=='U':return np.clip((X-368)/140,0,1)**1.5*rampa(930,1010)
     if h=='cosmo' and k=='S' and i>=38:return rampa(800,850)                                      # la bala que viaja no
+    if h=='flora' and k=='A' and i>=31:return rampa(884,900)                                      # gotas sueltas
+    if h=='brasa':
+        if k=='A' and i>=32:return rampa(782,800)
+        if k=='U':return rampa(880,955)
+    if h=='anzuelo':                                                                             # el hilo largo: el anzuelo lo lanza el juego
+        if k=='A' and i>=24:e=min(90,max(0,i-42)*15);return rampa(985+e,1015+e)
+        if k in'SU' and i>=14:return rampa(1080,1240)
     if h=='vesper':                                                                              # virotes y estaca ya disparados
         if k=='A' and i>=26:return rampa(950,990)
         if k=='S' and i>=38:return rampa(925,945)
@@ -173,6 +208,36 @@ def baja(q,i):
     t=min(1,max(0,(i-9)/6));e=1-.12*t;u=min(1,max(0,(i-15)/9));fy=544+68*u;x=645
     M=np.float32([[e,0,x-e*x],[0,e,544-e*fy]]);p=q.copy();p[...,:3]*=p[...,3:]/255
     p=cv2.warpAffine(cv2.GaussianBlur(p,(0,0),.4),M,(1280,720),flags=cv2.INTER_LINEAR);p[...,:3]/=np.maximum(p[...,3:]/255,1e-3);return np.clip(p,0,255)
+# el cuerpo crece o pisa mas abajo por tramos: (cuadro, cuanto baja, escala)
+PISOS={('curita','S'):[(4,0,1),(5,62,.95),(9,78,.92),(20,78,.92),(26,78,.88),(47,78,.88),(52,78,.92),(57,78,.92),(59,55,.92),(62,60,.9)],
+ ('chispa','U'):[(2,0,1),(3,122,.85),(36,122,.85),(37,127,.78),(39,137,.74)],
+ ('brasa','S'):[(2,0,1),(3,65,.86)],('brasa','U'):[(5,0,1),(6,25,1),(7,50,.95),(9,72,.9),(56,72,.9),(57,50,.93),(59,50,.93),(60,0,1)]}
+def pisos(q,h,k,i):
+    T=np.array(PISOS[h,k],float);d=np.interp(i,T[:,0],T[:,1]);e=np.interp(i,T[:,0],T[:,2])
+    if d==0 and e==1:return q
+    x=CF[h]['x0'];p=q.copy();p[...,:3]*=p[...,3:]/255
+    p=cv2.warpAffine(cv2.GaussianBlur(p,(0,0),.4),np.float32([[e,0,x-e*x],[0,e,544-e*(544+d)]]),(1280,720),flags=cv2.INTER_LINEAR);p[...,:3]/=np.maximum(p[...,3:]/255,1e-3);return np.clip(p,0,255)
+PAL={}
+def paleta_verde(h):
+    """tonos verdes o menta que si son de ella: salen de su reposo y del final quieto de su basico (ojos anime)"""
+    if h in PAL:return PAL[h]
+    c=CF[h]['clip'];n=np.zeros((32,32,32),np.int32)
+    for v,L in((lee(c[0]),(0,8,16,24,60)),(lee(c[1]),(60,64,68))):
+        for i in L:
+            f=v[i].astype(np.int16);d=f[...,1]-np.maximum(f[...,0],f[...,2]);a=cv2.erode((d<115).astype(np.uint8),np.ones((3,3),np.uint8),iterations=2)>0
+            m=a&(d>4);w=v[i][m]>>3;np.add.at(n,(w[:,0],w[:,1],w[:,2]),1)
+    b=(n>=24).astype(np.uint8);o=b.copy()
+    for ax in(0,1,2):
+        for t in(1,-1):o|=np.roll(b,t,ax)
+    PAL[h]=o>0;return PAL[h]
+def verdes(q,f,h,k,i=0):
+    w=f>>3;m=paleta_verde(h)[w[...,0],w[...,1],w[...,2]];d=f.astype(np.int16);d=d[...,1]-np.maximum(d[...,0],d[...,2]);m&=(d>4)&(d<130)
+    if h=='aguja' and k=='A' and 21<=i<=26:m[:,745:]=0       # el tajo es blanco, no menta
+    m=cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8));n,L,E,_=cv2.connectedComponentsWithStats(m,connectivity=8);ok=E[:,4]>=14;ok[0]=False
+    m=ok[L];q[m]=np.dstack([f,np.full(f.shape[:2],255,np.uint8)]).astype(np.float32)[m];return q
+def sola(q):
+    """solo ella: fuera la gota que cae en el reposo"""
+    n,L,E,_=cv2.connectedComponentsWithStats((q[...,3]>60).astype(np.uint8),connectivity=8);b=cv2.dilate((L==1+np.argmax(E[1:,4])).astype(np.uint8),np.ones((3,3),np.uint8));q[...,3]*=b;return q
 PISO={('dojo','S'):(8,15,43,.9),('dojo','U'):(12,18,12,.97),('disco','A'):(15,23,90,.82),('vesper','S'):(13,16,24,1),('vesper','U'):(0,1,58,.9)}
 def piso(q,h,k,i):
     """en su clip crece y pisa mas abajo: vuelve a su piso y casi a su tamano (i0,i1,cuanto baja,escala)"""
@@ -197,6 +262,34 @@ def tono(q,h,k=''):
         elif h=='mei':
             if k=='A':m=(t>46)&(t<140);t[m]=43
             else:m=((t>49)&(t<150)&(s>.1))|((t>22)&(t<=49)&(al<215));t[m]=11
+        elif h in N9:
+            W=lambda m,t0,s0=None,sm=1:(t.__setitem__(m,t0),s.__setitem__(m,np.maximum(s[m]*sm,s0 or 0)))
+            if h=='aguja':
+                if k=='U':W((t>14)&(t<200)&(al<245),350,.35);n=cv2.dilate((al<235).astype(np.uint8),np.ones((13,13),np.uint8))>0;W(n&(t>18)&(t<90)&(s>.5)&(v>.25),352)
+                else:m=(t>40)&(t<200)&(al<245);s[m]*=.2
+            elif h=='clic':
+                if k=='U':W((t>46)&(t<150),45)
+                else:m=(t>40)&(t<200)&(al<245);s[m]*=.25
+            elif h=='flora':
+                if k=='U':W((t>14)&(t<130)&(al<240),335,None,.6);W((t>35)&(t<130)&(v>.75)&(s>.07)&(s<.45)&(np.arange(720)[:,None]>330),335,None,.6)
+                W((t>=100)&(t<200)&(al<250),196)
+            elif h=='confeti':W((t>46)&(t<150)&(al<252),46)
+            elif h=='curita':
+                if k=='U':W((t>14)&(t<200)&(al<245),345,.12,.6)
+                else:m=(t>40)&(t<200)&(al<245);s[m]*=.2
+            elif h=='hogaza':
+                if k=='U':W((t>46)&(t<150)&(al<252),44)
+                else:m=(t>40)&(t<200)&(al<250);s[m]*=.2
+            elif h=='moka':
+                if k=='U':W(((t>42)&(t<150)&(al<252))|((t>47)&(t<150)&(s>.2)),40)
+                else:m=(t>40)&(t<200)&(al<250);s[m]*=.2
+            elif h=='anzuelo':W((t>90)&(t<200)&(al<245),195)
+            elif h=='mariposa':
+                if k=='U':W((t>14)&(t<200)&(al<245),330,.12,.6)
+                else:W((t>46)&(t<130)&(al<250),48)
+            elif h=='chispa':W((t>=75)&(t<200)&(al<252),196);W((t>34)&(t<75)&(al<252),30);
+            elif h=='girasol':W((t>46)&(t<150)&(al<252),46)
+            elif h=='brasa':W((t>80)&(t<205)&(al<253),200)
         elif h=='tomo':m=(t>70)&(t<230)&(al<250);t[m]=268;s[m]=np.clip(s[m],.15,.45);m=(t>46)&(t<=70);t[m]=44
         elif h=='cromo':
             m=(t>36)&(t<130)&(al<248)
@@ -223,8 +316,8 @@ def tono(q,h,k=''):
         elif h=='paleta' and k=='S':m=(t>120)&(t<186)&(al<245);t[m]=190;m=(t>46)&(t<=120)&(al<245);t[m]=44
         else:m=(t>46)&(t<85)&(s>.12);t[m]=44+np.clip(t[m]-46,0,14)*.2
         q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
-        if h in N5+N7+N8:al*=np.clip(al/70,.15,1)          # el resplandor se apaga sin dejar orilla
-        q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-(2 if h=='circa' else 6))/(8 if h=='circa' else 44),0,1)
+        if h in N5+N7+N8+N9:al*=np.clip(al/70,.15,1)          # el resplandor se apaga sin dejar orilla
+        q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-(2 if h in BAJO else 6))/(8 if h in BAJO else 44),0,1)
         return q
     c[...,1]=np.minimum(g,np.maximum(r,b))
     if h in('hoplita','patina'):
@@ -257,14 +350,21 @@ def cuadro(h,k,i,v):
     n=(h,k,i)
     if n in C:return C[n]
     f=ojos(v,i) if h=='zumbi' and k=='I' else v[i]
+    if h=='chispa' and k=='S' and i>=13:f=np.ascontiguousarray(f[:,::-1])                          # el video la hacia disparar hacia atras
     q=tono(limpia(llave(f,h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k)
     if h in('melodia','reloja'):q=pelo(q,v[i],k)
+    if h in VERDE:q=verdes(q,f,h,k,i)
+    if h in('flora','brasa') and k=='I':q=sola(q)
     m=mascara(h,k,i)
     if h=='bigotes' and k=='A' and 36<=i<51:q=gato(q)
     if h=='morgana' and (k in'AS' or k=='U' and (i<34 or i>49)) or h=='flecha' and k!='I':
         c=q[345:].copy();q=ojosm(q,v[i],k)
         if h=='flecha':q[345:]=c                       # solo los ojos
     if h=='miel' and k=='A':q=baja(q,i)
+    if (h,k) in PISOS:
+        if h=='brasa' and k=='S':z=f.astype(np.int16);q[...,3][(z[...,1]-np.maximum(z[...,0],z[...,2])>10)&(np.arange(720)[:,None]>583)]=0   # la sombra pintada
+        q=pisos(q,h,k,i)
+        if h=='brasa' and k=='S':q[546:]=0
     if (h,k) in PISO:q=piso(q,h,k,i)
     if m is not None:q[...,3]*=m
     if h=='sakura' and k=='I' and i!=45:               # pies fijos: el video la hacia dar pasitos
@@ -280,7 +380,7 @@ def une(a,b,t):
     A,B=a[...,3:]/255,b[...,3:]/255;al=A*(1-t)+B*t;c=(a[...,:3]*A*(1-t)+b[...,:3]*B*t)/np.maximum(al,1e-4);return np.dstack([c,al*255])
 def corre(h):
     d=CF[h];FY=d.get('fy',544);V={k:lee(n) for k,n in zip('IASU',d['clip'])};s=d['s'];r={}
-    a,b=d['I'];rep=[cuadro(h,'I',i,V['I']) for i in R(a,b)]
+    a,b=d['I'];rep=[cuadro(h,'I',i,V['I']) for i in R(a,b,d.get('pi',1))]
     if h=='coral':u=cuadro(h,'U',10,V['U']);rep=[sirena(q,u,j,b-a) for j,q in enumerate(rep)];C.update({(h,'I',i):sirena(cuadro(h,'I',i,V['I']),u,i-a,b-a) for i in R(a-4,a)})
     for j in R(4):                                       # el final del ciclo se funde con lo que va antes del inicio
         i=a-4+j
