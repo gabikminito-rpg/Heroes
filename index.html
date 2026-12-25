@@ -7609,7 +7609,7 @@ function stoFull(){const X=STOX;clearInterval(X.tm);X.ty=0;X.el.querySelector('.
 function stoEnd(){const X=STOX;if(!X)return;clearInterval(X.tm);STOX=null;X.el.classList.remove('on');if(!X.noMark){s.story=s.story||{};s.story[X.k]=1;save()}X.done&&X.done()}
 function stoRe(ch){const done=ch*10<s.stage,ks=['a','b','c'].map(x=>ch+x).filter(k=>STO[k]&&(done||stoSeen(k)));let i=0;const nx=()=>{if(i<ks.length)stoPlay(ks[i++],nx,1)};nx()}
 
-function stGo(){if(mode!=='farm')return;if(stoNeed())return;fwrap.classList.remove('show');difIn();s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true;else difOut()}
+function stGo(){if(mode!=='farm')return;if(!s.tut.d&&!s.tut.rp&&s.stage===11&&!s.tut.sc&&!DFV){s.tut.sc=1;s.dif=0}if(stoNeed())return;fwrap.classList.remove('show');difIn();s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true;else difOut()}
 function prepClose(go){PRP.on=false;if(PRP.el){PRP.el.remove();PRP.el=null}if(!go&&RPL&&mode==='farm'&&!fighting){s.stage=RPL.st;s.kills=RPL.k;s.bossFail=RPL.bf;RPL=null}}
 function prepOpen(){if(PRP.on)return;const P=pwr(),el=document.createElement('div');el.id='prep';
   el.innerHTML=difWith(s.dif&&difOk(s.dif)?s.dif:0,()=>{const Rp=recPow();return `<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}${DFV?' · '+DIFN[DFV]:''}${RPL?' · Repetición sin premios':''}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>${s.kills>=NEED?'Jefe':'Enemigos'}</small><b>${s.kills>=NEED?escH(bossName()):(s.tb?stComp()[0].length:Math.min(s.kills,NEED)+'/'+NEED)}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`});
@@ -8316,6 +8316,8 @@ function tutShopGo(){if(s.gems<100){s.gems=100;toast('Pip te regala gemas')}if(t
 function tutDunKey(){if(s.dkeys.gold<1)s.dkeys.gold=1;s.tut.dg=1}
 function passPop(){const PH=RD[PASS_HERO]||{n:'Thordis'};showModal(`<div class="ppop"><h2>Pase mensual</h2><img src="a/thordis_pase.webp" alt=""><p><b>${escH(PH.n)}</b> es la heroína del Pase. Sube el pase jugando: en la fila premium, ${escH(PH.n)} es tuya en el nivel 30.</p></div>`,[['Luego','close'],['Ver el pase','vpass']],{vpass:()=>{sheet.classList.add('open');setTab('m_pass');$('#panel').scrollTop=0}})}
 let tutQ=0;/* espera a que el inicio esté quieto antes de seguir */
+/* ya va en la 2-1 o mas adelante (entro con 'Siguiente etapa'): la guia no se regresa */
+const tut21=()=>s.stage>11||s.stage===11&&fighting;
 const TUT=[
  {t:'¡Hola, comandante! Soy Pip, tu guía. Te voy a enseñar todo paso a paso.',on:inLob},
  {t:'Toca ¡BATALLA! para empezar tu primera pelea.',at:'#fgo',w:()=>PRP.on||fighting},
@@ -8371,12 +8373,12 @@ const TUT=[
  {h:1,w:()=>s.stage>=10},
  {t:'Este es el jefe del capítulo y es mucho más fuerte. Si pierdes, sube de nivel a tus héroes y vuelve.',tip:1,at:'#fgo',on:()=>inLob()&&!PRP.on,w:()=>mode==='boss'||s.stage>=11},
  {h:1,w:()=>s.stage>=11},
- {t:'¡Capítulo 1 completado! De aquí en adelante cada capítulo te abre algo nuevo. Yo te enseño cada cosa cuando toque.',on:inLob},
- {t:'Vamos a la etapa 2-1. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob,do0:()=>{s.tut.sc=1;s.dif=0}},
- {t:'Toca ¡EMPEZAR!',at:'#prep .ppgo',w:()=>fighting,on:()=>PRP.on},
- {t:'¡Cuidado! Estos enemigos son mucho más fuertes que los del capítulo 1. ¡Aguanten!',tip:1,on:()=>SCN.on&&SCN.st==='fight',w:()=>s.tut.sc===2||SCN.on&&SCN.st!=='fight'},
- {t:'¡Tranquilos, yo me encargo! ¡Cadena de trueno!',pf:PASS_HERO,tip:1,on:()=>SCN.on&&SCN.st!=='fight',w:()=>s.tut.sc===2},
- {h:1,q:1,w:()=>s.tut.sc===2&&inLob()},
+ {t:'¡Capítulo 1 completado! De aquí en adelante cada capítulo te abre algo nuevo. Yo te enseño cada cosa cuando toque.',on:inLob,skip:tut21},
+ {t:'Vamos a la etapa 2-1. Toca ¡BATALLA!',at:'#fgo',w:()=>PRP.on||fighting,on:inLob,do0:()=>{s.tut.sc=1;s.dif=0},skip:()=>s.stage>11},
+ {t:'Toca ¡EMPEZAR!',at:'#prep .ppgo',w:()=>fighting,on:()=>PRP.on,skip:()=>s.stage>11},
+ {t:'¡Cuidado! Estos enemigos son mucho más fuertes que los del capítulo 1. ¡Aguanten!',tip:1,on:()=>SCN.on&&SCN.st==='fight',w:()=>s.tut.sc===2||s.stage>11&&!SCN.on||SCN.on&&SCN.st!=='fight'},
+ {t:'¡Tranquilos, yo me encargo! ¡Cadena de trueno!',pf:PASS_HERO,tip:1,on:()=>SCN.on&&SCN.st!=='fight',w:()=>s.tut.sc===2||s.stage>11&&!SCN.on},
+ {h:1,q:1,w:()=>(s.tut.sc===2||s.stage>11)&&inLob()},
  {t:()=>'¡Llegué justo a tiempo! Soy '+(RD[PASS_HERO]||{n:''}).n+', la heroína del Pase mensual. Te enseño cómo conseguirme.',pf:PASS_HERO,on:inLob,do:passPop},
  {t:'Ya sabes lo básico, comandante. Toma tu regalo. Si se te olvida algo, abre mi Libreta en Ajustes o toca el ? de cualquier pantalla.',g:{tn:10,tp:2,gm:500},end:1,on:inLob}
 ];
@@ -8458,7 +8460,7 @@ function lecSet(){const p=tutLec.q.L[tutLec.i];if(!p){lecEnd();return}tutTip=Obj
 function lecNext(){const p=tutLec.q.L[tutLec.i];if(p.go){if(typeof p.go==='function')p.go();else{sheet.classList.add('open');setTab(p.go);$('#panel').scrollTop=0}}if(!tutLec)return;tutLec.i++;lecSet()}
 function lecEnd(){if(!tutLec)return;s.tut.tp[tutLec.q.k]=1;tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutEl.className='';tutUnZ();save()}
 /* si se sale de la pantalla a media lección, se da por vista */
-function lecOut(){if(!tutLec||!tutTip)return;if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
+function lecOut(){if(!tutLec||!tutTip)return;if(fighting&&!MIN.on){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutEl.className='';tutUnZ();return}if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
 
 function tutLab(){return LAB.reduce((a,l)=>a+s.lab[l.k],0)}
 function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1}}
@@ -8477,7 +8479,7 @@ function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!rp)st.do();if(
   s.tut.s++;tutN=0;tutTxt='';tutWait=0;tutD0=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
   if(!n||(st&&st.end)){s.tut.d=1;lecT=Date.now();for(const q of LEC)if(q.g)s.tut.tp[q.k]=1;s.eqNews=2;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
 function tutTipEnd(){if(tutLec){lecNext();return}if(tutTip){s.tut.tp[tutTip.k]=1;tutTip=null;tutTxt='';save()}}
-function tutTick(){if(!tutEl)return;unlUI();lecOut();if(MIN.on){tutBlock=false;tutTo=null;tutEl.className='';tutUnZ();return}
+function tutTick(){if(!tutEl)return;unlUI();/* con una escena de historia encima, la guia se quita: si no, se come los toques y la escena se atora */if(STOX){tutBlock=false;tutTo=null;if(tutEl.className){tutEl.className='';tutUnZ()}return}lecOut();if(MIN.on){tutBlock=false;tutTo=null;tutEl.className='';tutUnZ();return}
   let st=!s.tut.d&&!bootOn&&TUT[s.tut.s];tutBlock=false;tutTo=null;tutNext=false;
   const mdOpen=modal.classList.contains('show'),busy=mdOpen||(G&&gEl.classList.contains('show'));
   if(st){if(st.skip&&st.skip()){tutGo();return}if(st.w&&st.w()){tutGo();return}}
@@ -8513,7 +8515,7 @@ function tutTick(){if(!tutEl)return;unlUI();lecOut();if(MIN.on){tutBlock=false;t
 function tutUnZ(){if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ');tutPrev=null}
 document.body.insertAdjacentHTML('beforeend',`<div id="tut"><div class="tring"></div><div class="thand"></div><div class="tbx"><button id="tutSk">Saltar guía ⏭</button><div class="tpf">${face(ROSTER.find(r=>r.id==='pip'))}</div><div class="ttx"><b>Pip</b><p></p><small class="tnx">Toca para seguir</small></div></div></div>`);
 tutEl=$('#tut');$('#tutSk').onclick=()=>{if(tutLec)lecEnd();else if(!s.tut.d)tutSkipAsk()};
-document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock&&!tutTo&&fighting&&tutEl.classList.contains('tip')){if(tutN<tutTxt.length)tutN=tutTxt.length;else tutOff=999;return}if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
+document.addEventListener('click',e=>{if(STOX||e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock&&!tutTo&&fighting&&tutEl.classList.contains('tip')){if(tutN<tutTxt.length)tutN=tutTxt.length;else tutOff=999;return}if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
   /* lecciones que te llevan a otra pantalla: solo al tocar lo señalado o a Pip. ¡BATALLA! siempre entra a pelear y la lección queda para después */
   if(tutLec&&tutTip&&tutTip.go&&e.target&&e.target.closest){if(e.target.closest('#fgo')){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutBlock=false;tutEl.className='';tutUnZ();return}
     if(!e.target.closest('#tut .tbx')&&!(tutTo&&tutTo.contains(e.target))){e.stopPropagation();e.preventDefault();return}}
