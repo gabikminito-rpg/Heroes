@@ -2803,9 +2803,9 @@ function lzI(o,k,src){let im=null;Object.defineProperty(o,k,{configurable:true,e
    LPLP = de cada Limited que sale, que parte es PLUS (0 = Mary y Rider ya no salen al reclutar; se ganan en eventos). El dano extra (+25%) va en su atk del ROSTER y en basM. */
 /* ===== Tienda celestial: cada tirada da plumas y con 300 se consigue a Mary =====
    Para repetirlo: cambia id, héroe y fechas. Las plumas que sobran se guardan para la siguiente edición. */
-const MEV={id:'mary1',h:'mary',need:300,a:new Date(2026,11,24),b:new Date(2027,0,15)};
+const MEV={id:'mary1',h:'mary',need:300,a:Date.UTC(2026,11,24,8),b:Date.UTC(2027,0,15,8)}/* medianoche de Tijuana, igual para todos y para el servidor */;
 const mevOn=()=>{const n=Date.now();return n>=+MEV.a&&n<+MEV.b},mevSt=()=>{const m=s.mev||(s.mev={p:0,by:{}});if(m.id!==MEV.id){m.id=MEV.id;m.by={};m.t=0}return m},mevDays=()=>Math.max(1,Math.ceil((+MEV.b-Date.now())/864e5)),mevGot=()=>!!mevSt().by.hero,mevDot=()=>mevOn()&&!mevGot()&&mevSt().p>=MEV.need;
-const mevAdd=(n,L)=>{if(!mevOn())return 0;const v=n*(L?3:1),m=mevSt();m.p+=v;m.t=(m.t||0)+v;/* t = ganadas en esta edición, aunque se gasten: sirve para el ranking */return v};
+const mevAdd=(n,L)=>{if(!mevOn())return 0;const v=n*(L?3:1),m=mevSt();m.p+=v;m.t=(m.t||0)+v;/* t = ganadas en esta edición, aunque se gasten: sirve para el ranking */m.pend=m.pend||[];if(!m.pend.includes(MEV.id))m.pend.push(MEV.id);if(m.t>=200&&!(m.fr||[]).includes('mv5')){m.fr=(m.fr||[]).concat('mv5');m.nf=1}setTimeout(mevSync,300);return v};
 const LPL={mary:1,rider:1},LPLP=0,rkS=(id,r)=>LPL[id]?'LIMITED PLUS':r,rkT=(id,r,k)=>LPL[id]?`<span class="lpl" aria-label="LIMITED PLUS">${k?'LI':'LIMITE'}<span>${k?'M':'D'}<u>PLUS</u></span></span>`:r;/* k: version corta para etiquetas chicas */
 const FHN={mary:1,rider:1},FHI={},fhK=id=>{const k=s.skn&&s.skn[id]&&id+'_'+s.skn[id];return k&&(FHA[k]||SKINA[id]&&(SKINA[id][s.skn[id]]||{}).ff)?k:id},fhSrc=id=>`a/fh_${fhK(id)}.webp`;   // con skin puesta usa a/fh_<id>_<skin>.webp si existe en FHA o la skin trae ff
 /* ===== movimiento de los fondos de ficha: a/fm_<id>.webp trae lo que se mueve de la escena (FHA) y FHP las particulas de cada una.
@@ -7949,6 +7949,60 @@ const PFR=[
 ['k5','La Corona: Diamante',`@{background:repeating-linear-gradient(115deg,#d9fff4 0 14px,#b8f2e6 14px 28px);border:3px solid #17110a;border-radius:14px;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #ffc93f,0 4px 0 2px #17110a;padding:6px 22px 6px 8px;gap:10px}@ .pfa img{border:3px solid #17110a}@ .pfa{box-shadow:0 0 0 3px #ffc93f!important}@ .pft b{color:#17110a;text-shadow:none}@ .pft small{color:#2a6a60}`,()=>!!(s.cor&&s.cor.mx>=950)],
 ['kq','La Corona: Reina',`@{background:repeating-linear-gradient(90deg,#c8232c 0 16px,#a81a26 16px 32px);border:3px solid #ffd23f;border-radius:12px;box-shadow:0 0 0 3px #17110a,0 4px 0 3px #17110a;padding:7px 24px 6px 9px;gap:11px}@ .pfa{width:50px;height:50px}@ .pfa img{width:50px;height:50px;border:3px solid #ffd23f}@ .pfa::before{content:"";position:absolute;left:8px;top:-15px;width:34px;height:18px;z-index:2;background:#ffd23f;clip-path:polygon(0 100%,0 25%,25% 60%,50% 0,75% 60%,100% 25%,100% 100%);filter:drop-shadow(0 1px 0 #17110a)}@ .pft b{font-size:20px}@ .pft small{color:#ffe27a}`,()=>!!(s.cor&&s.cor.q)]
 /*<KR*/];
+/* ===== marcos de la Tienda celestial, en pixel art por código =====
+   tema: esc = Escalera celestial, con = Constelación, pue = Puertas del cielo
+   nivel: 1 oro, 2 plata, 3 rosa, 4 lugares 4 al 10 (sin animación), 5 juntar 200 plumas (sin animación) */
+const MEVTH='esc';
+const mevFrame=(th,n)=>{const W=130,H=32,N=n<4?8:1,c=document.createElement('canvas');c.width=W*N;c.height=H;const g=c.getContext('2d'),K='#17110a',
+  T=[0,['#fff6c0','#ffd23f','#c98a14'],['#ffffff','#cfe0ee','#7d94ac'],['#ffe6f2','#ff9fc8','#bd4f80'],['#dff4ff','#7cc4f0','#3a78a8'],['#ffffff','#d8ecf8','#86a8c0']][n];let ox=0;
+  const P=(x,y,w,h,q)=>{x=Math.round(x);y=Math.round(y);w=Math.round(w);h=Math.round(h);if(x<0){w+=x;x=0}if(x+w>W)w=W-x;if(w>0&&h>0){g.fillStyle=q;g.fillRect(ox+x,y,w,h)}},
+  D=(x,y,r,q)=>{for(let j=-r;j<=r;j++){const w=Math.round(Math.sqrt(r*r+r*.7-j*j));if(w>=0)P(x-w,y+j,w*2+1,1,q)}},
+  L=(x0,y0,x1,y1,q)=>{const m=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let i=0;i<=m;i++)P(x0+(x1-x0)*i/m,y0+(y1-y0)*i/m,1,1,q)},
+  S=(x,y,q,b)=>{P(x,y,1,1,'#ffffff');if(b){P(x-1,y,1,1,q);P(x+1,y,1,1,q);P(x,y-1,1,1,q);P(x,y+1,1,1,q)}},
+  nube=(x,y,z,q)=>{D(x,y,z,q);D(x+z+1,y+1,z-1,q);D(x-z-1,y+1,z-1,q)},
+  pluma=(x,y,q)=>{P(x+2,y,2,1,'#fff');P(x+1,y+1,2,1,'#fff');P(x,y+2,2,1,'#fff');P(x,y+3,1,1,q)},
+  /* ala: d = -1 izquierda, 1 derecha */
+  ala=(x,y,d,z)=>{const F=[[0,9],[2,11],[4,10],[6,8],[8,5]].slice(0,z);for(const[p,o]of[[1,K],[0,'#fff']])F.forEach(([j,w],i)=>{const q=p?o:i%2?T[0]:'#ffffff',yy=y+j-(5-i)*.6;for(let k=0;k<w;k++){const up=Math.round(k*k*.055);P(x+d*k-(p?1:0),yy-up-(p?1:0),p?3:1,p?4:2,q)}if(!p)P(x+d*(w-1),yy-Math.round((w-1)**2*.055)+1,1,1,T[1])})};
+  for(let f=0;f<N;f++){ox=f*W;const u=f/N;g.save();g.beginPath();g.rect(ox,0,W,H);g.clip();
+    /* placa: contorno oscuro, orilla del color del lugar y fondo */
+    const x0=17,x1=W-3,y0=5,y1=H-4,bg=th==='con'?['#0d1440','#1a2060','#2f2a80','#4a3a98']:th==='pue'?['#6a4a9a','#9a6ab8','#d890b8','#ffc8b0']:n===5?['#8fcdf0','#b4e0f8','#d4effc','#eef9ff']:['#2f78c0','#4a9ade','#7cc2f0','#bfe6fa'];
+    P(x0+1,y0,x1-x0-1,y1-y0+1,K);P(x0,y0+1,x1-x0+1,y1-y0-1,K);P(x0+2,y0+1,x1-x0-3,y1-y0-1,T[1]);P(x0+1,y0+2,x1-x0-1,y1-y0-3,T[1]);P(x0+2,y0+1,x1-x0-3,1,T[0]);P(x0+2,y1-1,x1-x0-3,1,T[2]);
+    const ix=x0+3,iw=x1-x0-5,iy=y0+3,ih=y1-y0-5;for(let j=0;j<ih;j++)P(ix,iy+j,iw,1,bg[Math.min(3,Math.floor(j/ih*4))]);
+    g.save();g.beginPath();g.rect(ox+ix,iy,iw,ih);g.clip();
+    if(th==='esc'){
+      if(n<5){/* rayo de luz de la puerta y escalones que suben a la derecha */
+        for(let j=0;j<ih;j++)P(ix+iw-9-j*.5,iy+j,10+j,1,j%2?'#fff3b0':'#ffe58a');
+        const M=12,sx=32,sw=7;for(let i=0;i<M;i++){const h=2+i*1.25,x=sx+i*sw,on=n<4&&Math.floor(u*M)===i,on2=n<4&&(Math.floor(u*M)+5)%M===i;P(x,iy+ih-h-1,sw,1,K);P(x-1,iy+ih-h,1,h,K);{const dk=i<8;P(x,iy+ih-h,sw,h,dk?T[2]:T[1]);P(x,iy+ih-h,sw,on||on2?2:1,on||on2?'#ffffff':T[0]);if(!dk)P(x+sw-1,iy+ih-h+1,1,h,T[2]);else P(x+sw-1,iy+ih-h+1,1,h,K+'55')}if(h>4)P(x,iy+ih-1,sw,1,T[2])}}
+      nube(ix+16+(n<4?Math.sin(u*6.28)*1.2:0),iy+ih-1,4,'#ffffff');nube(ix+iw-6,iy+ih,4,'#ffffff');if(n===5){nube(ix+52,iy+ih+1,5,'#fff');nube(ix+84,iy+ih+1,4,'#fff');nube(ix+66,iy+2,2,'#fff');pluma(ix+iw-13,iy+5,T[1]);pluma(ix+iw-24,iy+10,T[1])}
+      if(n<4)for(const[x,q]of[[44,0],[70,.5],[92,.25],[104,.75]]){const v=(u+q)%1;pluma(x+Math.sin(v*6.28)*3,iy-3+v*(ih+4),T[1])}
+    }else if(th==='con'){
+      for(let i=0;i<26;i++){const x=ix+(i*37+11)%iw,y=iy+(i*23+5)%ih,b=(i+f)%8;P(x,y,1,1,b<2?'#ffffff':b<5?'#9aa8f0':'#5a62b0')}
+      /* constelación con forma de alas */
+      const cx=ix+iw-25,cy=iy+ih-3,A=[[0,-2],[7,-8],[14,-14],[23,-15],[20,-8],[12,-3],[0,-2]],lit=n<4?f+1:9;for(const d of[-1,1])for(let i=0;i<6;i++){const a=A[i],b=A[i+1],on=i<=lit;if(on){L(cx+d*a[0],cy+a[1]+1,cx+d*b[0],cy+b[1]+1,T[2]);L(cx+d*(a[0]*.6),cy+a[1]*.6,cx+d*(b[0]*.6),cy+b[1]*.6,T[2]+'88')}L(cx+d*a[0],cy+a[1],cx+d*b[0],cy+b[1],on?T[1]:'#5a5aa8');S(cx+d*a[0],cy+a[1],T[1],on&&i!==4)}if(n<5)D(cx,cy-3,1,T[0]);
+      if(n<4){const v=(u*1.6)%1;if(u<.62)for(let k=0;k<9;k++)P(ix+24+v*44-k,iy+1+v*11-k*.25,1,1,k<2?'#ffffff':k<5?T[0]:T[2])}
+      if(n===5)pluma(ix+30,iy+3,T[1]);
+    }else{
+      /* cielo que se ve al abrirse las puertas */
+      const gx=ix+iw-42,gw=40,op=n<4?[4,6,9,11,12,11,9,6][f]:n===4?6:2;P(gx,iy,gw,ih,'#8fd4ff');nube(gx+gw/2-5,iy+ih-1,4,'#fff');nube(gx+gw/2+6,iy+ih,3,'#fff');
+      for(let k=-3;k<=3;k++)for(let j=0;j<ih;j++)if((k+f+8)%2)P(gx+gw/2+k*(1+j*.35),iy+j,1+j*.12,1,'#fff6c8');S(gx+gw/2,iy+4,T[1],1);
+      for(const d of[-1,1]){const w=gw/2-op,x=d<0?gx:gx+gw-w;P(x,iy,w,ih,T[2]);P(x+1,iy+1,w-2,ih-2,T[1]);for(let q=3;q<w-2;q+=4){P(x+q,iy+2,1,ih-4,T[2]);P(x+q+1,iy+2,1,ih-4,T[0])}const e=d<0?x+w-1:x;P(e,iy,1,ih,K);P(d<0?e-3:e+2,iy+ih/2-1,2,3,'#fff')}
+      for(const x of[gx-6,gx+gw])if(x<ix+iw){P(x,iy,6,ih,K);P(x+1,iy,4,ih,'#fff4dc');P(x+1,iy,1,ih,'#ffffff');P(x+4,iy,1,ih,'#cdb68a');P(x,iy+2,6,1,T[1]);P(x,iy+ih-3,6,1,T[1])}
+      for(let i=0;i<8;i++)P(ix+16+i*7,iy+ih-2-(i%2),2,1,'#ffe9b0');if(n===5)pluma(ix+26,iy+3,T[1])}
+    g.restore();
+    /* retrato: alas, aro y corona */
+    const ax=22,ay=17,al=n<4&&th!=='con'?(f%8<4?0:1):0;if(n<4&&th!=='pue'){ala(ax+10,ay-9+al,1,5);ala(ax-9,ay-7+al,-1,4)}
+    D(ax,ay,14,K);D(ax,ay,13,T[1]);D(ax,ay,12,T[2]);D(ax,ay,11,K);for(const[a,b]of[[-9,-8],[-10,-6],[-6,-10]])P(ax+a,ay+b,2,1,'#ffffff');
+    if(n<4){if(th==='esc'){P(ax-6,0,13,5,K);P(ax-8,1,17,3,K);P(ax-5,1,11,1,f%4<2?'#ffffff':T[0]);P(ax-7,2,3,1,T[1]);P(ax+5,2,3,1,T[1]);P(ax-5,3,11,1,T[1])}
+      else if(th==='con'){P(ax-1,0,3,7,K);P(ax-4,2,9,3,K);S(ax,3,T[1],1);P(ax-3,3,7,1,T[1]);P(ax,1,1,5,T[1]);P(ax,3,1,1,'#fff')}
+      else{P(ax-7,0,15,6,K);P(ax-6,3,13,2,T[1]);for(const q of[-6,-1,4])P(ax+q,1,3,3,T[1]);P(ax,2,1,1,'#ff5a6e');P(ax-5,4,11,1,T[2])}}
+    if(n<4){const q=(f*5)%8;S(x1-4,y0+3,T[0],q<3);}
+    g.restore()}
+  return c.toDataURL()};
+const MEVFN={esc:['Reina del Cielo','Guardiana Celestial','Mensajera Celestial','Escalera celestial'],con:['Estrella Mayor','Estrella Gemela','Estrella Fugaz','Constelación'],pue:['Llave de Oro','Llave de Plata','Llave Rosa','Puertas del cielo']}[MEVTH];
+const mevCss=(th,n)=>`@{width:260px;height:64px;padding:2px 12px 0 22px;gap:13px;background:url(${mevFrame(th,n)}) 0 0/${n<4?2080:260}px 64px no-repeat;image-rendering:pixelated${n<4?';animation:mevfr 1.3s steps(8) infinite':''}}@ .pfa{width:44px;height:44px}@ .pfa img{width:44px;height:44px}@ .pft b{font-size:18px;color:#fff;text-shadow:-1.5px 0 #17110a,1.5px 0 #17110a,0 -1.5px #17110a,0 1.5px #17110a,-1px -1px #17110a,1px 1px #17110a,-1px 1px #17110a,1px -1px #17110a}@ .pft small{color:${['','#ffe27a','#eaf4ff','#ffc3de','#c4ecff','#ffffff'][n]};text-shadow:-1px 0 #17110a,1px 0 #17110a,0 -1px #17110a,0 1px #17110a}`;
+const mevHas=k=>!!(s.mev&&s.mev.fr&&s.mev.fr.includes(k));
+{const e=document.createElement('style');e.textContent='@keyframes mevfr{to{background-position:-2080px 0}}@media(prefers-reduced-motion:reduce){[class*="pfx-mv"]{animation:none!important}}';document.head.appendChild(e);
+ for(let n=1;n<6;n++)PFR.push(['mv'+n,n<4?MEVFN[3]+': '+['Oro','Plata','Rosa'][n-1]:n===4?MEVFN[3]:'Pluma de Mary',mevCss(MEVTH,n),()=>mevHas('mv'+n)])}
 (function(){try{let t='';for(const [id,,css] of PFR)t+=(PFC+css).split('}').filter(r=>r.trim()).map(r=>{const i=r.indexOf('{'),tl=r.slice(0,i).trim().slice(1),b=r.slice(i+1);return `#app.lob #lbProf.pfx-${id}${tl},.pfprev.pfx-${id}${tl}{${b}}`}).join('');const e=document.createElement('style');e.id='pfxcss';e.textContent=t;document.head.appendChild(e)}catch(x){}})();
 const PFL=()=>PFR.filter(x=>typeof x[3]==='function'?x[3]():!x[3]||(x[3]<0?(s.hc||1)>-x[3]:s.tower>x[3]));const pfxId=()=>{const f=(prof()||{}).fr;return PFL().some(x=>x[0]===f)?f:'cristal'};
 function pfxApply(){const b=$('#lbProf');if(!b||!b.classList)return;const id=pfxId();[...b.classList].filter(c=>c.indexOf('pfx-')===0&&c!=='pfx-'+id).forEach(c=>b.classList.remove(c));b.classList.add('pfx-'+id)}
@@ -8990,7 +9044,7 @@ const NLT={_:['#2f7ae8','#4ab8ff','#24478a'],lubu:['#d8392e','#ff8a5a','#6a1420'
 const NLB={k:'',t:0,hh:0,fy:0,im:{},wk:''};
 {const wrap=b=>{for(const n of [...b.childNodes])if(n.nodeType===3&&n.textContent.trim()){const e=document.createElement('span');e.className='tg2';e.textContent=n.textContent.trim();b.replaceChild(e,n)}};
  const lb=$('#lobby'),mk=(go,tx)=>{const b=document.createElement('button');b.className='lbb';b.dataset.go=go;b.textContent=tx;lb.appendChild(b);return b},el=(id,h)=>{const e=document.createElement('div');e.id=id;e.innerHTML=h||'';return e};
- const cal=lb.querySelector('[data-go=m_cal]');if(cal)cal.textContent='Regalitos';mk('m_evb','Jefes');if(typeof xmOn==='function'&&xmOn())mk('m_xm','Navidad');if(mevOn())mk('m_mev',RD[MEV.h].n).classList.add('mvb');
+ const cal=lb.querySelector('[data-go=m_cal]');if(cal)cal.textContent='Regalitos';mk('m_evb','Jefes');if(typeof xmOn==='function'&&xmOn())mk('m_xm','Navidad');if(mevOn()){const b=mk('m_mev',RD[MEV.h].n);b.classList.add('mvb');b.addEventListener('click',()=>{subT.mev=''})}
  const mn=document.querySelector('nav [data-tab=menu]');if(mn&&/Men/.test(mn.textContent))mn.textContent='Ajustes';
  lb.querySelectorAll('.lbb').forEach(wrap);document.querySelectorAll('nav button').forEach(wrap);wrap($('#fmap'));
  for(const q of ['#lobby .lbb[data-go=m_xm]','#lobby .lbb[data-go=m_mev]','nav [data-tab=rec]']){const b=document.querySelector(q);if(b)b.appendChild(document.createElement('small'))}
@@ -9395,20 +9449,53 @@ const e=document.createElement('style');e.textContent=`.n-mev{min-height:100%;ba
 .mevc{position:absolute;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;padding:5px 13px 6px 9px;border:3px solid #17110a;border-radius:14px;background:#c4ecff;color:#17110a;white-space:nowrap;pointer-events:none}.mevc b{font:400 18px/1 "Lilita One",sans-serif}.mevc span{font:600 13px/1 Fredoka,sans-serif}
 .mvl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0!important}#mbox .mvl button{padding:6px 2px 8px;border:3px solid #17110a;border-radius:12px;background:#fffdf6;color:#17110a;text-align:center}#mbox .mvl button.on{background:#ffc93f}#mbox .mvl img{margin:0 auto 4px}#mbox .mvl b{display:block;font:400 15px/1.05 "Lilita One",sans-serif}#mbox .mvl small{font:600 11.5px/1.1 Fredoka,sans-serif;color:#7b5a30}
 #modal #mbox:has(.mvq) .acts [data-m=close]{background:#fff!important}
-#app#app#app#app.lob .nlx.mvb::before{background:radial-gradient(#e8fbff,#58b8ec)!important;box-shadow:0 3px 0 #1f5f94!important}#app#app#app#app.lob .nlx.mvb .tg2{top:58%;font-size:calc(var(--u)*23px)!important;color:#ffe27a!important;text-shadow:-2.4px 0 #1f4a7a,2.4px 0 #1f4a7a,0 -2.4px #1f4a7a,0 2.4px #1f4a7a,-1.8px -1.8px #1f4a7a,1.8px 1.8px #1f4a7a,-1.8px 1.8px #1f4a7a,1.8px -1.8px #1f4a7a!important}#app#app#app#app.lob .nlx.mvb small{top:85%;left:-4%;right:-4%;background:#2f86c8}`;document.head.appendChild(e)}
+#app#app#app#app.lob .nlx.mvb::before{background:radial-gradient(#e8fbff,#58b8ec)!important;box-shadow:0 3px 0 #1f5f94!important}#app#app#app#app.lob .nlx.mvb .tg2{top:58%;font-size:calc(var(--u)*23px)!important;color:#ffe27a!important;text-shadow:-2.4px 0 #1f4a7a,2.4px 0 #1f4a7a,0 -2.4px #1f4a7a,0 2.4px #1f4a7a,-1.8px -1.8px #1f4a7a,1.8px 1.8px #1f4a7a,-1.8px 1.8px #1f4a7a,1.8px -1.8px #1f4a7a!important}#app#app#app#app.lob .nlx.mvb small{top:85%;left:-4%;right:-4%;background:#2f86c8}
+.n-mev.rk{padding:60px 12px 0;background:linear-gradient(#3f8fd0,#a8dcfa 60%,#eaf6ff);display:flex;flex-direction:column;gap:9px}.mvrt{display:flex;align-items:center;justify-content:space-between;gap:8px}.mvrt>span{color:#fff;font:400 15px/1 "Lilita One",sans-serif;text-shadow:-1.3px 0 #17110a,1.3px 0 #17110a,0 -1.3px #17110a,0 1.3px #17110a}.mvrt .nb{min-height:38px;font-size:16px;padding:4px 12px 7px}
+.mvc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 8px;padding:7px 11px 7px 3px;border:4px solid #17110a;border-radius:16px;background:#fff4dc}.mvc em,.mvw em{display:flex;align-items:center;gap:3px;font:400 18px/1 "Lilita One",sans-serif;font-style:normal}.mvc>small{font:600 12.5px/1.2 Fredoka,sans-serif;color:#7b5a30;margin-left:12px}.mvc p,.mvw p{display:flex;gap:9px;margin:0!important;font:400 16px/1 "Lilita One",sans-serif;color:#17110a}.mvc p{margin-left:12px!important}.mvc p span,.mvw p span{display:flex;align-items:center;gap:3px}.n-mev .ico{width:20px;height:20px;margin:0}
+.mvw{display:flex;align-items:center;gap:9px;padding:6px 11px;border:3px solid #17110a;border-radius:13px;background:#fff4dc}.mvw i{min-width:26px;text-align:center;font:400 19px/1 "Lilita One",sans-serif;color:#8a6a3c}.mvw b{flex:1;min-width:0;font:400 17px/1.05 "Lilita One",sans-serif;overflow:hidden;text-overflow:ellipsis}.mvw small{display:block;font:600 12.5px/1.2 Fredoka,sans-serif;color:#7b5a30}.mvw.me{background:#ffe27a}.mvw.yo{position:sticky;bottom:0;margin:auto -12px 0;border-width:5px 0 0;border-radius:0;background:#ffc93f;z-index:3}.mvw.yo i,.mvw.yo small{color:#5a3a08}
+.mvn{margin:2px 6px!important;text-align:center;font:600 13.5px/1.3 Fredoka,sans-serif;color:#17406a}
+.mvkb{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:11px 12px 0;padding:7px 14px 8px 10px;border:4px solid #17110a;border-radius:16px;background:#ffc93f;box-shadow:inset 0 -4px 0 #d98f1c;color:#17110a;text-align:left}.mvkb span{flex:1}.mvkb b{display:block;font:400 19px/1.05 "Lilita One",sans-serif}.mvkb small{font:600 13px/1.2 Fredoka,sans-serif;color:#5a3a08}.mvkb svg{width:12px;transform:scaleX(-1)}`;document.head.appendChild(e)}
 const MEVI=[{k:'lim',n:'Limited a elegir',c:120,l:1,i:()=>npt('lana',52)},{k:'eq',n:'Equipo Legendario',c:25,l:3,i:()=>ux('p-sq',44),r:{it:3}},{k:'tp',n:'5 tickets dorados',c:40,l:3,i:()=>tkIco('p'),r:{tp:5}},{k:'tn',n:'10 tickets',c:35,l:3,i:()=>tkIco('n'),r:{tn:10}},{k:'co',n:'20 núcleos',c:12,l:5,i:()=>ux('s-pot',44),r:{co:20}},{k:'sc',n:'50 piezas',c:8,l:5,i:()=>ux('s-gear',44),r:{sc:50}}];
 const mevPl=(z,n)=>ux('s-pluma',z)+n;
 /* heroína nueva, o una copia completa si ya la tenías (esencia si ya tiene todas) */
 const mevHero=id=>{const o=s.own[id],h=RD[id];if(!o)return grant({hero:id});obPush(`<img src="${ART[id].P}" alt="">`,h.n,RCOL[h.r]);if(o.p<cpLeft(id)){o.p++;return h.n+': Copia +1'}s.ess=(s.ess||0)+ESSG[cpR(id)];return h.n+': esencia +'+ESSG[cpR(id)]};
 const mevTag=id=>{const o=s.own[id];return !o?'Nueva':o.p<cpLeft(id)?'Copia +1':'+'+ESSG[cpR(id)]+' esencia'};
-NU.m_mev={if:()=>mevOn()};NUA.mevgo=()=>{sheet.classList.add('open');setTab('m_mev');$('#panel').scrollTop=0};
-LAY.m_mev=()=>{const m=mevSt(),h=RD[MEV.h],on=mevOn(),got=mevGot(),f=MEV.need-m.p,d=mevDays();
+NU.m_mev={if:()=>mevOn()};NUA.mevgo=()=>{subT.mev='';sheet.classList.add('open');setTab('m_mev');$('#panel').scrollTop=0};
+LAY.m_mev=()=>{if(subT.mev==='rk'&&mevOn())return mevRkHtml();const m=mevSt(),h=RD[MEV.h],on=mevOn(),got=mevGot(),f=MEV.need-m.p,d=mevDays();
   if(!on)return `<div class="nu n-mev">${ncur([ux('s-pluma',17),fmt(m.p)])}${nttl('Tienda celestial')}<p class="mvf" style="padding-top:90px">El evento terminó. Tus ${m.p} plumas se guardan para el siguiente.</p></div>`;
   return `<div class="nu n-mev">${ncur([ux('s-pluma',17),fmt(m.p)])}${nttl('Tienda celestial')}<div class="mvt"><div class="mvs">${uh(MEV.h,176,190)}</div><div class="mvi"><b>${h.n}</b><small>Limited Plus. Solo sale en eventos.</small></div></div>
   <div class="mvp"><div class="nrow"><b>${got?'¡'+h.n+' ya es tuya!':f>0?`Te faltan ${f} plumas`:'¡Ya te alcanza!'}</b><span>${d===1?'Último día':'Quedan '+d+' días'}</span></div>${got?'':nbar(Math.min(100,m.p/MEV.need*100),'#58b8ec')}<div class="nxbt" style="${got?'margin-top:10px':''}">${nb('Reclutar','data-nu="mevrec"',got||f<=0?'c':'big')}${got?'':nb(`${s.own[MEV.h]?mevTag(MEV.h):'Traer a '+h.n} ${mevPl(17,MEV.need)}`,`data-nu="mevby" data-k="hero" ${f>0?'disabled':''}`,f>0?'c':'big')}</div></div>
+  <button class="mvkb" data-nu="mevrk">${ux('s-crown',34)}<span><b>Ranking de plumas</b><small>Has ganado ${fmt(m.t||0)} en este evento</small></span>${NUFL}</button>
   <div class="mvh">Otros premios</div><div class="ncsg">${MEVI.map(q=>{const c=m.by[q.k]||0,o=c>=q.l;return `<div class="ncsc"><span class="mvo">${q.i()}</span><b>${q.n}</b>${nb(o?'Agotado':mevPl(16,q.c),`data-nu="mevby" data-k="${q.k}" ${o||m.p<q.c?'disabled':''}`,'s')}<small class="lf">${o?'':q.l-c===1?'Queda 1':'Quedan '+(q.l-c)}</small></div>`}).join('')}</div>
   <p class="mvf">Tirada normal: 1 pluma. Con ticket dorado: 3 plumas.<br>Las que no uses se guardan para el siguiente evento.</p></div>`};
 NUA.mevrec=()=>{setTab('rec');$('#panel').scrollTop=0};
+/* ---- ranking de plumas: cuenta lo ganado aunque se gaste. Los premios llegan solos al cerrar el evento ---- */
+const MEVP=[{a:1,b:1,r:{tp:30,gm:3000},f:'mv1',t:'mvt1'},{a:2,b:2,r:{tp:20,gm:2000},f:'mv2',t:'mvt2'},{a:3,b:3,r:{tp:15,gm:1500},f:'mv3',t:'mvt3'},{a:4,b:10,r:{tp:10,gm:1000},f:'mv4'},{a:11,b:50,r:{tp:5,gm:500}},{a:51,b:100,r:{tn:10}}];
+[1,2,3].forEach(n=>{TIT.push({id:'mvt'+n,n:MEVFN[n-1],d:`Queda en el lugar ${n} de la Tienda celestial`,b:{},ok:()=>mevHas('mvt'+n)});TCOL['mvt'+n]=['','#ffd23f','#dfeaf4','#ff9fc8'][n]});
+const mevRw=o=>[o.tp?tkIco('p')+o.tp:'',o.tn?tkIco('n')+o.tn:'',o.gm?ux('s-gem',17)+fmt(o.gm):''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+const mevPv=(k,face,n,sub)=>`<div class="pfprev pfx-${k}"><span class="pfa"><img src="${ART[nHe(face)].P}" alt=""></span><span class="pft"><b>${escH(n)}</b><small>${escH(sub)}</small></span></div>`;
+const MVK={v:'pos',L:null,me:null,ld:0,st:'',cl:0};
+function mevRkHtml(){const m=mevSt(),P=prof(),L=MVK.L,d=mevDays(),V=MVK.v==='pos',me=MVK.me;setTimeout(()=>{const e=$('#panel');if(!MVK.ld&&netOn()&&Date.now()-(MVK.at||0)>15000)mevLoad()},0);
+  const top=[0,1,2].map(i=>{const x=L&&L[i],q=MEVP[i];return V?`<div class="mvc">${mevPv(q.f,x?x.hero:P.a,x?x.name:'Lugar '+(i+1),x?MEVFN[i]:'Libre')}<em>${x?mevPl(16,fmt(x.plumas)):''}</em></div>`:`<div class="mvc">${mevPv(q.f,P.a,'Lugar '+(i+1),MEVFN[i])}<p>${mevRw(q.r)}</p><small>Título y marco</small></div>`}).join('');
+  const body=V?`${!netOn()?'<p class="mvn">El ranking todavía no está conectado. Tus plumas ya se están contando.</p>':MVK.st?`<p class="mvn">${MVK.st}</p>`:!L?'<p class="mvn">Buscando a las demás…</p>':''}${(L||[]).slice(3).map((x,i)=>`<div class="mvw${x.me?' me':''}"><i>${i+4}</i>${npt(nHe(x.hero),38)}<b>${escH(x.name)}</b><em>${mevPl(15,fmt(x.plumas))}</em></div>`).join('')}`
+    :`${MEVP.slice(3).map(q=>`<div class="mvw"><b>Lugares ${q.a} al ${q.b}${q.f?'<small>Con marco</small>':''}</b><p>${mevRw(q.r)}</p></div>`).join('')}<div class="mvc">${mevPv('mv5',P.a,'200 plumas',mevHas('mv5')?'Ya es tuyo':'Sin importar tu lugar')}<small>${mevHas('mv5')?'Póntelo en tu perfil':`Marco para quien gane 200. Llevas ${Math.min(200,m.t||0)}`}</small></div><p class="mvn">Los premios se reparten al terminar. Si hay empate, gana quien llegó primero. Los títulos y marcos no dan poder.</p>`;
+  return `<div class="nu n-mev rk">${nttl('Ranking de plumas')}<div class="mvrt"><div class="nxbt">${nb('Posiciones','data-nu="mevv" data-k="pos"',V?'':'c')}${nb('Premios','data-nu="mevv" data-k="pre"',V?'c':'')}</div><span>${d===1?'Último día':'Quedan '+d+' días'}</span></div>${top}${body}
+  <div class="mvw yo"><i>${me&&me.lugar||'–'}</i>${npt(nHe(P.a),38)}<b>Tú<small>${mevYo(L,me,m)}</small></b><em>${mevPl(16,fmt(m.t||0))}</em></div></div>`}
+/* lo que falta para el siguiente premio */
+function mevYo(L,me,m){if(!(m.t>0))return 'Recluta para entrar';if(!me||!me.lugar||!L)return 'Plumas ganadas';if(me.lugar===1)return '¡Vas en primer lugar!';const g=[...MEVP].reverse().find(q=>q.b<me.lugar),x=g&&L[g.b-1];return x?`Te faltan ${Math.max(1,x.plumas-(m.t||0)+1)} para el lugar ${g.b}`:'Vas en el lugar '+me.lugar}
+NUA.mevrk=()=>{subT.mev='rk';MVK.v='pos';setTab('m_mev');$('#panel').scrollTop=0};NUA.mevv=d=>{MVK.v=d.k;setTab('m_mev');$('#panel').scrollTop=0};
+const mevRe=()=>{if(sheetOpen()&&tab==='m_mev'&&subT.mev==='rk'){const P=$('#panel'),y=P.scrollTop;setTab('m_mev');P.scrollTop=y}};
+/* manda mis plumas; el servidor no deja bajarlas ni subirlas con el evento cerrado */
+let mevSg='',mevPp=null;
+function mevSync(){if(!netOn()||!mevOn()||ALB.on||KBT||APT||RPL||CRB)return Promise.resolve();const m=mevSt(),k=MEV.id+m.t;if(!(m.t>0)||k===mevSg)return Promise.resolve();if(mevPp)return mevPp;
+  return mevPp=netPush().then(()=>netReq('/rest/v1/event_scores?on_conflict=event,uid',{m:'POST',b:{event:MEV.id,uid:NET.st.uid,plumas:m.t},h:{Prefer:'resolution=merge-duplicates,return=minimal'}})).then(()=>{mevSg=k}).finally(()=>{mevPp=null})}
+const mevRank=async id=>{const{j}=await netReq('/rest/v1/rpc/event_rank',{m:'POST',b:{ev:id}});return j&&j[0]||null};
+async function mevLoad(){MVK.ld=1;try{await mevSync();const{j}=await netReq('/rest/v1/event_scores?event=eq.'+MEV.id+'&select=uid,plumas,players(name,hero)&order=plumas.desc,updated_at.asc,uid.asc&limit=100');MVK.L=(j||[]).map(x=>({plumas:x.plumas,me:x.uid===NET.st.uid,name:(x.players||{}).name||'Comandante',hero:(x.players||{}).hero}));MVK.me=await mevRank(MEV.id);MVK.st=MVK.L.length?'':'Todavía no hay nadie. ¡Sé la primera!'}catch(e){MVK.st=netErrTx(e)}finally{MVK.ld=0;MVK.at=Date.now();mevRe()}}
+/* premio de un lugar: se guarda una sola vez por evento */
+function mevGive(id,n){const m=s.mev;if(!m||(m.cl||{})[id])return;m.cl=Object.assign({},m.cl,{[id]:n});m.pend=(m.pend||[]).filter(x=>x!==id);const q=MEVP.find(q=>n>=q.a&&n<=q.b);if(!q){save();toast('Quedaste en el lugar '+n+' del ranking de plumas');return}
+  obtQ=[];const x=grant(q.r);for(const k of[q.f,q.t])if(k&&!mevHas(k))m.fr=(m.fr||[]).concat(k);if(q.f)prof().fr=q.f;if(q.t)s.title=q.t;pfSig='';save();if(q.f)obPush(ux('s-crown',30),'Marco '+PFR.find(z=>z[0]===q.f)[1]);if(q.t)obPush(obI('tr'),TIT.find(z=>z.id===q.t).n);obtWin('¡Lugar '+n+'!','Ranking de la Tienda celestial',x,1)}
+async function mevClaim(){const m=s.mev;if(!m||!(m.pend||[]).length||!netOn()||MVK.cl)return;const id=m.pend.find(x=>x!==MEV.id||!mevOn());if(!id)return;MVK.cl=1;try{const z=await mevRank(id);if(z&&z.cerrado&&inLob())mevGive(id,z.lugar);else if(!z){m.pend=m.pend.filter(x=>x!==id);save()}}catch(e){}finally{setTimeout(()=>{MVK.cl=0},60000)}}
+setInterval(()=>{if(document.visibilityState==='hidden'||!s.tut.d)return;if(inLob()&&!sheetOpen()&&!gEl.classList.contains('show')){const m=s.mev;if(m&&m.nf){m.nf=0;prof().fr='mv5';pfSig='';save();obtQ=[];obPush(ux('s-pluma',34),'Marco Pluma de Mary');obtWin('¡Marco nuevo!','Juntaste 200 plumas. Ya lo traes puesto en tu perfil.','');return}mevClaim()}mevSync().catch(()=>{})},5000);
 let mevPk='';
 NUA.mevby=d=>{const k=d.k,H=k==='hero',q=H?{k,n:RD[MEV.h].n,c:MEV.need,l:1}:MEVI.find(x=>x.k===k),m=mevSt();if(!q||!mevOn()||(m.by[k]||0)>=q.l||m.p<q.c)return;
   const L=k==='lim'?ROSTER.filter(r=>r.r==='LIM'&&ART[r.id]&&!LPL[r.id]):null;if(L&&!L.some(r=>r.id===mevPk))mevPk='';
@@ -9661,7 +9748,7 @@ function crShop(){const c=crS(),k=CRSO.r,L=ROSTER.filter(r=>ART[r.id]&&frN(r.id)
 NUA.crst=d=>{CRSO.r=d.k;setTab('m_cru');$('#panel').scrollTop=0};
 NUA.crby=d=>{const c=crS(),id=d.k,q=crRk(id),p=CRPR[q];if(crFull(id)||(c.by[id]||0)>=CRWK[q])return;if(c.em<p){toast('Te faltan emblemas. Se ganan en la cruzada');return}c.em-=p;c.by[id]=(c.by[id]||0)+1;obtQ=[];const t=crAdd(id,CRPK);save();SFX.play(t==='nueva'?'rare':'coin');const e=$('#panel'),y=e.scrollTop;if(t==='nueva'){obtWin(RD[id].n+' se une a ti','Juntaste sus '+CRNE[q]+' fragmentos','¡Heroína nueva!')}else{obtQ=[];toast(t)}setTab('m_cru');e.scrollTop=y};
 /* regresar: de la tienda a la cruzada, de la cruzada a Modos */
-{const b=$('#scrBack'),f=b.onclick;b.onclick=()=>{if(tab==='m_cru'){if(subT.cru==='shop'){subT.cru='';setTab('m_cru')}else setTab('modes');return}f()}}
+{const b=$('#scrBack'),f=b.onclick;b.onclick=()=>{if(tab==='m_mev'&&subT.mev==='rk'){subT.mev='';setTab('m_mev');$('#panel').scrollTop=0;return}if(tab==='m_cru'){if(subT.cru==='shop'){subT.cru='';setTab('m_cru')}else setTab('modes');return}f()}}
 const crSub=()=>{if(!unlOk('cruzada'))return unlMsg('cruzada').replace('Se abre al llegar a la ','Desde la ');const c=crS();return c.on?'Etapa '+c.st+' de 10':'Capítulo '+c.cp};
 const crCard=()=>{const c=s.cru&&s.cru.v===2&&s.cru.riv?s.cru:crS(),R=c.riv[9][1],M=s.team.find(id=>ART[id])||'pip';return`<button class="stn2 nmc${unlOk('cruzada')?'':' nl'}" data-n="cruzada" style="background-image:url(a/bgc_39.webp)"><span class="nmi l">${mnE(M,0,2)}</span><span class="nmi r">${mnE(R,1,2)}</span><i class="vs">VS</i><em>${crSub()}</em><b>Cruzada</b></button>`};
 /*KR>*//* ===== LA CORONA: tablero de 8 capitanas. Se arma con corona_kit/armar.py ===== */
@@ -10334,7 +10421,7 @@ const LIB=[
  {k:'feria',n:'Feria nocturna',u:'m_fair',t:['m_fair'],l:'l_fer',p:['Un dardo gratis al día. Los globos dan premios y boletos que cambias por equipo, gemas, núcleos y un título.']},
  {k:'pase',n:'Pase mensual',u:'m_pass',t:['m_pass'],p:['Sube de nivel jugando, hasta 30. La fila gratis da premios en cada nivel y la premium trae a '+(RD[PASS_HERO]||{n:'Thordis'}).n+' en el 30.']},
  {k:'navidad',n:'Navidad Pixel',u:'m_xm',t:['m_xm'],p:['Del 20 de diciembre al 6 de enero. Las misiones dan esferas y cada skin de Navidad cuesta 100.']},
- {k:'celestial',n:'Tienda celestial',u:'m_mev',t:['m_mev'],p:['Hasta el 14 de enero. Cada tirada normal da 1 pluma y cada tirada con ticket dorado da 3.','Mary cuesta 300 plumas y solo se consigue en eventos. Las plumas que no uses se guardan para el siguiente evento de este tipo.']},
+ {k:'celestial',n:'Tienda celestial',u:'m_mev',t:['m_mev'],p:['Hasta el 14 de enero. Cada tirada normal da 1 pluma y cada tirada con ticket dorado da 3.','Mary cuesta 300 plumas y solo se consigue en eventos. Las plumas que no uses se guardan para el siguiente evento de este tipo.','El ranking cuenta las plumas que ganas, aunque las gastes. Al terminar hay premios hasta el lugar 100, y con 200 plumas ganas un marco sin importar tu lugar.']},
  {k:'tienda',n:'Tienda',u:'m_shop',t:['m_shop'],p:['Cambia gemas por oro, tickets, llaves, núcleos o piezas. Lo que más rinde: tickets y llaves extra.','Hay gemas gratis 5 veces al día.']}]],
 ['Tú',[
  {k:'perfil',n:'Perfil y marcos',t:['menu'],p:['Toca tu foto en el inicio para cambiar tu nombre, foto, logros y marco. La Torre da marcos nuevos.','Con el botón Héroe eliges quién sale en tu inicio.']},
