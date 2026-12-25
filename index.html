@@ -3333,7 +3333,8 @@ const ENE={
  cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
  /* arranque rápido, por tramos [etapa, cuánto]: h = vida, a = golpe. En la 36 ya es la curva normal; de ahí al 440 sube un poco por el equipo de 6 piezas, y del 500 al 600 bastante más porque ya se juntan Colección, títulos, copias y tomos */
  aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.08],[90,1.3],[120,1.38],[200,1.38],[230,1.42],[300,1.5],[340,1.6],[400,2.5],[440,2.8],[480,3],[500,3.1],[540,3.3],[570,4.2],[600,6]],a:[[1,.7],[20,.8],[36,1]],
-  k:[[190,1],[300,1.2],[400,1.28],[500,1.3],[600,1.38]]},/* k: del capítulo 20 en adelante sube el tope de lo que puede quitar un golpe (el daño ya va topado, subir a no cambia nada) */
+  c:[[20,1.3],[30,1.5],[50,1.7],[60,1.85],[120,1.85],[150,1.75],[200,1.65],[300,1.5],[400,1.45],[600,1.35]],g:[[20,1],[30,1.1],[60,1.35],[190,1.35],[300,1.2],[600,1.1]],
+  k:[[190,1],[300,1.2],[400,1.28],[500,1.3],[600,1.38]]},/* c y g: vida y golpe extra del jefe de cada capítulo (x-10): sin equipo ya no alcanza. k: del capítulo 20 en adelante sube el tope de lo que puede quitar un golpe (el daño ya va topado, subir a no cambia nada) */
  ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
  lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
  normal:{hp:1,atk:1,spd:[40,60],cap:.05},
@@ -3392,15 +3393,17 @@ const atkMult=()=>(1+colBonus()+tBon('atk'));
 const critCh=()=>.05+.01*(s.lab.cr||0);
 const goldMult=()=>1+.05*s.lab.gd+tBon('gold')+pkSum('gold');
 const maxHp=()=>(100+s.team.reduce((a,id)=>a+12*(s.own[id]?.l||1)*(1+.04*(s.own[id]?.c||0)),0))*(1+accHp()+tBon('hp'))*(1+.05*(s.lab.hp||0));
-/* v87: dificultad de la Campaña. Fácil es el avance normal (s.stage); Normal y Difícil repiten los capítulos 1 y 2 con su propio avance (s.dst) */
-const DIFN=['Fácil','Normal','Difícil'],DFM=[{h:1,a:1,r:1},{h:1,a:1,r:1.5},{h:1,a:1,r:2}],DFO=[0,45,95],DFX=20;let DFV=0;
+/* v87: dificultad de la Campaña. Fácil es el avance normal (s.stage); Normal y Difícil repiten los capítulos 1 a 5 con su propio avance (s.dst) */
+const DIFN=['Fácil','Normal','Difícil'],DFM=[{h:1,a:1,r:1},{h:1,a:1,r:1.5},{h:1,a:1,r:2}],DFO=[0,45,95],DFX=50,DFU=20;/* DFX: etapas de Normal y Difícil. DFU: etapa de Normal que abre Difícil */let DFV=0;
 const DFT=[null,['#9a84c4',.5,'#ddd0f2',.45],['#e01e24',.6,'#ff8a8a',.5]];
-const difOk=d=>d<2||s.stage>DFX&&(s.dst[1]||1)>DFX,difSt=d=>Math.min(DFX,s.dst[d]||1),difDone=d=>d>0&&(s.dst[d]||1)>DFX;
+const difOk=d=>d<2||s.stage>DFU&&(s.dst[1]||1)>DFU,difSt=d=>Math.min(DFX,s.dst[d]||1),difDone=d=>d>0&&(s.dst[d]||1)>DFX;
 function difWith(d,fn){if(!d)return fn();const h=s.stage,v=DFV;s.stage=difSt(d);DFV=d;try{return fn()}finally{s.stage=h;DFV=v}}
 function difIn(){const d=s.dif||0;if(!d||!difOk(d)||s.dfz)return;s.dfz={d,h:s.stage,k:s.kills};s.stage=difSt(d);DFV=d}
 function difOut(){const z=s.dfz;if(!z)return;s.dst[z.d]=Math.max(s.dst[z.d]||1,s.stage);s.stage=z.h;s.kills=z.k;s.dfz=null;DFV=0}
-/* premio de una etapa ganada. Hasta la 4-10 (y en Normal y Difícil) cada etapa da 1 ticket; desde el capítulo 5 los tickets salen en los jefes: x-5 y x-10 */
-const STG0=40,stRw=n=>{const g=Math.round(20*DFM[DFV].r),l=!DFV&&n>STG0,k=n%10;return{gm:l&&k&&k!==5?g/2:g,tn:k===0?6:l&&k!==5?0:1,tp:k===0?2:0}};
+/* premio de una etapa ganada. Hasta la 4-10 (y en Normal y Difícil) cada etapa da 1 ticket; desde el capítulo 5 los tickets salen en los jefes, y desde el 11 son la mitad */
+const STG0=40,STG1=100,stRw=n=>{const g=20*DFM[DFV].r,k=n%10;
+ if(DFV&&n>20)return{gm:k?k===5?15:5:30,tn:k?0:2,tp:k?0:1};/* capítulos 3 a 5 de Normal y Difícil: lo bueno son los libros */
+ const l=!DFV&&n>STG0,m=!DFV&&n>STG1;return{gm:Math.round(l&&k&&k!==5?m?5:10:m&&k?10:g),tn:k===0?m?3:6:l?k===5&&!m?1:0:1,tp:k===0?2:0}};
 /* tinte por código de los enemigos: Normal morado apagado, Difícil rojo */
 function tIm(o){const d=DFV,im=o&&o.im;if(!d||!im||typeof document==='undefined')return im;const k='t'+d;if(o[k])return o[k];
   try{const c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;const g=c.getContext('2d'),T=DFT[d];g.drawImage(im,0,0);
@@ -3412,6 +3415,7 @@ const stE=()=>s.stage+DFO[DFV],regE=()=>ENE.reg[Math.floor((stE()-1)/10)%7]||1;
 /* v-bal: hasta la etapa ENE.cv.n (capítulo 3) todo sube como siempre; de ahí en adelante sigue al mismo paso pero cada vez más despacio, para que los 60 capítulos se puedan pasar. h vida, a daño, g oro, d vida de mazmorras y horda: entre más alto el número, más sube. Normal y Difícil no cambian. Si se agregan tomos u otra fuerza nueva, basta con volver a medir y subir h */
 const stCv=(n,g,k)=>{const c=ENE.cv.n;return n<=c?g**(n-1):g**(c-1)*(1+(n-c)*Math.log(g)/k)**k};
 const ajK=(L,n)=>{for(let i=1;i<L.length;i++)if(n<L[i][0]){const a=L[i-1],b=L[i];return n<=a[0]?a[1]:a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0])}return L[L.length-1][1]};
+const chH=()=>ajK(ENE.aj.c,stE());
 const enemyHp=()=>ajK(ENE.aj.h,stE())*ENE.base.hp*stCv(stE(),ENE.base.hpG,ENE.cv.h)*regE()*DFM[DFV].h;
 const enemyAtk=()=>ajK(ENE.aj.a,stE())*ENE.base.atk*stCv(stE(),ENE.base.atkG,ENE.cv.a)*regE()*DFM[DFV].a;
 const goldCv=()=>stCv(stE(),1.2,ENE.cv.g),dunCv=()=>stCv(s.stage,1.2,ENE.cv.d);
@@ -3494,7 +3498,7 @@ function bnDraw(){if(!bn)return;const t=bn.t,inn=Math.min(1,t/.18),out=t>bn.d-.3
   ctx.save();ctx.globalAlpha=a*.85;ctx.fillStyle='#17110a';ctx.fillRect(0,y-23,W,46);ctx.globalAlpha=a;ctx.fillStyle=bn.col;ctx.fillRect(0,y-23,W,2);ctx.fillRect(0,y+21,W,2);
   ctx.translate(W/2,y);ctx.scale(sc,sc);ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='400 26px "Lilita One",sans-serif';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#17110a';ctx.strokeText(bn.txt,0,bn.sub?-5:0);ctx.fillStyle=bn.col;ctx.fillText(bn.txt,0,bn.sub?-5:0);
   if(bn.sub){ctx.font='700 11px "Fredoka",sans-serif';ctx.fillStyle='#fbe6a8';ctx.fillText(bn.sub,0,14)}ctx.restore()}
-const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M*(EFEN&&mode==='boss'?ajK(ENE.aj.k,s.stage):1);return e.atk/(1+e.atk/c)};
+const foeDmg=e=>{const M=maxHp(),c=(e.boss?ENE.boss.cap:e.elite?ENE.elite.cap:ENE.normal.cap)*M*(EFEN&&mode==='boss'?ajK(ENE.aj.k,s.stage):1)*(e.boss&&mode==='boss'&&s.stage%10===0&&!EVB&&!TTN&&!MUB&&!CRB&&!KBT?ajK(ENE.aj.g,stE()):1);return e.atk/(1+e.atk/c)};
 const goldKill=()=>.48*goldCv()*goldMult()*DFM[DFV].r;
 const stDmg=id=>{const r=RD[id],o=s.own[id]||{l:1,c:0};return r.atk*1.15**(Math.min(o.l,40)-1)*1.05**Math.max(0,o.l-40)*(1+.05*o.c)*atkMult()*(1+wpnB(id)+pkSum('atk',id))};
 const lvCost=id=>40*1.2**(s.own[id].l-1)*Math.min(ENE.lv.m,ENE.lv.x**Math.max(0,s.own[id].l-ENE.lv.n))*(RD[id].r==='LIM'?4:RD[id].r==='LR'?3:RD[id].r==='UR'?2:RD[id].r==='SSR'?1.5:RD[id].r==='SR'?1.2:1);
@@ -3511,7 +3515,7 @@ function newDay(){s.day=today();s.keys=2;s.adGems=0;s.dkeys={gold:DKD,gems:DKD,c
 /* equipo */
 /* ===== EQUIPO: 6 espacios, 60 piezas en 10 sets, atributos al azar, mejorar a 15, fusionar, reforjar y candado (equipo_kit/) =====
    pieza = {u,sl,r,l,nm,s:[[atributo,tiradas,valor]],m:atributo principal del accesorio,k:1 con candado} */
-const EQSL=['w','h','c','g','b','a'],EQSN={w:'Arma',h:'Casco',c:'Traje',g:'Guantes',b:'Botas',a:'Accesorio'},EQMX=15,EQCAP=200;
+const EQSL=['w','h','c','g','b','a'],EQSN={w:'Arma',h:'Casco',c:'Traje',g:'Guantes',b:'Botas',a:'Accesorio'},EQMX=15,EQCAP=200,eqTop=it=>it&&it.r>=3?20:EQMX;/* legendarias y míticas llegan a 20 */
 const EQK={atk:'Ataque',hp:'Vida del equipo',crit:'Crítico',cdmg:'Daño crítico',cd:'Rapidez',boss:'Daño a jefes',gold:'Oro del equipo',red:'Aguante',heal:'Curación',sk:'Daño de Habilidad',ult:'Daño de Ultimate',reg:'Curación por ronda',res:'Resistencia a efectos'};
 /* cada set: bono con 2, 4 y 6 piezas (los de 2 y 4 son atributos; el de 6 se hace en la pelea) y dónde sale */
 const EQT={
@@ -3554,7 +3558,7 @@ const eqObt=L=>L.map(it=>obC(`<span class="eqoi" style="--rc:${RAR[it.r].c};disp
 const itEff=it=>eq1(eqMV(it));
 const effTxt=it=>`${EQK[eqMK(it)]} +${eq1(eqMV(it))}%`;
 const eqSub=it=>(it.s||[]).map(q=>`${EQK[q[0]]} +${eq1(q[2])}%`).join(', ');
-const upC=it=>Math.round(1.6*(it.l+1)*(it.r+1));
+const upC=it=>Math.round(1.6*(it.l+1)*(it.r+1)*(it.l>=EQMX?3:1));
 const eqInv=it=>{let v=0;for(let l=0;l<it.l;l++)v+=1.6*(l+1)*(it.r+1);return v};
 const scrapVal=it=>Math.round(5*(it.r+1)**2+eqInv(it)*.6);
 const itTxt=(it,x='')=>`<b style="color:${RAR[it.r].c}">${it.nm} <small>${RAR[it.r].n}${it.l?' +'+it.l:''}</small>${x}</b>`;
@@ -3712,7 +3716,7 @@ const tutEqHint=()=>'';
 function tutEqGift(){const w=eqMk('rock','w',1,0),a=eqMk('rock','a',1,0);s.inv.push(w,a);s.tut.gw=w.u;s.tut.ga=a.u;s.eqNews=2;eqDirty()}
 const tutGW=()=>!s.inv.some(i=>i.u===s.tut.gw)||!!ownerOf(s.tut.gw);
 const tutGA=()=>!s.inv.some(i=>i.u===s.tut.ga)||!!ownerOf(s.tut.ga);
-function eqNews(){const g=s.eqg||0;showModal(`<div class="nlst tknv"><h2>¡Equipo nuevo!</h2><div class="tkgi">${['Katana de luna','Kabuto','Armadura roja','Guanteletes','Sandalias de madera','Abanico'].map(n=>eqi(n,36)).join('')}</div><p><b>6 espacios.</b> Cada heroína lleva arma, casco, traje, guantes, botas y accesorio.</p><p><b>10 sets.</b> Dan un bono con 2, 4 y 6 piezas. Cada modo suelta los suyos.</p><p><b>El taller.</b> En la ficha, toca Equipo para ponerle piezas, mejorarlas hasta +15, fusionarlas y reforjarlas.</p>${g?`<p><b>Tu equipo sigue ahí.</b> Pasó completo al nuevo sistema y te regalamos ${g} piezas para llenar los espacios que faltaban.</p>`:''}</div>`,[['Ver el taller','tal'],['¡Va!','close']],{tal:()=>talOpen(s.team[0])})}
+function eqNews(){const g=s.eqg||0;showModal(`<div class="nlst tknv"><h2>¡Equipo nuevo!</h2><div class="tkgi">${['Katana de luna','Kabuto','Armadura roja','Guanteletes','Sandalias de madera','Abanico'].map(n=>eqi(n,36)).join('')}</div><p><b>6 espacios.</b> Cada heroína lleva arma, casco, traje, guantes, botas y accesorio.</p><p><b>10 sets.</b> Dan un bono con 2, 4 y 6 piezas. Cada modo suelta los suyos.</p><p><b>El taller.</b> En la ficha, toca Equipo para ponerle piezas, mejorarlas, fusionarlas y reforjarlas.</p>${g?`<p><b>Tu equipo sigue ahí.</b> Pasó completo al nuevo sistema y te regalamos ${g} piezas para llenar los espacios que faltaban.</p>`:''}</div>`,[['Ver el taller','tal'],['¡Va!','close']],{tal:()=>talOpen(s.team[0])})}
 
 const eqChips=()=>'';
 function eqPick(){}
@@ -3991,10 +3995,10 @@ const qDot=()=>DQ.some(q=>qOk(q)&&!s.dqc.includes(q.k))||DCH.some((_,i)=>dChOk(i
 /* actividad diaria y semanal con cofres */
 const dPts=()=>DQ.reduce((a,q)=>a+(s.dqc.includes(q.k)?q.p:0),0);
 const PITYL=30;
-const DCH=[{p:20,r:{gm:30}},{p:40,r:{goldK:60}},{p:60,r:{it:1}},{p:80,r:{gm:60,tk:10}},{p:100,r:{gm:120,co:10,tn:1,tp:1}}];
+const DCH=[{p:20,r:{gm:30}},{p:40,r:{goldK:60}},{p:60,r:{it:1}},{p:80,r:{gm:40,tk:10}},{p:100,r:{gm:80,co:10,tn:1,tp:1}}];
 const dChOk=i=>dPts()>=DCH[i].p;
 const WQ=[{k:'kills',n:'Derrota 3,000 enemigos',g:3000,p:15},{k:'bosses',n:'Vence 10 jefes',g:10,p:15},{k:'pulls',n:'Recluta 20 veces',g:20,p:15},{k:'ups',n:'Sube 30 niveles',g:30,p:15},{k:'duns',n:'Juega 8 mazmorras',g:8,p:15},{k:'dfull',n:'Llega a 100 de actividad diaria 4 días',g:4,p:25}];
-const WCH=[{p:20,r:{gm:100,es:10}},{p:40,r:{it:2}},{p:60,r:{gm:200,co:20,es:20,tn:3,lb:20}},{p:80,r:{it:3}},{p:100,r:{gm:400,sc:100,es:30,tp:3}}];
+const WCH=[{p:20,r:{gm:60,es:10}},{p:40,r:{it:2}},{p:60,r:{gm:120,co:20,es:20,tn:3,lb:20}},{p:80,r:{it:3}},{p:100,r:{gm:250,sc:100,es:30,tp:3}}];
 const dayN=()=>{const[y,m,d]=today().split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const weekId=()=>Math.floor((dayN()+3)/7);
 const wDays=()=>7-((dayN()+3)%7);
@@ -4009,7 +4013,7 @@ function qBar(tt,sub,pct,L,got,act){return `<div class="nvb qb"><div class="nvt"
 const aDot=()=>ACH.some(a=>{const t=s.ach[a.k]||0;return t<4&&achVal(a.k)>=a.t[t]});
 /* pase, calendario, mapa, tienda, laboratorio */
 const passLv=()=>Math.min(30,Math.floor(s.pass.xp/100));
-const passRew=(i,p)=>p&&i===30?{hero:PASS_HERO}:p?(i%10===0?{it:3,tp:1}:[{gm:60},{co:4},{sc:20}][i%3]):(i%5===0?{it:2,tn:2}:[{gm:30},{goldK:100},{co:2}][i%3]);
+const passRew=(i,p)=>p&&i===30?{hero:PASS_HERO}:p?(i%10===0?{it:3,tp:1}:[{gm:60},{co:4},i%2?{lb:20}:{sc:20}][i%3]):(i%5===0?{it:2,tn:2}:[{gm:30},{goldK:100},i%2?{lb:10}:{co:2}][i%3]);
 const passClaimable=()=>{let n=0;for(let i=1;i<=passLv();i++){if(!s.pass.cf.includes(i))n++;if(s.pass.prem&&!s.pass.cp.includes(i))n++}return n};
 const CAL=[{gm:100,tn:2},{goldK:200},{co:10},{it:1,tn:3},{gm:200,tn:2},{sc:100},{it:3,tp:2}];
 const calCan=()=>s.att.last!==today();
@@ -4035,7 +4039,7 @@ function shopGemHtml(){const left=5-s.adGems;
 const OFI={inicio:['gift','#ff8ae6','MEJOR VALOR'],nucleos:['pot','#6fe8ff',''],pase:['crown','#ffd23f','-70%']};
 function shopOffHtml(){return `<p class="shn">Precios de ejemplo · en este prototipo nada se cobra</p><div class="shl">${OFF.map(o=>{const done=o.k==='inicio'&&s.shop.inicio||o.k==='pase'&&s.pass.prem,f=OFI[o.k];
   return `<div class="shr${done?' dn':''}${o.k==='nucleos'&&!done?' hl':''}" style="--c:${f[1]}">${f[2]&&!done?`<span class="sht2">${f[2]}</span>`:''}${shIc(f[0])}<div class="shx"><b>${o.n}</b><small>${o.d}</small></div><button class="shbt" data-act="offer" data-k="${o.k}" ${done?'disabled':''}>${done?'✓ Listo':o.p}</button></div>`}).join('')}</div>`}
-const LAB=[{k:'atk',n:'Golpe firme',d:'Atacar pega 8% más por nivel',max:10},{k:'sk',n:'Habilidad afilada',d:'La Habilidad pega 6% más por nivel',max:10},{k:'cr',n:'Ojo fino',d:'+1% de crítico a todo el escuadrón por nivel',max:10},{k:'ult',n:'Ultimate cargada',d:'Empiezas cada pelea con 1 carga más de Ultimate por nivel',max:2,cost:l=>[40,90][l]||90},{k:'hp',n:'Escudo del escuadrón',d:'+5% vida a todo el escuadrón por nivel',max:10},{k:'spd',n:'Iniciativa',d:'+3 de rapidez por nivel: actúan antes y más veces',max:5},{k:'boss',n:'Análisis de jefes',d:'+10% daño a jefes por nivel',max:10},{k:'gd',n:'Detector de oro',d:'+5% oro por nivel',max:20}];
+const LAB=[{k:'atk',n:'Golpe firme',d:'Atacar pega 8% más por nivel',max:15},{k:'sk',n:'Habilidad afilada',d:'La Habilidad pega 6% más por nivel',max:15},{k:'cr',n:'Ojo fino',d:'+1% de crítico a todo el escuadrón por nivel',max:10},{k:'ult',n:'Ultimate cargada',d:'Empiezas cada pelea con 1 carga más de Ultimate por nivel',max:2,cost:l=>[40,90][l]||90},{k:'hp',n:'Escudo del escuadrón',d:'+5% vida a todo el escuadrón por nivel',max:15},{k:'spd',n:'Iniciativa',d:'+3 de rapidez por nivel: actúan antes y más veces',max:5},{k:'boss',n:'Análisis de jefes',d:'+10% daño a jefes por nivel',max:15},{k:'gd',n:'Detector de oro',d:'+5% oro por nivel',max:20}];
 const labC=k=>{const L=LAB.find(x=>x.k===k);return L&&L.cost?L.cost(s.lab[k]||0):Math.ceil(5*1.35**(s.lab[k]||0))};
 const LABF={atk:{c:'#ff7a45',v:l=>'+'+l*8+'% daño'},hp:{c:'#7dff9a',v:l=>'+'+l*5+'% vida'},ult:{c:'#c9a8ff',v:l=>'+'+l+' '+(l===1?'carga':'cargas')},sk:{c:'#6fd3ff',v:l=>'+'+l*6+'% daño'},cr:{c:'#ffe066',v:l=>'+'+l+'% crítico'},spd:{c:'#ff9ad5',v:l=>'+'+l*3+' rapidez'},boss:{c:'#ff4f6e',v:l=>'+'+l*10+'% a jefes'},gd:{c:'#ffd23f',v:l=>'+'+l*5+'% oro'}};
 function labIco(cv,k){const d=Math.min(3,window.devicePixelRatio||1),W=52,R=W/2;cv.width=W*d;cv.height=W*d;const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,W);const col=(LABF[k]||{}).c||'#fff';
@@ -4070,7 +4074,7 @@ function grant(o){const t=[];
 const rewTxt=o=>{const x=[];if(o.hero||o.gm||o.goldK||o.co||o.sc||o.it!=null)x.push(rewTx0(o));if(o.lb)x.push(o.lb+' libros');if(o.tn)x.push(o.tn+' ticket'+(o.tn>1?'s':''));if(o.tp)x.push(o.tp+' ticket'+(o.tp>1?'s':'')+' dorado'+(o.tp>1?'s':''));return x.join(' + ')};
 const rewTx0=o=>o.hero?'Héroe '+(ROSTER.find(r=>r.id===o.hero)||{}).n:o.gm?o.gm+' gemas':o.goldK?'Oro x'+o.goldK:o.co?o.co+' núcleos':o.sc?o.sc+' piezas':'Equipo '+RAR[o.it].n+'+';
 /* mazmorras extra y torre */
-const HDG=()=>2+Math.floor((dunLv-1)/2),HDC=()=>150+20*(dunLv-1);
+const HDG=()=>1+Math.floor((dunLv-1)/3),HDC=()=>90+12*(dunLv-1);
 function hordeSpawn(){const h=.6*12*dunCv()*1.3**(dunLv-1);let y=0,bd=-1;for(let q=0;q<9;q++){const c=H*(.38+Math.random()*.48);let d=1e9;for(const e of foes)if(!e.dead)d=Math.min(d,Math.hypot(e.y-c,(W+20-e.x)*.35));if(d>bd){bd=d;y=c}}foes.push({x:W+20,y,hp:h,max:h,atk:enemyAtk()*.5*1.2**(dunLv-1),spd:51+Math.random()*23,slow:0,at:.6+Math.random()*.9,r:11,boss:false,ph:Math.random()*6})}
 function extEnd(win){
   if(mode==='boss'&&win){addStat('bosses');addXP(10);const EL=[...eqDrop(1,'boss',0,(s.stage-1)%5===0),...(Math.random()<.5?eqDrop(1,'boss'):[])];EL.slice(0,2).forEach((it,i)=>eqChest(it,EL.length>1?W*(i?.78:.46):0,H*.7,i*.25));if(typeof VST==='object'&&VST&&EL.length)VST.rw+=eqObt(EL);if((s.stage-1)%10===0)setTimeout(()=>toast('¡Región superada! Premio en Menú > Mapa'),2300)}
@@ -4092,7 +4096,7 @@ function screen(t){const back=n=>'';
     return `<div class="row"><div class="t"><b>Título: ${curTit().n}</b><span>${cur}</span></div></div><div class="tiles">${T.map(([k,n,d,sub])=>`<button class="tile ${d?'dot':''}" data-act="go" data-t="${k}">${n}<small>${sub}</small></button>`).join('')}</div>`}
   if(t==='m_quest'){const all=s.dqc.length>=DQ.length;return back('Misiones diarias')+DQ.map(q=>{const v=Math.min(s.dq[q.k],q.g),c=s.dqc.includes(q.k);
       return `<div class="row"><div class="t"><b>${q.n}</b><span>${v}/${q.g} · 30 gemas y 20 de pase</span><div class="pbar"><i style="width:${v/q.g*100}%"></i></div></div><button class="btn gm" data-act="dq" data-k="${q.k}" ${v>=q.g&&!c?'':'disabled'}>${c?'Listo':'Reclamar'}</button></div>`}).join('')+
-    `<div class="row"><div class="t"><b>Todas completas</b><span>100 gemas y 50 de pase</span></div><button class="btn pk" data-act="dqall" ${all&&!s.dqAll?'':'disabled'}>${s.dqAll?'Listo':'Reclamar'}</button></div><p class="note">Se reinician cada día.</p>`}
+    `<div class="row"><div class="t"><b>Todas completas</b><span>50 gemas y 50 de pase</span></div><button class="btn pk" data-act="dqall" ${all&&!s.dqAll?'':'disabled'}>${s.dqAll?'Listo':'Reclamar'}</button></div><p class="note">Se reinician cada día.</p>`}
   if(t==='m_ach')return back('Logros')+ACH.map(a=>{const tr=s.ach[a.k]||0,v=achVal(a.k),done=tr>=4,g=done?a.t[3]:a.t[tr];
       return `<div class="row"><div class="t"><b>${a.n} <small>${'★'.repeat(tr)}${'☆'.repeat(4-tr)}</small></b><span>${done?'Completo':`${fmt(Math.min(v,g))}/${fmt(g)} · ${ACHR[tr]} gemas`}</span><div class="pbar"><i style="width:${Math.min(1,v/g)*100}%"></i></div></div><button class="btn gm" data-act="ach" data-k="${a.k}" ${!done&&v>=g?'':'disabled'}>${done?'Listo':'Reclamar'}</button></div>`}).join('');
   if(t==='m_inv'){const L=[...s.inv].sort((a,b)=>b.r-a.r||b.l-a.l);
@@ -4131,13 +4135,13 @@ function extAct(a,b){const d=b.dataset;
   if(a==='dq'){const q=DQ.find(x=>x.k===d.k);if(qOk(q)&&!s.dqc.includes(q.k)){s.dqc.push(q.k);s.gems+=20;s.fair.tk+=5;addXP(20);if(dPts()>=100)s.wq.dfull++;toast(`+20 gemas · +${q.p} actividad`)}return 1}
   if(a==='wq'){const q=WQ.find(x=>x.k===d.k);if(q&&wOk(q)&&!s.wqc.includes(q.k)){s.wqc.push(q.k);s.gems+=60;s.fair.tk+=10;addXP(30);toast(`+60 gemas · +${q.p} actividad`)}return 1}
   if(a==='dqbox'||a==='wqbox'){const w=a==='wqbox',L=w?WCH:DCH,got=w?s.wqb:s.dqb,i=+d.i,ok=w?wChOk(i):dChOk(i);if(ok&&!got.includes(i)){got.push(i);{const tx=grant(L[i].r);obtWin(`Cofre ${w?'semanal':'diario'} · ${L[i].p}`,'',tx,1)}}else if(!got.includes(i))toast(`Con ${L[i].p} de actividad: ${rTxt(L[i].r)}`);return 1}
-  if(a==='dqall'){if(s.dqc.length>=DQ.length&&!s.dqAll){s.dqAll=true;s.gems+=100;addXP(50);toast('+100 gemas')}return 1}
+  if(a==='dqall'){if(s.dqc.length>=DQ.length&&!s.dqAll){s.dqAll=true;s.gems+=50;addXP(50);toast('+50 gemas')}return 1}
   if(a==='ach'){const A=ACH.find(x=>x.k===d.k),tr=s.ach[A.k]||0;if(tr<4&&achVal(A.k)>=A.t[tr]){s.gems+=ACHR[tr];s.ach[A.k]=tr+1;toast(`+${ACHR[tr]} gemas`)}return 1}
   if(a==='eqpick'){eqPick(d.id,d.sl);return 'keep'}
   if(a==='hero'){heroCard(d.id);return 'keep'}
   if(a==='vest'){vestidor();return 'keep'}
   if(a==='eqbest'){eqBest();toast('Equipo acomodado');return 1}
-  if(a==='iup'){const it=s.inv.find(i=>i.u===+d.u);if(it&&it.l<EQMX&&s.scrap>=upC(it)){s.scrap-=upC(it);it.l++;if(it.l%3===0)eqMile(it);eqDirty()}return 1}
+  if(a==='iup'){const it=s.inv.find(i=>i.u===+d.u);if(it&&it.l<eqTop(it)&&s.scrap>=upC(it)){s.scrap-=upC(it);it.l++;if(it.l%3===0)eqMile(it);eqDirty()}return 1}
   if(a==='iscr'){const it=s.inv.find(i=>i.u===+d.u);if(it&&!it.k&&!ownerOf(it.u)){s.scrap+=scrapVal(it);s.inv=s.inv.filter(i=>i!==it)}return 1}
   if(a==='iscrall'){let g=0;s.inv=s.inv.filter(i=>{if(i.r<=1&&!i.k&&!ownerOf(i.u)){g+=scrapVal(i);return false}return true});toast(g?`+${g} piezas`:'Nada que desarmar');s.scrap+=g;return 1}
   if(a==='gbox'){gbox(+d.n);return 1}
@@ -4606,7 +4610,7 @@ function wvNext(){if(wv.st!==s.stage||wv.w>=wv.n){wv.w=0;wv.st=s.stage}wv.n=wvN(
 function wvClear(){wv.live=false;spawnT=1.6;const g=goldKill()*(2+wv.w);s.gold+=g;addStat('gold',g);
   if(wv.w>=wv.n){const first=s.kills<NEED;s.kills=NEED;if(first)banner('¡OLEADAS SUPERADAS!','#ffd23f',s.auto&&!s.bossFail?'Llega el jefe':'Toca Jefe cuando quieras');spawnT=2.2}}
 function startBoss(){if(mode!=='farm')return;trn();bstReset();mode='boss';if(DGST[s.stage])dgUse(DGST[s.stage]);timer=DGST[s.stage]?DGX.t+DGX.dur.in:ENE.boss.t;foes=[];shots=[];hp=maxHp();
-  if(s.tb&&!KBT)stBuild();else{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1)*(s.tb?CMP.b:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(DGST[s.stage]){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);if(s.tb&&DGM.idle){const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY()}b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6*CMP.n,enemyAtk()*ENE.normal.atk);if(!DGST[s.stage])banner(ch?'¡JEFE DEL CAPÍTULO!':stLabel().toUpperCase(),ch?'#ff9a4d':'#9ff1ff',ch?bossName():s.tb?'Gana antes de la última ronda':'Gana antes de que acabe el tiempo');SFX.play('boss')}}
+  if(s.tb&&!KBT)stBuild();else{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?chH():1)*(s.tb?CMP.b:1);foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});if(DGST[s.stage]){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);if(s.tb&&DGM.idle){const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY()}b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}if(s.tb&&!KBT)tbMin(3,enemyHp()*ENE.normal.hp*1.6*CMP.n,enemyAtk()*ENE.normal.atk);if(!DGST[s.stage])banner(ch?'¡JEFE DEL CAPÍTULO!':stLabel().toUpperCase(),ch?'#ff9a4d':'#9ff1ff',ch?bossName():s.tb?'Gana antes de la última ronda':'Gana antes de que acabe el tiempo');SFX.play('boss')}}
 function startDungeon(k){k=k||'gold';const paid=STV.paid===k;STV.paid=null;if(mode!=='farm'||(!paid&&s.dkeys[k]<1)){if(paid){s.dkeys[k]++;save()}return}trn();bstReset();mode=k==='gold'?'dun':k==='cores'?'vcore':'horde';hold={k:paid?null:k,paid:paid?k:null,txt:k==='gold'?'Mazmorra de oro':k==='cores'?'Bóveda de núcleos':'Horda de gemas'};timer=DUN_T;dunDmg=0;hordeG=0;foes=[];shots=[];hp=maxHp();spawnT=0;
   dunLv=dlv(k);dunFoe=null;if(mode!=='horde'){const vh=dunHp(dunLv)*(mode==='dun'&&!s.tut.d&&s.tut.dg===1&&dunLv===1?.3:1);foes.push({x:W+30,y:H*.6,hp:vh,max:vh,atk:0,spd:30,slow:0,at:9,r:34,boss:true,vault:true,vk:mode==='dun'?'chest':'safe',ph:0});dunFoe=foes[foes.length-1]}setTab(tab);
   toast(mode==='dun'?'Mazmorra de oro · Nivel '+dunLv+': derrota al cofre':mode==='vcore'?'Bóveda de núcleos · Nivel '+dunLv+': derrota a la caja fuerte':'Horda de gemas · Nivel '+dunLv+': aguanta 30 s')}
@@ -4724,7 +4728,7 @@ function stBuild(){if(SCN.sv)scnBack();SCN.on=0;SCN.st='';
   if(!s.tut.d&&s.tut.sc===1&&s.stage===11&&!DFV){const nh=enemyHp()*ENE.normal.hp*1.6*CMP.n*40,na=enemyAtk()*ENE.normal.atk;SCN.on=1;SCN.st='fight';SCN.t=0;
     tbMin(3,nh,na);for(const e of foes)e.tsp=90;banner('¡EMBOSCADA!','#ff6a6a','Enemigos de otro nivel');SFX.play('boss');return}
 const p=stComp(),ch=p[0]==='B',bs=ch||p[0]==='b',nn=(p.match(/n/g)||[]).length,el=p.includes('e'),nh=enemyHp()*ENE.normal.hp*1.6*CMP.n*(1.32-.27*Math.min(1,(s.stage-1)/29)),na=enemyAtk()*ENE.normal.atk;
-  if(bs){const bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:CMP.mb)*CMP.b;foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});
+  if(bs){const bh=enemyHp()*ENE.boss.hp*(ch?chH():CMP.mb)*CMP.b;foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});
     if(DGST[s.stage]){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);if(s.tb&&DGM.idle){const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY()}b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}}
   if(el){const h=nh*CMP.el;if(DGEL[s.stage]&&!DGST[s.stage]){dgUse(DGEL[s.stage]);dgLoad();const he=h*DGX.hp*(s.stage>450?.9:1.2);const dm=DGM.idle,dx=dm?Math.min(W-(dm.fw-dm.ax)*dm.k-4,frontX()+dm.ax*dm.k+4):W-Math.min(115,W*.3);foes.push({x:dx,y:dm?tbBigY():H*.6,hp:he,max:he,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:3,r:48,boss:false,elite:true,ng:1,ph:0,dg:true,dgs:'idle',rt:0,inv:0,arr:1,dct:1,lbl:DGS[DGK].name})}else foes.push({x:W+50,y:H*.6,hp:h,max:h,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:1.5,r:22,boss:false,elite:true,hitT:0,ng:1,ph:Math.random()*6})}
   tbMin(nn,nh*(bs?1:CMPL[nn+(el?1:0)]||1),na);
@@ -5866,7 +5870,7 @@ function ttEnd(win){if(!TTN)return false;if(TTN.done)return true;TTN.done=1;cons
   if(QT){QTT=1;fin();return true}VIC=1;SFX.play(win?'win':'lose');if(!win)banner('DERROTA','#ff5a6e','No gastaste tu intento');setTimeout(fin,win?1900:1300);return true}
 let QTT=0;
 function ttWin(k,lv){const S=ttSt(),D=TTD[k],M=TMD[k];ttTop(k);S.n++;S.w[k]=(S.w[k]||0)+1;const nl=lv>S.b[k]&&lv<TTMXL;S.b[k]=Math.max(S.b[k],lv);if(TTLV[k]===lv&&nl)delete TTLV[k];let t=s.tomo[k],nw=0,up=0;if(!t){t=s.tomo[k]={l:1,p:0,e:1};nw=1}else if(t.l<TTMXL){t.p++;if(t.p>=TMN[t.l]){t.p=0;t.l++;up=1}}
-  const gm=150+50*lv,EL=eqDrop(2,'titan',lv>=3?3:2,1);s.gems+=gm;const lb=libMas(LIBR.tit[0]+LIBR.tit[1]*lv);save();const own=!!s.own[k];
+  const gm=80+30*lv,EL=eqDrop(2,'titan',lv>=3?3:2,1);s.gems+=gm;const lb=libMas(LIBR.tit[0]+LIBR.tit[1]*lv);save();const own=!!s.own[k];
   showModal(`<div class="ttw" style="--tc:${D.c};--tc2:${D.c2}"><div class="ttwh">${nw?'¡TITÁN VENCIDO!':up?'¡TOMO NIVEL '+t.l+'!':'¡TITÁN VENCIDO!'}</div><div class="ttwb"><i></i><img src="a/tomo_${k}.webp" alt=""></div>
     <h2>Tomo de ${D.h}</h2><b class="ttws">${M.n}${t.l>1?' · Nv '+t.l:''}</b><p>${M.d(t.l)}</p>${nw?`<p class="note">${own?'Ya quedó puesto en su ranura de Tomo.':'Consigue a '+D.h+' para poder usarlo.'}</p>`:t.l<TTMXL?tmBar(t):'<p class="note">Ya está al máximo.</p>'}
     <div class="ttwr"><span>+${gm} gemas</span><span>${esI('lib',18)}+${lb} libros</span>${!nw&&!up&&t.l<TTMXL?'<span>+1 página</span>':''}${nl?`<span>Nivel ${lv+1} abierto</span>`:''}${EL.map(it=>`<span class="eqtt">${eqi(it.nm,24)}${it.nm}</span>`).join('')}</div></div>`,[['Salir','ttx'],['Otra vez','tta']],{ttx:()=>ttOpen(''),tta:()=>ttOpen(k)});mbox.dataset.bg='tit'}
@@ -7456,6 +7460,7 @@ function pRewInfo(o){const h=o.hero&&ROSTER.find(r=>r.id===o.hero);
   if(o.gm)return{n:'Gemas',q:'x'+o.gm,c:'#6fe8ff',sub:o.gm+' gemas',d:'Gemas para reclutar héroes y comprar en la tienda.'};
   if(o.goldK)return{n:'Bolsa de oro',q:'x'+o.goldK,c:'#ffd23f',sub:'Oro de '+o.goldK+' enemigos',d:'Oro igual al que dan '+o.goldK+' enemigos de tu etapa actual.'};
   if(o.co)return{n:'Núcleos',q:'x'+o.co,c:'#c9a8ff',sub:o.co+' núcleos',d:'Núcleos para mejorar el laboratorio.'};
+  if(o.lb)return{n:'Libros',q:'x'+o.lb,c:'#9a7af0',sub:o.lb+' libros',d:'Libros de habilidad: suben el básico, la habilidad y la Ultimate.'};
   if(o.sc)return{n:'Piezas',q:'x'+o.sc,c:'#bfc6d6',sub:o.sc+' piezas',d:'Piezas para mejorar tu equipo.'};
   return{n:'Cofre de equipo',q:RAR[o.it].n.slice(0,4),c:RAR[o.it].c,sub:'Equipo '+RAR[o.it].n+' o mejor',d:'Un equipo al azar de rareza '+RAR[o.it].n+' o mejor.'}}
 function pIco(g,o,cx,cy,R,t){g.save();g.lineJoin='round';g.lineWidth=Math.max(1.5,R*.09);g.strokeStyle='#0b0820';
@@ -7463,6 +7468,7 @@ function pIco(g,o,cx,cy,R,t){g.save();g.lineJoin='round';g.lineWidth=Math.max(1.
   if(o.gm){const gr=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);gr.addColorStop(0,'#bff8ff');gr.addColorStop(.5,'#38c8ff');gr.addColorStop(1,'#7a5bff');g.fillStyle=gr;g.beginPath();g.moveTo(cx-R*.75,cy-R*.3);g.lineTo(cx-R*.4,cy-R*.75);g.lineTo(cx+R*.4,cy-R*.75);g.lineTo(cx+R*.75,cy-R*.3);g.lineTo(cx,cy+R*.85);g.closePath();g.fill();g.stroke();g.strokeStyle='#ffffffaa';g.lineWidth=1;g.beginPath();g.moveTo(cx-R*.75,cy-R*.3);g.lineTo(cx+R*.75,cy-R*.3);g.moveTo(cx-R*.25,cy-R*.3);g.lineTo(cx,cy+R*.8);g.lineTo(cx+R*.25,cy-R*.3);g.stroke()}
   else if(o.goldK){for(let k=2;k>=0;k--){const y=cy+R*.45-k*R*.32;g.fillStyle='#b98013';g.beginPath();g.ellipse(cx,y+R*.12,R*.7,R*.28,0,0,7);g.fill();g.stroke();g.fillStyle=k?'#f2c14e':'#ffe27a';g.beginPath();g.ellipse(cx,y,R*.7,R*.28,0,0,7);g.fill();g.stroke()}g.fillStyle='#fff8';g.fillRect(cx-R*.3,cy-R*.24,R*.25,R*.08)}
   else if(o.co){const gr=g.createRadialGradient(cx-R*.25,cy-R*.25,1,cx,cy,R*.75);gr.addColorStop(0,'#fff');gr.addColorStop(.35,'#d9b8ff');gr.addColorStop(1,'#6a3bd8');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R*.7,0,7);g.fill();g.stroke();g.strokeStyle='#e9d8ff';g.lineWidth=1.2;g.beginPath();g.ellipse(cx,cy,R*.95,R*.3,t*.8,0,7);g.stroke()}
+  else if(o.lb){const u=R*1.7/13,x=cx-u*6.5,y=cy-u*6.5,q=(a,b,w,z,c)=>{g.fillStyle=c;g.fillRect(x+a*u,y+b*u,w*u,z*u)};q(1,0,11,13,'#17110a');q(2,1,9,8,'#9a7af0');q(3,2,7,6,'#5f3fc0');q(5,3,3,3,'#ffc93f');q(2,9,9,2,'#fff8e4');q(2,11,9,1,'#5f3fc0')}
   else if(o.sc){g.fillStyle='#bfc6d6';g.beginPath();for(let k=0;k<16;k++){const a=k/16*Math.PI*2,r=k%2?R*.55:R*.78;g.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r)}g.closePath();g.fill();g.stroke();g.fillStyle='#120d2c';g.beginPath();g.arc(cx,cy,R*.22,0,7);g.fill();g.stroke()}
   else if(o.tk){g.save();g.translate(cx,cy);g.rotate(-.2);g.fillStyle='#ff8ae6';g.beginPath();g.moveTo(-R*.85,-R*.45);g.lineTo(R*.85,-R*.45);g.lineTo(R*.85,-R*.15);g.arc(R*.85,0,R*.15,-Math.PI/2,Math.PI/2,true);g.lineTo(R*.85,R*.45);g.lineTo(-R*.85,R*.45);g.lineTo(-R*.85,R*.15);g.arc(-R*.85,0,R*.15,Math.PI/2,-Math.PI/2,true);g.closePath();g.fill();g.stroke();g.setLineDash([2,2]);g.beginPath();g.moveTo(-R*.25,-R*.4);g.lineTo(-R*.25,R*.4);g.stroke();g.setLineDash([]);g.restore()}
   else{const c=RAR[o.it].c;g.fillStyle='#6b4a2e';g.fillRect(cx-R*.8,cy-R*.15,R*1.6,R*.85);g.strokeRect(cx-R*.8,cy-R*.15,R*1.6,R*.85);g.fillStyle=c;g.beginPath();g.moveTo(cx-R*.8,cy-R*.15);g.quadraticCurveTo(cx,cy-R*.95,cx+R*.8,cy-R*.15);g.closePath();g.fill();g.stroke();g.fillStyle='#3a3440';g.fillRect(cx-R*.8,cy+R*.1,R*1.6,R*.14);g.fillStyle=c;g.fillRect(cx-R*.14,cy-R*.05,R*.28,R*.34);g.strokeRect(cx-R*.14,cy-R*.05,R*.28,R*.34)}
@@ -8524,7 +8530,7 @@ const LEC=[
  {k:'l_lab',n:34,ini:()=>{if(s.cores<5){s.cores=5;toast('Pip te regala núcleos')}},L:[lIr('¡Se abrió el Laboratorio! Está en Escuadrón, en las flechas de abajo. Te llevo.',LSQ,'m_lab'),lVe('m_lab','Aquí usas los núcleos. Cada tubo mejora a todas tus heroínas: daño, vida, crítico, rapidez y más.'),lVe('m_lab','Toca un tubo para ver qué hace y échale núcleos. Empieza por Golpe firme y Escudo.')]},
  {k:'l_map',n:41,L:[lIr('¡Se abrió el Mapa!','#fmap','m_map'),lVe('m_map','Cada capítulo es una postal. Toca una etapa para ver quién te espera. Las que ya ganaste se repiten sin premio, para probar equipos.'),lVe('m_map','Cada vez que terminas un capítulo, aquí te espera un premio.')]},
  {k:'l_hist',n:46,L:[lIr('¡Se abrió la Historia! Está en Misiones, en las flechas de abajo. Te llevo.',LMI,'m_story'),lVe('m_story','Cada capítulo del libro tiene 4 tareas. Cúmplelas todas para llevarte su premio grande y pasar la página.')]},
- {k:'l_dif',n:51,L:[lIr('¡Se abrió la dificultad Normal! Repites los capítulos 1 y 2, pero ahora sus enemigos son mucho más fuertes y pagan 50% más. Se elige aquí.','#fdif')]},
+ {k:'l_dif',n:51,L:[lIr('¡Se abrió la dificultad Normal! Repites los capítulos 1 a 5 con enemigos mucho más fuertes. Aquí salen los Libros de habilidad. Se elige aquí.','#fdif')]},
  {k:'l_fus',n:56,L:[lIr('Ya puedes fusionar piezas de equipo. Te llevo al taller.',LSQ,lTal(i=>i.r<4&&eqMat(i).length>1)),lVe('m_tal','Fusionar gasta otras 2 piezas del mismo espacio y rareza. La tuya sube de rareza y conserva su set y su nivel.','#panel [data-nu="tfu"]'),lVe('m_tal','Si una pieza te gusta, ponle candado para no gastarla por error.','#panel .tklk')]},
  {k:'l_hor',n:61,ini:()=>{if(s.dkeys.gems<1)s.dkeys.gems=1},L:[lIr('¡Se abrió la Horda de gemas! Está en Modos.',LMO,'modes'),lVe('modes','Aguanta 30 segundos. Cada enemigo te da gemas y salen piezas del set Gata ninja. Son 3 llaves al día.',lCar('horda'))]},
  {k:'l_fer',n:66,L:[lIr('¡Llegó la Feria nocturna! Está en Regalitos. Te llevo.',LRE,'m_fair'),lVe('m_fair','Tienes un dardo gratis al día. Truena un globo, junta boletos y cámbialos por gemas, núcleos y equipo.')]},
@@ -8550,7 +8556,7 @@ const LEC=[
  {k:'c_rel',on:()=>lTeam().some(relCan),L:[lIr(()=>{const id=lTeam().find(relCan);return'¡'+(id?RD[id].n:'Tu heroína')+' puede abrir una Reliquia! Es un bono para siempre. Abre su ficha y toca Reliquias. Hay una al nivel 20, otra al 40 y otra al 60.'},LSQ,'sq')]},
  {k:'c_skn',on:()=>s.stage>=24&&Object.keys(s.own).some(id=>RD[id]&&SKINA[id]),L:[lIr('Tus heroínas tienen skins. Abre una ficha y toca Skins para probárselas. Cambian cómo se ven y sus efectos, no su fuerza.',LSQ,'sq')]},
  {k:'c_mal',on:()=>s.tower>=8&&unlOk('torre'),L:[lIr('La Torre se puso difícil: hay pisos malditos.',LMO,'m_tower'),lVe('m_tower','Desde el piso 8, uno de cada 5 trae una regla, como que nadie se cura o que no puedes usar la Habilidad. Léela y cambia de equipo si hace falta.'),lVe('m_tower','Cada 50 pisos hay un duelo contra 2 jefes. En el 100, el 200 y el 300 eliges una heroína de premio.')]},
- {k:'c_hard',on:()=>difOk(2)&&unlOk('dif'),L:[lIr('¡Se abrió Difícil! Es el nivel más duro de los capítulos 1 y 2 y paga el doble.','#fdif')]},
+ {k:'c_hard',on:()=>difOk(2)&&unlOk('dif'),L:[lIr('¡Se abrió Difícil! Es el nivel más duro de los capítulos 1 a 5 y da el doble de libros que Normal.','#fdif')]},
  {k:'c_hc',on:()=>s.tower>150,L:[lIr('¡Se abrió la Torre Hardcore!',LMO,'m_tower'),lVe('m_tower','Son 30 pisos de puros jefes con mecánicas nuevas. Los primeros 10 ya están abiertos y los demás se abren al pasar el piso 300. El último regala la skin Luna de Lana.')]},
  {k:'c_tom',on:()=>Object.keys(s.tomo||{}).length>0,L:[lIr('¡Ya tienes un tomo! Está en la ficha de su heroína. En la pelea sale como un botón más en su turno: úsalo cuando más te sirva, porque es una vez por pelea.',LSQ,'sq')]}
 ];
@@ -8642,7 +8648,7 @@ setInterval(tutTick,60);
 
 /* ===== v21: poder, ventana Obtuviste, derrota útil, barra del jefe, sonido, garantía UR e historial ===== */
 var pwr=()=>Math.round(s.team.reduce((a,id)=>a+stDmg(id)*cpSpd(id)/RD[id].rate*haP(id),0)*10);
-var recPow=()=>{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?ENE.chap.hp:1);return Math.round(bh/(ENE.boss.t*.6)*10*Math.min(1,(40/s.stage)**.5))};/* v-bal: del capítulo 5 en adelante los equipos ya traen equipo, reliquias y laboratorio y pegan más de lo que dice su poder */
+var recPow=()=>{const ch=s.stage%10===0,bh=enemyHp()*ENE.boss.hp*(ch?chH():1);return Math.round(bh/(ENE.boss.t*.6)*10*Math.min(1,(40/s.stage)**.5))};/* v-bal: del capítulo 5 en adelante los equipos ya traen equipo, reliquias y laboratorio y pegan más de lo que dice su poder */
 var pwCol=(p,r)=>p>=r?'#7fe08a':p>=r*.7?'#ffd23f':'#ff6a6a';
 var pwD=0,pwT=0,pwUpT=0;
 function pwTick(){const pwEl=document.getElementById('pwv'),pwBox=document.getElementById('pw');if(!pwEl||!pwBox)return;const p=pwr();if(!pwD)pwD=p;
@@ -8661,7 +8667,7 @@ const DKM={dun:'gold',vcore:'cores',horde:'gems'};
 const dlv=k=>(s.dl&&s.dl[k])||1,dunHp=l=>22*12*dunCv()*1.45**(l-1),dunRew=(k,l)=>k==='gold'?goldKill()*20*1.25**(l-1):Math.round(8+2*(l-1));
 let dunLv=1,dunWin=null;
 function dunEnd(k,win){const fr=win?1:Math.max(0,Math.min(1,1-(dunFoe?dunFoe.hp/dunFoe.max:1))),l=dunLv,v=dunRew(k,l)*fr,top=win&&l>=dlv(k);if(!s.dl)s.dl={gold:1,cores:1};if(top)s.dl[k]=l+1;const st=win?(l>=5?3:l>=3?2:1):1,note=(win?'¡Monstruo derrotado! ':'Se acabó el tiempo. ')+'Nivel '+l+(top?' · ¡Desbloqueas el nivel '+(l+1)+'!':'')+(win?'':' · Daño: '+Math.round(fr*100)+'% de su vida');
-  if(k==='gold'){s.gold+=v;s.gems+=win?30:Math.round(30*fr);const EL=win?eqDrop(l>=5?2:1,'dun',l>=8?2:l>=4?1:0,1):[];resWin(win?'Mazmorra superada':'Mazmorra terminada',st,obC(obI(''),'+'+fmt(v)+' oro','',v)+obC(obI('gm'),'+'+(win?30:Math.round(30*fr))+' gemas','',win?30:Math.round(30*fr))+eqObt(EL),resAgain('dun',win),{again:()=>startDungeon('gold')},note)}
+  if(k==='gold'){s.gold+=v;s.gems+=win?15:Math.round(15*fr);const EL=win?eqDrop(l>=5?2:1,'dun',l>=8?2:l>=4?1:0,1):[];resWin(win?'Mazmorra superada':'Mazmorra terminada',st,obC(obI(''),'+'+fmt(v)+' oro','',v)+obC(obI('gm'),'+'+(win?30:Math.round(30*fr))+' gemas','',win?30:Math.round(30*fr))+eqObt(EL),resAgain('dun',win),{again:()=>startDungeon('gold')},note)}
   else{const c=Math.round(v);s.cores+=c;const EL=win?eqDrop(l>=5?2:1,'vcore',l>=8?2:l>=4?1:0,1):[];resWin(win?'Bóveda superada':'Bóveda terminada',st,obC(obI('co'),'+'+c+' núcleos')+eqObt(EL),resAgain('vcore',win),{again:()=>startDungeon('cores')},note)}}
 let dunFoe=null;
 function resAgain(md,win){const k=DKM[md];if(!k)return null;const n=s.dkeys[k]||0,nx=(md==='dun'||md==='vcore'||md==='horde')&&win;return n>0?[['Salir','close'],[(nx?'Siguiente nivel':'Otra vez')+' · 🔑'+n,'again']]:[['Salir','close'],['Sin llaves hoy','close']]}
@@ -8863,8 +8869,8 @@ function twDraw(){if(!twOn('esc'))return;for(const e of foes){if(e.dead||!e.esc|
 /* ---- premios ---- */
 const TWS3=[[100,'UR'],[200,'LR'],[300,'LIM']],TWRN={UR:'una UR',LR:'una LR',LIM:'una Limited'};
 const twPend=()=>TWS3.filter(([n])=>s.tower>n&&!(s.twc||[]).includes(n));
-const twRew=f=>{const o={gm:15};if(f%2)o.co=1;if(f%5===0){o.tn=1;o.eq=1}if(f%10===0){o.tp=1;o.es=10}if(f%50===0&&f<=300)o.fr=f;const z=TWS3.find(q=>q[0]===f);if(z)o.sel=z[1];return o};
-function twWin(){const f=s.tower,o=twRew(f),tg=Math.round(goldKill()*10);s.tower++;s.gems+=o.gm;s.gold+=tg;addXP(10);let x=obC(obI('gm'),'+15 gemas','',o.gm)+obC(obI(''),'+'+fmt(tg)+' oro','',tg);
+const twRew=f=>{const o={gm:10};if(f%2)o.co=1;if(f%5===0){o.tn=1;o.eq=1}if(f%10===0){o.tp=1;o.es=10}if(f%50===0&&f<=300)o.fr=f;const z=TWS3.find(q=>q[0]===f);if(z)o.sel=z[1];return o};
+function twWin(){const f=s.tower,o=twRew(f),tg=Math.round(goldKill()*10);s.tower++;s.gems+=o.gm;s.gold+=tg;addXP(10);let x=obC(obI('gm'),'+'+o.gm+' gemas','',o.gm)+obC(obI(''),'+'+fmt(tg)+' oro','',tg);
   if(o.co){s.cores+=1;x+=obC(obI('co'),'+1 núcleo')}if(o.tn){s.tix.n++;x+=obC(tkIco('n'),'+1 ticket')}if(o.tp){s.tix.p++;x+=obC(tkIco('p'),'+1 dorado')}if(o.es){s.ess=(s.ess||0)+o.es;x+=obC(obI('es'),'+'+o.es+' esencia')}
   if(o.eq||Math.random()<.5)x+=eqObt(eqDrop(1,'tower',o.eq?2:0,!!o.eq));if(o.fr)x+=obC(obI('tr'),'Marco Torre '+f);if(o.sel)x+=obC(obI('sw2'),'Elige '+TWRN[o.sel],'#ffd23f');
   const nr=twRule(s.tower),nt=o.sel?'¡Llegaste al piso '+f+'! Elige a tu heroína.':o.fr?'Tu marco nuevo está en tu perfil.':nr?'Sigue un piso maldito: '+nr.n+'.':'';
@@ -9422,9 +9428,10 @@ const PKQ=[
  {k:'mag',g:'e',n:'Noche de brujas',d:'Morgana (UR) con su set completo',p:4.99,l:[1,'1'],c:'#b49af8',h:'morgana',r:{hero:'morgana',gm:800},eq:['mag',2,2]},
  {k:'ley',g:'e',n:'Leyenda',d:'Elige la Limited que tú quieras',p:14.99,l:[1,'1'],c:'#ffb35a',h:'garra',pick:['lana','brisa','astra','garra','ovillo','brigid'],r:{tp:10},eq:['sam',3,3]},
  {k:'pase',g:'e',n:'Pase premium',d:'Abre la fila premium: Thordis (UR) en el nivel 30',p:4.99,l:[1,'1'],c:'#ffd36a',i:'s-crown',r:{},ps:1},
- {k:'dia',g:'s',n:'Antojo del día',d:'Chiquito y cambia tu día',p:.99,l:[1,'d'],c:'#ffd36a',i:'s-coins',r:{tn:3,co:15,goldK:300}},
+ {k:'dia',g:'s',n:'Antojo del día',d:'Chiquito y cambia tu día',p:.99,l:[1,'d'],c:'#ffd36a',i:'s-coins',r:{tn:3,co:15,goldK:300,lb:10}},
  {k:'tal',g:'s',n:'Caja del Taller',d:'Para mejorar equipo',p:1.99,l:[2,'w'],c:'#9ad0f0',i:'s-gear',r:{co:60,sc:150,it:2}},
- {k:'sem',g:'s',n:'Despensa semanal',d:'Un poco de todo para la semana',p:4.99,l:[1,'w'],c:'#a8e0b0',i:'s-pot',r:{tn:15,tp:2,co:40}},
+ {k:'lib',g:'s',n:'Caja de libros',d:'Para subir habilidades',p:1.99,l:[2,'w'],c:'#c9b4ff',i:'lib',r:{lb:100}},
+ {k:'sem',g:'s',n:'Despensa semanal',d:'Un poco de todo para la semana',p:4.99,l:[1,'w'],c:'#a8e0b0',i:'s-pot',r:{tn:15,tp:2,co:40,lb:50}},
  {k:'lim',g:'s',n:'Limited segura',d:'30 dorados alcanzan para una garantizada',p:12.99,l:[1,'m'],c:'#ff9a8a',h:'astra',r:{tp:30}}];
 /* gemas: la primera compra de cada una da el doble */
 const PKGM=[[300,.99],[620,1.99],[1650,4.99],[3500,9.99],[7500,19.99],[20000,49.99]];
@@ -9432,7 +9439,7 @@ const pkSt=()=>s.shop.pk||(s.shop.pk={}),pkPer=t=>t==='d'?today():t==='w'?'w'+we
 const pkLeft=q=>{if(q.ps)return s.pass.prem?0:1;const x=pkSt()[q.k];return q.l[0]-(x&&x.t===pkPer(q.l[1])?x.n:0)};
 const pkN=n=>n.toLocaleString('en-US');
 const pkPr=p=>p?'$'+p.toFixed(2):'Gratis',pkLim=q=>{const n=pkLeft(q);return n<=0?({1:'Ya es tuyo',d:'Vuelve mañana',w:'Vuelve la otra semana',m:'Vuelve el otro mes'})[q.l[1]]:q.l[1]==='1'?'Solo una vez':`Queda${n>1?'n':''} ${n} ${({d:'hoy',w:'esta semana',m:'este mes'})[q.l[1]]}`};
-const pkRw=(q,z)=>{const r=q.r,o=[];if(q.pick)o.push([ux('s-crown',z),'1 Limited a elegir']);if(r.hero)o.push([npt(r.hero,z+4),RD[r.hero].n+(s.own[r.hero]?' (repetida)':'')]);if(q.eq)o.push([eqi(EQT[q.eq[0]].p[0],z),`Set ${EQT[q.eq[0]].n}, 6 piezas`]);if(r.gm)o.push([ux('s-gem',z),fmt(r.gm)+' gemas']);if(r.tn)o.push([tkIco('n'),r.tn+' tickets']);if(r.tp)o.push([tkIco('p'),r.tp+' dorados']);if(r.co)o.push([ux('s-pot',z),r.co+' núcleos']);if(r.sc)o.push([ux('s-gear',z),r.sc+' piezas']);if(r.goldK)o.push([ux('s-coins',z),fmt(goldKill()*r.goldK)+' oro']);if(r.it!=null)o.push([ux('p-sq',z),'1 equipo '+RAR[r.it].n.toLowerCase()+' o mejor']);return `<div class="pkr">${o.map(x=>`<span>${x[0]}${x[1]}</span>`).join('')}</div>`};
+const pkRw=(q,z)=>{const r=q.r,o=[];if(q.pick)o.push([ux('s-crown',z),'1 Limited a elegir']);if(r.hero)o.push([npt(r.hero,z+4),RD[r.hero].n+(s.own[r.hero]?' (repetida)':'')]);if(q.eq)o.push([eqi(EQT[q.eq[0]].p[0],z),`Set ${EQT[q.eq[0]].n}, 6 piezas`]);if(r.gm)o.push([ux('s-gem',z),fmt(r.gm)+' gemas']);if(r.tn)o.push([tkIco('n'),r.tn+' tickets']);if(r.tp)o.push([tkIco('p'),r.tp+' dorados']);if(r.co)o.push([ux('s-pot',z),r.co+' núcleos']);if(r.sc)o.push([ux('s-gear',z),r.sc+' piezas']);if(r.lb)o.push([esI('lib',z),r.lb+' libros']);if(r.goldK)o.push([ux('s-coins',z),fmt(goldKill()*r.goldK)+' oro']);if(r.it!=null)o.push([ux('p-sq',z),'1 equipo '+RAR[r.it].n.toLowerCase()+' o mejor']);return `<div class="pkr">${o.map(x=>`<span>${x[0]}${x[1]}</span>`).join('')}</div>`};
 function pkGive(q,id,tb){if(q.pick&&!q.pick.includes(id))return;const x=pkSt(),t=pkPer(q.l[1]);if(pkLeft(q)<=0)return;x[q.k]={t,n:(x[q.k]&&x[q.k].t===t?x[q.k].n:0)+1};obtQ=[];if(q.ps){s.pass.prem=true;obPush(ux('s-crown',34),'Fila premium')}grant(q.pick?Object.assign({hero:id},q.r):q.r);
   if(q.eq)EQSL.forEach(sl=>{const it=eqMk(q.eq[0],sl,sl==='w'?q.eq[2]:q.eq[1],0),g=gainItem(it);obPush(eqi(it.nm,34),g?it.nm:it.nm+' → piezas',RAR[it.r].c)});
   save();if(!tb)setTab('m_shop');obtWin(q.n,'')}
@@ -9447,8 +9454,8 @@ const pzTb=v=>`<div class="pztb"><button data-act="sub" data-g="shop" data-k="ge
 const pzRk={LIM:'LIMITED',LR:'LR',UR:'UR',SSR:'SSR'};
 function pkAp(){const L=PKQ.filter(q=>q.g==='e'&&(q.p||pkLeft(q)>0)),S=L.find(q=>q.k===subT.pke)||L.find(q=>pkLeft(q)>0)||L[0],z=Math.max(150,Math.min(300,Math.round(innerHeight*1.1-500)));
   return `<div class="apw" style="--c:${S.c}">${S.h?`<b>${S.pick?'LIMITED A ELEGIR':pzRk[RD[S.h].r]}</b>${uh(S.h,z,Math.round(z*.95))}`:ux(S.i,Math.round(z*.5))}</div><div class="api"><div class="apr"><span><b>${S.n}</b><small>${pkLim(S)}</small></span>${pkBtn(S)}</div>${S.ps?`<div class="pkr"><span>${S.d}</span></div>`:pkRw(S,19)}</div>
-  <div class="apt">${L.map(q=>`<button class="${q===S?'on':''}${pkLeft(q)<=0?' dn':''}" data-nu="pke" data-k="${q.k}" aria-label="${q.n}">${q.h?npt(q.h,46):ux(q.i,46)}${pkLeft(q)<=0?'Listo':pkPr(q.p)}</button>`).join('')}</div>`}
-const pkPq=()=>`<div class="pqb">${['lim','sem','tal','dia'].map(k=>PKQ.find(q=>q.k===k)).map(q=>`<div class="cj${pkLeft(q)<=0?' dn':''}"><div class="cjl">${q.h?uh(q.h,86,78):ux(q.i,66)}<div><b>${q.n}</b><small>${q.d}</small>${pkRw(q,16)}</div><em>${pkLim(q)}</em>${pkBtn(q)}</div></div>`).join('')}</div>`;
+  <div class="apt">${L.map(q=>`<button class="${q===S?'on':''}${pkLeft(q)<=0?' dn':''}" data-nu="pke" data-k="${q.k}" aria-label="${q.n}">${q.h?npt(q.h,46):q.i==='lib'?esI('lib',42):ux(q.i,46)}${pkLeft(q)<=0?'Listo':pkPr(q.p)}</button>`).join('')}</div>`}
+const pkPq=()=>`<div class="pqb">${['lim','sem','tal','dia'].map(k=>PKQ.find(q=>q.k===k)).map(q=>`<div class="cj${pkLeft(q)<=0?' dn':''}"><div class="cjl">${q.h?uh(q.h,86,78):q.i==='lib'?esI('lib',60):ux(q.i,66)}<div><b>${q.n}</b><small>${q.d}</small>${pkRw(q,16)}</div><em>${pkLim(q)}</em>${pkBtn(q)}</div></div>`).join('')}</div>`;
 const pkGa=()=>`<div class="gam"><h4>GARRA DE GEMAS</h4><p>Tú eliges cuántas. Nada sale al azar.</p><div class="gav"><div class="gap">${Array.from({length:60},(_,i)=>`${ux('s-gem',38,`left:${(i%15)*30+(Math.floor(i/15)%2)*12-6}px;top:${74-Math.floor(i/15)*22+(i*7%9)}px;rotate:${(i*37%50)-25}deg`)}`).join('')}</div><div class="gac">${ux('s-gem',46)}</div></div><div class="gab">${PKGM.map(([g,p],i)=>`<div><b>${pkN(g)}</b><small>1ª vez: ${pkN(g*2)}</small>${nb(pkPr(p),`data-nu="pkgm" data-i="${i}"`)}</div>`).join('')}</div></div>`;
 function pkHtml(){const v=subT.pk||'e';return `<div class="nu pz ${({e:'ap',s:'pq',g:'ga'})[v]}">${ncur(nGm(),nGo())}${v==='e'?pkAp():v==='s'?pkPq():pkGa()}${pzTb(v)}</div>`}
 {const o=LAY.m_shop;LAY.m_shop=()=>subT.shop==='off'?pkHtml():o().replace('>Ofertas</button>','>Paquetes</button>')}
@@ -9548,7 +9555,7 @@ LAY.m_inv=()=>{const cnt=r=>s.inv.filter(i=>i.r===r).length,CL=['#8fa3b0','#4f9a
   const L=s.inv.filter(i=>i.r===R).sort((a,b)=>EQSL.indexOf(a.sl)-EQSL.indexOf(b.sl)||EQNM[a.nm].y-EQNM[b.nm].y||b.l-a.l),S=L.find(i=>i.u===NUR.iu)||L[0],o=S&&ownerOf(S.u);
   return `<div class="nu n-inv">${nttl('Casilleros')}${ncur([ux('s-gear',17),fmt(s.scrap)],[ux('p-sq',17),s.inv.length+'/'+EQCAP])}<div class="nlkr"><div class="nlks">${PL.map((n,r)=>`<button class="${r===R?'on':''}" data-nu="lock" data-r="${r}" style="background:${CL[r]}"><i></i><i></i><i></i><b>${n}</b><small>${cnt(r)} ${cnt(r)===1?'pieza':'piezas'}</small><u></u></button>`).join('')}</div>
   <div class="nopn"><div class="nshl">${L.length?L.map(it=>{const w=ownerOf(it.u);return `<button class="${S&&it.u===S.u?'on':''}" data-nu="pieza" data-u="${it.u}" style="--rc:${RAR[it.r].c}" aria-label="${it.nm}, nivel ${it.l}">${eqi(it.nm,48)}${it.l?`<em>+${it.l}</em>`:''}${w?npt(w,26):''}</button>`}).join(''):`<p>Este casillero está vacío. El equipo cae al ganar en la Campaña y en los Modos.</p>`}</div>
-  ${S?`<div class="nfch"><div class="nfcp">${o?npt(o,50):''}<b>${S.nm}</b><span>${EQSN[S.sl]} de ${eqSet(S).n}, nivel ${S.l} de ${EQMX}</span><span>${effTxt(S)}${S.s.length?'. '+eqSub(S):''}</span></div><div class="nfcb">${nb(o?'Cambiar de dueña':'Dársela',`data-nu="dar" data-u="${S.u}"`,'s')}${o?nb('Al taller',`data-nu="altal" data-u="${S.u}"`,'s c'):nb(S.k?'Con candado':`Desarmar +${scrapVal(S)}`,`data-act="iscr" data-u="${S.u}" ${S.k?'disabled':''}`,'s c')}</div></div>`:''}</div><i class="ndor" style="background:${CL[R]}"></i></div>
+  ${S?`<div class="nfch"><div class="nfcp">${o?npt(o,50):''}<b>${S.nm}</b><span>${EQSN[S.sl]} de ${eqSet(S).n}, nivel ${S.l} de ${eqTop(S)}</span><span>${effTxt(S)}${S.s.length?'. '+eqSub(S):''}</span></div><div class="nfcb">${nb(o?'Cambiar de dueña':'Dársela',`data-nu="dar" data-u="${S.u}"`,'s')}${o?nb('Al taller',`data-nu="altal" data-u="${S.u}"`,'s c'):nb(S.k?'Con candado':`Desarmar +${scrapVal(S)}`,`data-act="iscr" data-u="${S.u}" ${S.k?'disabled':''}`,'s c')}</div></div>`:''}</div><i class="ndor" style="background:${CL[R]}"></i></div>
   <div class="ninf">${nb('Desarmar comunes y raros','data-act="iscrall"','c')}${nb('Equipar lo mejor','data-act="eqbest"')}</div></div>`};
 NUA.lock=d=>{NUR.lk=+d.r;NUR.iu=null;setTab('m_inv')};NUA.pieza=d=>{NUR.iu=+d.u;const y=document.querySelector('.nshl').scrollTop;setTab('m_inv');document.querySelector('.nshl').scrollTop=y};
 NUA.altal=d=>{const it=s.inv.find(i=>i.u===+d.u),o=it&&ownerOf(it.u);if(o)talOpen(o,it.sl)};
@@ -9586,9 +9593,9 @@ LAY.m_tal=()=>{let id=TAL.id;if(!id||!s.own[id]||!ART[id])id=TAL.id=s.team.find(
   let S=TAL.u!=null?s.inv.find(i=>i.u===TAL.u&&i.sl===sl):null;if(!S){TAL.u=null;S=on}const mine=S&&S===on,ow=S&&ownerOf(S.u),T=talL(),Z=eqSets(id);
   const gan=q=>{const it=eqIt(id,q);return `<button class="tkgn${q===sl?' on':''}${eqBetter(id,q)?' dot':''}" data-nu="tsl" data-sl="${q}" style="--rc:${it?RAR[it.r].c:'#8a6a3c'}" aria-label="${EQSN[q]}${it?': '+it.nm:' vacío'}"><i></i><span>${it?eqi(it.nm,48):'<u>+</u>'}</span><em>${it?'+'+it.l:EQSN[q]}</em></button>`};
   const cmp=()=>{if(!S||mine)return '';const[d,h]=talDif(id,S),f=(v,n)=>Math.abs(v)<.5?'':`<b class="${v>0?'u':'d'}">${n} ${v>0?'+':'−'}${fmt(Math.abs(v))}</b>`;const t=f(d,'Daño')+f(h,'Vida');const g=val(S)-v0;return `<div class="tkcm">${t||'<b>Mismo daño y vida</b>'}<small>${g>.01?(d<-.5?'Pega un poco menos, pero en total le conviene':'Le queda mejor que la que trae'):g<-.01?'La que trae le queda mejor':'Casi igual a la que trae'}</small></div>`};
-  const rows=()=>{const k=eqMK(S),nx=S.l<EQMX?eq1(eqMV(S,S.l+1)):null;return `<p class="m"><span>${EQK[k]}</span><b>${eq1(eqMV(S))}%${nx!=null?` <i>→ ${nx}%</i>`:''}</b></p>`+S.s.map((q,i)=>`<p class="${TAL.nw===S.u+':'+q[0]?'nw':''}"><span>${EQKS[q[0]]}${q[1]>1?` <u>${'▲'.repeat(Math.min(5,q[1]-1))}</u>`:''}</span><b>${eq1(q[2])}%</b></p>`).join('')};
-  const c=S&&upC(S),mx=S&&S.l>=EQMX,ms=S?(Math.floor(S.l/3)+1)*3:0,z=S&&eqSet(S),zk=S&&EQNM[S.nm].k,nm=S&&(eqTot(id).cnt[zk]||0);
-  const card=S?`<div class="tkcd"><div class="tkch"><span class="tkbg" style="--rc:${RAR[S.r].c}">${eqi(S.nm,48)}</span><div><strong>${S.nm}</strong><small style="color:${EQTC2[S.r]}">${RAR[S.r].n}, set ${z.n}</small>${nbar(S.l/EQMX*100,'#f0a81c')}<small>Nivel ${S.l} de ${EQMX}${mx?'':`. Al ${ms} ${S.s.length<4?'gana un atributo':'mejora un atributo'}`}</small></div><button class="tklk${S.k?' on':''}" data-nu="tlk" aria-label="${S.k?'Quitar candado':'Poner candado'}"></button></div>
+  const rows=()=>{const k=eqMK(S),nx=S.l<eqTop(S)?eq1(eqMV(S,S.l+1)):null;return `<p class="m"><span>${EQK[k]}</span><b>${eq1(eqMV(S))}%${nx!=null?` <i>→ ${nx}%</i>`:''}</b></p>`+S.s.map((q,i)=>`<p class="${TAL.nw===S.u+':'+q[0]?'nw':''}"><span>${EQKS[q[0]]}${q[1]>1?` <u>${'▲'.repeat(Math.min(5,q[1]-1))}</u>`:''}</span><b>${eq1(q[2])}%</b></p>`).join('')};
+  const c=S&&upC(S),mx=S&&S.l>=eqTop(S),ms=S?(Math.floor(S.l/3)+1)*3:0,z=S&&eqSet(S),zk=S&&EQNM[S.nm].k,nm=S&&(eqTot(id).cnt[zk]||0);
+  const card=S?`<div class="tkcd"><div class="tkch"><span class="tkbg" style="--rc:${RAR[S.r].c}">${eqi(S.nm,48)}</span><div><strong>${S.nm}</strong><small style="color:${EQTC2[S.r]}">${RAR[S.r].n}, set ${z.n}</small>${nbar(S.l/eqTop(S)*100,'#f0a81c')}<small>Nivel ${S.l} de ${eqTop(S)}${mx||ms>eqTop(S)?'':`. Al ${ms} ${S.s.length<4?'gana un atributo':'mejora un atributo'}`}</small></div><button class="tklk${S.k?' on':''}" data-nu="tlk" aria-label="${S.k?'Quitar candado':'Poner candado'}"></button></div>
     <div class="tkat">${rows()}</div>${cmp()}<div class="tkbt">${mine?nb('Quitar','data-nu="tqt"','s c'):nb(ow?'Quitársela a '+RD[ow].n:'Poner','data-nu="tpo"','s g'+(tutEqIt(S)?' tpul':''))}${mine||ow?'':nb(`Desarmar +${scrapVal(S)}`,`data-nu="tds" ${S.k?'disabled':''}`,'s c')}</div></div>`
    :`<div class="tkcd va"><strong>${EQSN[sl]}</strong><p>${FR.length?'Toca una pieza de abajo para verla y ponérsela.':'Todavía no tienes piezas de este tipo. Caen al ganar en la Campaña y en los Modos.'}</p></div>`;
   return `<div class="nu n-tal">${nttl('El taller')}${ncur([ux('s-gear',17),fmt(s.scrap)],[ux('s-pot',17),fmt(s.cores)])}
@@ -9608,7 +9615,7 @@ NUA.tqt=()=>{const id=TAL.id;if(s.eq[id])delete s.eq[id][TAL.sl];eqDirty();EQBC=
 NUA.tlk=()=>{const it=talS();if(!it)return;if(it.k)delete it.k;else it.k=1;save();toast(it.k?'Con candado: no se desarma ni se fusiona':'Sin candado');talRe()};
 NUA.tds=()=>{const it=talS();if(!it||it.k||ownerOf(it.u))return;const go=()=>{s.scrap+=scrapVal(it);s.inv=s.inv.filter(i=>i!==it);TAL.u=null;eqDirty();save();toast(`+${scrapVal(it)} piezas`);setTab('m_tal')};if(it.r<3&&it.l<6)return go();showModal(`<div class="nlst"><h2>¿Desarmar?</h2><p class="nld">${it.nm} ${RAR[it.r].n} +${it.l}. Te da ${scrapVal(it)} piezas y no se puede recuperar.</p></div>`,[['Cancelar','close'],['Desarmar','si']],{si:go})};
 NUA.tbs=()=>{const id=TAL.id;if(eqBest1(id)){SFX.play('equip');save();const z=eqSets(id);toast('Equipo puesto'+(z.length?': '+z.map(([k,n])=>EQT[k].n+' '+n+'/6').join(' y '):''))}else toast('Ya trae lo mejor que tienes');TAL.u=null;setTab('m_tal')};
-NUA.tup=()=>{const it=talS();if(!it||it.l>=EQMX||s.scrap<upC(it))return;s.scrap-=upC(it);it.l++;TAL.nw=null;if(it.l%3===0){const [k,n]=eqMile(it),q=it.s.find(v=>v[0]===k);TAL.nw=it.u+':'+k;SFX.play('star');toast(n?`¡Atributo nuevo! ${EQK[k]} +${eq1(q[2])}%`:`¡Subió ${EQK[k]}! Ahora +${eq1(q[2])}%`)}else SFX.play('lvl');eqDirty();EQBC={};save();talRe();const b=document.querySelector('.tkbg');if(b)b.classList.add('pop')};
+NUA.tup=()=>{const it=talS();if(!it||it.l>=eqTop(it)||s.scrap<upC(it))return;s.scrap-=upC(it);it.l++;TAL.nw=null;if(it.l%3===0){const [k,n]=eqMile(it),q=it.s.find(v=>v[0]===k);TAL.nw=it.u+':'+k;SFX.play('star');toast(n?`¡Atributo nuevo! ${EQK[k]} +${eq1(q[2])}%`:`¡Subió ${EQK[k]}! Ahora +${eq1(q[2])}%`)}else SFX.play('lvl');eqDirty();EQBC={};save();talRe();const b=document.querySelector('.tkbg');if(b)b.classList.add('pop')};
 /* fusionar: esta pieza más otras 2 del mismo espacio y rareza. Conserva nombre, set, nivel y atributos, que suben con la rareza */
 const eqMat=it=>s.inv.filter(i=>i!==it&&i.sl===it.sl&&i.r===it.r&&!i.k&&!ownerOf(i.u)).sort((a,b)=>a.l-b.l||eqInv(a)-eqInv(b));
 NUA.tfu=()=>{const it=talS();if(!it||it.r>3)return;const M=eqMat(it).slice(0,2),rf=Math.round(M.reduce((a,i)=>a+eqInv(i),0)*.6);
@@ -9844,7 +9851,7 @@ function crHero(i){const id=s.team[i],f=feet(i),a=ART[id],S=hs(id);if(!a||!CAPM&
 const CRR=15,CRCH=3,CRHEAL=.4,CRHK=5.5,
  /* por etapa: poder que pide, vida de los clones, cuánto pegan y emblemas. Cofres en 3, 6, 9 y 10 */
  CRPQ=[.5,.54,.58,.62,.72,.68,.73,.78,.84,1],CRV=[.31,.37,.48,.53,.81,.64,.73,.81,.9,1.37],CRA=[.036,.04,.045,.049,.059,.054,.059,.065,.07,.081],CREM=[8,8,10,10,18,12,12,14,14,30],
- CRCF={3:{em:15,gm:20},6:{em:20,gm:30},9:{em:25,gm:40},10:{em:0,gm:100}},CRCPS={5:1,10:1},
+ CRCF={3:{em:15,gm:15},6:{em:20,gm:20},9:{em:25,gm:25},10:{em:0,gm:70}},CRCPS={5:1,10:1},
  CRNE={UR:6,LR:9,LIM:12,PLUS:16},CRPR={UR:100,LR:200,LIM:320,PLUS:440},CRWK={UR:4,LR:3,LIM:2,PLUS:2},CRPK=1,
  /* mapas de los capítulos (arte: cruzada_kit/mapas.py): i campamento, p etapas, c cofres, b fondo de pelea, v por dónde camina */
  CRMP=[{n:'El valle',i:[70,436],p:[[46,362],[114,374],[186,358],[172,296],[100,304],[34,276],[56,214],[128,222],[196,190],[120,134]],c:{3:[222,346],6:[62,262],9:[222,176]},b:[24,24,24,25,25,25,34,34,34,39],v:{4:[208,336]}},{n:'Las islas',i:[120,432],p:[[48,372],[124,362],[196,338],[152,292],[66,296],[38,238],[112,226],[194,232],[176,168],[98,140]],c:{3:[222,350],6:[16,226],9:[200,160]},b:[59,59,59,57,57,33,33,45,45,39]},{n:'El valle nevado',i:[170,436],p:[[194,362],[126,374],[54,358],[68,296],[140,304],[206,276],[184,214],[112,222],[44,190],[120,134]],c:{3:[18,346],6:[178,262],9:[18,176]},b:[33,33,33,33,25,33,35,35,35,39],v:{4:[32,336]}},{n:'Las islas de noche',i:[120,432],p:[[192,372],[116,362],[44,338],[88,292],[174,296],[202,238],[128,226],[46,232],[64,168],[142,140]],c:{3:[18,350],6:[224,226],9:[40,160]},b:[54,54,54,58,58,42,42,41,41,60]}];
@@ -10761,7 +10768,7 @@ const mpR=()=>{const b=Math.max(0,...Object.values(mzS().b));return b>=10?[3,.5]
 function mpOpen(bk){MPQ.bk=bk||'';if(bk==='m_mus')MPQ.k=mzK();if(bk==='m_tal'&&TAL.sl)MPQ.x=EQSL.indexOf(TAL.sl);MPQ.m='';modal.classList.remove('show');sheet.classList.add('open');setTab('m_ped');$('#panel').scrollTop=0}
 const mpMn=()=>{const sl=EQSL[MPQ.x];return sl==='w'?['atk']:sl==='h'?['hp']:EQT[MPQ.k].p[MPQ.x]==='Bufanda'?['reg']:eqMn(sl)};
 NU.m_ped={};
-LAY.m_ped=()=>{const S=mzS(),M=mpMn();if(!M.includes(MPQ.m))MPQ.m=M[0];const nm=EQT[MPQ.k].p[MPQ.x],[r,q]=mpR(),v=eq1(eqMV(Object.assign({sl:EQSL[MPQ.x],r,l:EQMX,nm,s:[]},EQMN[EQSL[MPQ.x]]?{m:MPQ.m}:{})));
+LAY.m_ped=()=>{const S=mzS(),M=mpMn();if(!M.includes(MPQ.m))MPQ.m=M[0];const nm=EQT[MPQ.k].p[MPQ.x],[r,q]=mpR(),v=eq1(eqMV(Object.assign({sl:EQSL[MPQ.x],r,l:eqTop({r}),nm,s:[]},EQMN[EQSL[MPQ.x]]?{m:MPQ.m}:{})));
   return `<div class="nu n-ped">${nttl('Mandar a hacer')}${ncur([ux('s-star',16),S.pd+(S.pd===1?' pedido':' pedidos')])}
   <div class="mpbx"><b>1. ¿De qué set?</b><div class="mpg s">${MZK.map(k=>`<button class="${k===MPQ.k?'on':''}" data-nu="mpk" data-k="${k}" style="--c:${EQT[k].c}">${eqi(EQT[k].p[1],36)}<small>${EQT[k].n.replace('Gata ninja','Ninja')}</small></button>`).join('')}</div></div>
   <div class="mpbx"><b>2. ¿Qué pieza?</b><div class="mpg p">${EQSL.map((sl,x)=>`<button class="${x===MPQ.x?'on':''}" data-nu="mpx" data-x="${x}" aria-label="${EQSN[sl]}">${eqi(EQT[MPQ.k].p[x],36)}</button>`).join('')}</div></div>
@@ -10787,7 +10794,7 @@ const LIB=[
  {k:'apz',n:'Autopasar y minimizar',u:'apz',l:'l_apz',p:['Autopasar se enciende en la batalla. Al ganar, empieza sola la siguiente etapa, y se detiene cuando pierdes.','La flechita de arriba minimiza la batalla: sigue peleando mientras subes niveles, reclutas o cobras premios. Al terminar, en el inicio sale si ganaste o perdiste.','Tu equipo no se puede cambiar a media pelea. Deja el juego abierto en la pantalla: si lo cierras o cambias de app, la pelea se pausa.']},
  {k:'estados',n:'Estados',p:['Desde el capítulo 20 los enemigos también ponen efectos: veneno, quemadura, lentitud, defensa rota, silencio y más. Los jefes traen los suyos.','Contra eso sirven las heroínas que limpian o dan inmunidad, y el equipo con Resistencia a efectos.','Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
  {k:'jefes',n:'Jefes',p:['Hay jefe en la etapa 5 y en la 10 de cada capítulo. El de la 10 es mucho más fuerte.','Si pierdes, no se gasta nada. Sube de nivel, mejora el equipo o cambia a una heroína y vuelve.','Compara tu poder con el recomendado antes de empezar: en verde vas bien.']},
- {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 y 2 con enemigos mucho más fuertes: en Normal pelean como en el capítulo 5 al 7, y en Difícil como en el 10 al 12.','Normal paga 50% más y Difícil paga el doble. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
+ {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 a 5 con enemigos mucho más fuertes: en Normal pelean como en el capítulo 5 al 10, y en Difícil como en el 10 al 15.','Dan Libros de habilidad: 4 por etapa en Normal y 8 en Difícil, y más con cada jefe de capítulo. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
  {k:'mapa',n:'Mapa',u:'map',t:['m_map'],l:'l_map',p:['Son 60 capítulos de 10 etapas. Toca una etapa para ver quién te espera.','Al terminar un capítulo cobras un premio aquí. Las etapas ganadas se repiten sin premio, para probar equipos.','Al terminar el capítulo 40 eliges una UR, en el 50 una LR y en el 60 una Limited.']},
  {k:'offline',n:'Saco de botín',p:['El saco del inicio se llena solo, juegues o no, hasta 8 horas. Junta oro, y después también piezas, equipo y núcleos.','Tócalo para ver cuánto llevas y recogerlo. Mientras más lejos y más fuerte vayas, más oro junta.']}]],
 ['Tus heroínas',[

@@ -38,7 +38,7 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
   // niveles parejos
   for(let q=0;q<900;q++){let b=null;for(const id of s.team)if(s.own[id].l<E('lvCap')(id)&&(!b||s.own[id].l<s.own[b].l))b=id;if(!b)break;const c=E('lvCost')(b);if(s.gold<c)break;s.gold-=c;s.own[b].l++;E('addStat')('ups')}
   // equipo, reliquias, laboratorio
-  if(s.stage>=7){E('eqBest')();act('iscrall');for(let q=0;q<80;q++){const L=s.team.flatMap(id=>E('EQSL').map(z=>E('eqIt')(id,z))).filter(i=>i&&i.l<15).sort((a,b)=>E('upC')(a)-E('upC')(b));const it=L.find(i=>s.scrap>=E('upC')(i));if(!it)break;{s.scrap-=E('upC')(it);it.l++;if(it.l%3===0)E('eqMile')(it);E('eqDirty')()}}}
+  if(s.stage>=7){E('eqBest')();act('iscrall');for(let q=0;q<80;q++){const L=s.team.flatMap(id=>E('EQSL').map(z=>E('eqIt')(id,z))).filter(i=>i&&i.l<E("eqTop")(i)).sort((a,b)=>E('upC')(a)-E('upC')(b));const it=L.find(i=>s.scrap>=E('upC')(i));if(!it)break;{s.scrap-=E('upC')(it);it.l++;if(it.l%3===0)E('eqMile')(it);E('eqDirty')()}}}
   s.rel=s.rel||{};for(const id of s.team)if(E('relHas')(id)){const a=(s.rel[id]||[]).slice();E('RELL').forEach((L,i)=>{if(s.own[id].l>=L)a[i]=1});s.rel[id]=a}
   if(E('unlOk')('m_lab'))for(let q=0;q<40;q++){const L=['atk','sk','cr','hp','boss','ult','spd'].map(k=>[k,E('labC')(k),E('LAB').find(x=>x.k===k).max]).filter(x=>!x[2]||s.lab[x[0]]<x[2]).sort((a,b)=>a[1]-b[1]);if(!L.length||s.cores<L[0][1])break;act('lab',{k:L[0][0]})}};
  B.day=async(maxF,off)=>{const o={f:0};window.__off+=864e5;E('newDay()');if(s.wk!==E('weekId()'))E('newWeek()');B.n=0;
