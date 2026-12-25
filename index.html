@@ -10221,7 +10221,23 @@ function krFinD(n){const c=krQe('#krfc');if(!c)return;const w=c.clientWidth,h=c.
 if(KRON){UNL.corona=36;UNLN[36]='La Corona';STMK.splice(1,0,'corona');STMC.corona=['#ffd23f','#c8232c','#4a1420'];STB.corona={n:'La Corona',act:'go',t:'m_cor',sub:()=>'Lugar '+krPos(krS())};LECU.l_cor='corona';
   LEC.splice(LEC.findIndex(q=>q.k==='l_map'),0,{k:'l_cor',n:36,L:[lIr('¡Se abrió La Corona! 8 capitanas entran y solo una sale coronada.',LMO,'m_cor'),lVe('m_cor','Aquí no cuenta tu nivel: todas empiezan igual. Compras heroínas, las acomodas en el tablero y pelean solas.','#panel [data-nu="krgo"]'),lVe('m_cor','La corona que ganes la lleva tu heroína en todo el juego. Y la de este mes solo se gana este mes.','#panel .krms')]});
   TIT.push({id:'coronada',n:'Coronada',d:'Queda en primer lugar en La Corona',b:{gold:.05},ok:()=>!!(s.cor&&s.cor.w1>0)},{id:'sangrereal',n:'De sangre real',d:'Gana la Corona de Rubí',b:{hp:.05},ok:()=>!!(s.cor&&s.cor.mx>=KRLG[4][1])},{id:'reinatab',n:'Reina del tablero',d:'Llega al primer lugar de la Tabla en La Corona',b:{atk:.05},ok:()=>!!(s.cor&&s.cor.q)});Object.assign(TCOL,{coronada:'#ffd23f',sangrereal:'#ff5a4a',reinatab:'#fff0a8'})}
-requestAnimationFrame(krPan);/*<KR*/
+requestAnimationFrame(krPan);
+/* solo en la versión oculta de prueba: órdenes por la dirección (#krx:orden) */
+{const f=()=>{const h=decodeURIComponent(location.hash);if(!/^#krx:/.test(h))return;for(const o of h.slice(5).split('/')){const[a,b,c]=o.split('-');
+  if(a==='z'){s.tut.d=1;for(const q of LEC)s.tut.tp[q.k]=1;s.stage=Math.max(s.stage,60);s.eqNews=2;'pip nori kiko rider mary cipria lubu kagura sora mika centella ovillo atena rin tama yuzu brasa flora'.split(' ').forEach(i=>{if(!s.own[i])s.own[i]={l:20,c:0,p:0}});s.team=['rider','mary','kiko'];buildSkills();save();sheet.classList.add('open');setTab('modes')}
+  if(a==='t'){sheet.classList.add('open');subT.cor=b||'';setTab(c||'m_cor')}
+  if(a==='lec'){delete s.tut.tp.l_cor;save()}
+  if(a==='f'){const c0=krS();c0.f=+b;c0.mx=Math.max(c0.mx,+b);c0.pr=krLi(c0.mx);save()}
+  if(a==='w'){krS().w={id:b,k:c};s.lobH=b;save()}
+  if(a==='m'){krS().ms[krMk()]={n:+b};save()}
+  if(a==='ir')krJugar();
+  if(a==='ia'){const m=KV.m,p=m.pl[0];p.q=.9;p.st=0;krAI(m,p);save();krRe()}
+  if(a==='pe')krPelear();
+  if(a==='v'){krS().sp=+b;save()}
+  if(a==='tes'){krTes(KV.m);save();krTeso()}
+  if(a==='gana'){const m=KV.m;m.pl.forEach((p,i)=>{if(i){p.pl=9-i;p.hp=0}});m.pl[0].pl=1;krPremio(m);krFinV()}
+  if(a==='x'){krCierra();sheet.classList.remove('open')}
+  if(a==='b'){prepOpen();prepGo()}}};window.addEventListener('hashchange',()=>{try{f()}catch(e){toast(e.message)}});setTimeout(()=>{try{f()}catch(e){toast(e.message)}},6000)}/*<KR*/
 /* ===== LIBRETA DE PIP: todo el juego explicado. Se abre en Ajustes o con el ? de cada pantalla =====
    k clave · n nombre · u candado de UNL · t pantallas donde el ? abre esta página · l lección que se puede repetir · p párrafos */
 const LIB=[
