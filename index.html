@@ -8952,17 +8952,17 @@ const xmLeft=()=>{const y=xmYr();if(!y)return 'Terminó';const h=Math.max(0,Math
 function xmSt(){let x=s.xm;const y=xmYr();
  if(!x){x=s.xm={y:0,es:0,sk:[],d:'',c:[],g:[],b:{},p:{},py:{}};for(const h of XMS)if(s.skn&&s.skn[h]==='navi')x.sk.push(h)}   /* quien ya la traía puesta se la queda */
  if(y&&x.y!==y){Object.assign(x,{y,es:0,d:'',c:[],g:[],p:{},py:{},b:{}});for(const k of['kills','bosses','duns','ups'])x.b[k]=s.st[k]||0}
- if(x.d!==today()){x.d=today();x.c=[];x.w=0}return x}
-function xmAdd(k,n){if(!xmOn())return;const x=xmSt();x.p[k]=(x.p[k]||0)+(n||1);if(k==='xw')x.w=(x.w||0)+(n||1)}
+ if(x.d!==today()){x.d=today();x.c=[];x.w=0;x.sr=0}return x}
+function xmAdd(k,n){if(!xmOn())return;const x=xmSt();x.p[k]=(x.p[k]||0)+(n||1);if(k==='xw')x.w=(x.w||0)+(n||1);if(k==='xsr')x.sr=(x.sr||0)+(n||1)}
 const xmGot=h=>xmSt().sk.includes(h),xmHas=h=>!!s.adm||xmGot(h);
 /* k = clave de la misión, c = contador que lee. Hoy suma 75 y todo el evento 1,200.
-   xw = peleas ganadas (Campaña, Torre, Titanes, Cruzada, Mazmorra y Bóveda; repetir etapas no cuenta), xt = pisos de Torre, xti = titanes, xsk = etapas con skin navideña */
+   xw = peleas ganadas (Campaña, Torre, Titanes, Cruzada, Museo, Mazmorra y Bóveda; repetir etapas no cuenta), xt = pisos de Torre, xti = titanes, xsk = etapas con skin navideña */
 const XMD=[{k:'xin',n:'Entra al evento',g:1,e:5},{k:'xw',n:'Gana 10 peleas',g:10,e:20},{k:'kills',n:'Derrota 100 enemigos',g:100,e:15},{k:'duns',get n(){return unlOk('mazmorra')?'Juega 3 mazmorras':'Gana 3 etapas'},g:3,e:20},{k:'ups',n:'Sube 10 niveles',g:10,e:15}];
 const XMG=[{k:'xwel',n:'Regalo de bienvenida',g:1,e:40},{k:'xk1',c:'kills',n:'Derrota 500 enemigos',g:500,e:80},{k:'xk2',c:'kills',n:'Derrota 1,500 enemigos',g:1500,e:200},{k:'xw1',c:'xw',n:'Gana 50 peleas',g:50,e:80},{k:'xw2',c:'xw',n:'Gana 150 peleas',g:150,e:220},
  {k:'xd1',c:'duns',get n(){return unlOk('mazmorra')?'Juega 40 mazmorras':'Gana 40 etapas'},g:40,e:120},{k:'xu1',c:'ups',n:'Sube 100 niveles',g:100,e:100},{k:'xt',n:'Pasa 20 pisos de la Torre',g:20,e:120},{k:'xti',n:'Vence a 8 titanes',g:8,e:120},{k:'xsk',n:'Gana 40 etapas con una skin de Navidad puesta',g:40,e:120}];
 const XMP=[{k:'tp',n:'Ticket dorado',d:'Para el banner Limitada',e:80,lim:5,r:{tp:1}},{k:'gm',n:'150 gemas',d:'Para reclutar',e:40,lim:5,r:{gm:150}}];
 Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄',xw:'👑',xw1:'👑',xw2:'👑',xk1:'⚔️',xk2:'⚔️',xd1:'🏰',xu1:'⬆️',xt:'🗼',xti:'👹'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Pixel';
-const xmV=(q,big)=>{const x=xmSt();if(q.k==='xin'||q.k==='xwel')return 1;const c=q.c||q.k,v=big&&/^x/.test(c)?x.p[c]||0:c==='xw'?x.w||0:big?(s.st[c]||0)-(x.b[c]||0):s.day===today()?s.dq[q.k]||0:0;return Math.max(0,Math.min(q.g,v))};
+const xmV=(q,big)=>{const x=xmSt();if(q.k==='xin'||q.k==='xwel')return 1;const c=q.c||q.k,v=big&&/^x/.test(c)?x.p[c]||0:c==='xw'?x.w||0:big?(s.st[c]||0)-(x.b[c]||0):s.day===today()?s.dq[q.k]||0:0,sr=c==='duns'?(big?x.p.xsr:x.sr)||0:0;return Math.max(0,Math.min(q.g,v-sr))};
 const xmCan=(q,big)=>xmV(q,big)>=q.g&&!xmSt()[big?'g':'c'].includes(q.k);
 const xmRdy=()=>XMD.filter(q=>xmCan(q,0)).length+XMG.filter(q=>xmCan(q,1)).length;
 const xmBuy=()=>xmSt().es>=xmC()&&XMS.some(h=>!xmGot(h)),xmDot=()=>xmOpen()&&(xmRdy()>0||xmBuy());
@@ -10509,7 +10509,7 @@ function mzEnd(win){if(!MUB)return false;if(MUB.done)return true;MUB.done=1;cons
 const mzRol=lv=>{const w=MZR[lv-1];let x=Math.random()*100,r=0;while(r<4&&x>=w[r]){x-=w[r];r++}return r};
 function mzDrop(k,lv){const o=[],n=MZN+(Math.random()<eqLootP()?1:0);for(let i=0;i<n;i++)o.push(eqMk(k,rnd(EQSL),mzRol(lv),0));return o}
 /* cobra n vueltas: piezas, reciclaje solo y avance del pedido */
-function mzWin(k,lv,n,pe){const S=mzS(),b0=S.b[k]||0,nl=pe&&lv>b0;n=Math.min(n,S.v);if(n<1)return;S.v-=n;S.w[k]=(S.w[k]||0)+n;if(nl)S.b[k]=lv;let L=[],sc=0,lle=0;
+function mzWin(k,lv,n,pe){const S=mzS(),b0=S.b[k]||0,nl=pe&&lv>b0;n=Math.min(n,S.v);if(n<1)return;if(pe)xmAdd('xw');else xmAdd('xsr',n);/* Navidad: pelear cuenta como pelea ganada; repetir sin pelear no cuenta como mazmorra */S.v-=n;S.w[k]=(S.w[k]||0)+n;if(nl)S.b[k]=lv;let L=[],sc=0,lle=0;
   for(let i=0;i<n;i++){addStat('duns');addXP(8);L.push(...mzDrop(k,lv))}
   for(const it of L){if(it.r<S.rc){it.rec=1;sc+=scrapVal(it)}else if(s.inv.length>=EQCAP){it.rec=1;lle=1;sc+=scrapVal(it)}else{s.inv.push(it);it.nw=1}}
   s.scrap+=sc;eqDirty();S.pp+=n;let pd=0;while(S.pp>=MZP){S.pp-=MZP;S.pd++;pd++}if(nl)MZQ.lv[k]=lv;save();
