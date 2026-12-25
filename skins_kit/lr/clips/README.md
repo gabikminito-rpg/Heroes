@@ -7,3 +7,4 @@
 - Pixie, Sakura, Solenne y Victoria (`lupa`): clips 1000112062 a 1000112077, mismo proceso. `N4` pasa los brillos verdosos a su color; en el reposo de Sakura los pies quedan fijos.
 - Perla y Marea salieron del juego (24-dic-2026). Sus casillas en `mini_l`/`mini_o` quedan vacias para no mover las demas.
 - Isabela (`estoque`), Kiara (`ola`), Marina (`ancla`), Mei y Melisa (`zumbi`): clips 1000112104 a 1000112123 (en Marina y Melisa la ulti viene antes que la habilidad). `ojos`: Melisa conserva los ojos de barrita en el reposo. `piernas`: Marina no marcha en el reposo. `gota.py`: el basico de Melisa es la gota de miel de su clip.
+- Melodía, Miel, Morgana, Nova y Tala: clips 1000112126 a 1000112145 (el idle de Morgana es el 133 y la ulti de Miel el 134). `pelo` cuida el cabello menta de Melodía, `ojosm` los ojos verdes de Morgana y `baja` regresa a Miel a su piso cuando cae del brinco en su básico.

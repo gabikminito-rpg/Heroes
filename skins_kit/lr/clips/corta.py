@@ -35,6 +35,16 @@ CF={
   A=P(R(4,20),R(22,68)),S=P(R(8,24),R(25,72)),U=P(R(3,70)),fin='ASU'),
 'merengue':dict(clip=(2094,2095,2096,2097),s=180/416,x0=486,bx=8,ax=73,fy=554,I=(27,55),
   A=P(R(4,15),R(16,23),R(26,68)),S=P(R(6,19),R(24,34),R(38,68)),U=P(R(3,9),R(11,66)),fin='ASU'),
+'melodia':dict(clip=(2126,2127,2128,2129),s=180/366,x0=486,bx=8,ax=81,I=(22,59),
+  A=P(R(4,42),R(48,68)),S=P(R(4,70)),U=P(R(5,68)),fin='ASU'),
+'miel':dict(clip=(2130,2131,2132,2134),s=180/376,x0=480,bx=8,ax=87,I=(10,50),
+  A=P(R(4,7),R(10,24),R(27,46),R(47,70)),S=P(R(4,16),R(28,70)),U=P(R(6,71)),fin='ASU'),
+'morgana':dict(clip=(2133,2135,2136,2138),s=180/418,x0=486,bx=8,ax=72,fy=554,I=(32,61),
+  A=P(R(3,7),R(11,17),R(24,32),R(34,70)),S=P(R(4,15),R(26,32),R(33,64),R(67,71)),U=P(R(5,14),R(17,50),R(53,71)),fin='ASU'),
+'nova':dict(clip=(2137,2139,2140,2141),s=180/368,x0=516,bx=8,ax=67,I=(8,48),
+  A=P(R(4,31),R(33,56)),S=P(R(4,24),R(31,60)),U=P(R(4,62)),fin='ASU'),
+'tala':dict(clip=(2142,2143,2144,2145),s=180/367,x0=467,bx=8,ax=87,I=(6,45),
+  A=P(R(4,15),R(20,42),R(45,66)),S=P(R(4,14),R(17,34),R(36,60)),U=P(R(4,9),R(12,70)),fin='ASU'),
 'lupa':dict(clip=(2073,2075,2076,2077),s=180/366,x0=516,bx=8,ax=80,I=(27,55),
   A=P(R(2,12),R(15,22),R(24,64)),S=P(R(2,8),R(9,17),R(21,28),R(31,70)),
   U=P(R(1,25),R(15,25),R(15,25),R(27,42),R(33,42),R(33,70)),fin='ASU'),
@@ -50,7 +60,7 @@ CF={
 'zumbi':dict(clip=(2120,2121,2123,2122),s=180/402,x0=478,bx=8,ax=85,I=(8,51),
   A=P(R(6,13),R(15,24),R(26,58)),S=P(R(4,7),R(9,20),R(23,29),[30],R(34,62)),U=P(R(3,23),R(25,70)),fin='ASU')}
 N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558}
-N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue')+N5;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
+N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
 fy=lambda h:FYH.get(h,FY)
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
@@ -72,6 +82,7 @@ def mascara(h,k,i):
         if k=='A' and 31<=i<48:return rampa(792,822)
         if k=='S' and 40<=i<58:return rampa(858,884)
         if k=='U' and 23<=i<42:return rampa(806,814)
+    if h=='nova' and k=='U':return np.clip((X-368)/140,0,1)**1.5*rampa(930,1010)
     if h=='cosmo' and k=='S' and i>=38:return rampa(800,850)                                      # la bala que viaja no
     return None
 def gato(q):
@@ -81,6 +92,23 @@ def gato(q):
     K=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17));m=cv2.dilate(cv2.morphologyEx(m,cv2.MORPH_CLOSE,K),K);m[:,:742]=0;m[:318,:838]=0
     m=np.maximum(m,((cv2.dilate(m,np.ones((25,25),np.uint8))>0)&(H[...,2]<.3)&(X>742)&(np.arange(720)[:,None]>338)).astype(np.uint8))   # restos del contorno
     q[...,3]*=1-cv2.blur(m.astype(np.float32),(3,3));return q
+def ojosm(q,f,k):
+    """devuelve lo verde encerrado en su cuerpo (los ojos de Morgana), que no toca el fondo"""
+    f=f.astype(np.float32);d=f[...,1]-np.maximum(f[...,0],f[...,2]);v=(d>8).astype(np.uint8);n,L,E,_=cv2.connectedComponentsWithStats(v,connectivity=8)
+    mx=np.zeros(n);np.maximum.at(mx,L.ravel(),d.ravel());ok=(mx<175)&(E[:,4]>12)&(E[:,4]<900);ok[0]=False
+    m=cv2.dilate(ok[L].astype(np.uint8),np.ones((3,3),np.uint8))>0;m&=q[...,3]>60
+    if k=='U':m[:,:600]=0;m[:,745:]=0;m[:240]=0;m[410:]=0
+    q[m]=np.dstack([f,np.full(f.shape[:2],255,np.float32)])[m];return q
+def pelo(q,f,k):
+    """el cabello menta de Melodia se queda como es; notas, arco y brillo si se limpian de verde"""
+    g=llave(f,True,.36);H=cv2.cvtColor((f/255).astype(np.float32),cv2.COLOR_RGB2HSV);m=((H[...,0]>(134 if k=='U' else 112))&(H[...,0]<182)&(g[...,3]>250)).astype(np.uint8)
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8));n,L,E,_=cv2.connectedComponentsWithStats(m,connectivity=8);ok=E[:,4]>250;ok[0]=False
+    m=cv2.dilate(ok[L].astype(np.uint8),np.ones((3,3),np.uint8))>0;q[m]=g[m];return q
+def baja(q,i):
+    """Miel cae del brinco mas abajo y mas alta: se regresa a su piso y casi a su tamano"""
+    t=min(1,max(0,(i-9)/6));e=1-.12*t;u=min(1,max(0,(i-15)/9));fy=544+68*u;x=645
+    M=np.float32([[e,0,x-e*x],[0,e,544-e*fy]]);p=q.copy();p[...,:3]*=p[...,3:]/255
+    p=cv2.warpAffine(cv2.GaussianBlur(p,(0,0),.4),M,(1280,720),flags=cv2.INTER_LINEAR);p[...,:3]/=np.maximum(p[...,3:]/255,1e-3);return np.clip(p,0,255)
 def tono(q,h,k=''):
     c=q[...,:3];r,g,b=c[...,0],c[...,1],c[...,2]
     if h=='hiedra':return q
@@ -90,6 +118,7 @@ def tono(q,h,k=''):
         if k=='U' and h=='carmin':m=(t>12)&(t<130)&(al<238);t[m]=3;s[m]=np.maximum(s[m],.62)
         if k in'SU' and h in('bigotes','merengue'):m=(t>42)&(t<(138 if h=='merengue' else 146))&(s>.05)&((al<250)|(v>.72));t[m]=338;s[m]*=.5
         if h in VE:m=(t>48)&(t<128)&(s>.58)&(v>.6);t[m]=335 if h=='merengue' else 47;s[m]*=.45 if h=='merengue' else .85
+        elif h=='nova':m=(t>24)&(t<100)&(s<.5)&(np.arange(720)[:,None]>430);s[m]*=.2                   # polvo gris
         elif h=='sakura':m=(t>14)&(t<80)&(al<225);t[m]=342;s[m]*=.55
         elif h=='estoque':m=al<250;s[m]*=.25
         elif h=='ola':m=(t>120)&(t<186)&(al<240);t[m]=190
@@ -133,8 +162,12 @@ def cuadro(h,k,i,v):
     n=(h,k,i)
     if n in C:return C[n]
     f=ojos(v,i) if h=='zumbi' and k=='I' else v[i]
-    q=tono(limpia(llave(f,h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k);m=mascara(h,k,i)
+    q=tono(limpia(llave(f,h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k)
+    if h=='melodia':q=pelo(q,v[i],k)
+    m=mascara(h,k,i)
     if h=='bigotes' and k=='A' and 36<=i<51:q=gato(q)
+    if h=='morgana' and (k in'AS' or k=='U' and (i<34 or i>49)):q=ojosm(q,v[i],k)
+    if h=='miel' and k=='A':q=baja(q,i)
     if m is not None:q[...,3]*=m
     if h=='sakura' and k=='I' and i!=45:               # pies fijos: el video la hacia dar pasitos
         y=514;q[y:]=cuadro(h,k,45,v)[y:]
