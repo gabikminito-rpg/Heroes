@@ -17,4 +17,4 @@
 - Claude tiene dos reposos en la misma hoja: 23 cuadros del normal y 20 del platano (1000112282). `iq` en su ART dice el orden: 4 vueltas del normal y una del platano.
 
 ## Poses propias (`poses.py`)
-`mkdir -p o && python3 poses.py claude` corta Entrada (`e`), Tiro de gracia (`g`, 1 golpe en el cuadro `f`) y Victoria (`v`, se repite desde `l`). Lo que sale en `o/x.json` va en `ART.claude.x`. Se borra `o/` antes de subir.
+`mkdir -p o && python3 poses.py claude` corta Entrada (`e`), Tiro de gracia (`g`, 1 golpe en el cuadro `f`) y Victoria (`v`, al doble de tamaño, 22 cuadros que cierran parejo; las monedas van por código). Lo que sale en `o/x.json` va en `ART.claude.x`. Se borra `o/` antes de subir.
