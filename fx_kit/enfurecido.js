@@ -1,0 +1,22 @@
+/* ===== JEFE ENFURECIDO (fx_kit/enfurecido.js) =====
+   Reto opcional en el Mapa: el jefe de un capítulo ya ganado, con más vida y dos ataques por turno. Se pelea como repetición (RPL),
+   así que no toca el avance. Da premio una vez por capítulo (s.enf). hp: vida contra el jefe normal; m: fuerza de cada uno de sus dos ataques; R: rondas; n: etapa que lo abre */
+const ENF={hp:[[60,1.5],[150,1.35],[300,1.3],[450,1.5]],m:.72,R:15,n:40};
+const enfHp=()=>ajK(ENF.hp,s.stage),enfOk=c=>s.stage>ENF.n&&c*10<s.stage&&!!DGST[c*10],enfGot=c=>!!(s.enf&&s.enf[c]);
+const enfRw=c=>({lb:15+5*Math.floor((c-1)/10),co:10+Math.floor(c/2),sc:100+10*c});
+const enfRwH=c=>{const o=enfRw(c);return libOb(o.lb)+obC(obI('co'),'+'+o.co+' núcleos')+obC(obI('sc'),'+'+o.sc+' piezas')};
+/* el segundo ataque del turno */
+const enfAgain=e=>{if(!e.enf)return false;if(!e.f2&&!e.dead&&!e.dgd&&!(e.stun>0)){e.f2=1;TB.t=0;dgSel(e);nums.push({x:e.x,y:Math.max(90,e.y+DGS[DGK].fo-DGM.idle.fy*DGM.idle.k+34),t:1.1,txt:'¡OTRA VEZ!',c:'#ff8a5a',big:1});dgGo(e,DGM.a2&&Math.random()<.5?'a2':'a1');return true}e.f2=0;return false};
+{const b0=startBoss;startBoss=function(){b0.apply(this,arguments);if(mode==='boss'&&RPL&&RPL.enf)for(const e of foes)if(e.boss){e.hp=e.max=e.max*enfHp();e.enf=1;e.fury=1}}}
+function enfGo(c){if(mode!=='farm'||fighting||KBT||APT||RPL||ALB.on||MIN.on){toast('Termina la pelea actual primero');return}if(!enfOk(c))return;
+  modal.classList.remove('show');RPL={st:s.stage,k:s.kills,bf:s.bossFail,enf:c};s.stage=c*10;s.kills=NEED;mapFromFight=0;closeSheet();prepOpen()}
+/* se llama al terminar, con el avance ya restaurado y antes de guardar */
+function enfFin(k,win,hr,q){const c=k.enf,nm=DGS[DGST[c*10]].name,ir=()=>{subT.mapc=c-1;subT.maps=c*10;setTab('m_map')},A={go:()=>ir(),again:()=>enfGo(c)};if(q)return;let rw='',nt='';
+  if(win){if(enfGot(c))nt='Ya habías cobrado este premio.';else{const o=enfRw(c);s.enf=s.enf||{};s.enf[c]=1;libMas(o.lb);s.cores+=o.co;s.scrap+=o.sc;rw=enfRwH(c)}}
+  setTimeout(()=>{if(mode!=='farm'||fighting)return;win?resWin('¡Venciste a '+escH(nm)+' enfurecido!',resStars(hr),rw,[['Ver el mapa','go'],['Listo','close']],A,nt):resWin('El jefe enfurecido te ganó',0,'',[['Ver el mapa','go'],['Otra vez','again']],A,'Es un reto opcional y tu avance sigue igual. Vuelve con más estrellas, equipo o habilidades.')},1300)}
+/* tarjeta en el Mapa */
+const enfCard=c=>!enfOk(c)?'':`<button class="nenf${enfGot(c)?' ok':''}" data-nu="enf" data-c="${c}">${hcIco('fur',34)}<span><b>Jefe enfurecido</b><small>${enfGot(c)?'Vencido. Puedes repetirlo sin premio':'Más vida y dos ataques por turno'}</small></span>${enfGot(c)?'<em>✓</em>':`<i>${esI('lib',24)}${ux('s-pot',24)}${ux('s-gear',24)}</i>`}</button>`;
+NUA.enf=d=>{const c=+d.c;showModal(`<div class="rsw nenm"><h2>Jefe enfurecido</h2><div class="nenb">${uj(DGST[c*10],130,150)}</div><p class="note">${escH(DGS[DGST[c*10]].name)} del capítulo ${c} pega <b>dos veces por turno</b> y tiene ${Math.round((ajK(ENF.hp,c*10)-1)*100)}% más vida. Es opcional: si pierdes no pasa nada.</p>${enfGot(c)?'<p class="note">Ya cobraste su premio.</p>':(o=>`<div class="nenr"><span>${esI('lib',34)}${o.lb} libros</span><span>${ux('s-pot',34)}${o.co} núcleos</span><span>${ux('s-gear',34)}${o.sc} piezas</span></div>`)(enfRw(c))}</div>`,[['Volver','close'],['Pelear','go']],{go:()=>enfGo(c)})};
+LEC.push({k:'c_enf',on:()=>s.stage>ENF.n,L:[lIr('¡Hay jefes enfurecidos en el Mapa!','#fmap','m_map'),lVe('m_map','Cada capítulo que terminas deja un reto opcional: su jefe con más vida y dos ataques por turno. Da libros, núcleos y piezas una sola vez.')]});
+document.head.insertAdjacentHTML('beforeend',`<style>.nenf{display:flex;align-items:center;gap:9px;width:100%;margin-top:9px;padding:7px 10px;border:4px solid #17110a;border-radius:13px;background:#e8452f;color:#fff4dc;text-align:left;font-family:Fredoka,sans-serif}.nenf canvas,.nenf svg,.nenf img{flex:none}.nenf span{flex:1;min-width:0}.nenf b{display:block;font:400 17px/1.1 "Lilita One",Fredoka,sans-serif}.nenf small{display:block;font-size:13px;line-height:1.15}.nenf i{display:flex;gap:3px}.nenf em{font:400 24px/1 "Lilita One",sans-serif;font-style:normal}.nenf.ok{background:#4f9a4a}.nenr{display:flex;justify-content:center;gap:16px;margin:10px 0 4px;font:600 14px/1.2 Fredoka,sans-serif;color:#17110a}.nenr span{display:flex;flex-direction:column;align-items:center;gap:4px}.nenb{display:flex;justify-content:center;margin:4px 0}</style>`);
+/* fin enfurecido.js */
