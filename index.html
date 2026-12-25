@@ -1074,6 +1074,10 @@ nav button.lk::after{content:attr(data-lk);position:absolute;top:2px;right:3px;f
 .dfl{display:flex;flex-direction:column;gap:6px;text-align:left}
 .dfr{display:flex;align-items:center;gap:8px;padding:7px 8px;border:2px solid var(--k);border-radius:10px;background:linear-gradient(#fffefa,#f2e3b8);color:var(--tx)}
 .dft2{flex:1;min-width:0}.dft2 b{display:block;font-size:14px}.dft2 small{display:block;font-size:14px;opacity:.85}
+.mnb{margin-top:8px;padding:8px 9px;border:2px solid var(--k);border-radius:10px;background:linear-gradient(#34305e,#231f45);color:#f4f0ff;text-align:left}
+.mnt{display:flex;justify-content:space-between;align-items:baseline;font:400 15px "Lilita One","Fredoka",sans-serif;color:#ffe07a}.mnt i{font:600 12px Fredoka,sans-serif;color:#cfc8ff}
+.mng{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:6px}.mng span{display:flex;align-items:center;gap:6px;min-width:0}.mng .ico,.mng .stki{flex:none}.mng img{flex:none;width:26px;height:26px;image-rendering:pixelated;margin:-3px -2px}.mng em{font:600 13px/1.15 Fredoka,sans-serif;font-style:normal}
+.mnb small{display:block;margin-top:6px;font:600 12px Fredoka,sans-serif;color:#9ff0c0}
 .dfr .btn{flex:none;min-height:36px;font-size:13px;padding:0 10px}
 .pity{margin:2px 0 8px;padding:6px 10px;border-radius:10px;background:#0007;box-shadow:inset 0 0 0 1.5px #ff7a4566;color:#ffd9c4;font:700 13px "Fredoka",sans-serif;display:flex;align-items:center;gap:8px}
 .pity b{color:#ffb089}.pity .pb{flex:1;height:8px;border-radius:4px;background:#0009;overflow:hidden;border:1.5px solid #17110a}.pity .pb i{display:block;height:100%;background:linear-gradient(90deg,#ff7a45,#ffd23f)}
@@ -3394,7 +3398,8 @@ const difOk=d=>d<2||s.stage>DFX&&(s.dst[1]||1)>DFX,difSt=d=>Math.min(DFX,s.dst[d
 function difWith(d,fn){if(!d)return fn();const h=s.stage,v=DFV;s.stage=difSt(d);DFV=d;try{return fn()}finally{s.stage=h;DFV=v}}
 function difIn(){const d=s.dif||0;if(!d||!difOk(d)||s.dfz)return;s.dfz={d,h:s.stage,k:s.kills};s.stage=difSt(d);DFV=d}
 function difOut(){const z=s.dfz;if(!z)return;s.dst[z.d]=Math.max(s.dst[z.d]||1,s.stage);s.stage=z.h;s.kills=z.k;s.dfz=null;DFV=0}
-const gmW=()=>Math.round(20*DFM[DFV].r);
+/* premio de una etapa ganada. Hasta la 4-10 (y en Normal y Difícil) cada etapa da 1 ticket; desde el capítulo 5 los tickets salen en los jefes: x-5 y x-10 */
+const STG0=40,stRw=n=>{const g=Math.round(20*DFM[DFV].r),l=!DFV&&n>STG0,k=n%10;return{gm:l&&k&&k!==5?g/2:g,tn:k===0?6:l&&k!==5?0:1,tp:k===0?2:0}};
 /* tinte por código de los enemigos: Normal morado apagado, Difícil rojo */
 function tIm(o){const d=DFV,im=o&&o.im;if(!d||!im||typeof document==='undefined')return im;const k='t'+d;if(o[k])return o[k];
   try{const c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;const g=c.getContext('2d'),T=DFT[d];g.drawImage(im,0,0);
@@ -3500,7 +3505,8 @@ let hordeG=0,badgeN=0;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 function addStat(k,n=1){s.st[k]=(s.st[k]||0)+n;if(k in s.dq)s.dq[k]+=n;if(s.wq&&k in s.wq)s.wq[k]+=n;if(k==='kills'){s.fair.kf+=n;while(s.fair.kf>=20){s.fair.kf-=20;s.fair.tk++}}if(k==='bosses')s.fair.tk+=5*n;if(k==='duns')s.fair.tk+=3*n}
 function addXP(n){s.pass.xp=Math.min(3000,s.pass.xp+n)}
-function newDay(){s.day=today();s.keys=2;s.adGems=0;s.dkeys={gold:2,gems:2,cores:2};for(const k in s.dq)s.dq[k]=0;s.dqc=[];s.dqAll=false;s.dqb=[]}
+const DKD=3;/* llaves de cada mazmorra por día */
+function newDay(){s.day=today();s.keys=2;s.adGems=0;s.dkeys={gold:DKD,gems:DKD,cores:DKD};for(const k in s.dq)s.dq[k]=0;s.dqc=[];s.dqAll=false;s.dqb=[]}
 /* equipo */
 /* ===== EQUIPO: 6 espacios, 60 piezas en 10 sets, atributos al azar, mejorar a 15, fusionar, reforjar y candado (equipo_kit/) =====
    pieza = {u,sl,r,l,nm,s:[[atributo,tiradas,valor]],m:atributo principal del accesorio,k:1 con candado} */
@@ -4527,7 +4533,7 @@ function endMode(win){if(WNP.on){if(!QT)return;WNP.on=0;win=true;QT=0}else if(wi
   if(mode==='boss'&&APT){APT=null;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'&&KBT){const k=KBT;KBT=null;s.stage=k.st;s.kills=k.k;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡PRUEBA SUPERADA!':'PRUEBA FALLIDA',win?'#ffd23f':'#ff5a6e','Sin recompensas · tu avance no cambió');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;save();setTab(tab);return}
   if(mode==='boss'&&RPL){const k=RPL;RPL=null;const lb=stLabelOf(s.stage);s.stage=k.st;s.kills=k.k;s.bossFail=k.bf;if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}banner(win?'¡ETAPA '+lb+' SUPERADA!':(QT?'SALISTE':'DERROTA'),win?'#ffd23f':'#ff5a6e','Repetición · sin recompensas');SFX.play(win?'win':'lose');mode='farm';timer=0;foes=[];shots=[];hp=maxHp();spawnT=2;fighting=false;difOut();save();setTab(tab);return}
-  if(mode==='boss'){fighting=false;if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;if(!unlOk('mazmorra'))addStat('duns');s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*60;s.gold+=bg;const gw=gmW();s.gems+=gw;s.tix.n+=chap?6:1;if(chap)s.tix.p+=2;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+'+gw+' gemas · +'+fmt(bg)+' oro · +'+(chap?'6 tickets':'1 ticket'));SFX.play('win');{const rr=Math.max(1,TB.rnd||1),RR=TB.R||TBR.boss,hr=Math.max(0,hp)/maxHp(),lim=Math.floor(RR*2/3),c=[true,hr>=.5,rr<=lim];VST={cs,chap,dd:DFV,gd:bg,gm:gw,tm:s.team.slice(),st:c.filter(Boolean).length,c,lim,rr,RR,hr,d:BST.d,tk:BST.tk,hl:BST.hl,cr:BST.cr,k:BST.k,h:Object.assign({},BST.h),rw:obC(obI(''),'+'+fmt(bg)+' oro','',bg)+obC(obI('gm'),'+'+gw+' gemas','',gw)+obC(tkIco('n'),chap?'+6 tickets':'+1 ticket')+(chap?obC(tkIco('p'),'+2 dorados'):'')};VIC=1;{const sk=chap&&!DFV&&cs<=60?Math.ceil(cs/10)+'c':'';setTimeout(()=>{if(sk&&!stoSeen(sk))stoPlay(sk,()=>vicWin(1));else vicWin(1)},chests.length?2700:1200)}}}else if(QT){fighting=false}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón o reintenta');SFX.play('lose');VST={cs:s.stage,dd:DFV};VIC=1;setTimeout(defeatWin,1300)}difOut()}
+  if(mode==='boss'){fighting=false;if(win){const cs=s.stage,chap=cs%10===0;s.stage++;s.kills=0;if(!unlOk('mazmorra'))addStat('duns');s.team.forEach(h=>{if(HTN[h])htSt(h).bo++});const bg=goldKill()*60;s.gold+=bg;const rwS=stRw(cs),gw=rwS.gm,tkS=rwS.tn?rwS.tn+(rwS.tn>1?' tickets':' ticket'):'';s.gems+=gw;s.tix.n+=rwS.tn;s.tix.p+=rwS.tp;s.bossFail=false;banner(chap?'¡CAPÍTULO SUPERADO!':'¡VICTORIA!','#ffd23f','+'+gw+' gemas · +'+fmt(bg)+' oro'+(tkS?' · +'+tkS:''));SFX.play('win');{const rr=Math.max(1,TB.rnd||1),RR=TB.R||TBR.boss,hr=Math.max(0,hp)/maxHp(),lim=Math.floor(RR*2/3),c=[true,hr>=.5,rr<=lim];VST={cs,chap,dd:DFV,gd:bg,gm:gw,tm:s.team.slice(),st:c.filter(Boolean).length,c,lim,rr,RR,hr,d:BST.d,tk:BST.tk,hl:BST.hl,cr:BST.cr,k:BST.k,h:Object.assign({},BST.h),rw:obC(obI(''),'+'+fmt(bg)+' oro','',bg)+obC(obI('gm'),'+'+gw+' gemas','',gw)+(tkS?obC(tkIco('n'),'+'+tkS):'')+(rwS.tp?obC(tkIco('p'),'+'+rwS.tp+' dorados'):'')};VIC=1;{const sk=chap&&!DFV&&cs<=60?Math.ceil(cs/10)+'c':'';setTimeout(()=>{if(sk&&!stoSeen(sk))stoPlay(sk,()=>vicWin(1));else vicWin(1)},chests.length?2700:1200)}}}else if(QT){fighting=false}else{s.bossFail=true;fighting=false;banner('DERROTA','#ff5a6e','Mejora tu escuadrón o reintenta');SFX.play('lose');VST={cs:s.stage,dd:DFV};VIC=1;setTimeout(defeatWin,1300)}difOut()}
   if(mode==='dun')dunEnd('gold',win);
   extEnd(win);
   if(wv.live){wv.live=false;wv.w=Math.max(0,wv.w-1)}
@@ -8555,6 +8561,15 @@ let dunFoe=null;
 function resAgain(md,win){const k=DKM[md];if(!k)return null;const n=s.dkeys[k]||0,nx=(md==='dun'||md==='vcore'||md==='horde')&&win;return n>0?[['Salir','close'],[(nx?'Siguiente nivel':'Otra vez')+' · 🔑'+n,'again']]:[['Salir','close'],['Sin llaves hoy','close']]}
 function obtWin(title,sub,fb,chest){const ch=obtQ.join('');obtQ=[];SFX.play(chest?'chest':'reward');if(chest)setTimeout(()=>SFX.play('reward'),950);
   showModal(`<div class="obt${chest?' obx':''}">${chest?'<div class="ochst"><i class="och"></i><i class="ocf"></i></div>':''}<div class="obh">¡Obtuviste!</div><h2>${title}</h2>${sub?`<p class="note">${sub}</p>`:''}${ch?`<div class="obg">${ch}</div>`:`<p>${fb||''}</p>`}</div>`,[['Aceptar','close']])}
+/* lo que llega mañana y lo que todavía queda hoy (sale al perder) */
+function mnHrs(){const a=new Date(),b=new Date(a);b.setHours(24,0,0,0);const m=Math.max(1,Math.round((b-a)/6e4));return m<60?m+' min':Math.round(m/60)+' h'}
+function mnList(){const L=[],K=[['mazmorra','gold'],['boveda','cores'],['horda','gems']].filter(k=>unlOk(k[0]));
+  if(K.length)L.push(['<i class="stki sm"></i>',K.length>1?DKD+' llaves por mazmorra':DKD+' llaves','k']);
+  if(unlOk('m_quest'))L.push([obI('gm'),'Hasta '+(DQ.length*20+100+DCH.reduce((a,c)=>a+(c.r.gm||0),0))+' gemas en Misiones','q']);
+  if(s.stage>=4){const g=lootRate()*LOOT.max;L.push([`<img src="${lootPix(2)}" alt="">`,g>=1?fmt(g)+' oro en tu saco':'Tu saco lleno','s'])}
+  if(unlOk('m_cal'))L.push([tkIco('n'),'Regalito: '+rTxt(CAL[(s.att.n+(calCan()?1:0))%7]),'c']);return L}
+function mnHoy(){const n=[['mazmorra','gold'],['boveda','cores'],['horda','gems']].reduce((a,k)=>a+(unlOk(k[0])?s.dkeys[k[1]]||0:0),0),q=unlOk('m_quest')?DQ.filter(q=>!s.dqc.includes(q.k)).length:0,t=[];if(n)t.push(n+(n===1?' llave':' llaves'));if(q)t.push(q+(q===1?' misión':' misiones'));return t.join(' y ')}
+function mnBox(){const L=mnList();if(!L.length)return'';const h=mnHoy();return `<div class="mnb"><b class="mnt">Mañana te espera <i>en ${mnHrs()}</i></b><div class="mng">${L.map(x=>`<span>${x[0]}<em>${x[1]}</em></span>`).join('')}</div>${h?`<small>Hoy todavía te ${/^1 \S+$/.test(h)?'queda':'quedan'} ${h}.</small>`:''}</div>`}
 /* pantalla de derrota con consejos */
 function defeatWin(){if(!VIC)return;if(!s.tut.d||mode!=='farm'){VIC=0;return}if(modal.classList.contains('show')){setTimeout(defeatWin,600);return}VIC=2;const P=pwr(),R=difWith(VST&&VST.dd||0,recPow),T=[];
   T.push(['sq','Sube de nivel a tus héroes','Cada nivel les da más daño y vida.','Escuadrón']);
@@ -8563,7 +8578,7 @@ function defeatWin(){if(!VIC)return;if(!s.tut.d||mode!=='farm'){VIC=0;return}if(
   T.push(['up','Mejora con oro','Ataque, vida y crítico para todo el escuadrón.','Mejorar']);
   if(s.tix.n>0||s.gems>=100)T.push(['rec','Recluta más héroes',s.tix.n?`Tienes ${s.tix.n} ticket${s.tix.n>1?'s':''}.`:'Un héroe nuevo sube mucho tu poder.','Reclutar']);
   const L=T.slice(0,3),acts={};L.forEach((t,i)=>acts['df'+i]=()=>{if(t[0]==='eqbest'){eqBest();toast('Equipo acomodado');save();return}sheet.classList.add('open');setTab(t[0]);$('#panel').scrollTop=0});
-  showModal(`<div class="dft"><h2>Perdiste la etapa ${stLabelOf(VST&&VST.cs||s.stage)}</h2><div class="dfp"><span>Tu poder <b style="color:${pwCol(P,R)}">${fmt(P)}</b></span><span>Recomendado <b>${fmt(R)}</b></span></div><div class="dfl">${L.map((t,i)=>`<div class="dfr"><div class="dft2"><b>${t[1]}</b><small>${t[2]}</small></div><button class="btn" data-m="df${i}">${t[3]}</button></div>`).join('')}</div><p class="note">Mejora a tu escuadrón o vuelve a intentarlo.</p></div>`,[['Lobby','dlb'],['Reintentar','drt']],Object.assign(acts,{dlb:()=>{VIC=0},drt:()=>{VIC=0;stGo()}}))}
+  showModal(`<div class="dft"><h2>Perdiste la etapa ${stLabelOf(VST&&VST.cs||s.stage)}</h2><div class="dfp"><span>Tu poder <b style="color:${pwCol(P,R)}">${fmt(P)}</b></span><span>Recomendado <b>${fmt(R)}</b></span></div><div class="dfl">${L.map((t,i)=>`<div class="dfr"><div class="dft2"><b>${t[1]}</b><small>${t[2]}</small></div><button class="btn" data-m="df${i}">${t[3]}</button></div>`).join('')}</div>${mnBox()||'<p class="note">Mejora a tu escuadrón o vuelve a intentarlo.</p>'}</div>`,[['Lobby','dlb'],['Reintentar','drt']],Object.assign(acts,{dlb:()=>{VIC=0},drt:()=>{VIC=0;stGo()}}))}
 /* barra grande del jefe */
 var bbLag=1,bbKey="";
 function bbTick(){const fieldEl=document.getElementById('field');if(!fieldEl||!document.getElementById('bbf'))return;if(EVB&&mode==='boss'){evBB(fieldEl);return}{const bb=document.getElementById('bbar');if(bb&&bb.classList.contains('ev')){bb.classList.remove('ev');bbKey=''}}const b=(mode==='boss'||mode==='tower')&&foes.find(e=>e.boss&&!e.dead&&!e.vault&&!e.du);fieldEl.classList.toggle('bo',!!b);if(!b){bbLag=1;return}
@@ -10658,7 +10673,7 @@ LEC.splice(LEC.findIndex(q=>q.k==='l_maz'),0,{k:'l_mus',n:23,L:[lIr('¡Abrió El
 const LIB=[
 ['Pelear',[
  {k:'turnos',n:'Turnos',p:['Arriba ves en qué orden le toca a cada quien. La rapidez decide quién va primero y quién repite.','Atacar siempre está listo. La Habilidad pega más o ayuda al equipo, y luego espera unos turnos.','La Ultimate se carga con cada turno. Cuando su retrato brilla, tócalo para lanzarla.','Tienes 12 rondas para ganar cada etapa.']},
- {k:'estrellas',n:'Estrellas y premios',p:['Cada victoria da de 1 a 3 estrellas: una por ganar, otra por terminar con la mitad de la vida y otra por ganar en 8 rondas o menos.','Cada etapa da oro, gemas y 1 ticket. El jefe de capítulo da 6 tickets y 2 dorados.']},
+ {k:'estrellas',n:'Estrellas y premios',p:['Cada victoria da de 1 a 3 estrellas: una por ganar, otra por terminar con la mitad de la vida y otra por ganar en 8 rondas o menos.','Cada etapa da oro y gemas. Hasta el capítulo 4 también dan 1 ticket cada una. Desde el 5, los tickets los dan los jefes: 1 en la x-5, y 6 más 2 dorados en la x-10.']},
  {k:'auto',n:'AUTO y velocidad',u:'x2',p:['AUTO juega por ti y usa habilidades y ultimates en buen momento. Contra jefes difíciles conviene jugar a mano.','La velocidad va de x1 a x3. También se cambia en Ajustes.']},
  {k:'apz',n:'Autopasar y minimizar',u:'apz',l:'l_apz',p:['Autopasar se enciende en la batalla. Al ganar, empieza sola la siguiente etapa, y se detiene cuando pierdes.','La flechita de arriba minimiza la batalla: sigue peleando mientras subes niveles, reclutas o cobras premios. Al terminar, en el inicio sale si ganaste o perdiste.','Tu equipo no se puede cambiar a media pelea. Deja el juego abierto en la pantalla: si lo cierras o cambias de app, la pelea se pausa.']},
  {k:'estados',n:'Estados',p:['Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
