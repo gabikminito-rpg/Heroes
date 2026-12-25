@@ -4,6 +4,7 @@ import numpy as np,cv2
 U='/mnt/user-data/uploads/'
 def lee(n):
     f=glob.glob(f'{U}*-1000111{n}.mp4' if n<1000 else f'{U}*-100011{n}.mp4')[0];p=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-f','rawvideo','-pix_fmt','rgb24','-'],capture_output=True).stdout
+    if len(p)==72*360*640*3:return np.stack([cv2.resize(x,(1280,720),interpolation=cv2.INTER_CUBIC) for x in np.frombuffer(p,np.uint8).reshape(-1,360,640,3)])   # clip chico
     return np.frombuffer(p,np.uint8).reshape(-1,720,1280,3)
 def llave(a,verde=0,um=.62):
     """a: uint8 rgb. verde=1: la heroina es verde (se protege lo de adentro)"""

@@ -69,10 +69,22 @@ CF={
 'aurelia':dict(clip=(2159,2160,2161,2162),s=180/376,x0=508,bx=8,ax=70,fy=552,I=(25,60),
   A=P(R(4,13),R(21,46),R(47,66)),S=P(R(6,10),R(12,25),R(26,37),R(37,68)),U=P(R(5,14),R(15,30),R(33,38),R(40,68)),fin='ASU'),
 'circa':dict(clip=(2163,2164,2165,2166),s=180/418,x0=507,bx=8,ax=65,fy=556,I=(18,54),
-  A=P(R(5,8),R(10,22),R(23,52),R(53,66)),S=P(R(14,58),R(59,68)),U=P(R(5,9),R(10,20),R(23,31),R(36,71)),fin='ASU')}
+  A=P(R(5,8),R(10,22),R(23,52),R(53,66)),S=P(R(14,58),R(59,68)),U=P(R(5,9),R(10,20),R(23,31),R(36,71)),fin='ASU'),
+# SSR: Coral, Cronia, Diana, Estela y Frida
+'coral':dict(clip=(2167,2168,2169,2170),s=180/400,x0=488,bx=8,ax=72,I=(5,44),
+  A=P(R(18,33),R(35,64)),S=P(R(11,64)),U=P(R(10,72)),fin='ASU',ini='ASU'),
+'cronia':dict(clip=(2171,2172,2173,2174),s=180/366,x0=484,bx=8,ax=83,I=(26,61),
+  A=P(R(5,23),R(26,66)),S=P(R(4,8),R(17,23),R(26,64)),U=P(R(3,6),R(11,71)),fin='ASU'),
+'flecha':dict(clip=(2175,2176,2177,2178),s=180/366,x0=516,bx=8,ax=67,I=(18,63),
+  A=P(R(5,22),R(24,64)),S=P(R(4,8),R(11,24),R(26,62)),U=P(R(3,36),R(35,22,-1),R(22,68)),fin='ASU'),
+'estela':dict(clip=(2179,2186,2180,2181),s=180/368,x0=496,bx=8,ax=75,I=(17,62),
+  A=P(R(4,60)),S=P(R(9,47),R(48,72)),U=P(R(4,68)),fin='ASU'),
+'paleta':dict(clip=(2182,2183,2184,2185),s=180/378,x0=498,bx=8,ax=74,I=(21,57),
+  A=P(R(5,20),R(25,60)),S=P(R(4,9),R(11,23),R(34,67)),U=P(R(4,16),R(18,23),R(26,66)),fin='ASU')}
+N7=('coral','cronia','flecha','estela','paleta')
 N6=('dojo','faro','arcana','aurelia','circa')
-N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558}
-N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5+N6;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
+N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558,'coral':556}
+N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5+N6+N7;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
 fy=lambda h:FYH.get(h,FY)
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
@@ -96,7 +108,21 @@ def mascara(h,k,i):
         if k=='U' and 23<=i<42:return rampa(806,814)
     if h=='nova' and k=='U':return np.clip((X-368)/140,0,1)**1.5*rampa(930,1010)
     if h=='cosmo' and k=='S' and i>=38:return rampa(800,850)                                      # la bala que viaja no
+    if h=='flecha':                                                                              # la flecha que ya salio la pone el juego
+        if k=='A' and i>=36:return rampa(822,836)
+        if k=='S' and (24<=i<33 or i>=43):return rampa(852,872)
+        if k=='U' and i>=37:return rampa(860,930)
     return None
+def sirena(q,u,j,n):
+    """Coral: reposo de cuerpo entero con la cola de su ulti (cuadro 10) en vez de botas; la aleta se mece"""
+    y=np.arange(720)[:,None];x=np.arange(1280)[None];t=u.copy();z=t[...,:3]
+    oro=((z[...,0]>z[...,2]*1.6)&(z[...,0]>120)&(z[...,1]>70)&(x>530)&(x<585)&(y>440)).astype(np.uint8);oro=cv2.dilate(oro,np.ones((9,9),np.uint8))
+    t[...,:3]=cv2.inpaint(np.clip(z,0,255).astype(np.uint8),oro,7,cv2.INPAINT_TELEA);t[...,3]*=((y>=492)|((x<530)&(y>330)))
+    a=np.clip((545-x)/115,0,1.2).astype(np.float32)**1.4*9*np.sin(2*np.pi*j/n);p=t.copy();p[...,:3]*=p[...,3:]/255
+    p=cv2.remap(p,np.broadcast_to(x.astype(np.float32),(720,1280)).copy(),(y+a).astype(np.float32),cv2.INTER_LINEAR)
+    top=lambda w:int(np.nonzero((w[...,3]>200).any(1))[0][0]);z=q[...,:3];oro=(z[...,0]>z[...,2]*1.6)&(z[...,0]>110)&(x<596)
+    oro=cv2.dilate(oro.astype(np.uint8),np.ones((9,9),np.uint8))>0;c=q.copy();c[...,3]*=~((y>=498)&(x>572)&~oro)
+    A=c[...,3:]/255;o=c[...,:3]*A+p[...,:3]*(1-A);al=A*255+p[...,3:]*(1-A);return np.dstack([o*255/np.maximum(al,1),al])
 def gato(q):
     """quita de la mano de Camila el gatito que sale lanzado (naranja y su contorno), sin tocar mano ni cabello"""
     H=cv2.cvtColor(np.clip(q[...,:3]/255,0,1).astype(np.float32),cv2.COLOR_RGB2HSV)
@@ -145,9 +171,18 @@ def tono(q,h,k=''):
         elif h=='mei':
             if k=='A':m=(t>46)&(t<140);t[m]=43
             else:m=((t>49)&(t<150)&(s>.1))|((t>22)&(t<=49)&(al<215));t[m]=11
+        elif h=='coral':m=(t>120)&(t<188)&(al<240);t[m]=192
+        elif h=='cronia':
+            m=(t>46)&(t<150)&(s>.1)
+            if k=='U':w=(al<240)&(t>75)&(t<230);s[w]*=.25;t[w]=265;m&=~w
+            t[m]=44
+        elif h=='flecha':m=(t>46)&(t<140)&(al<(250 if k=='U' else 200));t[m]=46
+        elif h=='estela' and k!='I':m=(t>75)&(t<235)&(al<245);t[m]=268;s[m]=np.maximum(s[m],.2);m=(t>46)&(t<=75);t[m]=45
+        elif h=='paleta' and k=='U':m=(t>28)&(t<125)&(al<245);t[m]=27
+        elif h=='paleta' and k=='S':m=(t>120)&(t<186)&(al<245);t[m]=190;m=(t>46)&(t<=120)&(al<245);t[m]=44
         else:m=(t>46)&(t<85)&(s>.12);t[m]=44+np.clip(t[m]-46,0,14)*.2
         q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
-        if h in N5:al*=np.clip(al/70,.15,1)          # el resplandor se apaga sin dejar orilla
+        if h in N5+N7:al*=np.clip(al/70,.15,1)          # el resplandor se apaga sin dejar orilla
         q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-(2 if h=='circa' else 6))/(8 if h=='circa' else 44),0,1)
         return q
     c[...,1]=np.minimum(g,np.maximum(r,b))
@@ -185,7 +220,9 @@ def cuadro(h,k,i,v):
     if h=='melodia':q=pelo(q,v[i],k)
     m=mascara(h,k,i)
     if h=='bigotes' and k=='A' and 36<=i<51:q=gato(q)
-    if h=='morgana' and (k in'AS' or k=='U' and (i<34 or i>49)):q=ojosm(q,v[i],k)
+    if h=='morgana' and (k in'AS' or k=='U' and (i<34 or i>49)) or h=='flecha' and k!='I':
+        c=q[345:].copy();q=ojosm(q,v[i],k)
+        if h=='flecha':q[345:]=c                       # solo los ojos
     if h=='miel' and k=='A':q=baja(q,i)
     if (h,k) in PISO:q=piso(q,h,k,i)
     if m is not None:q[...,3]*=m
@@ -203,12 +240,14 @@ def une(a,b,t):
 def corre(h):
     d=CF[h];FY=d.get('fy',544);V={k:lee(n) for k,n in zip('IASU',d['clip'])};s=d['s'];r={}
     a,b=d['I'];rep=[cuadro(h,'I',i,V['I']) for i in R(a,b)]
+    if h=='coral':u=cuadro(h,'U',10,V['U']);rep=[sirena(q,u,j,b-a) for j,q in enumerate(rep)];C.update({(h,'I',i):sirena(cuadro(h,'I',i,V['I']),u,i-a,b-a) for i in R(a-4,a)})
     for j in R(4):                                       # el final del ciclo se funde con lo que va antes del inicio
         i=a-4+j
         if i>=0:rep[len(rep)-4+j]=une(rep[len(rep)-4+j],cuadro(h,'I',i,V['I']),(j+1)/5)
     L={'I':rep}
     for k in 'ASU':
         L[k]=[hiedra_u(V[k],i) if h=='hiedra' and k=='U' else cuadro(h,k,i,V[k]) for i in d[k]]
+        if k in d.get('ini',''):L[k]=[une(rep[0],L[k][0],t) for t in(.3,.65)]+L[k]
         if k in d['fin']:
             u=L[k][-1];L[k]+=[une(u,rep[0],t) for t in(.2,.45,.7,.9)]
     ax0=d['x0']+(d['ax']-d['bx'])/s                      # x del pie en el clip
