@@ -11,3 +11,4 @@
 .n-tie.pks .nmos{padding-top:30px}.n-tie.pks .ntbs{margin-top:4px}
 .pkm{text-align:center}.pkm .pkr{justify-content:center;gap:8px 14px;margin:12px 0}
 .n-tie.pks{height:100%;min-height:0}.n-tie.pks .nmos{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#app .pkch button{font-family:"Lilita One",Fredoka,sans-serif}
+.pkp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.pkp button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:3px solid #17110a;border-radius:13px;background:#fff4dc;color:#17110a}.pkp .on{background:#ffc93f}.pkp b{font:400 16px/1.05 "Lilita One",sans-serif}.pkp small{font:600 11.5px/1.1 Fredoka,sans-serif;color:#7b5a30}
