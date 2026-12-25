@@ -8,6 +8,8 @@ const CLB={
  r:{n:'Rebote',m:2,sal:1.7,solo:.8,c:'#8ee05a',l:'#f0ffd0',d:'#2f8a3a',t:'salta a 2 más'},
  d:{n:'Dorada',m:2.3,c:'#ffc93f',l:'#fff8c8',d:'#c8861a',t:'siempre crítica'},
  expl:2.2,gracia:1.5,and:1.1,max:3};
+/* laminas de fx_kit/claude_fx.py: v* = bala en vuelo; f h r d = golpe de cada bala; x = Explosion; g = Tiro de gracia; u = galeon de la Andanada */
+{const V={"vf":[132,60,100,30,12],"vh":[132,60,100,30,12],"vr":[132,60,100,30,12],"vd":[132,60,100,30,12],"f":[190,210,95,182,28],"h":[190,210,95,186,32],"r":[190,190,95,98,24],"d":[190,210,95,186,32],"x":[260,300,130,262,40],"g":[280,300,140,272,56],"u":[340,230,170,208,66]};for(const k in V){const[cw,ch,ax,ay,fn]=V[k];VX['px_claude_'+k]={src:'a/px_claude_'+k+'.webp',cw,ch,ax,ay,fn,cols:8}}}
 const CLD={b:[],sel:[],rec:0,run:null,k:''};
 const clNew=()=>{const o=['f','h','r','d'];while(o.length<6)o.push('fhr'[Math.floor(Math.random()*3)]);for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return o};
 const clLeft=()=>CLD.b.filter(Boolean).length;
@@ -17,29 +19,50 @@ function clCombo(L){const o=[];L.forEach((k,i)=>{const p=L[i-1];if(k==='f'&&p===
 const CLP=['..kkkk..','.kllcck.','klccccdk','klccccdk','kyyyyyok','kyYyyyok','kyYyyyok','kyYyyyok','kyYyyyok','koooooOk','.kkkkkk.'];
 function clIco(cv,k){const B=CLB[k],S=3,P={k:'#17110a',l:B.l,c:B.c,d:B.d,y:'#f0c24a',Y:'#fff3b0',o:'#c8861a',O:'#8a5a12'};cv.width=8*S;cv.height=11*S;const g=cv.getContext('2d');CLP.forEach((r,y)=>[...r].forEach((q,x)=>{if(P[q]){g.fillStyle=P[q];g.fillRect(x*S,y*S,S,S)}}))}
 /* ---- disparo: sale del canon, viaja y pega ---- */
-function clTiro(i,id,k,x,and){const a=tbFoes();if(!a.length)return 0;let e=x.e&&!x.e.dead&&a.includes(x.e)?x.e:lNear();if(!e)return 0;x.e=e;
- const B=CLB[k],p=x.p,z=ART[id],f=feet(i),mx=f.x+(and?z.umx:z.mx)*SK,my=f.y+(and?z.umy:z.my)*SK,last=x.n===x.L-1,gr=k==='d'&&last&&x.L>2,E=k==='r'&&(p==='f'||p==='h')?p:k,bo=and?CLB.and:1,T=.17;
- SFX.play(k==='d'?'crit':'hit');shk=Math.max(shk,and?.35:.22);
+function clTiro(i,id,k,x,and,gx){const a=tbFoes();if(!a.length)return 0;let e=x.e&&!x.e.dead&&a.includes(x.e)?x.e:lNear();if(!e)return 0;x.e=e;
+ const B=CLB[k],p=x.p,z=ART[id],f=feet(i),mx=f.x+(gx?106:and?z.umx:z.mx)*SK,my=f.y+(gx?-124:and?z.umy:z.my)*SK,last=x.n===x.L-1,gr=k==='d'&&last&&x.L>2,E=k==='r'&&(p==='f'||p==='h')?p:k,bo=and?CLB.and:1,T=gx?.2:.26,ex=k==='f'&&p==='h';
+ SFX.play(k==='d'?'crit':'hit');shk=Math.max(shk,and?.35:.22);RZ.brillo(mx,my,gx?46:26,{w:'#ffffff',l:B.l});if(and)clCanon(x.n,()=>[e.x+(e.pl||0),footY(e)-10],T);
  clVuela(mx,my,()=>[e.x+(e.pl||0),e.y-lH(e)*.12],k,T);
- LX(T,()=>{if(e.dead){return}const c=CLB[E],r=lHit(id,e,B.m*bo*(gr?CLB.gracia:1),k==='d'?1:0);clPum(e,k,gr);if(!r)return;clEfe(id,e,E,r[0]);if(gr)lLab(e,'¡TIRO DE GRACIA!','#ffc93f');
-  if(k==='f'&&p==='h'){shk=Math.max(shk,.8);lLab(e,'¡EXPLOSIÓN!','#ff8a3d');SFX.play('boss');clExp(e.x+(e.pl||0),e.y-lH(e)*.1);for(const q of tbFoes())if(!q.dead)lHit(id,q,CLB.expl*bo)}
+ LX(T,()=>{if(e.dead){return}const c=CLB[E],r=lHit(id,e,B.m*bo*(gr?CLB.gracia:1),k==='d'?1:0);if(!ex)clPum(e,k,gr,and);if(and&&last)LX(gr?1.3:0,()=>RZ.fin(id,RZ.foes().length?RZ.foes():[{x:e.x+(e.pl||0),y:e.y,p:footY(e)}]));if(!r)return;clEfe(id,e,E,r[0]);if(gr)lLab(e,'¡TIRO DE GRACIA!','#ffc93f');
+  if(ex){shk=Math.max(shk,1.2);lLab(e,'¡EXPLOSIÓN!','#ff8a3d');SFX.play('boss');clExp(tbFoes().length?tbFoes():[e]);for(const q of tbFoes())if(!q.dead)lHit(id,q,CLB.expl*bo)}
   if(k==='h'&&p==='f'&&!e.dead){if(lOk(e)){e.stun=1;lLab(e,'¡ATURDIDO!','#ffd23f')}else lLab(e,'RESISTE','#cfd6e6')}
-  if(k==='r'){const o=tbFoes().filter(q=>q!==e).slice(0,2);if(!o.length&&!e.dead)LX(.14,()=>{if(e.dead)return;lHit(id,e,CLB.r.solo*bo);clPum(e,k)});
-   let A=e;o.forEach((q,j)=>{const D=A;LX(.02+j*.16,()=>{if(q.dead)return;clVuela(D.x+(D.pl||0),D.y-lH(D)*.12,()=>[q.x+(q.pl||0),q.y-lH(q)*.12],k,.15,c.c);LX(.15,()=>{if(q.dead)return;const w=lHit(id,q,CLB.r.sal*bo);clPum(q,k);if(w)clEfe(id,q,E,w[0])})});A=q})}});
+  if(k==='r'){const o=tbFoes().filter(q=>q!==e).slice(0,2);if(!o.length&&!e.dead)LX(.2,()=>{if(e.dead)return;lHit(id,e,CLB.r.solo*bo);clPum(e,E,0,1)});
+   let A=e;o.forEach((q,j)=>{const D=A;LX(.02+j*.24,()=>{if(q.dead)return;clVuela(D.x+(D.pl||0),D.y-lH(D)*.12,()=>[q.x+(q.pl||0),q.y-lH(q)*.12],k,.22);LX(.22,()=>{if(q.dead)return;const w=lHit(id,q,CLB.r.sal*bo);clPum(q,E,0,1);if(w)clEfe(id,q,E,w[0])})});A=q})}});
  return 1}
 function clEfe(id,e,k,d){if(e.dead)return;if(k==='f'){e.brn=2;e.bnd=Math.round(Math.max(e.bnby===id?e.bnd||0:0,d*CLB.f.q));e.bnby=id;fxFire(e.x+(e.pl||0),e.y,.45)}
- else if(k==='h'){if(!tbOn())e.slow=2;else if(tbGet(e)!=null&&!e.clh){e.clh=1;tbSet(e,tbGet(e)+CLB.h.dl*1e4/tbSpd(e));lLab(e,'¡HELADO!','#a8e8ff')}}}
-/* bala con estela en cuadritos de 2 px */
-function clVuela(x0,y0,to,k,T,col){const B=CLB[k],c=col||B.c;fx.push({k:'cb',t:T,T,d:f=>{const p=1-f.t/f.T,[x1,y1]=to(),a=Math.atan2(y1-y0,x1-x0);ctx.save();
-  for(let i=9;i>=0;i--){const q=Math.max(0,p-i*.045),x=x0+(x1-x0)*q,y=y0+(y1-y0)*q;ctx.globalAlpha=i?.75-i*.07:1;const z=i>6?2:i>2?4:6;ctx.fillStyle=i<2?B.l:i<5?c:B.d;ctx.fillRect(Math.round((x-z/2)/2)*2,Math.round((y-z/2+(i>3&&k!=='d'?Math.sin(i*2+f.t*60)*2:0))/2)*2,z,z)}
-  const x=x0+(x1-x0)*p,y=y0+(y1-y0)*p;ctx.globalAlpha=1;ctx.fillStyle=B.l;for(let j=0;j<4;j++)ctx.fillRect(Math.round((x+Math.cos(a)*j*2)/2)*2,Math.round((y+Math.sin(a)*j*2)/2)*2-1,2,4);ctx.restore()}})}
-function clPum(e,k,big){const B=CLB[k],P={c:B.c,l:B.l,d:B.d,w:'#ffffff',k:B.d},x=e.x+(e.pl||0),y=e.y-lH(e)*.12;RZ.chispas(x,y,big?22:9,P,big?80:42);RZ.onda(x,y,big?64:26,P);if(k==='d')RZ.brillo(x,y,big?64:34,P)}
-function clExp(x,y){const P={c:'#ff7a2a',l:'#ffd84a',d:'#c8301a',w:'#ffffff',k:'#5a1408'};RZ.chispas(x,y,26,P,120);RZ.onda(x,y,96,P);RZ.fx(.42,p=>{const R=46*Math.sin(Math.min(1,p*1.6)*1.57);for(let i=0;i<46;i++){const a=i*2.4,r=R*Math.sqrt(i/46),z=p>.55?(i%3?0:4):i%3?6:8;if(!z)continue;ctx.fillStyle=r<R*.4?P.w:r<R*.7?P.l:i%2?P.c:P.d;RZ.b(x+Math.cos(a)*r-z/2,y+Math.sin(a)*r*.85-z/2-p*8,z)}})}
+ else if(k==='h'){if(!tbOn())e.slow=2;else if(tbGet(e)!=null&&!e.clh){e.clh=1;tbSet(e,tbGet(e)+CLB.h.dl*1e4/tbSpd(e));CLD.run&&CLD.run.and||lLab(e,'¡HELADO!','#a8e8ff')}}}
+/* la bala vuela girada hacia donde va */
+function clVuela(x0,y0,to,k,T){const m=VX['px_claude_v'+k];fx.push({k:'cb',t:T,T,d:f=>{const im=limg(m.src);if(!im||!im.complete||!im.naturalWidth)return;const p=Math.min(1,1-f.t/f.T),[x1,y1]=to(),n=Math.floor((f.T-f.t)*30)%m.fn,q=dpr||1;ctx.imageSmoothingEnabled=false;ctx.translate(Math.round((x0+(x1-x0)*p)*q)/q,Math.round((y0+(y1-y0)*p)*q)/q);ctx.rotate(Math.atan2(y1-y0,x1-x0));
+  /* sale del canon: la cola no se ve atras de ella */const L=Math.min(m.ax,Math.hypot(x1-x0,y1-y0)*p+8);ctx.drawImage(im,n%m.cols*m.cw+m.ax-L,Math.floor(n/m.cols)*m.ch,m.cw-m.ax+L,m.ch,-L,-m.ay,m.cw-m.ax+L,m.ch);ctx.imageSmoothingEnabled=true}})}
+/* golpe de cada bala; big = Tiro de gracia; r = rapido (rebotes y Andanada) */
+function clPum(e,k,big,r){const x=e.x+(e.pl||0),B=CLB[k],P={c:B.c,l:B.l,d:B.d,w:'#ffffff',k:B.d};if(big){const X=Math.min(Math.max(x,120),Math.max(120,W-120));pxFx('px_claude_g',X,footY(e)+8,{fps:24});RZ.grieta(x,footY(e),9,150,P);shk=Math.max(shk,1.3);if(!RZ.low())fx.push({k:'flash',t:.2,c:'#fff3b0'});LX(1.35,()=>{shk=Math.max(shk,.7);SFX.play('crit')});return}
+ pxFx('px_claude_'+k,x,k==='r'?e.y-lH(e)*.12:footY(e)+4,{fps:r?28:22});if(!r)RZ.grieta(x,footY(e),5,70,P)}
+function clExp(al){const c=pxMid(al),P={c:'#ff7a2a',l:'#ffd84a',d:'#c8301a',w:'#ffffff',k:'#5a1408'};pxFx('px_claude_x',Math.min(c.x,W-118),c.y+6,{fps:22});RZ.grieta(c.x,c.y,9,150,P);RZ.onda(c.x,c.cy,190,{c:'#6fd8ff',l:'#d8f6ff',d:'#2a78d8',w:'#ffffff'},.1);if(!RZ.low())fx.push({k:'flash',t:.2,c:'#ffd84a'})}
+/* ---- el galeon de la Andanada: aparece atras de los enemigos y suelta un canonazo por cada bala ---- */
+const CLG={x:0,y:0};
+function clGaleon(){const m=VX.px_claude_u,al=tbFoes();if(!al.length)return;const T=m.fn/20;CLG.x=Math.round(Math.min(Math.max(pxMid(al).x-20,120),W-110));CLG.y=Math.round(Math.max(196,Math.min(...al.map(footY))-66));
+ RZ.back(T,(p,e)=>{const im=limg(m.src);if(!im||!im.complete||!im.naturalWidth)return;const n=Math.min(m.fn-1,Math.floor(e*20));ctx.imageSmoothingEnabled=false;ctx.drawImage(im,n%m.cols*m.cw,Math.floor(n/m.cols)*m.ch,m.cw,m.ch,CLG.x-m.ax,CLG.y-m.ay,m.cw,m.ch);ctx.imageSmoothingEnabled=true});fx[fx.length-1].mb=1/* encima del oscurecido de la ulti */}
+function clCanon(n,to,T){const x0=CLG.x-72+n*28,y0=CLG.y-38;fx.push({k:'cb',t:T,T,d:f=>{const p=1-f.t/f.T,[x1,y1]=to();for(let i=6;i>=0;i--){const q=Math.max(0,p-i*.07),x=x0+(x1-x0)*q,y=y0+(y1-y0)*q-Math.sin(Math.PI*q)*46,z=i?12-i*1.5:14;ctx.fillStyle=i>3?'#5a5f8c':i?'#ff9a3a':'#17110a';RZ.b(x-z/2,y-z/2+2,z,z-4);RZ.b(x-z/2+2,y-z/2,z-4,z);if(!i){ctx.fillStyle='#8f97c8';RZ.b(x-4,y-5,4)}}}})}
+/* ---- poses propias: e = Entrada, g = Tiro de gracia, v = Victoria (ART.claude.x, de skins_kit/lr/clips/poses.py) ---- */
+const CLK={k:'',t:0,w:0};
+const clIm=k=>{const im=limg(ART.claude.x[k].src);return im&&im.complete&&im.naturalWidth?im:null};
+{const h0=hero;hero=function(i){if(!CLK.k||CRB||s.team[i]!=='claude'||!CAPM&&tbOn()&&!hhAlive('claude'))return h0.apply(this,arguments);const a=ART.claude.x[CLK.k],im=clIm(CLK.k);if(!im)return CLK.k==='e'?0:h0.apply(this,arguments);
+  const n=Math.min(a.n-1,Math.floor(CLK.t*24)),f=feet(i),A=CLK.k==='e'?Math.max(0,1-CLK.t*24/10):0,ox=-A*A*70,al=A>0?.45:1,q=dpr||1;
+  ctx.globalAlpha=al;shd(f.x+(A?ox-A*80*SK:0),f.y-1,17*al,5);ctx.globalAlpha=1;
+  /* la cuerda sigue hasta arriba de la pantalla */
+  if(a.cu&&n<a.cu.length){const[cx,m]=a.cu[n],y0=f.y-239*SK;for(let d=0;d<y0+Y0+20;d+=2){const x=f.x+ox+cx*SK+m*d,z=Math.floor(d/6)%2;ctx.fillStyle='#4a2a14';RZ.b(x-3,y0-d,6,2);ctx.fillStyle=z?'#c89a5a':'#9a6a38';RZ.b(x-1,y0-d,2,2)}}
+  const dx=Math.round((f.x+ox-a.ax*SK)*q)/q,dy=Math.round((f.y-a.ay*SK)*q)/q;ctx.drawImage(im,n%a.c*a.fw,Math.floor(n/a.c)*a.fh,a.fw,a.fh,dx,dy,a.fw*SK,a.fh*SK)}}
+function clWarm(){for(const k in ART.claude.x)limg(ART.claude.x[k].src);for(const k of 'vf vh vr vd f h r d x g u'.split(' '))limg('a/px_claude_'+k+'.webp')}
 /* ---- turno ---- */
-/* A (hasta 3 balas): su clip regresa al cuadro del fogonazo por cada bala. U (6): un tiro cada 7 cuadros */
+/* El Tiro de gracia cambia a su propia pose (espejo, de espaldas) y pega una vez en el fogonazo.
+   A (hasta 3 balas): su clip regresa al cuadro del fogonazo por cada bala. U (6): un tiro cada 7 cuadros */
 const CLT={a:17/24,dt:.42,u:16/24,ud:7/24};
-function clDispara(i,id,L,and){const S=hs(id);CLD.run={i,id,L,and,n:0,x:{L:L.length,n:0,p:'',e:null},z:0};for(const e of foes)e.clh=0;S.m=and?3:1;S.t=and?0:Math.max(0,CLT.a-.72);S.f=1;S.cb=null;S.hk=99}
-function clTick(){const R=CLD.run;if(!R)return;const S=hs(R.id);if(S.m!==(R.and?3:1)){const v=R.and&&R.n<R.L.length;CLD.run=null;if(v)return;if(tbOn()&&!R.and&&!clLeft()&&tbFoes().length)clRecarga(R.i,R.id);return}
+function clDispara(i,id,L,and){const S=hs(id);CLD.run={i,id,L,and,n:0,x:{L:L.length,n:0,p:'',e:null},z:0};for(const e of foes)e.clh=0;S.m=and?3:1;S.t=and?0:Math.max(0,CLT.a-.72);S.f=1;S.cb=null;S.hk=99;if(and)clGaleon()}
+function clTick(){const R=CLD.run;if(!R){if(CLK.k==='g')CLK.k='';return}const S=hs(R.id);
+ if(CLK.k==='g'){const a=ART.claude.x.g;if(S.m!==1){CLK.k='';return}S.f=1;S.hk=99;S.t=CLT.a+.1;if(R.n<R.L.length&&CLK.t*24>=a.f){R.x.n=R.n;const k=R.L[R.n];if(clTiro(R.i,R.id,k,R.x,0,1))R.n++;else{const h=CLD.b.indexOf(null);if(h>=0)CLD.b[h]=k;R.L.length=R.n}}
+  if(CLK.t*24>=a.n){CLK.k='';S.t=99}return}
+ if(!R.and&&R.n===R.L.length-1&&R.n>1&&R.L[R.n]==='d'&&S.m===1&&S.t>=CLT.a+CLT.dt&&tbFoes().length&&clIm('g')){CLK.k='g';CLK.t=0;return}
+if(S.m!==(R.and?3:1)){const v=R.and&&R.n<R.L.length;CLD.run=null;if(v)return;if(tbOn()&&!R.and&&!clLeft()&&tbFoes().length)clRecarga(R.i,R.id);return}
  S.f=1;S.hk=99;const t=R.and?CLT.u+R.n*CLT.ud:CLT.a;if(R.n<R.L.length&&!R.z&&S.t>=t){const k=R.L[R.n];R.x.n=R.n;
    if(clTiro(R.i,R.id,k,R.x,R.and)){R.x.p=k;R.n++;R.z=R.and?0:1}else{/* ya no hay a quien darle: las que sobran vuelven al tambor */for(;R.n<R.L.length;R.n++){const h=CLD.b.indexOf(null);if(h>=0)CLD.b[h]=R.L[R.n]}}}
  else if(!R.and&&R.n&&R.n<R.L.length&&S.t>=CLT.a+CLT.dt){S.t=CLT.a;R.z=0}}
@@ -50,18 +73,18 @@ function clAct(sel){const id='claude',i=s.team.indexOf(id);if(!tbOn()||TB.ph!=='
  if(CLD.rec||!clLeft()){clFin(id,'atk');clRecarga(i,id);return}
  if(!sel.length)sel=CLD.b.map((b,j)=>b?j:-1).filter(j=>j>=0).slice(0,CLB.max);
  const and=sel.length===6;if(!and)sel=sel.slice(0,CLB.max);const L=sel.map(j=>CLD.b[j]);for(const j of sel)CLD.b[j]=null;CLD.sel=[];if(and){CLD.rec=1;ovU=i;cutStart(i,id,'¡Andanada!')}
- const f=feet(i),C=clCombo(L),n=and?'Andanada':L.map(k=>CLB[k].n).join(' + ');nums.push({x:Math.max(f.x,8+n.length*7.5),y:f.y-118,t:1.7,txt:n,c:RD[id].c,big:2});if(C.length)nums.push({x:Math.max(f.x,8+C[0].length*6),y:f.y-94,t:1.7,txt:C.join(' · '),c:'#fff'});
+ const f=feet(i),C=clCombo(L),n=and?'Andanada':L.map(k=>CLB[k].n).join(' + ');nums.push({x:Math.max(f.x,8+n.length*7.5),y:f.y-118,t:1.7,txt:n,c:RD[id].c,big:1});if(C.length)nums.push({x:Math.max(f.x,8+C[0].length*6),y:f.y-94,t:1.7,txt:C.join(' · '),c:'#fff'});
  clFin(id,and?'ult':'atk');clDispara(i,id,L,and)}
-{const r0=tbReset;tbReset=function(){const r=r0.apply(this,arguments);CLD.b=clNew();CLD.sel=[];CLD.rec=0;CLD.run=null;return r};
+{const r0=tbReset;tbReset=function(){const r=r0.apply(this,arguments);CLD.b=clNew();CLD.sel=[];CLD.rec=0;CLD.run=null;CLK.k='';if(s.team.includes('claude')&&!CRB){clWarm();CLK.k='e';CLK.t=CLK.w=0}return r};
  const d0=tbDo;tbDo=function(k){if(TB.cur!=='claude'||TB.ph!=='hero'||k==='tm')return d0.apply(this,arguments);return clAct(s.auto?[]:CLD.sel.slice())};
  const a0=tbAuto;tbAuto=function(){return TB.cur==='claude'?tmAuto('claude')?tbDo('tm'):tbDo('atk'):a0.apply(this,arguments)};
- const x0=lxTick;lxTick=function(dt){x0(dt);clTick()};
+ const x0=lxTick;lxTick=function(dt){x0(dt);if(CLK.k==='e'){if(clIm('e')||(CLK.w+=dt)>1.2)CLK.t+=dt;if(CLK.t*24>=ART.claude.x.e.n||hs('claude').m||!s.team.includes('claude'))CLK.k=''}else if(CLK.k)CLK.t+=dt;clTick()};
  /* despues de la Andanada su turno se va en recargar, solo */
- const k0=tbTick;tbTick=function(dt){const r=k0.apply(this,arguments);if(tbOn()&&TB.ph==='hero'&&TB.cur==='claude'&&CLD.rec&&TB.t>.45)clAct([]);return r};
+ const k0=tbTick;tbTick=function(dt){/* deja que termine de entrar (en automatico no espera) */if(CLK.k==='e'&&!s.auto&&tbOn()&&TB.on&&TB.ph==='wait'&&TB.md===mode&&(TB.clw=(TB.clw||0)+dt)<3){tbFX=.18;return}if(CLK.k!=='e')TB.clw=0;const r=k0.apply(this,arguments);if(tbOn()&&TB.ph==='hero'&&TB.cur==='claude'&&CLD.rec&&TB.t>.45)clAct([]);return r};
  const l0=skList;skList=function(id){if(id!=='claude')return l0(id);const L=l0(id).filter(q=>q.cl==='t');return[
   {ic:'cl_f',cl:'b',n:'Tambor',tag:'Hasta 3 balas por turno',d:'No tiene básico, habilidad ni Ultimate: tiene 6 balas a la vista y tú eliges cuáles dispara y en qué orden. Fuego quema 2 turnos. Hielo retrasa al enemigo. Rebote salta a otros 2. Dorada siempre es crítica. Al acabarse, el monito recarga gratis con balas nuevas.'},
   {ic:'cl_h',cl:'s',n:'Combos',tag:'Salen del orden',d:'Hielo y luego Fuego: explosión a todos. Fuego y luego Hielo: aturde. Fuego o Hielo y luego Rebote: el rebote lleva ese efecto. Dorada al final de 3 o más: tiro de gracia, 50% más de daño.'},
-  {ic:'cl_d',cl:'u',n:'Andanada',tag:'Con el tambor lleno',d:'Dispara las 6 balas en el orden que elijas, con 10% más de daño. Su siguiente turno lo gasta en recargar.'},...L]};
+  {ic:'cl_d',cl:'u',n:'Andanada',tag:'Con el tambor lleno',d:'Aparece su galeón y dispara con ella: las 6 balas en el orden que elijas, cada una con su cañonazo y 10% más de daño. Su siguiente turno lo gasta en recargar.'},...L]};
  const i0=skIco;skIco=function(cv,k){if(!/^cl_/.test(k))return i0(cv,k);const t=document.createElement('canvas');clIco(t,k[3]);cv.width=cv.height=48;const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(t,8,2,32,44)};
  const h0=skillsEl&&nuBat;nuBat=function(){h0();if(tbOn()){const i=s.team.indexOf('claude'),w=i>=0&&skillsEl.querySelectorAll('.skw')[i];if(w){const u=(clLeft()/6*100).toFixed(0)+'%';if(w.style.getPropertyValue('--u')!==u)w.style.setProperty('--u',u)}}}}
 /* sin turnos (Mazmorra, Boveda y Horda): dispara sola y su boton suelta la Andanada */
@@ -79,6 +102,12 @@ LMX.claude={sk:(i,id)=>LMX.claude.u(i,id),u:(i,id)=>{if(!tbFoes().length)return;
   if(k==='all'){/* completa las que falten, sin mover las que ya elegiste */for(let j=0;j<6;j++)if(!S.includes(j))S.push(j)}
   else{const j=+k,o=S.indexOf(j);if(o>=0)S.splice(S.length>CLB.max?0:o,S.length>CLB.max?6:1);else if(S.length<CLB.max)S.push(j);else{S.shift();S.push(j)}}
   try{SFX.play('coin')}catch(_){}tbUI(1)})}
+/* ---- baila en la ventana de victoria (mismo tamano que las demas; la lamina es mas alta por las monedas) ---- */
+{const n0=nuTeam;nuTeam=function(T,h){return n0(T,h).replace(/<canvas class="uh" data-uh="claude" style="[^"]*"/,`<canvas class="uh" data-uh="claude" data-o="vic" data-h="${h}" style="width:${Math.round(h*1.05)}px;height:${Math.round(h*1.36)}px;margin-top:-${Math.round(h*1.36)-h}px"`)};
+ const d0=nuDraw;nuDraw=function(c,t){if(c.dataset.o!=='vic')return d0.apply(this,arguments);const a=ART.claude.x.v,im=clIm('v'),b=idleBox('claude'),w=c.clientWidth,h=c.clientHeight,H0=+c.dataset.h;if(!im||!b||!w||!h){warmHero('claude');return}
+  const v=c.closest('.nvic');if(v&&v.classList.contains('lose')){c.dataset.o='';c.style.height=H0+'px';c.style.marginTop='0';return}
+  const d=Math.min(3,window.devicePixelRatio||1),W2=Math.round(w*d),H2=Math.round(h*d);if(c.width!==W2||c.height!==H2){c.width=W2;c.height=H2}if(c._t==null)c._t=t;let f=Math.floor((t-c._t)*24);if(f>=a.n)f=a.l+(f-a.l)%(a.n-a.l);
+  const k=nuK(Math.min(2.2,w/(b.x1-b.x0),H0/(b.y1-b.y0)),d),q=z=>Math.round(z*d)/d,g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.imageSmoothingEnabled=k*d<1;g.imageSmoothingQuality='high';hiD(g,im,f%a.c*a.fw,Math.floor(f/a.c)*a.fh,a.fw,a.fh,q(w/2-a.ax*k),q(h-(a.ay+2)*k),a.fw*k,a.fh*k,d)}}
 /* ---- pelea de prueba: te la presta una pelea en tu etapa, sin recompensas y sin guardar nada ---- */
 let CLX=null;
 function clProbar(){if(mode!=='farm'||fighting||KBT||APT||RPL||CLX||ALB.on||s.own.claude){toast('Termina la pelea actual primero');return}if(minNo())return;

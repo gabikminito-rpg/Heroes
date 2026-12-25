@@ -15,3 +15,6 @@
 - Ficha nítida: `python3 corta.py --grande <heroina...>` saca el reposo a 360 px (`a/hf_<id>.webp`) y deja las medidas en `/tmp/hf.json`; van en `HFB` de `index.html`. Las que no tienen hoja grande (falta su clip) usan `hiP`, que recupera el borde duro en la tarjeta gráfica.
 - Heroe de temporada Claude (`claude`): clips 1000112276 a 1000112279 (reposo, disparar, recargar, 6 tiros). `ojosc` le abre los ojos en el reposo. En la hoja A el cuadro 17 es el fogonazo y el juego regresa a el por cada bala; en la U hay un tiro cada 7 cuadros desde el 16.
 - Claude tiene dos reposos en la misma hoja: 23 cuadros del normal y 20 del platano (1000112282). `iq` en su ART dice el orden: 4 vueltas del normal y una del platano.
+
+## Poses propias (`poses.py`)
+`mkdir -p o && python3 poses.py claude` corta Entrada (`e`), Tiro de gracia (`g`, 1 golpe en el cuadro `f`) y Victoria (`v`, se repite desde `l`). Lo que sale en `o/x.json` va en `ART.claude.x`. Se borra `o/` antes de subir.
