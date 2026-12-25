@@ -4,7 +4,7 @@
 const ESR={
  ini:{R:1,SR:1,SSR:2,UR:3,LR:3,LIM:3},top:{R:5,SR:5,SSR:5,UR:6,LR:6,LIM:6},
  /* repetidas para cada estrella */
- pide:{R:[2,3,4,6],SR:[2,3,5,6],SSR:[3,6,10],UR:[3,7,14],LR:[3,8,16],LIM:[3,9,18]},
+ pide:{R:[2,2,3,3],SR:[2,3,5,6],SSR:[3,6,10],UR:[3,7,14],LR:[3,8,16],LIM:[3,9,18]},
  /* fuerza interna en cada estrella: las R, SR y SSR topan mas abajo que antes */
  c:{R:[0,2,3,5,6],SR:[0,2,4,5,7],SSR:[0,3,5,8],UR:[0,3,6,10],LR:[0,3,6,10],LIM:[0,3,6,10]},
  hab:{1:4,2:5,3:6,4:7,5:8,6:10},/* nivel maximo de habilidades por estrella */
