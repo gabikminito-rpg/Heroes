@@ -2800,8 +2800,8 @@ Object.assign(ART,{"mary":{"fw":166,"fh":214,"ax":80.0,"ay":200.0,"mx":40.0,"my"
 function lzI(o,k,src){let im=null;Object.defineProperty(o,k,{configurable:true,enumerable:true,get(){if(!im){im=new Image();im.decoding='async';im.src=o[src]}return im},set(v){im=v}})}
 /* fondo de la ficha por heroina; Mary y Rider conservan el suyo */
 /* LIMITED PLUS: la categoria mas dificil y mas fuerte (Mary y Rider). Por dentro siguen siendo LIM.
-   LPLP = de cada Limited que sale, que parte es PLUS (0.15 = 0.3% por recluta; las demas Limited 1.7%). El dano extra (+25%) va en su atk del ROSTER y en basM. */
-const LPL={mary:1,rider:1},LPLP=.15,rkS=(id,r)=>LPL[id]?'LIMITED PLUS':r,rkT=(id,r,k)=>LPL[id]?`<span class="lpl" aria-label="LIMITED PLUS">${k?'LI':'LIMITE'}<span>${k?'M':'D'}<u>PLUS</u></span></span>`:r;/* k: version corta para etiquetas chicas */
+   LPLP = de cada Limited que sale, que parte es PLUS (0 = Mary y Rider ya no salen al reclutar; se ganan en eventos). El dano extra (+25%) va en su atk del ROSTER y en basM. */
+const LPL={mary:1,rider:1},LPLP=0,rkS=(id,r)=>LPL[id]?'LIMITED PLUS':r,rkT=(id,r,k)=>LPL[id]?`<span class="lpl" aria-label="LIMITED PLUS">${k?'LI':'LIMITE'}<span>${k?'M':'D'}<u>PLUS</u></span></span>`:r;/* k: version corta para etiquetas chicas */
 const FHN={mary:1,rider:1},FHI={},fhK=id=>{const k=s.skn&&s.skn[id]&&id+'_'+s.skn[id];return k&&(FHA[k]||SKINA[id]&&(SKINA[id][s.skn[id]]||{}).ff)?k:id},fhSrc=id=>`a/fh_${fhK(id)}.webp`;   // con skin puesta usa a/fh_<id>_<skin>.webp si existe en FHA o la skin trae ff
 /* ===== movimiento de los fondos de ficha: a/fm_<id>.webp trae lo que se mueve de la escena (FHA) y FHP las particulas de cada una.
    Se dibuja a 180 px de ancho, igual que el fondo, detras de todo. Mary y Rider no llevan. ===== */
@@ -4067,7 +4067,7 @@ function extAct(a,b){const d=b.dataset;
   if(NTA[a]){NTA[a](b);return 'keep'}
   if(a==='recv'){if(tab!=='rec')setTab('rec');recV=d.v||'';setTab('rec');$('#panel').scrollTop=0;return 'keep'}
   if(a==='phist'){phist();return 'keep'}
-  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note"><b>LIMITED PLUS ${(2*LPLP).toFixed(1)}%</b>: ${limNs(1)}. La categoría más difícil de sacar y la más fuerte.</p><p class="note"><b>LIMITED ${(2-2*LPLP).toFixed(1)}%</b>: ${limNs(0)}.</p><p class="note">1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir); ${Math.round(LPLP*100)} de cada 100 Limited son PLUS. Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:RARP.map(([k,p])=>`<p class="note rarl"><b class="r-${k}">${k} ${p}%</b> ${rarNs(k)}.</p>`).join('')+`<p class="note">UR seguro cada 100 reclutas (contador ${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
+  if(a==='rinfo'){const L=d.v==='l';showModal(`<h2>${L?'Invocación limitada':'Invocación normal'}</h2>`+(L?`<p class="note"><b>LIMITED 2%</b>: ${limNs(0)}.</p><p class="note">1 Limited seguro cada ${PITYL} reclutas (contador ${s.pityL||0}/${PITYL}, vuelve a 0 al salir). Mary y Rider no salen aquí. Solo se invoca con tickets dorados, no con gemas. El resto sale igual que en la normal.</p>`:RARP.map(([k,p])=>`<p class="note rarl"><b class="r-${k}">${k} ${p}%</b> ${rarNs(k)}.</p>`).join('')+`<p class="note">UR seguro cada 100 reclutas (contador ${s.pityN||0}/100).</p>`)+`<p class="note">En x10 sale al menos un SR. Las repetidas llegan como copia para subir sus copias.</p>`,[['Cerrar','close']]);return 'keep'}
   if(a==='snd'){s.snd=s.snd?0:1;toast(s.snd?'Sonido encendido':'Sonido apagado');return 1}
   if(a==='vib'){s.vib=s.vib!==0?0:1;if(s.vib)vib(40);toast(s.vib?'Vibración encendida':'Vibración apagada');return 1}
   if(a==='go'){if(typeof unlOk==='function'&&!unlOk(d.t)){toast(unlMsg(d.t));return 'keep'}setTab(d.t);$('#panel').scrollTop=0;return 'keep'}
@@ -6173,7 +6173,7 @@ function setTab(t){if(t!==tab&&sheetOpen()){const p=$('#panel');if(p&&p.dataset)
   if(t==='rec'){const left=5-s.adGems;p.innerHTML=`<div class="bnr"><canvas id="bnrcv"></canvas><div class="bt">Reclutamiento</div><div class="bs">LR 0.5% · UR 1% · SSR 5% · En x10, al menos un SR · UR seguro cada 100</div></div>
      <div class="pullbar">${pbtn(0,1)}${pbtn(0,10)}</div>${pityH()}
      <p class="note">${rarTx()}. Las repetidas llegan como copia (pieza con su cara) para subir sus copias.</p>
-  <div class="limb"><div class="bt">Banner Limited</div><div>PLUS ${(2*LPLP).toFixed(1)}%: ${limNs(1)} · LIMITED ${(2-2*LPLP).toFixed(1)}%: ${limNs(0)} · Garantía: 1 Limited cada ${PITYL} reclutas · Solo tickets dorados · Contador ${s.pityL||0}/${PITYL} · El resto sale igual que el banner normal</div></div>
+  <div class="limb"><div class="bt">Banner Limited</div><div>LIMITED 2%: ${limNs(0)} · Garantía: 1 Limited cada ${PITYL} reclutas · Solo tickets dorados · Contador ${s.pityL||0}/${PITYL} · El resto sale igual que el banner normal</div></div>
   <div class="pullbar">${pbtn(1,1)}${pbtn(1,10)}</div>
 
      <div class="row"><div class="t"><b>Gemas gratis</b><span>Ver anuncio: +50 gemas. Quedan ${left} hoy.</span></div><button class="btn ghost" data-act="adgems" ${left>0?'':'disabled'}>Ver anuncio</button></div>
@@ -7184,7 +7184,7 @@ const LAY={
   const rail=!s.tut.d?'':`<div class="rrail">${[['l','Limitada','star'],['n','Normal','ticket']].map(([k,t,ic])=>`<button class="rtb rt-${k}${v===k?' on':''}" data-act="recv" data-v="${k}"><i class="ri" style="--g:var(--i-${ic})"></i>${t}</button>`).join('')}</div>`;
   let main;
   {const L=v==='l',k=L?'p':'n',cost=L?150:100,can=L?s.tix.p:s.tix[k]+Math.floor(s.gems/cost),n=L?(s.pityL||0):(s.pityN||0),G=L?PITYL:100;
-   main=`<div class="bnr rft${L?' lim':''}"><canvas id="bnrcv" data-bn="${v}"></canvas><div class="rtag">${L?'PICK UP':'INVOCACIÓN NORMAL'}</div><div class="rinfo"><div class="rst">${L?'★★★★★':'★★★★'}</div><b>${L?'Mary y Rider':'Todo el escuadrón'}</b><small>${L?`PLUS ${(2*LPLP).toFixed(1)}% · Limited ${(2-2*LPLP).toFixed(1)}% · solo tickets dorados`:'LR 0.5% · UR 1% · SSR 5%'}</small></div></div>
+   main=`<div class="bnr rft${L?' lim':''}"><canvas id="bnrcv" data-bn="${v}"></canvas><div class="rtag">${L?'PICK UP':'INVOCACIÓN NORMAL'}</div><div class="rinfo"><div class="rst">${L?'★★★★★':'★★★★'}</div><b>${L?'Heroínas Limited':'Todo el escuadrón'}</b><small>${L?`Limited 2% · solo tickets dorados`:'LR 0.5% · UR 1% · SSR 5%'}</small></div></div>
    <div class="rln"><span>Puedes reclutar <b>${fmt(can)}</b> veces con lo que tienes</span><span class="rgu">SR o mejor seguro en 10</span></div>
    <div class="rpt"><button class="btn ghost sm" data-act="rinfo" data-v="${v}">Info</button><div class="rpc"><small>${L?'Limited':'UR'} seguro en <b>${G-n}</b></small><div class="pb"><i style="width:${Math.round(n/G*100)}%"></i></div></div><button class="btn ghost sm" data-act="phist">Historial</button></div>
    <div class="pullbar rbt">${pbtn(L?1:0,1)}${pbtn(L?1:0,10)}</div>${L?`<p class="note lmn">${tkIco('p')} Solo con tickets dorados. Tienes <b>${s.tix.p}</b>. Salen de: el cofre diario (1 al llegar a 100 de actividad), el cofre semanal (3), jefes de capítulo (2), la Torre cada 10 pisos, el día 7 del evento, la guía Novato, Historia y el pase premium. Garantía cada ${PITYL}.</p>`:''}`}
@@ -7349,7 +7349,7 @@ const LBV={mary:1,rider:1},LBY={lana:0,astra:8},LBT=6,LBE={};
 function limEsc(id){let e=LBE[id];if(!e){const y=LBY[id]??5,c=document.createElement('canvas'),S=fhMk(id,y+102);c.width=S.w=180;c.height=S.h;S.L=1;if(FHA[id])(S.im=new Image()).src=`a/fm_${id}.webp`;e=LBE[id]={S,c,y,g:c.getContext('2d'),a:1}}return e}
 function limEscDraw(g,id,x,y,w,h,dt){const e=limEsc(id);e.a+=dt;if(e.a>=.045){fhStep(e.S,e.g,Math.min(.1,e.a));e.a=0}g.imageSmoothingEnabled=false;g.drawImage(e.c,0,e.y,180,180*h/w,x,y,w,h)}
 const LBS={ix:0,ph:'i',t0:0,seen:{},last:0,go:0};
-function bnrLim(c,g,w,h,tt){g.clearRect(0,0,w,h);const sh=ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]),n=sh.length;if(!n)return;
+function bnrLim(c,g,w,h,tt){g.clearRect(0,0,w,h);const sh=ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]&&!LPL[q.id]),n=sh.length;if(!n)return;
   const now=performance.now(),S=LBS;
   if(now-S.last>500||S.go===0){S.go=1;S.ix=0;S.ph='i';S.t0=tt;S.seen={};S.seen[sh[0].id]=1;sh.forEach(z=>{if(LBV[z.id]){limVid(z.id);limVid(z.id,1)}else limEsc(z.id)});if(LBV[sh[0].id]){const v0=limVid(sh[0].id);try{v0.currentTime=0;v0.play().catch(()=>{})}catch(e){}}else S.ph='e'}
   const dt=Math.max(0,Math.min(.1,(now-S.last)/1000));S.last=now;const q=sh[S.ix%n],hv=LBV[q.id],vi=hv&&limVid(q.id),vl=hv&&limVid(q.id,1),hc=q.c||'#7ff3ff',vx=3,vy=38,vw=w-6,vh=Math.round(vw*9/16);
@@ -7375,7 +7375,7 @@ function bnrDraw(c,md,mini){const L=md==='l',K=L?'#7ff3ff':'#ffd23f',tt=bnT+(L&&
   g.save();g.globalCompositeOperation='lighter';for(let q=0;q<7;q++){const a=tt*.3+q/7*Math.PI*2;g.globalAlpha=.07;g.fillStyle=K;g.beginPath();g.moveTo(w/2,h*.7);g.lineTo(w/2+Math.cos(a)*w,h*.7+Math.sin(a)*w);g.lineTo(w/2+Math.cos(a+.18)*w,h*.7+Math.sin(a+.18)*w);g.fill()}g.restore();
   g.save();g.translate(0,h*(mini?.76:.86));g.scale(1,.32);circle(g,w/2,0,Math.min(w*.42,150),tt*.6,K,.55);g.restore();
   for(let q=0;q<14;q++){const x=(q*73.3+tt*14*(q%3+1))%w,y=h-((tt*22*(1+q%4)+q*37)%h);g.globalAlpha=.5+.5*Math.sin(tt*3+q);g.fillStyle=q%2?K:(L?'#e0fbff':'#fff3c0');g.fillRect(x,y,2,2)}g.globalAlpha=1;
-  const sh=L?ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]):ROSTER.filter(q=>(q.r==='SSR'||q.r==='UR'||q.r==='LR')&&ART[q.id]).sort((a,b)=>({LR:3,UR:2,SSR:1}[b.r]-{LR:3,UR:2,SSR:1}[a.r]));const n=sh.length;if(!n)return;
+  const sh=L?ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]&&!LPL[q.id]):ROSTER.filter(q=>(q.r==='SSR'||q.r==='UR'||q.r==='LR')&&ART[q.id]).sort((a,b)=>({LR:3,UR:2,SSR:1}[b.r]-{LR:3,UR:2,SSR:1}[a.r]));const n=sh.length;if(!n)return;
   const P=mini?2.6:3.2,ix=Math.floor(tt/P)%n,u=tt%P,q=sh[ix],fi=Math.min(1,u/.35),fo=Math.min(1,(P-u)/.35),al=Math.min(fi,fo),dx=(1-fi)*18-(1-fo)*18,col=RCOL[q.r]||'#ffd23f';
   if(u<.3){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-u/.3)*.5;const hx=mini?w*.5:w*.38,fg=g.createRadialGradient(hx,h*.6,4,hx,h*.6,w*.4);fg.addColorStop(0,col);fg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=fg;g.fillRect(0,0,w,h);g.restore()}
   g.save();g.globalAlpha=al;if(mini)drawIdle(g,q.id,w*.5+dx,h*.78,w*.9,h*.52,tt);else drawIdle(g,q.id,w*.38+dx,h*.9,w*.56,h*.74,tt);g.restore();if(mini)return;
@@ -9076,7 +9076,7 @@ function nuFicha(id,inT,lc,acts){const r=RD[id],o=s.own[id],eqd=eqAny(id),ht=HTN
 
 /* ---- Reclutar: carrusel ---- */
 NU.rec={};const NUR={i:0,t:0,id:'',md:''};
-const nuPosL=md=>md==='l'?ROSTER.filter(r=>r.r==='LIM'&&ART[r.id]).map(r=>r.id):ROSTER.filter(r=>(r.r==='LR'||r.r==='UR')&&ART[r.id]).map(r=>r.id);
+const nuPosL=md=>md==='l'?ROSTER.filter(r=>r.r==='LIM'&&ART[r.id]&&!LPL[r.id]).map(r=>r.id):ROSTER.filter(r=>(r.r==='LR'||r.r==='UR')&&ART[r.id]).map(r=>r.id);
 /* una tarjeta del carrusel: o = lugar (0 al centro, -1 y 1 a los lados). Solo la del centro mueve su escena */
 const nuCvC=(id,o)=>{const r=RD[id];return `<button class="ncvc" data-o="${o}" style="--o:${o};--rc:${RCOL[r.r]}" ${o?`data-nu="rcv" data-d="${o}"`:'data-nu="rcv" data-d="0"'} aria-label="${r.n}"><div>${nes(id).replace(o?/<canvas.*<\/canvas>/:/$^/,'')}</div>${uh(id,300,260)}<em>${r.r==='LIM'?(LPL[id]?'Limited Plus':'Limited'):r.r}</em></button>`};
 const nuCvV=id=>LBV[id]?`<video class="nrv" src="a/lim_${id}_ojo.mp4" muted playsinline autoplay></video>`:'';
