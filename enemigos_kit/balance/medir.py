@@ -33,7 +33,7 @@ PF={
 }
 JS="""async ([tm,l,c,er,el,rl,lab,mode,st,maxr])=>{const W=__t,s=W.s,E=W.ev;
  s.tut=s.tut||{};s.tut.d=1;s.tut.sc=2;s.auto=true;s.tb=1;s.spd=1;s.inv=[];s.eq={};s.rel={};s.uid=1;for(const id of tm){s.own[id]={l,c,p:0};s.got[id]=1;
-  if(er>=0){const z=E(`RD['${id}'].type`)==='heal'?'cos':er<3?'arq':'sam';s.eq[id]={};for(const sl of E('EQSL')){const it=E(`eqMk('${z}','${sl}',${er},${Math.round(el*1.5)})`);if(sl==='a'&&z!=='cos')it.m='cdmg';s.inv.push(it);s.eq[id][sl]=it.u}E('eqDirty()')}s.rel[id]=[0,1,2].map(i=>i<rl?1:0)}
+  if(er>=0){const z=E(`RD['${id}'].type`)==='heal'?'cos':er<3?'arq':'sam';s.eq[id]={};for(const sl of E('EQSL')){const it=E(`eqMk('${z}','${sl}',${er},${Math.round(el*1.5)})`);if('cgb'.includes(sl))it.m={c:'red',g:'crit',b:'cd'}[sl];if(sl==='a'&&z!=='cos')it.m='cdmg';s.inv.push(it);s.eq[id][sl]=it.u}E('eqDirty()')}s.rel[id]=[0,1,2].map(i=>i<rl?1:0)}
  s.team=tm.slice();Object.assign(s.lab,{atk:lab[0],hp:lab[1],boss:Math.min(10,lab[2]),ult:lab[0]>5?2:0,sk:lab[0],cr:Math.min(10,lab[0]),spd:lab[0]>5?5:2});s.st.kills=l>=20?2000:0;s.st.bosses=l>=20?20:0;s.stage=st;s.dif=0;W.build();
  E('mode="farm";VIC=0;foes=[];shots=[];fighting=false;modal.classList.remove("show")');E('HH')&&tm.forEach(i=>delete E('HH')[i]);E('hp=maxHp()');
  E('startBoss()');if(E('mode')!=='boss')return {err:E('mode')};E('fighting=true');s.auto=true;

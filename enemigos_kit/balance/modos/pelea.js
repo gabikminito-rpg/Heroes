@@ -12,7 +12,7 @@ function perfil(g,p){const{E,s,w}=g;const B=JSON.parse(JSON.stringify(g.base));f
   const niv=i=>Array.isArray(p.l)?p.l[i]:p.l,cop=i=>Array.isArray(p.c)?p.c[i]:p.c;
   p.tm.forEach((id,i)=>{s.own[id]={l:niv(i),c:cop(i),p:0};s.got[id]=1});
   E('mode="farm";VIC=0;TTN=null;EVB=null;CRB=null;HC=0;TWA=null;LXQ.length=0;foes=[];shots=[];fighting=false;hold=null;TB.on=0;QP=0;ovs=[];ults.length=0;late.length=0;UXA.length=0;for(const k in EVS)delete EVS[k]');
-  if(p.er>=0)for(const id of p.tm){const z=p.set||(E(`RD['${id}'].type`)==='heal'?'cos':p.er<3?'arq':'sam');s.eq[id]={};for(const sl of E('EQSL')){const it=E(`eqMk('${z}','${sl}',${p.er},${p.el})`);if(sl==='a'&&z!=='cos')it.m='cdmg';s.inv.push(it);s.eq[id][sl]=it.u}}
+  if(p.er>=0)for(const id of p.tm){const z=p.set||(E(`RD['${id}'].type`)==='heal'?'cos':p.er<3?'arq':'sam');s.eq[id]={};for(const sl of E('EQSL')){const it=E(`eqMk('${z}','${sl}',${p.er},${p.el})`);if('cgb'.includes(sl))it.m=(p.mn||{})[sl]||{c:'red',g:'crit',b:'cd'}[sl];if(sl==='a'&&z!=='cos')it.m='cdmg';s.inv.push(it);s.eq[id][sl]=it.u}}
   E('eqDirty()');for(const id of p.tm)s.rel[id]=[0,1,2].map(i=>i<p.rl?1:0);
   s.team=p.tm.slice();Object.assign(s.lab,{atk:p.lab,hp:p.lab,boss:p.lab,sk:p.lab,cr:p.lab,ult:p.lab>5?2:p.lab>2?1:0,spd:p.lab>5?5:2,gd:0});
   const A=E('ROSTER').filter(r=>E('ART')[r.id]).map(r=>r.id);for(const id of A)if(!s.own[id]&&Object.keys(s.own).length<p.own)s.own[id]={l:1,c:0,p:0};
