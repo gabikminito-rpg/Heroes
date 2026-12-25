@@ -3332,7 +3332,7 @@ const ENE={
  base:{hp:28,hpG:1.17,atk:3,atkG:1.15},
  cv:{n:30,h:1.5,a:.4,g:1.3,d:.5},
  /* arranque rápido, por tramos [etapa, cuánto]: h = vida, a = golpe. En la 36 ya es la curva normal; de ahí al 440 sube un poco por el equipo de 6 piezas, y del 500 al 600 bastante más porque ya se juntan Colección, títulos, copias y tomos */
- aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.05],[120,1.1],[200,1.2],[230,1.35],[300,1.45],[340,1.6],[400,2.5],[440,2.8],[480,3],[500,3.1],[540,3.3],[570,4.2],[600,6]],a:[[1,.7],[20,.8],[36,1]],
+ aj:{h:[[1,.34],[9,.34],[10,.27],[11,.36],[20,.42],[36,1],[60,1.08],[90,1.3],[120,1.38],[200,1.38],[230,1.42],[300,1.5],[340,1.6],[400,2.5],[440,2.8],[480,3],[500,3.1],[540,3.3],[570,4.2],[600,6]],a:[[1,.7],[20,.8],[36,1]],
   k:[[190,1],[300,1.2],[400,1.28],[500,1.3],[600,1.38]]},/* k: del capítulo 20 en adelante sube el tope de lo que puede quitar un golpe (el daño ya va topado, subir a no cambia nada) */
  ofl:.08,/* oro sin conexión: parte de un enemigo por segundo */
  lv:{n:35,x:1.9,m:25,cap:60},/* del nivel n en adelante cada nivel cuesta x veces más, hasta m veces; cap es el tope de nivel sin copias */
@@ -3901,7 +3901,7 @@ function storyHtml(){const fin=s.ch.i>=CH.length,ci=Math.min(s.ch.i,CH.length);
 /* feria nocturna: boletos, rueda de la fortuna y premios */
 const WH=[{gm:50,w:24,c:'#3a1f6e'},{goldK:50,w:20,c:'#6e1f4a'},{co:2,w:16,c:'#1f3f6e'},{sc:20,w:14,c:'#5a2a1a'},{tk:30,w:10,c:'#1f5a4a'},{gm:150,w:8,c:'#6e1f4a'},{it:1,w:6,c:'#3a1f6e'},{gm:500,w:2,c:'#7a5a10'}];
 const WLB=o=>o.gm?o.gm+'':o.goldK?'x'+o.goldK:o.co?o.co+'':o.sc?o.sc+'':o.tk?o.tk+'':'Raro';
-const FS=[{k:'tit',n:'Reina de la feria',d:'Título de cuenta · +10% oro',c:300,lim:1,r:{tit:'feria'}},{k:'leg',n:'Equipo legendario',d:'Legendario o mejor',c:200,lim:1,r:{it:3}},{k:'ep',n:'Equipo épico',d:'Épico o mejor',c:90,lim:2,r:{it:2}},{k:'gm',n:'300 gemas',d:'Para reclutar',c:120,lim:3,r:{gm:300}},{k:'co',n:'10 núcleos',d:'Para el laboratorio',c:60,lim:3,r:{co:10}},{k:'sc',n:'25 piezas',d:'Para mejorar equipo',c:40,lim:3,r:{sc:25}}];
+const FS=[{k:'tit',n:'Reina de la feria',d:'Título de cuenta · +10% oro',c:300,lim:1,r:{tit:'feria'}},{k:'leg',n:'Equipo legendario',d:'Legendario o mejor',c:200,lim:1,r:{it:3}},{k:'ep',n:'Equipo épico',d:'Épico o mejor',c:90,lim:2,r:{it:2}},{k:'gm',n:'300 gemas',d:'Para reclutar',c:120,lim:3,r:{gm:300}},{k:'co',n:'10 núcleos',d:'Para el laboratorio',c:60,lim:3,r:{co:10}},{k:'sc',n:'25 piezas',d:'Para mejorar equipo',c:40,lim:3,r:{sc:25}},{k:'lb',n:'15 libros',d:'Para subir habilidades',c:60,lim:3,r:{lb:15}}];
 const WCOST=15,fairFree=()=>s.fair.spin!==today(),fairDot=()=>fairFree();
 let whA=0,whS=null,whT=0;
 const TICKET='<svg class="tki" viewBox="0 0 24 16"><path d="M2 3h20v3a2 2 0 0 0 0 4v3H2v-3a2 2 0 0 0 0-4z" fill="#ff8ae6" stroke="#17110a" stroke-width="1.8"/><path d="M9 4v8" stroke="#17110a" stroke-dasharray="1.5 1.5"/></svg>';
@@ -4060,13 +4060,14 @@ function grant(o){const t=[];
   if(o.sc){s.scrap+=o.sc;t.push(o.sc+' piezas');obPush(obI('sc'),'+'+o.sc+' piezas')}
   if(o.tk){s.fair.tk+=o.tk;t.push(o.tk+' boletos');obPush(obI('sw2'),'+'+o.tk+' boletos')}
   if(o.es){s.ess=(s.ess||0)+o.es;t.push(o.es+' esencia');obPush(obI('es'),'+'+o.es+' esencia')}
+  if(o.lb){libMas(o.lb);t.push(o.lb+' libros');obPush(esI('lib',30),'+'+o.lb+' libros')}
   if(o.tn){s.tix.n+=o.tn;t.push(o.tn+(o.tn>1?' tickets':' ticket'));obPush(tkIco('n'),'+'+o.tn+(o.tn>1?' tickets':' ticket'))}
   if(o.tp){s.tix.p+=o.tp;t.push(o.tp+(o.tp>1?' tickets dorados':' ticket dorado'));obPush(tkIco('p'),'+'+o.tp+(o.tp>1?' dorados':' dorado'))}
   if(o.tit){s.tits=s.tits||[];const x=TIT.find(q=>q.id===o.tit);if(!s.tits.includes(o.tit)){s.tits.push(o.tit);t.push('título '+x.n)}else t.push('título '+x.n+' (ya lo tenías)');obPush(obI('tr'),'Título '+x.n)}
   if(o.hero){const h=ROSTER.find(r=>r.id===o.hero);obPush(ART[h.id]?`<img src="${ART[h.id].P}" alt="">`:obI('sw2'),h.n,RCOL[h.r]);if(s.own[h.id]){t.push(h.n+': '+cpGain(h.id).t)}else{s.own[h.id]={l:1,c:0,p:0};s.got[h.id]=1;if(s.team.length<TMX){s.team.push(h.id);buildSkills()}t.push(h.n+' (héroe nuevo)')}}
   if(o.it!=null){const it=minR(rollItem(2),o.it);const gi=gainItem(it);obPush(obI('eq'),gi?it.nm+' '+RAR[it.r].n:'Equipo → piezas',gi?RAR[it.r].c:'');t.push(gi?`<span style="color:${RAR[it.r].c}">${it.nm} ${RAR[it.r].n}</span>`:'equipo (se volvió piezas)')}
   return t.join(', ')}
-const rewTxt=o=>{const x=[];if(o.hero||o.gm||o.goldK||o.co||o.sc||o.it!=null)x.push(rewTx0(o));if(o.tn)x.push(o.tn+' ticket'+(o.tn>1?'s':''));if(o.tp)x.push(o.tp+' ticket'+(o.tp>1?'s':'')+' dorado'+(o.tp>1?'s':''));return x.join(' + ')};
+const rewTxt=o=>{const x=[];if(o.hero||o.gm||o.goldK||o.co||o.sc||o.it!=null)x.push(rewTx0(o));if(o.lb)x.push(o.lb+' libros');if(o.tn)x.push(o.tn+' ticket'+(o.tn>1?'s':''));if(o.tp)x.push(o.tp+' ticket'+(o.tp>1?'s':'')+' dorado'+(o.tp>1?'s':''));return x.join(' + ')};
 const rewTx0=o=>o.hero?'Héroe '+(ROSTER.find(r=>r.id===o.hero)||{}).n:o.gm?o.gm+' gemas':o.goldK?'Oro x'+o.goldK:o.co?o.co+' núcleos':o.sc?o.sc+' piezas':'Equipo '+RAR[o.it].n+'+';
 /* mazmorras extra y torre */
 const HDG=()=>2+Math.floor((dunLv-1)/2),HDC=()=>150+20*(dunLv-1);
@@ -8798,9 +8799,9 @@ LAY.m_fr=()=>{const p=prof();const top=`<div class="nfc"><small>Tu código de am
 SCRT.m_rk='Ranking';SCRT.m_fr='Amigos';
 /* ===== TORRE INFINITA =====
    300 pisos: cada 5 pisos es un capítulo (4 peleas y su jefe); cada 50, duelo de dos jefes a la vez; después del 300 ya no termina.
-   TWHP: vida total del piso de jefe, medida con peleas reales y todos los bonos juntos (capítulo 3 = 140K, 6 = 1.7M, 10 = 12M, 20 = 35M, 30 = 60M, 40 = 110M, 50 = 200M, 60 = 400M).
+   TWHP: vida total del piso de jefe, medida con peleas reales y todos los bonos juntos, con estrellas y libros (capítulo 3 = 140K, 6 = 1.7M, 10 = 15M, 20 = 65M, 30 = 115M, 40 = 210M, 50 = 500M, 60 = 1000M).
    TWPW: poder con el que se gana esa vida. Cambia aquí la dificultad. */
-const TWHP=[[1,600],[10,8e3],[25,1.4e5],[50,1.7e6],[75,6.5e6],[100,1.6e7],[150,3.8e7],[200,6.6e7],[250,1.2e8],[300,3.6e8]],TWUP=1.02,
+const TWHP=[[1,600],[10,8e3],[25,1.4e5],[50,1.7e6],[75,7.5e6],[100,2.3e7],[150,5.4e7],[200,1e8],[250,2.1e8],[300,1e9]],TWUP=1.02,
  TWPW=[[600,300],[5e3,1200],[3.5e4,8e3],[2.5e5,4e4],[1.1e6,1.7e5],[3.2e6,3.6e5],[2e7,1.05e6],[1.6e8,3.2e6],[4.5e8,5.6e6],[2e9,1.6e7]],
  TWDU=.62,/* duelo: qué tan fuerte pega cada uno de los dos jefes */
  TWK=[.42,.5,.55,.72,1];/* parte de la vida según el lugar del piso (1 a 5) */
@@ -9465,7 +9466,7 @@ setInterval(()=>{const b=document.querySelector('#lobby .lbb[data-go="m_shop"]')
 
 
 /* ---- premios en ícono ---- */
-const nRw=o=>o.hero?[npt(o.hero,54),RD[o.hero].n]:o.gm?[ux('s-gem',38),o.gm]:o.goldK?[ux('s-coins',38),'x'+o.goldK]:o.co?[ux('s-pot',38),o.co]:o.sc?[ux('s-gear',38),o.sc]:o.it!=null?[ux('p-sq',38),RAR[o.it].n+'+']:o.tp?[tkIco('p'),o.tp]:o.tn?[tkIco('n'),o.tn]:[ux('p-rec',38),''];
+const nRw=o=>o.hero?[npt(o.hero,54),RD[o.hero].n]:o.gm?[ux('s-gem',38),o.gm]:o.goldK?[ux('s-coins',38),'x'+o.goldK]:o.co?[ux('s-pot',38),o.co]:o.lb?[esI('lib',34),o.lb]:o.sc?[ux('s-gear',38),o.sc]:o.it!=null?[ux('p-sq',38),RAR[o.it].n+'+']:o.tp?[tkIco('p'),o.tp]:o.tn?[tkIco('n'),o.tn]:[ux('p-rec',38),''];
 const nAct=(a,d)=>{const b=document.createElement('button');b.hidden=true;b.dataset.act=a;Object.assign(b.dataset,d||{});$('#panel').appendChild(b);b.click();b.remove()};
 const nStr=(n,z)=>[0,1,2].map(i=>`<i class="nsr${i<n?' on':''}">★</i>`).join('');
 
