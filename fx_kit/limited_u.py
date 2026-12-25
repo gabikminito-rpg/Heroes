@@ -67,7 +67,7 @@ def brigid(f):
             m=line(l[:2],l[2:],.6);im[grow(m)&~m]=VI[0];im[m]=VI[4] if (f//2+i)%3 else VI[2]
         glint(im,130,150,10+46*p,[VI[1],VI[3]])
     j=f-44
-    tajo(im,('line',256,6,4,294),j,34,VI,118,21,hold=.42,chi=40,fle=34);tajo(im,('line',8,20,252,280),j-2,30,VI,62,22,hold=.4)
+    tajo(im,('line',226,34,34,266),j,34,VI,118,21,hold=.42,chi=40,fle=34);tajo(im,('line',36,46,224,254),j-2,30,VI,62,22,hold=.4)
     if t>=2.2:
         for i in range(44):                                   # petalos de plata y gotas
             a,v,d=q.uniform(0,TAU),q.uniform(50,190),q.uniform(.5,1.4);u=(t-2.2)/d
@@ -116,7 +116,7 @@ def lana(f):
     for x,y,R,v,i in G1:
         if t<2.9:oveja(im,x+v*S,y,R,t*8.5+i*1.3)
     if t>2.2:                                                  # la borrega gigante cae
-        u=(t-2.2)/.8;y=yb+4 if u>=1 else yb+4-330*(1-u*u);a=t-3;R=80*(1+.10*math.exp(-a*9)*sin(a*26) if a>0 else 1);oveja(im,122,y,R,0 if a>0 else .0,a>.1)
+        u=(t-2.2)/.8;y=yb+4 if u>=1 else yb+4-330*(1-u*u);a=t-3;R=80*(1+.10*math.exp(-a*9)*sin(a*26) if a>0 else 1);oveja(im,88,y,R,0 if a>0 else .0,a>.1)
     nubes(16,yb+8,19,60,3)
     for h,r in((.9,100),(1.9,112),(3,150)):
         e=t-h
@@ -126,7 +126,7 @@ def lana(f):
     if t>=3:
         for i in range(9):
             a=i/9*TAU+t*.8;z=(20+8*sin(t*12+i*2))*(1-ss((t-3.5)/.6))
-            if z>3:glint(im,122+cos(a)*118,172+sin(a)*112,z,OR)
+            if z>3:glint(im,112+cos(a)*112,172+sin(a)*112,z,OR)
     if t>3.75:dissolve(im,(t-3.75)/.55)
     return im
 # ---------- Astra: hoyo negro
@@ -224,10 +224,15 @@ def ovillo(f):
                         w=a+sin(s*.55+t*8+i)*.0;px=x+cos(a)*(s-13)*2.1-sin(a)*sin(s*.5+i)*9;py=y+sin(a)*(s-13)*2.1+cos(a)*sin(s*.5+i)*9;disc(im,px-e,py-e,4+2*e,RL if e else c)
         if fin>1.0:dissolve(im,(fin-1.0)/.6)
     return im
+def orilla(im,l,a):
+    """deshace las orillas (l = lados, a = arriba y abajo) para que no se note el corte del cuadro"""
+    d=np.minimum(np.minimum(X+1,W-X)/l,np.minimum(Y+1,H-Y)/a);im[(d<1)&(d<BAY*.55+NOI*.45)]=G
+    return im
+ORI=dict(garra=(6,30),brigid=(22,18),lana=(26,20),astra=(12,12),ovillo=(26,26))
 if __name__=='__main__':
     os.makedirs('game',exist_ok=True)
     for h in sys.argv[1:]:
-        F=[globals()[h](f) for f in range(88)];game(f'px_{h}_u',F)
+        F=[orilla(globals()[h](f),*ORI[h]) for f in range(88)];game(f'px_{h}_u',F)
         c=Image.new('RGB',(W*8,H*2),(90,75,60))
         for j in range(16):q=F[int(3+j*5.35)].copy();q[(q==np.array(G)).all(2)]=(90,75,60);c.paste(Image.fromarray(q),(j%8*W,j//8*H))
         c.save(f'/tmp/cl/g_{h}.png')

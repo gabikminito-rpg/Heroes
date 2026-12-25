@@ -44,3 +44,4 @@ En el juego, `lVort` es el jalón que hace girar y traga a los enemigos.
 
 ## Rareza (`rareza.js`)
 Copia del bloque `RZ` de `index.html`. Cada categoría suma un solo escalón al golpe final: SR ulti chica, SSR mediana y chispas, UR completa y una onda, LR columna de luz, Limited grietas, Limited Plus segunda onda y destello. Sin fondos, rayos ni sellos (se probaron y no gustaron).
+- Freya, Bridget, Lana, Astra y Aurora: `SZ=260,300 python3 limited_u.py garra brigid lana astra ovillo` (260x300, 88 cuadros a 20 por segundo; `orilla` deshace el borde). Las skins siguen con su lamina propia.

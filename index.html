@@ -4754,12 +4754,12 @@ Object.assign(SLX.px_tama_animal_a,{cw:240,ch:240,ax:120,fn:12,cols:8,at:1});
 /* pie:1 = el dibujo se para en el piso de los enemigos (si no, se centra en ellos) */
 for(const h of ["lana","brisa","astra","garra","ovillo","brigid","centella","lienza","atena","lubu","kagura","thordis","zenobia","cipria","apolonia","adama","susanoa","sora","rin","yuzu","tama","mika","pip","nori","kiko"])VX[`px_${h}_animal_u`].pie=1;
 for(const h of['astra','ovillo','brigid'])VX[`px_${h}_navi_u`].pie=1;
-V('px_garra_u',224,160,112,146,88,10);V('px_garra_s',144,144,72,126,56,10);V('px_garra_a',128,112,82,60,26,10);V('px_astra_sol_u',240,208,120,110,88,10);V('px_astra_sol_s',176,176,76,128,54,10);V('px_ovillo_truco_u',280,208,140,104,88,10);V('px_ovillo_truco_s',176,148,112,82,74,10);V('px_brigid_rosa_u',288,208,144,104,90,10);V('px_brigid_rosa_s',208,168,112,88,71,10);V('px_brigid_rosa_a',192,128,112,64,24,8);V('px_mary_eclipse_s',128,208,64,190,44,10);V('px_mary_eclipse_b',288,176,144,92,70,10);V('px_mary_eclipse_u',288,176,144,92,140,12);V('px_brisa_cielo_u',290,190,172,174,156,12);V('px_brisa_cielo_s',128,112,64,104,66,11);V('px_garra_magma_u',224,160,112,146,88,10);V('px_garra_magma_s',144,144,72,126,56,10);V('px_garra_magma_a',128,112,82,60,26,10);
-V('px_brigid_u',224,160,112,80,80,10);V('px_brigid_s',176,112,112,54,62,10);VX.px_brigid_s.src='a/px_brigid_s2.webp';V('px_brigid_a',128,72,88,33,14,10);
+V('px_garra_u',260,300,130,280,88,10);V('px_garra_s',144,144,72,126,56,10);V('px_garra_a',128,112,82,60,26,10);V('px_astra_sol_u',240,208,120,110,88,10);V('px_astra_sol_s',176,176,76,128,54,10);V('px_ovillo_truco_u',280,208,140,104,88,10);V('px_ovillo_truco_s',176,148,112,82,74,10);V('px_brigid_rosa_u',288,208,144,104,90,10);V('px_brigid_rosa_s',208,168,112,88,71,10);V('px_brigid_rosa_a',192,128,112,64,24,8);V('px_mary_eclipse_s',128,208,64,190,44,10);V('px_mary_eclipse_b',288,176,144,92,70,10);V('px_mary_eclipse_u',288,176,144,92,140,12);V('px_brisa_cielo_u',290,190,172,174,156,12);V('px_brisa_cielo_s',128,112,64,104,66,11);V('px_garra_magma_u',224,160,112,146,88,10);V('px_garra_magma_s',144,144,72,126,56,10);V('px_garra_magma_a',128,112,82,60,26,10);
+V('px_brigid_u',260,300,130,150,88,10);V('px_brigid_s',176,112,112,54,62,10);VX.px_brigid_s.src='a/px_brigid_s2.webp';V('px_brigid_a',128,72,88,33,14,10);
 V('px_brisa_u',260,300,130,280,104,10);V('px_brisa_s',128,112,64,104,66,11);
-V('px_lana_u',224,160,112,146,88,10);V('px_lana_s',96,120,48,112,58,10);
-V('px_astra_u',224,160,112,118,88,10);V('px_astra_s',176,176,76,128,54,10);
-V('px_ovillo_u',224,160,112,80,88,10);V('px_ovillo_s',176,128,112,72,74,10);VX.px_ovillo_s.src='a/px_ovillo_s2.webp';
+V('px_lana_u',260,300,130,274,88,10);V('px_lana_s',96,120,48,112,58,10);
+V('px_astra_u',260,300,130,150,88,10);V('px_astra_s',176,176,76,128,54,10);
+V('px_ovillo_u',260,300,130,150,88,10);V('px_ovillo_s',176,128,112,72,74,10);VX.px_ovillo_s.src='a/px_ovillo_s2.webp';
 for(const id of ['lana','brisa','astra','ovillo','lana_luna','astra_sol','ovillo_truco','mary_eclipse','brisa_cielo','lana_navi','brisa_navi','astra_navi','ovillo_navi','mary_navi']){const k='px_'+id+'_a';SLX[k]={src:'a/'+k+'.webp',cw:264,ch:176,ax:190,fn:16,en:10,cols:9,ar:1};let im=null;Object.defineProperty(SLX[k],'im',{get(){if(!im){im=new Image();im.src='a/'+k+'.webp'}return im}});SZ[k]=1;if(!id.includes('_'))PFX[id]=k}}
 const PXI=['garra','brigid','brisa','lana','astra','ovillo'];
 {const w0=warmHero;warmHero=function(id){w0(id);if(PXI.includes(id))for(const z of ['a','s','u']){const k=pxSk('px_'+id+'_'+z);if(VX[k])limg(VX[k].src);else if(SLX[k])SLX[k].im}}}
@@ -6937,16 +6937,16 @@ Object.assign(VBG,{
 /* fin escenarios de Navidad */
 VSP.lana={a(v){vsPj(v,SLX[v.k?`px_lana_${v.k}_a`:'px_lana_a'],v.a.fireT)},
   s(v){vsPx(v,'px_lana_s',v.a.skFireT,4,2);const f=v.fx[v.fx.length-1];if(f){const d=f.d;f.d=(g,e)=>{g.save();g.translate(v.hx-v.dx-(v.k==='luna'?8:0),0);d(g,e);g.restore()}}},
-  u(v){const t=v.a.uFireT+.2;vsPx(v,'px_lana_u',t,6,1.5);vsH(v,[.9,1.9,3].map(x=>x+t))}};
+  u(v){const t=v.a.uFireT+.2;vsPx(v,'px_lana_u',t,6,v.k?1.5:.8);vsH(v,[.9,1.9,3].map(x=>x+t))}};
 VSP.astra={a(v){vsPj(v,SLX[v.k?`px_astra_${v.k}_a`:'px_astra_a'],v.a.fireT)},
   s(v){const t=v.a.skFireT;vsPx(v,'px_astra_s',t,0,1.5);vsH(v,[t+.67])},
-  u(v){const t=v.a.uFireT+.3;vsPx(v,'px_astra_u',t,v.k==='navi'?6:v.k?-50:-10,1.5);vsH(v,[1.9,2.2,2.5,2.8,3.1,3.4].map(x=>x+t))}};
+  u(v){const t=v.a.uFireT+.3;vsPx(v,'px_astra_u',t,v.k==='navi'?6:v.k?-50:-56,v.k?1.5:.8);vsH(v,[1.9,2.2,2.5,2.8,3.1,3.4].map(x=>x+t))}};
 VSP.ovillo={a(v){vsPj(v,SLX[v.k?`px_ovillo_${v.k}_a`:'px_ovillo_a'],v.a.fireT)},
   s(v){const t=v.a.skFireT;vsPx(v,'px_ovillo_s',t,v.k?-40:-46,1.5);vsH(v,[.2,1.15].map(x=>x+t))},
-  u(v){const t=v.a.uFireT+.2;vsPx(v,'px_ovillo_u',t,v.k==='navi'?6:-56,1.5);vsH(v,[1.4,2.55].map(x=>x+t))}};
+  u(v){const t=v.a.uFireT+.2;vsPx(v,'px_ovillo_u',t,v.k==='navi'?6:-56,v.k?1.5:.8);vsH(v,[1.4,2.55].map(x=>x+t))}};
 VSP.brigid={a(v){v.dash=v.a.dur;vsPx(v,'px_brigid_a',v.a.fireT,-44,1.5);vsH(v,[v.a.fireT+.05])},
   s(v){const t=v.a.skFireT;vsPx(v,'px_brigid_s',t,-44,1.5);vsH(v,[.1,.97,1.72].map(x=>x+t))},
-  u(v){const t=v.a.uFireT+.1;vsPx(v,'px_brigid_u',t,v.k==='navi'?6:-56,1.5);vsH(v,[.25,.4,.55,.7,.85,1,1.15,1.3,2.25].map(x=>x+t))}};
+  u(v){const t=v.a.uFireT+.1;vsPx(v,'px_brigid_u',t,v.k==='navi'?6:-56,v.k?1.5:.8);vsH(v,[.25,.4,.55,.7,.85,1,1.15,1.3,2.25].map(x=>x+t))}};
 VSP.mary={a(v){vsPj(v,SLX[v.k?`px_mary_${v.k}_a`:'px_mary_a'],v.a.fireT)},
   s(v){for(let k=0;k<3;k++)vsPx(v,'px_mary_s',.76+k*.42,2,1.5);vsH(v,[1.21,1.63,2.05])},
   u(v){vsPx(v,'px_mary_b',.8,-84,1.5,15,1,-52);vsPx(v,'px_mary_u',.8,-84,1.5,30,0,-52);vsH(v,[2.12,2.58,3.05,4.08])}};
@@ -6955,7 +6955,7 @@ VSP.brisa={a(v){vsPj(v,SLX[v.k?`px_brisa_${v.k}_a`:'px_brisa_a'],v.a.fireT)},
   u(v){const t=v.a.uFireT+.1;vsPx(v,'px_brisa_u',t,6,v.k?1.5:.8,v.k?33:22);vsH(v,[1.2,1.62,2.05,2.47,2.9,3.44].map(x=>x+t))}};
 VSP.garra={a(v){v.dash=v.a.dur;vsPx(v,'px_garra_a',v.a.fireT,-60,2);vsH(v,[v.a.fireT+.05])},
   s(v){const t=v.a.skFireT;vsPx(v,'px_garra_s',t,4,1.5);vsH(v,[.2,.65,1.05].map(x=>x+t))},
-  u(v){const t=v.a.uFireT+1;vsPx(v,'px_garra_u',t,6,1.5);vsH(v,[.45,.95,1.45,2.3].map(x=>x+t))}};
+  u(v){const t=v.a.uFireT+1;vsPx(v,'px_garra_u',t,6,v.k?1.5:.8);vsH(v,[.45,.95,1.45,2.3].map(x=>x+t))}};
 /* LR: en batalla la habilidad usa el cuerpo de ULT.B y el efecto sale a 1.3 s; la ulti usa su ataque */
 for(const[id,s1,u1]of[['atena',[.3,.55,.8,1.05,1.3],[1.3,1.6,1.9,2.2,2.8]],['lubu',[.2,.4,.6,.8,1,1.5],[.4,.75,1.1,1.45,1.8,2.45]],['kagura',[.7,.85,1,1.15,1.3,1.45],[.8,1.2,1.6,2,2.4,2.9]]])VSP[id]={a(v){vsPj(v,SLX[v.k?SKINA[id][v.k].pj:'px_'+id+'_a'],v.a.fireT)},
   s(v){vsPx(v,'px_'+id+'_s',1.3,4,1.5);vsH(v,s1.map(x=>x+1.3))},u(v){const t=v.a.fireT*.8+.3;vsPx(v,'px_'+id+'_u',t,4,1.5);vsH(v,u1.map(x=>x+t))}};
