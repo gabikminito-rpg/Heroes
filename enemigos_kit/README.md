@@ -69,3 +69,11 @@ Torre, Hardcore, Titanes, Jefes de la semana y Cruzada, con todos los bonos y si
 - `LEC`: una lección corta por cada cosa que se abre después (`n` = etapa) y otras que salen cuando ya te sirven (`on`): copias, mejorar, fusionar, reforjar, reliquias, tomos, pisos malditos...
 - `LIB`: la Libreta de Pip, todo el juego explicado. Se abre en Ajustes y con el `?` de cada pantalla (`t`).
 - **Al agregar un modo o sistema:** ponerlo en `UNL`, `UNLN`, `LEC` y `LIB`.
+
+## Estrellas, libros y efectos (balance)
+
+- `HBAL` (fx_kit/estrellas.js): empareja lo que pega cada heroína en peleas por turnos. Medido con las 81 en la misma pelea. Al agregar una heroína, medirla y ponerla ahí.
+- `ENE.aj.h` (vida) y `ENE.aj.k` (tope de golpe desde el capítulo 20). El daño ya va topado: subir `aj.a` no cambia nada.
+- `EFN` (fx_kit/estados.js y estados2.js): números de los efectos. `ENP` y `ENJ`: qué pone cada enemigo y jefe por tramo de 10 capítulos.
+- Cruzada: un capítulo por día (`c.fin`). `CRA` golpe de los clones, `CRV` vida.
+- En `modos/perfiles.js`, `e` son estrellas y `h` el nivel de habilidades.
