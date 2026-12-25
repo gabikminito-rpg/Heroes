@@ -3315,7 +3315,7 @@ const BOSSN=['Rey Caza','Hoja de despido','Pay the Rent','Rey de las Ofertas','R
 BOSSN.push(...["El Rey de Arena","El Galeón Maldito","La Isla Viva","El Tractor Toro","La Gran Fogata","El Espantacuervos","El Carrusel","El Conde Ataúd","La Caja Sorpresa","Rex Fósil","El Proyector","Tirano de Película","El Gran Nevado","La Perforadora","Titán de Hielo","El Experimento","Comandante Cohete","La Nodriza","El Trono Maldito","El Señor del Tiempo"]);
 BOSSN.push(...["El Pez Abisal","El Señor Volcán","Kraken de Magma","El Tren Bandido","La Gran Esfinge","Escorpión Faraón","El Cascanueces","Máquina Maldita","Mega Robot","Trompo de Pastor","La Catrina","Don Huesos","El Gran Piano","El Gran Pastel","DJ Caramelo","Mecha Neón","El Shogun","Dragón Neón","El Rey Tormenta","El Devorador"]);
 const bossName=()=>BOSSN[Math.floor((s.stage-1)/10)%BOSSN.length];
-const KEY=(/krx/.test(location.hash)?'mochiPrueba':'mochiProto1'),NEED=15,BOSS_T=30,DUN_T=30;
+const KEY='mochiProto1',NEED=15,BOSS_T=30,DUN_T=30;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const fresh=()=>({gold:50,gems:TEST?99999:300,stage:1,kills:0,lv:{atk:0,hp:0,crit:0,gold:0},own:{pip:{l:1,c:0,p:0},nori:{l:1,c:0,p:0},kiko:{l:1,c:0,p:0}},team:['pip','nori','kiko'],keys:2,adGems:0,day:today(),auto:false,spd:1,tb:1,buy:1,last:Date.now(),bossFail:false,st:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0,gold:0},dq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,ads:0},dqc:[],dqAll:false,dqb:[],wk:0,wq:{kills:0,bosses:0,pulls:0,ups:0,duns:0,dfull:0},wqc:[],wqb:[],ach:{},inv:[{u:1,sl:'w',r:1,l:0,nm:'Espada de práctica'},{u:2,sl:'a',r:0,l:0,nm:'Moño'}],eq:{},uid:3,scrap:0,cores:0,dkeys:{gold:3,gems:3,cores:3},tower:1,lab:{atk:0,sk:0,cr:0,ult:0,hp:0,spd:0,boss:0,gd:0},title:'novata',pass:{xp:0,prem:false,cf:[],cp:[]},nv:{d0:today(),c:[],bx:[]},ch:{i:0,c:[]},fair:{tk:0,kf:0,spin:'',buy:{}},ht:{},hst:{},htu:{},tits:[],att:{n:0,last:''},reg:0,shop:{},got:{pip:1,nori:1,kiko:1},tix:{n:0,p:0},tut:{s:0,d:0,q:1,v:2},tf:0,pityN:0,ph:[],snd:1});
 const TMX=3;let VIC=0,VST=null;let s=fresh();
@@ -9665,7 +9665,7 @@ NUA.crby=d=>{const c=crS(),id=d.k,q=crRk(id),p=CRPR[q];if(crFull(id)||(c.by[id]|
 const crSub=()=>{if(!unlOk('cruzada'))return unlMsg('cruzada').replace('Se abre al llegar a la ','Desde la ');const c=crS();return c.on?'Etapa '+c.st+' de 10':'Capítulo '+c.cp};
 const crCard=()=>{const c=s.cru&&s.cru.v===2&&s.cru.riv?s.cru:crS(),R=c.riv[9][1],M=s.team.find(id=>ART[id])||'pip';return`<button class="stn2 nmc${unlOk('cruzada')?'':' nl'}" data-n="cruzada" style="background-image:url(a/bgc_39.webp)"><span class="nmi l">${mnE(M,0,2)}</span><span class="nmi r">${mnE(R,1,2)}</span><i class="vs">VS</i><em>${crSub()}</em><b>Cruzada</b></button>`};
 /*KR>*//* ===== LA CORONA: tablero de 8 capitanas. Se arma con corona_kit/armar.py ===== */
-const KRON=/krx/.test(location.hash)||(()=>{try{return!!localStorage.krx}catch(e){return false}})();
+const KRON=true;
 /* ---- La Corona: reglas (sin pantalla) ---- */
 /* elemento + clase de cada heroína. Heroína nueva = agregar su par aquí.
    Elementos: F fuego, A agua, P planta, T tormenta, L luz, N noche. Clases: G guardia, E filo, B puño, D tiro, M magia, S apoyo */
@@ -9980,7 +9980,7 @@ LAY.m_cor=()=>{const c=krS(),v=subT.cor;if(v==='cap')return krVCap(c);if(v==='co
   <div class="krpn"><div class="krlg">${l||R?krCoH(krTop(c),2):`<span class="sil">${krCoH('l1',2)}</span>`}<div><b>${R?'Eres la Reina':l?'Liga de '+KRLG[l][0].replace('Corona de ',''):'Sin corona todavía'}</b>${nbar(R?100:nx?pr:c.f/Math.max(1,c.t[L[0]])*100)}<small>${li}</small></div>${nx?`<span class="sil nx">${krCoH('l'+(l+1),1.4)}</span>`:R?'':`<span class="sil nx">${krCoH('q',1.4)}</span>`}</div>
   <button class="krms" data-nu="krv" data-k="cor">${krCoH(mc,2)}<div><em>Solo en ${KRMS[krMi()][1]} · ${krWk()}</em><b>${KRMS[krMi()][0]}</b><span class="krpi">${Array.from({length:KRMW},(_,i)=>`<i class="${i<mn?'on':''}"></i>`).join('')}<small>${mn>=KRMW?'¡Ya es tuya!':`Gana ${KRMW-mn} ${KRMW-mn===1?'vez':'veces'} para quedártela`}</small></span></div></button>
   <button class="krcp" data-nu="krv" data-k="cap">${krPt(c.cap,54)}<div><small>Tu capitana</small><b>${RD[c.cap].n} ${krTiH(krEl(c.cap),1.4)}${krTiH(krCl(c.cap),1.4)}</b><span><u>${KRC[T][0]}:</u> ${KRC[T][1]}</span></div><i>Cambiar</i></button>
-  <div class="krgo">${nb(c.m?'Seguir la partida':'¡JUGAR!',`data-nu="krgo"`,'big r')}<small>${c.m?`Vas en la ronda ${c.m.r} con ${c.m.pl[0].hp} de vida`:me<3?`${me===0?'Tus primeras 3 partidas del día':me===2?'Una partida más hoy':'2 partidas más hoy'} dan gemas: de 15 a 60 según tu lugar`:'Ya cobraste las gemas de hoy. La fama sigue contando'}</small></div>
+  <div class="krgo">${nb(c.m?'Seguir la partida':'¡JUGAR!',`data-nu="krgo"`,'big r')}<small>${c.m?`Vas en la ronda ${c.m.r} con ${c.m.pl[0].hp} de vida`:me<3?`${me===0?'Tus primeras 3 partidas del día':me===2?'Una partida más hoy':'2 partidas más hoy'} dan gemas: de 10 a 60 según tu lugar`:'Ya cobraste las gemas de hoy. La fama sigue contando'}</small></div>
   <div class="krft">${nb('Tabla','data-nu="krv" data-k="tab"','c')}${nb('Mis coronas','data-nu="krv" data-k="cor"','c')}${nb('Cómo se juega','data-nu="krhow"','c')}</div></div></div>`};
 NUA.krv=d=>{subT.cor=d.k;setTab('m_cor');$('#panel').scrollTop=0};
 NUA.krgo=()=>krJugar();
@@ -10039,7 +10039,7 @@ function krHallD(cv,t){const r=cv.parentNode.getBoundingClientRect(),d=Math.min(
   g.save();g.globalAlpha=.1+.03*Math.sin(t);g.fillStyle='#ffd98a';for(const x of[m-62,m+62])for(let y=30;y<h;y+=2)g.fillRect(x-13+(x<m?1:-1)*(y-30)*.35,y,26,2);g.restore();
   const fr=(i)=>{const q=(t+i*.37)%3.1;return q>2.9?2:Math.floor((t+i*.37)*1.8)%2},pn=(id,x,y,fl,k,i)=>{g.fillStyle='#17110a66';g.fillRect(x-12,y-1,24,3);krMi2(g,id,fr(i),x,y,fl);if(k){const cc=krCor(k,1),b=fr(i)===1?1:0;g.drawImage(cc,Math.round(x-15),Math.round(y-45+(MNT[id]||12)-17+b))}};
   const q=R?me:L[0],o=(R?L:L.slice(1)).filter(x=>x!==me),lg=f=>krLi(f)?'l'+krLi(f):0;pn(q,m,y0+Math.round(st*.55),0,'q',0);pn(o[0],m-46,y0+st*2,0,lg(c.t[o[0]]),1);pn(o[1],m+46,y0+st*2,1,lg(c.t[o[1]]),2);
-  if(!R){const l=krLi(c.mx),y=y0+st*(4.55-l*.42);pn(me,m,y,0,krPuesta(me)||krTop(c),3)}
+  if(!R){const l=krLi(c.mx),y=Math.round(Math.min(h-5,Math.max(y0+st*(4.55-l*.42),y0+st*.55+60)));pn(me,m,y,0,krPuesta(me)||krTop(c),3)}
   if(s.jg!==0)for(let i=0;i<10;i++){const x=(i*47+t*5*(i%3+1))%w,y=(i*31+t*(6+i%4))%h;g.fillStyle=i%2?'#ffe9a8':'#ffd23f';if(Math.sin(t*2+i*2)>0)g.fillRect(Math.round(x),Math.round(y),1,1)}}
 /* vista de la corona elegida sobre la heroína */
 function krVcD(cv,t){const id=cv.dataset.id,w=cv.clientWidth,h=cv.clientHeight,d=Math.min(3,window.devicePixelRatio||1);if(!w)return;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);krFig(g,id,cv.dataset.k,w/2,h-4,h*.74,d,t,'v')}
@@ -10082,8 +10082,12 @@ const KRSD={burst:['Pega 3 veces a su rival',2.6],heal:['Cura a las 2 más lasti
 function krInfo(){const u=KV.sel,p=krMe(KV.m);if(!u||!p.un.includes(u)){KV.sel=null;krTienda();return}const r=RD[u.i],n=krTr(p),q=KV.m.pool[u.i],o=KV.m.pl.filter(x=>!x.me&&!x.pl&&x.un.some(y=>y.i===u.i)).map(x=>x.cap),h=krHas(p,u.i);
   krSet('.kr5',`<div class="kria" style="--c:${RCOL[r.r]}">${krPt(u.i,62)}<div class="a"><b>${r.n} ${krEs(u.s,2)}</b><span>${[...KRT[u.i]].map(k=>`<i>${krTiH(k,1.35)}${KRE[k].n}</i>`).join('')}</span><p><u>${r.sk}:</u> ${KRSD[r.type][0]}</p><small>${u.s<3?(u.s===1?`Faltan ${3-h} para subir`:'Junta 3 de 2 estrellas'):'Al máximo'} · ${q>0?'Quedan '+q:'No quedan'}${o.length?` · También la tiene ${RD[o[0]].n}${o.length>1?` y ${o.length-1} más`:''}`:''}</small></div><div class="b"><button class="nb s c" data-kr="sell">Vender<br>${krCoi('+'+krVal(u))}</button><button class="nb s" data-kr="des">Listo</button></div></div>`)}
 /* daño de tu equipo mientras pelean */
-function krDmg(){const B=KV.B;if(!B)return;const L=B.u.filter(e=>e.sd===KV.my),mx=Math.max(1,...L.map(e=>B.dmg[e.k]||0)),fo=KV.m0?krFoe(KV.m0,0):null,on=KV.u.pl[fo?fo.o:1];L.sort((a,b)=>(B.dmg[b.k]||0)-(B.dmg[a.k]||0));
-  krSet('.kr5',`<div class="krdm"><div class="h"><b>${fo&&fo.g?'Clon oscuro de '+RD[on.cap].n:'Contra '+RD[on.cap].n}</b><button class="nb s c" data-kr="sp">x${krS().sp}</button></div>${L.slice(0,8).map(e=>`<div class="d${e.dead?' ko':''}">${krPt(e.i,26)}<i><u style="width:${Math.round((B.dmg[e.k]||0)/mx*100)}%;background:${RD[e.i].c}"></u></i><b>${fmt(Math.round(B.dmg[e.k]||0))}</b></div>`).join('')}</div>`)}
+let krDn=0;
+function krDmg(){const B=KV.B;if(!B)return;const L=B.u.filter(e=>e.sd===KV.my),mx=Math.max(1,...L.map(e=>B.dmg[e.k]||0)),fo=KV.m0?krFoe(KV.m0,0):null,on=KV.u.pl[fo?fo.o:1],q='dmg'+(B.dn||(B.dn=++krDn)),el=krQe('.kr5');
+  if(KV.sg['.kr5']!==q){KV.sg['.kr5']=q;el.innerHTML=`<div class="krdm"><div class="h"><b>${fo&&fo.g?'Clon oscuro de '+RD[on.cap].n:'Contra '+RD[on.cap].n}</b><button class="nb s c" data-kr="sp"></button></div>${L.slice(0,8).map(e=>`<div class="d" data-u="${e.k}">${krPt(e.i,26)}<i><u style="background:${RD[e.i].c}"></u></i><b></b></div>`).join('')}</div>`}
+  /* solo cambian los números: los retratos no se vuelven a cargar */
+  const c=el.firstChild,F=[...c.querySelectorAll('.d')],pon=(e,x)=>{if(e.textContent!==x)e.textContent=x};pon(c.querySelector('[data-kr=sp]'),'x'+krS().sp);const D=L.filter(e=>F.some(r=>r.dataset.u===String(e.k))).sort((a,b)=>(B.dmg[b.k]||0)-(B.dmg[a.k]||0));
+  D.forEach((e,i)=>{const r=F.find(x=>x.dataset.u===String(e.k)),v=B.dmg[e.k]||0;r.classList.toggle('ko',!!e.dead);r.querySelector('u').style.width=Math.round(v/mx*100)+'%';pon(r.querySelector('b'),fmt(Math.round(v)));if(c.children[i+1]!==r)c.insertBefore(r,c.children[i+1]||null)})}
 /* ---- toques ---- */
 function krClic(e){const b=e.target.closest('[data-kr]');if(!b||b.disabled)return;const k=b.dataset.kr,m=KV.m,p=krMe(m),q=b.dataset.k;
   if(k==='out'){krSalir();return}if(k==='how'){krReglas();return}if(k==='sp'){const c=krS();c.sp=c.sp>=3?1:c.sp+1;save();krDmg();return}if(k==='tr'){krTrV(q);return}if(k==='jy'){showModal(`<div class="krwh">${krJoH(q,5)}<h2>${KRJ[q][0]}</h2><p>${KRJ[q][1]}</p></div>`,[['Cerrar','close']]);return}if(k==='ver'){krVer(+q);return}if(k==='tomar'){krToma(q);return}if(k==='gu'){krGuOk();return}if(k==='fin'){krFinB(q);return}
@@ -10126,8 +10130,10 @@ function krGuia(){const c=krS(),e=krQe('.krav');if(!e)return;const g=KV.ph==='pr
 function krGuOk(){const c=krS();if(KV.gu)c.tu[KV.gu]=1;save();krGuia()}
 /* ---- tesoro ---- */
 function krTeso(){const m=KV.m,z=m.tz;KV.ph='tes';krRe();let e=krQe('.krtz');if(!e){e=document.createElement('div');e.className='krtz';KV.el.appendChild(e);e.innerHTML='<div class="h"></div><div class="o"></div><div class="f"><canvas id="krtc"></canvas></div><div class="g"></div>';SFX.play('chest')}
-  const pinta=()=>{const w=z.o[z.k],mi=w===0,ld=z.o[0];e.classList.toggle('mi',mi);e.children[0].innerHTML=`<b>Tesoro real</b><p>${z.k>=z.o.length?'':mi?'Te toca. Escoge una joya: no hay otra igual':'Escoge '+RD[m.pl[w].cap].n}</p>`;e.children[1].innerHTML=z.o.map((i,k)=>`<span class="${k===z.k?'on':k<z.k?'ya':''}${i===0?' me':''}">${k===0?krCoH('l3',.8,'c'):''}${krPt(m.pl[i].cap,32)}</span>`).join('');
-    e.children[3].innerHTML=z.j.map(k=>{const o=z.by[k];return`<button data-kr="tomar" data-k="${k}" class="${o!=null?'no':''}" ${o!=null||!mi?'aria-disabled="true"':''}>${krJoH(k,3)}<span><b>${KRJ[k][0]}</b><small>${KRJ[k][1]}</small></span>${o!=null?krPt(m.pl[o].cap,30,'d'):''}</button>`}).join('')};
+  const pinta=()=>{const w=z.o[z.k],mi=w===0,ld=z.o[0];e.classList.toggle('mi',mi);e.children[0].innerHTML=`<b>Tesoro real</b><p>${z.k>=z.o.length?'':mi?'Te toca. Escoge una joya: no hay otra igual':'Escoge '+RD[m.pl[w].cap].n}</p>`;const O=e.children[1],G=e.children[3];
+    if(!O.firstChild||e.q!==z){e.q=z;O.innerHTML=z.o.map((i,k)=>`<span class="${i===0?'me':''}">${k===0?krCoH('l3',.8,'c'):''}${krPt(m.pl[i].cap,32)}</span>`).join('');G.innerHTML=z.j.map(k=>`<button data-kr="tomar" data-k="${k}">${krJoH(k,3)}<span><b>${KRJ[k][0]}</b><small>${KRJ[k][1]}</small></span></button>`).join('')}
+    [...O.children].forEach((x,k)=>{x.classList.toggle('on',k===z.k);x.classList.toggle('ya',k<z.k)});
+    [...G.children].forEach(x=>{const o=z.by[x.dataset.k];if(o!=null&&!x.classList.contains('no')){x.classList.add('no');x.insertAdjacentHTML('beforeend',krPt(m.pl[o].cap,30,'d'))}if(o!=null||!mi)x.setAttribute('aria-disabled','true');else x.removeAttribute('aria-disabled')})};
   const sig=()=>{if(!KV.on||KV.m!==m)return;KV.tzt=performance.now();pinta();if(z.k>=z.o.length){setTimeout(()=>{if(KV.m!==m)return;e.remove();m.ph='prep';krIAs(m);KV.ph='prep';KV.sg={};save();krRe();krGuia()},650);return}const w=z.o[z.k];if(w===0)return;setTimeout(()=>{if(!KV.on||KV.m!==m||z.o[z.k]!==w)return;const p=m.pl[w],k=krJoyaAI(m,p);if(k){krJoya(m,p,k);SFX.play('equip')}z.k++;save();sig()},krPocos()?260:560)};KV.tsig=sig;sig()}
 function krToma(k){const m=KV.m,z=m.tz;if(KV.ph!=='tes'||z.o[z.k]!==0||k in z.by)return;const b=KV.el.querySelector(`.krtz [data-k="${k}"]`);const p=krMe(m),r=krJoya(m,p,k);z.k++;SFX.play('rare');vib([20,30,40]);if(KRX)KRX.bum(b,{z:1.4,col:'#ffd23f'});save();if(r&&r.up)krSube(p,r.up);KV.tsig()}
 /* ---- pelear ---- */
@@ -10276,24 +10282,7 @@ function krTzD(n){const cv=krQe('#krtc'),m=KV.m,z=m&&m.tz;if(!cv||!z)return;cons
 if(KRON){UNL.corona=36;UNLN[36]='La Corona';STMK.splice(1,0,'corona');STMC.corona=['#ffd23f','#c8232c','#4a1420'];STB.corona={n:'La Corona',act:'go',t:'m_cor',sub:()=>'Lugar '+krPos(krS())};LECU.l_cor='corona';
   LEC.splice(LEC.findIndex(q=>q.k==='l_map'),0,{k:'l_cor',n:36,L:[lIr('¡Se abrió La Corona! 8 capitanas entran y solo una sale coronada.',LMO,'m_cor'),lVe('m_cor','Aquí no cuenta tu nivel: todas empiezan igual. Compras heroínas, las acomodas en el tablero y pelean solas.','#panel [data-nu="krgo"]'),lVe('m_cor','La corona que ganes la lleva tu heroína en todo el juego. Y la de este mes solo se gana este mes.','#panel .krms')]});
   TIT.push({id:'coronada',n:'Coronada',d:'Queda en primer lugar en La Corona',b:{gold:.05},ok:()=>!!(s.cor&&s.cor.w1>0)},{id:'sangrereal',n:'De sangre real',d:'Gana la Corona de Rubí',b:{hp:.05},ok:()=>!!(s.cor&&s.cor.mx>=KRLG[4][1])},{id:'reinatab',n:'Reina del tablero',d:'Llega al primer lugar de la Tabla en La Corona',b:{atk:.05},ok:()=>!!(s.cor&&s.cor.q)});Object.assign(TCOL,{coronada:'#ffd23f',sangrereal:'#ff5a4a',reinatab:'#fff0a8'})}
-requestAnimationFrame(krPan);
-/* solo en la versión oculta de prueba: órdenes por la dirección (#krx:orden) */
-{const f=()=>{const h=decodeURIComponent(location.hash);if(!/^#krx:/.test(h))return;for(const o of h.slice(5).split('/')){const[a,b,c]=o.split('-');
-  if(a==='z'){s.tut.d=1;for(const q of LEC)s.tut.tp[q.k]=1;s.stage=Math.max(s.stage,60);s.eqNews=2;'pip nori kiko rider mary cipria lubu kagura sora mika centella ovillo atena rin tama yuzu brasa flora'.split(' ').forEach(i=>{if(!s.own[i])s.own[i]={l:20,c:0,p:0}});s.team=['rider','mary','kiko'];buildSkills();save();sheet.classList.add('open');setTab('modes')}
-  if(a==='t'){sheet.classList.add('open');subT.cor=b||'';setTab(c||'m_cor')}
-  if(a==='lec'){delete s.tut.tp.l_cor;save()}
-  if(a==='f'){const c0=krS();c0.f=+b;c0.mx=Math.max(c0.mx,+b);c0.pr=krLi(c0.mx);save()}
-  if(a==='w'){krS().w={id:b,k:c};s.lobH=b;save()}
-  if(a==='m'){krS().ms[krMk()]={n:+b};save()}
-  if(a==='ir')krJugar();
-  if(a==='ia'){const m=KV.m,p=m.pl[0];p.q=.9;p.st=0;krAI(m,p);save();krRe()}
-  if(a==='pe')krPelear();
-  if(a==='v'){krS().sp=+b;save()}
-  if(a==='tes'){krTes(KV.m);save();krTeso()}
-  if(a==='sel'){KV.sel=KV.m.pl[0].un[+b||0];krRe()}
-  if(a==='gana'){const m=KV.m;m.pl.forEach((p,i)=>{if(i){p.pl=9-i;p.hp=0}});m.pl[0].pl=1;krPremio(m);krFinV()}
-  if(a==='x'){krCierra();sheet.classList.remove('open')}
-  if(a==='b'){prepOpen();prepGo()}}};window.addEventListener('hashchange',()=>{try{f()}catch(e){toast(e.message)}});setTimeout(()=>{try{f()}catch(e){toast(e.message)}},6000)}/*<KR*/
+requestAnimationFrame(krPan);/*<KR*/
 /* ===== LIBRETA DE PIP: todo el juego explicado. Se abre en Ajustes o con el ? de cada pantalla =====
    k clave · n nombre · u candado de UNL · t pantallas donde el ? abre esta página · l lección que se puede repetir · p párrafos */
 const LIB=[
