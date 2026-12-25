@@ -8386,7 +8386,7 @@ const LEC=[
  {k:'l_rk',n:5,g:1,L:[lIr('¡Se abrieron el Ranking y los Amigos! Aquí ves tus marcas y las de los demás.','#lobby .lbb[data-go="m_rk"]'),lIr('En Amigos está tu código. Pásalo para que te agreguen.','#lobby .lbb[data-go="m_fr"]')]},
  {k:'l_eq',n:7,g:1,L:[lIr('¡Se abrió el Equipo! Te llevo al taller.',LSQ,()=>talOpen(s.team[0])),lVe('m_tal','Cada heroína lleva 6 piezas. Las del mismo set dan bonos al juntar 2, 4 y 6.','#panel .tkgs'),lVe('m_tal','Lo mejor le pone de un toque lo que más le conviene.','#panel [data-nu="tbs"]')]},
  {k:'l_cal',n:9,g:1,L:[lIr('¡Se abrieron los Regalitos! Hay un premio por cada día que entras.',LRE,'m_cal'),lVe('m_cal','El del día 7 trae una pieza Legendaria y 2 tickets dorados.')]},
- {k:'l_xm',n:10,si:()=>xmOn(),L:[lIr('¡Es Navidad Pixel! El evento termina el 6 de enero.','#lobby .lbb[data-go="m_xm"]','m_xm'),lVe('m_xm','Haz las misiones para juntar esferas. Con 100 esferas ganas una skin de Navidad, y hay 7.')]},
+ {k:'l_xm',n:10,si:()=>xmOn(),L:[lIr('¡Es Navidad Pixel! El evento termina el 6 de enero.','#lobby .lbb[data-go="m_xm"]','m_xm'),lVe('m_xm','Haz las misiones para juntar esferas. La primera skin de Navidad cuesta 150 y cada una cuesta más que la anterior. Hay 7.')]},
  {k:'l_'+MEV.id,n:9,si:()=>mevOn()&&!mevGot(),L:[lIr('¡Llegó la Tienda celestial! Cada vez que reclutas juntas plumas.','#lobby .lbb[data-go="m_mev"]','m_mev'),lVe('m_mev','Con 300 plumas te llevas a Mary. También hay otros premios, pero si los compras tardarás más en llegar a ella.')]},
  {k:'l_apz',n:12,L:[lIr('¡Se abrió Autopasar! Ya en la batalla, enciéndelo arriba a la derecha y tu equipo sigue de etapa en etapa hasta que pierda. Con el botón de la flechita la minimizas y puedes usar el juego mientras pelean.','#fgo')]},
  {k:'l_shop',n:14,L:[lIr('¡Se abrió la Tienda!','#lobby .lbb[data-go="m_shop"]','m_shop'),lVe('m_shop','Cambia gemas por oro, tickets, llaves, núcleos y piezas. También hay gemas gratis 5 veces al día.')]},
@@ -8940,8 +8940,10 @@ const NTA={
 #lobby .lbb[data-go=m_rk]{left:8px;right:auto;top:calc(22% + 80px);transform-origin:top left;--ic:var(--i-star)!important}
 #lobby .lbb[data-go=m_fr]{left:8px;right:auto;top:calc(22% + 160px);transform-origin:top left;--ic:var(--i-shield)!important}`;document.head.appendChild(css)}
 
-/* ===== Navidad Pixel: evento del 20 de diciembre al 6 de enero (se prende solo cada año). Misiones cortas dan esferas y cada skin de Navidad cuesta 100 ===== */
-const XMS=['astra','mary','lana','brisa','garra','ovillo','brigid'],XMC=100;
+/* ===== Navidad Pixel: evento del 20 de diciembre al 6 de enero (se prende solo cada año). Misiones cortas dan esferas y cada skin de Navidad cuesta más que la anterior (XMPR) ===== */
+const XMS=['astra','mary','lana','brisa','garra','ovillo','brigid'],
+ /* precio de cada skin según cuántas llevas */
+ XMPR=[150,200,250,300,350,450,550],xmC=()=>XMPR[Math.min(xmSt().sk.length,6)];
 for(const h of XMS)SKINA[h].navi.ev=1;   /* ev = se gana en este evento (la de Rider ya era libre y así se queda) */
 const xmYr=()=>{const d=new Date(),m=d.getMonth()+1,q=d.getDate();return m===12&&q>=20?d.getFullYear():m===1&&q<=6?d.getFullYear()-1:0};
 const xmOn=()=>xmYr()>0,xmOpen=()=>xmOn()&&unlOk('m_xm');
@@ -8950,17 +8952,22 @@ const xmLeft=()=>{const y=xmYr();if(!y)return 'Terminó';const h=Math.max(0,Math
 function xmSt(){let x=s.xm;const y=xmYr();
  if(!x){x=s.xm={y:0,es:0,sk:[],d:'',c:[],g:[],b:{},p:{},py:{}};for(const h of XMS)if(s.skn&&s.skn[h]==='navi')x.sk.push(h)}   /* quien ya la traía puesta se la queda */
  if(y&&x.y!==y){Object.assign(x,{y,es:0,d:'',c:[],g:[],p:{},py:{},b:{}});for(const k of['kills','bosses','duns','ups'])x.b[k]=s.st[k]||0}
- if(x.d!==today()){x.d=today();x.c=[]}return x}
+ if(x.d!==today()){x.d=today();x.c=[];x.w=0}return x}
+function xmAdd(k,n){if(!xmOn())return;const x=xmSt();x.p[k]=(x.p[k]||0)+(n||1);if(k==='xw')x.w=(x.w||0)+(n||1)}
 const xmGot=h=>xmSt().sk.includes(h),xmHas=h=>!!s.adm||xmGot(h);
-const XMD=[{k:'xin',n:'Entra al evento',g:1,e:20},{k:'bosses',n:'Gana 3 etapas',g:3,e:10},{k:'kills',n:'Derrota 15 enemigos',g:15,e:10},{k:'duns',get n(){return unlOk('mazmorra')?'Juega 1 mazmorra':'Gana 1 etapa'},g:1,e:10},{k:'ups',n:'Sube 5 niveles',g:5,e:10}];
-const XMG=[{k:'xwel',n:'Regalo de bienvenida',g:1,e:40},{k:'xsk',n:'Gana 5 etapas con una skin de Navidad puesta',g:5,e:40},{k:'bosses',n:'Gana 30 etapas',g:30,e:40},{k:'kills',n:'Derrota 200 enemigos',g:200,e:40},{k:'duns',get n(){return unlOk('mazmorra')?'Juega 10 mazmorras':'Gana 10 etapas'},g:10,e:40},{k:'ups',n:'Sube 40 niveles',g:40,e:40}];
-const XMP=[{k:'tp',n:'Ticket dorado',d:'Para el banner Limitada',e:40,lim:5,r:{tp:1}},{k:'gm',n:'150 gemas',d:'Para reclutar',e:20,lim:5,r:{gm:150}}];
-Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Pixel';
-const xmV=(q,big)=>{const x=xmSt();if(q.k==='xin'||q.k==='xwel')return 1;const v=q.k==='xsk'?x.p.xsk||0:big?(s.st[q.k]||0)-(x.b[q.k]||0):s.day===today()?s.dq[q.k]||0:0;return Math.max(0,Math.min(q.g,v))};
+/* k = clave de la misión, c = contador que lee. Hoy suma 75 y todo el evento 1,200.
+   xw = peleas ganadas (Campaña, Torre, Titanes, Cruzada, Mazmorra y Bóveda; repetir etapas no cuenta), xt = pisos de Torre, xti = titanes, xsk = etapas con skin navideña */
+const XMD=[{k:'xin',n:'Entra al evento',g:1,e:5},{k:'xw',n:'Gana 10 peleas',g:10,e:20},{k:'kills',n:'Derrota 100 enemigos',g:100,e:15},{k:'duns',get n(){return unlOk('mazmorra')?'Juega 3 mazmorras':'Gana 3 etapas'},g:3,e:20},{k:'ups',n:'Sube 10 niveles',g:10,e:15}];
+const XMG=[{k:'xwel',n:'Regalo de bienvenida',g:1,e:40},{k:'xk1',c:'kills',n:'Derrota 500 enemigos',g:500,e:80},{k:'xk2',c:'kills',n:'Derrota 1,500 enemigos',g:1500,e:200},{k:'xw1',c:'xw',n:'Gana 50 peleas',g:50,e:80},{k:'xw2',c:'xw',n:'Gana 150 peleas',g:150,e:220},
+ {k:'xd1',c:'duns',get n(){return unlOk('mazmorra')?'Juega 40 mazmorras':'Gana 40 etapas'},g:40,e:120},{k:'xu1',c:'ups',n:'Sube 100 niveles',g:100,e:100},{k:'xt',n:'Pasa 20 pisos de la Torre',g:20,e:120},{k:'xti',n:'Vence a 8 titanes',g:8,e:120},{k:'xsk',n:'Gana 40 etapas con una skin de Navidad puesta',g:40,e:120}];
+const XMP=[{k:'tp',n:'Ticket dorado',d:'Para el banner Limitada',e:80,lim:5,r:{tp:1}},{k:'gm',n:'150 gemas',d:'Para reclutar',e:40,lim:5,r:{gm:150}}];
+Object.assign(GQI,{xin:'🎁',xwel:'🎅',xsk:'🎄',xw:'👑',xw1:'👑',xw2:'👑',xk1:'⚔️',xk2:'⚔️',xd1:'🏰',xu1:'⬆️',xt:'🗼',xti:'👹'});GQG.xsk='';UNL.m_xm=UNL.m_cal;SCRT.m_xm='Navidad Pixel';
+const xmV=(q,big)=>{const x=xmSt();if(q.k==='xin'||q.k==='xwel')return 1;const c=q.c||q.k,v=big&&/^x/.test(c)?x.p[c]||0:c==='xw'?x.w||0:big?(s.st[c]||0)-(x.b[c]||0):s.day===today()?s.dq[q.k]||0:0;return Math.max(0,Math.min(q.g,v))};
 const xmCan=(q,big)=>xmV(q,big)>=q.g&&!xmSt()[big?'g':'c'].includes(q.k);
 const xmRdy=()=>XMD.filter(q=>xmCan(q,0)).length+XMG.filter(q=>xmCan(q,1)).length;
-const xmBuy=()=>xmSt().es>=XMC&&XMS.some(h=>!xmGot(h)),xmDot=()=>xmOpen()&&(xmRdy()>0||xmBuy());
-{const a0=addStat;addStat=function(k,n){a0(k,n);if(k==='bosses'&&xmOn()&&s.team.some(h=>s.skn&&s.skn[h]==='navi')){const x=xmSt();x.p.xsk=(x.p.xsk||0)+(n||1)}}}
+const xmBuy=()=>xmSt().es>=xmC()&&XMS.some(h=>!xmGot(h)),xmDot=()=>xmOpen()&&(xmRdy()>0||xmBuy());
+{const a0=addStat;addStat=function(k,n){a0(k,n);if(k==='bosses'){xmAdd('xw',n);if(s.team.some(h=>s.skn&&s.skn[h]==='navi'))xmAdd('xsk',n)}}}
+{const a=twWin,b=ttWin,c=crWin,d=dunEnd;twWin=function(){xmAdd('xw');xmAdd('xt');return a.apply(this,arguments)};ttWin=function(){xmAdd('xw');xmAdd('xti');return b.apply(this,arguments)};crWin=function(){xmAdd('xw');return c.apply(this,arguments)};dunEnd=function(k,w){if(w)xmAdd('xw');return d.apply(this,arguments)}}
 TIT.push({id:'navidad',n:'Reina de la Navidad',d:'Consigue las 7 skins del evento de Navidad',b:{gold:.1},ok:()=>(s.tits||[]).includes('navidad')});TCOL.navidad='#ff7a6a';
 /* iconos en pixel */
 const XMI={esf:['....yyy....','....y.y....','...yyyoo...','...rrrrd...','.rrrrrrrdd.','.rwwrrrrdd.','rrwwrrrrrdd','yyyyyyyyyoo','rrrrrrrrddd','yyyyyyyyyoo','.rrrrrrddd.','.rrrrrrddd.','...rrddd...'],
@@ -8980,13 +8987,13 @@ function xmAnim(){if(xmRaf)return;let la=performance.now();const step=now=>{cons
  if(v.sp){v.sp=0;for(let i=0;i<40;i++){const a=vRnd(i)*6.283,p=70+vRnd(i+9)*170;v.pt.push({x:v.hx||150,y:(v.fy||180)-90,vx:Math.cos(a)*p,vy:Math.sin(a)*p-70,t:.6+vRnd(i+3)*.5,g:1})}}
  for(const p of v.pt){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt}v.pt=v.pt.filter(p=>p.t>0);try{vsPaint(v,c)}catch(e){console.error(e)}};xmRaf=requestAnimationFrame(step)}
 function xmHtml(){if(!xmOn())return `<p class="note">La Navidad Pixel ya terminó. Vuelve el 20 de diciembre.</p>`;
- const x=xmSt(),h=xmSel(),q=VSI[h].navi,sub=subT.xm||'skins',n=x.sk.length,rd=xmRdy(),got=xmGot(h),own=!!s.own[h],on=s.skn&&s.skn[h]==='navi',mis=XMC-x.es;
+ const x=xmSt(),h=xmSel(),q=VSI[h].navi,sub=subT.xm||'skins',n=x.sk.length,rd=xmRdy(),got=xmGot(h),own=!!s.own[h],on=s.skn&&s.skn[h]==='navi',mis=xmC()-x.es;
  const top=`<div class="xmst"><canvas id="xmcv"></canvas><span class="xmt">${xmLeft()}</span></div>
   <div class="xmb" style="--c:${q.ac}"><div><b>${q.n}</b><small>${RD[h].n}</small></div><span>${xmEsf()}<b>${fmt(x.es)}</b></span></div>
   <div class="stabs">${[['skins','Skins',xmBuy()],['mis','Misiones',rd>0]].map(([k,t,d])=>`<button class="tg ${sub===k?'on':''}${d?' dot':''}" data-act="sub" data-g="xm" data-k="${k}">${t}</button>`).join('')}</div>`;
  if(sub==='mis'){const L=(Q,big)=>[...Q].sort((a,b)=>{const f=z=>xmSt()[big?'g':'c'].includes(z.k)?2:xmCan(z,big)?0:1;return f(a)-f(b)}).map(z=>gqCard(z.k,z.n,xmV(z,big),z.g,[[xmEsf(),'+'+z.e]],xmCan(z,big),xmSt()[big?'g':'c'].includes(z.k),big?'xmg':'xmd')).join('');
-  return `<div class="xmw">${top}<div class="xmh"><b>Hoy</b><small>Se reinician cada día · 60 esferas</small></div>${L(XMD,0)}<div class="xmh"><b>Todo el evento</b><small>Una sola vez cada una</small></div>${L(XMG,1)}<button class="gqall" data-act="xmall" ${rd?'':'disabled'}>Reclamar todo${rd?' ('+rd+')':''}</button></div>`}
- const bt=got?(!own?`<button class="xmgo" disabled>Guardada · te falta ${RD[h].n}</button>`:on?'<button class="xmgo" disabled>Ya la trae puesta</button>':'<button class="xmgo ok" data-act="xmwear">Ponérsela</button>'):mis<=0?`<button class="xmgo" data-act="xmbuy">Canjear ${xmEsf()}${XMC}</button>`:`<button class="xmgo" disabled>Te faltan ${xmEsf()}${mis}</button>`;
+  return `<div class="xmw">${top}<div class="xmh"><b>Hoy</b><small>Se reinician cada día · 75 esferas</small></div>${L(XMD,0)}<div class="xmh"><b>Todo el evento</b><small>Una sola vez cada una</small></div>${L(XMG,1)}<button class="gqall" data-act="xmall" ${rd?'':'disabled'}>Reclamar todo${rd?' ('+rd+')':''}</button></div>`}
+ const bt=got?(!own?`<button class="xmgo" disabled>Guardada · te falta ${RD[h].n}</button>`:on?'<button class="xmgo" disabled>Ya la trae puesta</button>':'<button class="xmgo ok" data-act="xmwear">Ponérsela</button>'):mis<=0?`<button class="xmgo" data-act="xmbuy">Canjear ${xmEsf()}${xmC()}</button>`:`<button class="xmgo" disabled>Te faltan ${xmEsf()}${mis}</button>`;
  return `<div class="xmw">${top}<div class="xmg">${XMS.map(k=>{const g=xmGot(k);return `<button class="xmk${k===h?' on':''}${g?' got':''}" data-act="xmsel" data-k="${k}" style="--c:${VSI[k].navi.ac}" aria-label="${VSI[k].navi.n}, ${RD[k].n}"><i><img src="${SKINA[k].navi.P}" alt=""></i><b>${RD[k].n}</b>${g?'<em>Tuya</em>':''}</button>`}).join('')}<div class="xmk pz${n>=7?' got':''}"><i>👑</i><b>${n}/7</b></div></div>
   <div class="xma">${bt}<button class="xmgo sc" data-act="xmsee">Ver ataques</button></div>
   <p class="note">${!got&&!own?`Todavía no tienes a ${RD[h].n}. Si la canjeas, se te guarda para cuando salga. `:''}Las skins que ganes son tuyas para siempre. Con las 7 te llevas el título Reina de la Navidad (+10% oro).</p>
@@ -9004,7 +9011,7 @@ setTimeout(()=>{Object.assign(NTA,{
  xmpz:b=>{const p=XMP.find(q=>q.k===b.dataset.k),x=xmSt(),c=x.py[p.k]||0;if(!xmOn()||c>=p.lim||x.es<p.e)return;x.es-=p.e;x.py[p.k]=c+1;const t=grant(p.r);xmRe();obtWin('Premio de Navidad','',t)},
  xmwear:()=>{const h=xmSel();if(xmGot(h)&&s.own[h])xmWear(h)},
  xmsee:()=>{const h=xmSel();vestidor(h,null);setTimeout(()=>{if(VSW&&VSW.id===h&&VSW.nk!=='navi')vsPick('navi')},450)},
- xmbuy:()=>{const h=xmSel(),x=xmSt(),q=VSI[h].navi;if(!xmOn()||xmGot(h)||x.es<XMC)return;x.es-=XMC;x.sk.push(h);if(XMV)XMV.sp=1;obPush(`<img src="${SKINA[h].navi.P}" alt="">`,q.n,'#ffd23f');if(XMS.every(k=>x.sk.includes(k)))grant({tit:'navidad'});xmRe();const ch=obtQ.join('');obtQ=[];SFX.play('reward');
+ xmbuy:()=>{const h=xmSel(),x=xmSt(),q=VSI[h].navi;if(!xmOn()||xmGot(h)||x.es<xmC())return;x.es-=xmC();x.sk.push(h);if(XMV)XMV.sp=1;obPush(`<img src="${SKINA[h].navi.P}" alt="">`,q.n,'#ffd23f');if(XMS.every(k=>x.sk.includes(k)))grant({tit:'navidad'});xmRe();const ch=obtQ.join('');obtQ=[];SFX.play('reward');
   showModal(`<div class="obt"><div class="obh">¡Obtuviste!</div><h2>Skin nueva para ${RD[h].n}</h2><div class="obg">${ch}</div>${s.own[h]?'':`<p class="note">Se te guarda para cuando tengas a ${RD[h].n}.</p>`}</div>`,s.own[h]?[['Luego','close'],['Ponérsela','xmw']]:[['Aceptar','close']],{xmw:()=>xmWear(h)})}})},0);
 /* la lección de Navidad sale una vez por año, y solo si no ha empezado el evento */
 {const q=LEC.find(q=>q.k==='l_xm');q.k='l_xm'+(xmYr()||0);q.si=()=>xmOn()&&!xmSt().g.length}
@@ -9212,7 +9219,7 @@ LAY.rec=()=>{let v=s.tut.d?(recV||'n'):'n';if(!['n','l'].includes(v))v='n';const
 
 /* ---- Misiones: corcho ---- */
 NU.m_quest={};NU.m_week={};
-const NUQ={kills:'p-modes',bosses:'s-crown',pulls:'p-rec',ups:'p-sq',duns:'s-key',ads:'s-gift',tower:'p-ev',dfull:'p-m_quest',login:'s-gift'},NUPC=['#ffe27a','#ffc3d2','#c8f0d2','#ffe27a','#fff4dc','#ffc3d2'];
+const NUQ={kills:'p-modes',bosses:'s-crown',pulls:'p-rec',ups:'p-sq',duns:'s-key',ads:'s-gift',tower:'p-ev',xw:'s-crown',xw1:'s-crown',xw2:'s-crown',xk1:'p-modes',xk2:'p-modes',xd1:'s-key',xu1:'p-sq',xt:'p-ev',xti:'p-ev',dfull:'p-m_quest',login:'s-gift'},NUPC=['#ffe27a','#ffc3d2','#c8f0d2','#ffe27a','#fff4dc','#ffc3d2'];
 function nuCork(o){const nc=o.q.filter(q=>q.can).length;return `<div class="nu n-mis">${ncur(nGm(),nGo())}${nttl(o.t)}<div class="ncork"><div class="npap"><div class="nrow"><b>${o.h}</b><span>${o.s}</span></div><div class="nchs"><div class="nbar"><i style="width:${Math.min(100,o.p)}%;background:#ffc93f"></i></div>${o.C.map((b,i)=>{const ok=o.p>=b.p,g=o.got.includes(i);return `<button class="${ok&&!g?'can':''}${g?' got':''}" style="left:${b.p*.92+1}%" data-act="${o.box}" data-i="${i}" aria-label="Cofre de ${b.p}">${ux(g?'i-chest-o':'i-chest',30)}<small>${b.p}</small></button>`}).join('')}</div></div>
   <div class="nnts">${o.q.map((q,i)=>{const go=GQG[q.k],at=q.can?`data-act="${o.act}" data-k="${q.k}"`:q.done?'disabled':go?`data-act="qgo" data-t="${go}"`:q.k==='kills'||q.k==='bosses'?'data-act="qgo" data-t=""':'disabled';return `<button class="nnte${q.done?' done':''}" ${at} style="--bg:${NUPC[i%6]};--r:${[-2,1.5,1,-1.5,-1,2][i%6]}deg"><i class="npin"></i><span class="nnh">${ux(NUQ[q.k]||'p-rec',36)}<b>${fmt(q.v)}/${fmt(q.g)}</b></span><span class="nnn">${q.n}</span><span class="nnr">${ux('s-gem',17)}${o.gm}<u>+${q.p}</u></span>${q.can?'<em>¡Cobrar!</em>':q.done?'<em class="ok">Lista</em>':''}</button>`}).join('')}</div></div>
   <div class="nmf">${nb(nc?`Cobrar todo (${nc})`:'Cobrar todo',`data-act="${o.all}" ${nc?'':'disabled'}`)}<div class="nmk">${uk(nc?'point':'chat',112,116)}</div></div></div>`}
@@ -9449,7 +9456,7 @@ LAY.menu=()=>{const tg=(on,n,at,pa,tx)=>`<button class="ntgl${on?' on':''}" ${at
 NUA.vel=()=>{s.spd=s.spd>=3?1:s.spd+1;togs();save();setTab('menu')};NUA.tit=()=>{subT.col='tit';setTab('m_col')};
 /* ---- piezas para listas de tareas ---- */
 Object.assign(NUQ,{stage:'p-map',xin:'s-gift',xwel:'s-gift',xsk:'p-rec'});
-const NUGO={kills:'',bosses:'',stage:'',pulls:'rec',ups:'sq',duns:'modes',tower:'m_tower',xsk:''};
+const NUGO={kills:'',bosses:'',stage:'',pulls:'rec',ups:'sq',duns:'modes',tower:'m_tower',xsk:'',xw:'',xw1:'',xw2:'',xk1:'',xk2:'',xd1:'modes',xu1:'sq',xt:'m_tower',xti:'m_tit'};
 NUA.ir=d=>{const t=d.t;if(!t){closeSheet();return}const u=t==='m_tower'?'torre':t;if(!unlOk(u)){toast('Todavía no se abre. Sigue peleando en la campaña');return}const b=document.querySelector(`nav [data-tab="${t}"]`);if(b)b.click();else setTab(t)};
 const nGoB=k=>NUGO[k]==null?'':nb('Ir',`data-nu="ir" data-t="${NUGO[k]}"`,'s c');
 const nEt=x=>x.replace(/\d+-\d+/,m=>`<u class="nw">${m}</u>`);
@@ -9574,18 +9581,18 @@ NUA.mevby=d=>{const k=d.k,H=k==='hero',q=H?{k,n:RD[MEV.h].n,c:MEV.need,l:1}:MEVI
 if(typeof xmHtml==='function'){NU.m_xm={if:()=>xmOn()};const old=LAY.m_xm;
 const nCal=(k,on,g)=>`<button class="ncal${on?' on':''}${g?' got':''}" data-act="xmsel" data-k="${k}" aria-label="${VSI[k].navi.n}, ${RD[k].n}${g?', ya es tuya':''}"><svg viewBox="0 0 56 92"><path d="M10 14H42V54Q54 60 53 72Q52 88 34 87L18 84Q8 80 10 66Z" fill="${on||g?VSI[k].navi.ac:'#8a8078'}" stroke="#17110a" stroke-width="5" stroke-linejoin="round"/><rect x="5" y="5" width="42" height="17" rx="6" fill="#fffdf6" stroke="#17110a" stroke-width="5"/></svg><img src="${SKINA[k].navi.P}" alt="">${g?'<em>Tuya</em>':''}</button>`;
 const nGui=`<svg class="ngui" viewBox="0 0 390 44" preserveAspectRatio="none"><path d="M-6 8Q60 44 130 20T260 20T396 8" fill="none" stroke="#17110a" stroke-width="17"/><path d="M-6 8Q60 44 130 20T260 20T396 8" fill="none" stroke="#2f8a4a" stroke-width="9"/>${Array.from({length:14},(_,i)=>`<circle cx="${14+i*28}" cy="${[20,30,31,28,20,18,24,24,18,20,22,22,18,12][i]}" r="6" fill="${['#e8452f','#ffc93f','#4ff0ff'][i%3]}" stroke="#17110a" stroke-width="3" style="--n:${i%3}"/>`).join('')}</svg>`;
-LAY.m_xm=()=>{if(!xmOn())return old();const x=xmSt(),id=xmSel(),q=VSI[id].navi,got=xmGot(id),own=!!s.own[id],on=!!(s.skn&&s.skn[id]==='navi'),mis=XMC-x.es,rd=xmRdy(),n=x.sk.length,PN=$('#panel'),W=PN.clientWidth||innerWidth/.9,H=(PN.clientHeight||(innerHeight-54)/.9)-150,k=W*1.385/180,hh=Math.round(Math.max(150,Math.min(300,H*.41))),fy=Math.round(Math.max(196+hh*.72,H*.74)),sy=Math.round(fy-101*k);
+LAY.m_xm=()=>{if(!xmOn())return old();const x=xmSt(),id=xmSel(),q=VSI[id].navi,got=xmGot(id),own=!!s.own[id],on=!!(s.skn&&s.skn[id]==='navi'),mis=xmC()-x.es,rd=xmRdy(),n=x.sk.length,PN=$('#panel'),W=PN.clientWidth||innerWidth/.9,H=(PN.clientHeight||(innerHeight-54)/.9)-150,k=W*1.385/180,hh=Math.round(Math.max(150,Math.min(300,H*.41))),fy=Math.round(Math.max(196+hh*.72,H*.74)),sy=Math.round(fy-101*k);
   const room=`<div class="nxro" style="top:${sy}px;left:${Math.round(W*-.245)}px;width:${Math.round(180*k)}px;height:${Math.round(280*k)}px;background-image:url(a/fh_ovillo_navi.webp)"><canvas data-es="ovillo_navi" width="180" height="280"></canvas></div>`,top=`${ncur([xmEsf(),fmt(x.es)])}${nttl('Navidad Pixel')}`;
   if(subT.xm==='mis'){const L=(Q,big)=>[...Q].sort((a,b)=>{const f=z=>xmSt()[big?'g':'c'].includes(z.k)?2:xmCan(z,big)?0:1;return f(a)-f(b)}).map(z=>{const v=xmV(z,big);return nTk({k:z.k,n:z.n,p:v/z.g*100,v:`${fmt(v)} de ${fmt(z.g)}`,can:xmCan(z,big),done:xmSt()[big?'g':'c'].includes(z.k),rw:xmEsf()+z.e,act:`data-act="${big?'xmg':'xmd'}" data-k="${z.k}"`})}).join('');
-    return `<div class="nu n-nav mis">${top}${nGui}<div class="nxli"><div class="nrow"><b>Hoy</b><span>60 esferas cada día</span></div>${L(XMD,0)}<div class="nrow"><b>Todo el evento</b><span>Una sola vez</span></div>${L(XMG,1)}<div class="nrow"><b>Si te sobran esferas</b></div>${XMP.map(p=>{const c=x.py[p.k]||0,o=c>=p.lim;return `<div class="ntk${o?' done':''}"><span class="nti">${p.k==='tp'?tkIco('p'):ux('s-gem',28)}</span><div class="ntn"><b>${p.n}</b><small>${o?'Ya no quedan':'Quedan '+(p.lim-c)}</small></div>${nb(o?'Agotado':`Canjear ${xmEsf()}${p.e}`,`data-act="xmpz" data-k="${p.k}" ${o||x.es<p.e?'disabled':''}`,'s')}</div>`}).join('')}</div>
+    return `<div class="nu n-nav mis">${top}${nGui}<div class="nxli"><div class="nrow"><b>Hoy</b><span>75 esferas cada día</span></div>${L(XMD,0)}<div class="nrow"><b>Todo el evento</b><span>Una sola vez</span></div>${L(XMG,1)}<div class="nrow"><b>Si te sobran esferas</b></div>${XMP.map(p=>{const c=x.py[p.k]||0,o=c>=p.lim;return `<div class="ntk${o?' done':''}"><span class="nti">${p.k==='tp'?tkIco('p'):ux('s-gem',28)}</span><div class="ntn"><b>${p.n}</b><small>${o?'Ya no quedan':'Quedan '+(p.lim-c)}</small></div>${nb(o?'Agotado':`Canjear ${xmEsf()}${p.e}`,`data-act="xmpz" data-k="${p.k}" ${o||x.es<p.e?'disabled':''}`,'s')}</div>`}).join('')}</div>
     <div class="nxfo">${nb('Ver skins','data-act="sub" data-g="xm" data-k="skins"','c')}${nb(rd?`Cobrar todo (${rd})`:'Nada por cobrar',`data-act="xmall" ${rd?'':'disabled'}`,'big')}</div></div>`}
-  const bt=got?!own?nb('Guardada','disabled','big'):on?nb('Ya la trae puesta','disabled','big'):nb('Ponérsela','data-act="xmwear"','big'):mis<=0?nb(`Canjear ${xmEsf()}${XMC}`,'data-act="xmbuy"','big'):nb('Juntar esferas','data-act="sub" data-g="xm" data-k="mis"','big'+(rd?' dot':''));
+  const bt=got?!own?nb('Guardada','disabled','big'):on?nb('Ya la trae puesta','disabled','big'):nb('Ponérsela','data-act="xmwear"','big'):mis<=0?nb(`Canjear ${xmEsf()}${xmC()}`,'data-act="xmbuy"','big'):nb('Juntar esferas','data-act="sub" data-g="xm" data-k="mis"','big'+(rd?' dot':''));
   const t1=got?'Ya es tuya':mis<=0?'¡Ya te alcanza!':`Te faltan ${mis} esferas`,t2=!own?(got?`Se guarda para cuando tengas a ${RD[id].n}.`:`Aún no tienes a ${RD[id].n}: se te guarda.`):xmLeft().replace(/ \d+ h$/,'').replace(/(\d+) d$/,(m,a)=>a==='1'?'1 día':a+' días')+'.';
   return `<div class="nu n-nav">${room}${top}${nGui}<div class="ncas">${XMS.map(z=>nCal(z,z===id,xmGot(z))).join('')}</div>
   <div class="nxhe" style="top:${fy-hh}px;left:${Math.round(W*.33-hh*.6)}px">${us(id,hh,Math.round(hh*1.2))}</div>
   <div class="nxno" style="--c:${q.ac}"><b>${RD[id].n}</b><span>${q.n}</span></div>
   <button class="nxre" data-act="sub" data-g="xm" data-k="mis">${rd?`<span>${rd===1?'1 misión lista':rd+' misiones listas'}</span>`:'<span>Misiones</span>'}${ux('s-gift',66)}</button>
-  <div class="nxpa"><div class="nrow"><div><b>${t1}</b><small>${t2}</small></div><button class="nxco" data-nu="xmtit" aria-label="Llevas ${n} de 7 skins">${ux('s-crown',26)}<b>${n} de 7</b></button></div>${got?'':nbar(x.es/XMC*100,'#e8452f')}<div class="nxbt">${nb('Ver ataques','data-act="xmsee"','c')}${bt}</div></div></div>`};
+  <div class="nxpa"><div class="nrow"><div><b>${t1}</b><small>${t2}</small></div><button class="nxco" data-nu="xmtit" aria-label="Llevas ${n} de 7 skins">${ux('s-crown',26)}<b>${n} de 7</b></button></div>${got?'':nbar(x.es/xmC()*100,'#e8452f')}<div class="nxbt">${nb('Ver ataques','data-act="xmsee"','c')}${bt}</div></div></div>`};
 NUA.xmtit=()=>toast('Con las 7 skins ganas el título Reina de la Navidad: +10% de oro')}
 
 /* ---- barra de abajo: flechas (Eventos, Misiones y Héroes) ---- */
@@ -10608,7 +10615,7 @@ const LIB=[
  {k:'novato',n:'Guía del novato',u:'m_guide',t:['m_guide'],l:'l_nov',p:['7 días con 4 tareas cada uno y 5 cofres. Completa da 1,000 gemas, 2 dorados y el título Graduada.']},
  {k:'feria',n:'Feria nocturna',u:'m_fair',t:['m_fair'],l:'l_fer',p:['Un dardo gratis al día. Los globos dan premios y boletos que cambias por equipo, gemas, núcleos y un título.']},
  {k:'pase',n:'Pase mensual',u:'m_pass',t:['m_pass'],p:['Sube de nivel jugando, hasta 30. La fila gratis da premios en cada nivel y la premium trae a '+(RD[PASS_HERO]||{n:'Thordis'}).n+' en el 30.']},
- {k:'navidad',n:'Navidad Pixel',u:'m_xm',t:['m_xm'],p:['Del 20 de diciembre al 6 de enero. Las misiones dan esferas y cada skin de Navidad cuesta 100.']},
+ {k:'navidad',n:'Navidad Pixel',u:'m_xm',t:['m_xm'],p:['Del 20 de diciembre al 6 de enero. Las misiones dan esferas. La primera skin cuesta 150 y cada una cuesta más: la séptima, 550.','Para juntar las 7 hay que cumplir casi todo, también Torre y Titanes. Escoge primero la que más te guste.']},
  {k:'celestial',n:'Tienda celestial',u:'m_mev',t:['m_mev'],p:['Hasta el 14 de enero. Cada tirada normal da 1 pluma y cada tirada con ticket dorado da 3.','Mary cuesta 300 plumas y solo se consigue en eventos. Las plumas que no uses se guardan para el siguiente evento de este tipo.','El ranking cuenta las plumas que ganas, aunque las gastes. Al terminar hay premios hasta el lugar 100, y con 200 plumas ganas un marco sin importar tu lugar.']},
  {k:'tienda',n:'Tienda',u:'m_shop',t:['m_shop'],p:['Cambia gemas por oro, tickets, llaves, núcleos o piezas. Lo que más rinde: tickets y llaves extra.','Hay gemas gratis 5 veces al día.']}]],
 ['Tú',[
