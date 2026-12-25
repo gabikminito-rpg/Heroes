@@ -18,7 +18,7 @@ D={
   g=dict(fw=399,fh=226,ax=101.3,ay=212.2,sfw=457,sfh=217,sax=145.6,say=212.2,ufw=558,ufh=390,uax=228.1,uay=297.7,cA=20,cS=22,cU=18)),
 'garra':dict(n='Leñadora de Navidad',nm=['Hachazo helado','Bosque nevado','¡Árbol va!'],ds=['Salta hacia el enemigo más cercano y le da un hachazo de hielo.','Parte el piso helado con el hacha y brotan pinos nevados. Pega 3 veces al enemigo, alcanza a los que estén cerca y le deja una quemadura de frío 2 turnos.','Caen tres troncos y al final se derrumba un pino gigante: 4 golpes de 120% a todos y les deja una quemadura de frío 2 turnos.'+TC],
   g=dict(fh=303,ay=251.5,sfh=329,say=279.0,ufh=380,uay=297.6)),
-'lana':dict(n='Renita de Nochebuena',nm=['Cascabel dorado','Chocolate caliente','¡Ahí van los renos!'],ds=['Gira su bastón de dulce y lanza un cascabel dorado al enemigo más cercano.','Le sirve chocolate caliente a cada aliada. Cura 30% de la vida del escuadrón.','Pasa su manada de renos tres veces: 3 golpes de 120% a todos y cura 20% de la vida del escuadrón.'+TC],
+'lana':dict(n='Renita de Nochebuena',nm=['Cascabel dorado','Chocolate caliente','¡Ahí van los renos!'],ds=['Gira su bastón de dulce y lanza un cascabel dorado al enemigo más cercano.','Le sirve chocolate caliente a cada aliada. Cura 22% de la vida del escuadrón.','Pasa su manada de renos tres veces: 3 golpes de 120% a todos y cura 15% de la vida del escuadrón.'+TC],
   g=dict(fw=266,fh=222,ax=155.8,ay=218.9,sfw=372,sfh=358,sax=126.1,say=287.0,ufw=293,ufh=267,uax=190.8,uay=256.0,cI=31,cA=17,cS=22,cU=24)),
 }
 for h,d in D.items():
