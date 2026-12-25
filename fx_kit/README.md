@@ -40,4 +40,4 @@ Los tajos y estocadas de llama están en `tajo.py` (`tajo`, `punta`).
 En el juego, `lVort` es el jalón que hace girar y traga a los enemigos.
 
 ## Rareza (`rareza.js`)
-Copia del bloque `RZ` de `index.html`. Capa por rareza en habilidades y ultis (R/SR, SSR, UR, LR, Limited, Limited Plus): las tablas `k`, `dim`, `ch`, `an` y `sh` dicen tamaño, oscuridad, chispas, ondas y sacudida. Todo se dibuja en rejilla de 2 px con el color `LR_C` de cada heroína. Con "pocos efectos" en Ajustes se quitan rayos y cuadros de impacto.
+Copia del bloque `RZ` de `index.html`. Cada categoría suma un solo escalón al golpe final: SR ulti chica, SSR mediana y chispas, UR completa y una onda, LR columna de luz, Limited grietas, Limited Plus segunda onda y destello. Sin fondos, rayos ni sellos (se probaron y no gustaron).
