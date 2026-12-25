@@ -2,7 +2,7 @@
    Primera parte: las 37 heroinas R, SR y SSR. Solo en peleas por turnos.
    EFN: numeros para ajustar. e.ef = efectos del enemigo, HB[id] = efectos de la heroina ({clave:{n:turnos,...}}).
    Los que ya existian (aturdir, congelar, quemar, sangrar, marca, arenga, escudo) siguen con su propio codigo. */
-const EFN={ctl:.85,deb:.95,cop:.01,/* acierto: perder turno, los demas, y extra por copia */
+const EFN={ctl:.85,deb:.95,/* acierto: perder turno y los demas; lo que suman estrellas y nivel de la habilidad sale de haAci */
  jefe:.3,/* a los jefes, en vez de perder turno, se les retrasa esta parte */
  rot:.2,dom:.3,ceg:.4,cegJ:.2,ele:.25,cos:.3,bai:.35,conf:.5,color:.15,bomba:2.5,brn:.25,bld:.25,
  prisa:.6,cafe:.75,sol:.12,reg:.03,ctr:1.2,prov:.6,pes:.7};
@@ -44,12 +44,12 @@ let EFQ=0;const efLab=(e,txt,c,k)=>efChip(e.efq||(e.efq='e'+(++EFQ)),e.x+(e.pl||
 const hbLab=(id,txt,c,k)=>{const i=s.team.indexOf(id);if(i<0)return;const f=feet(i);efChip(id,f.x+58,f.y-40,efLim(txt),c||STI[k].c,k)};
 /* ---- poner ---- */
 const efMio=id=>EFK.has(id);
-const efPr=(id,p)=>Math.min(1,p+EFN.cop*cpC(id));
+const efPr=(id,p)=>Math.min(1,p+haAci(id));
 const efJefe=e=>!!(e.boss||e.dg);
 function ef(e,k,n,id,o){if(!tbOn()||!e||e.dead||e.dgd||e.vault)return false;if(id&&Math.random()>efPr(id,EFN.deb)){efLab(e,'FALLÓ','#cfd6e6');return false}
-  const E=e.ef||(e.ef={}),a=E[k];E[k]=Object.assign(a||{},{n:Math.max(n,a?a.n:0),id},o||{});if(k==='rot')E[k].m=Math.min(2,((a&&a.m)||0)+1);if(k==='sel')E[k].h=e.hp;if(k==='pes'&&!a){e.tsp0=tbEs(e);e.tsp=e.tsp0*EFN.pes}
+  if(k!=='bom')n+=haDu();const E=e.ef||(e.ef={}),a=E[k];E[k]=Object.assign(a||{},{n:Math.max(n,a?a.n:0),id},o||{});if(k==='rot')E[k].m=Math.min(2,((a&&a.m)||0)+1);if(k==='sel')E[k].h=e.hp;if(k==='pes'&&!a){e.tsp0=tbEs(e);e.tsp=e.tsp0*EFN.pes}
   efLab(e,'¡'+STI[k].n.toUpperCase()+'!',0,k);return true}
-function hb(id,k,n,o){if(!tbOn()||!id||!RD[id]||!hhAlive(id))return;const E=HB[id]||(HB[id]={});E[k]=Object.assign({n},o||{});hbLab(id,'¡'+STI[k].n.toUpperCase()+'!',0,k)}
+function hb(id,k,n,o){if(!tbOn()||!id||!RD[id]||!hhAlive(id))return;if(n<50&&k!=='esq')n+=haDu();const E=HB[id]||(HB[id]={});E[k]=Object.assign({n},o||{});hbLab(id,'¡'+STI[k].n.toUpperCase()+'!',0,k)}
 function efQuita(e,k){if(e.ef&&e.ef[k]){if(k==='pes'&&e.tsp0){e.tsp=e.tsp0;e.tsp0=0}delete e.ef[k]}}
 const efViv=()=>s.team.filter(h=>h&&RD[h]&&hhAlive(h));
 /* quita efectos malos: L = cuales, m = cuantos por heroina */
@@ -105,10 +105,10 @@ stEnDraw=function(){if(!tbOn())return;for(const e of foes){e.stR=null;if(e.dead|
   ctx.save();ctx.font='400 9px "Lilita One",sans-serif';ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.strokeStyle='#17110a';L.forEach(([k,n],j)=>{const x=x0+j*(z+gp);stG(ctx,k,x,y0,z);if(n>0){ctx.strokeText(n,x+z-1,y0+z+1);ctx.fillStyle='#fff';ctx.fillText(n,x+z-1,y0+z+1)}});ctx.restore();e.stR=[x0-8,y0-10,w+16,z+18]}};
 {const c=document.createElement('style');c.textContent='#skills .skst{min-height:16px}#skills .skst img{width:16px;height:16px;image-rendering:auto}';document.head.appendChild(c)}
 /* ---- que hace cada heroina ---- */
-const efQuema=(e,id)=>{e.brn=2;e.bnd=Math.round(stDmg(id)*EFN.brn*2);e.bnby=id;efLab(e,'¡QUEMADURA!','#ff8a3d','brn')},
- efSangra=(e,id)=>{e.bld=2;e.bdd=Math.round(stDmg(id)*EFN.bld*2);e.bby=id;efLab(e,'¡SANGRADO!','#ff3a4a','bld')},
+const efQuema=(e,id)=>{e.brn=2+haDu();e.bnd=Math.round(stDmg(id)*EFN.brn*2);e.bnby=id;efLab(e,'¡QUEMADURA!','#ff8a3d','brn')},
+ efSangra=(e,id)=>{e.bld=2+haDu();e.bdd=Math.round(stDmg(id)*EFN.bld*2);e.bby=id;efLab(e,'¡SANGRADO!','#ff3a4a','bld')},
  efDel=(e,q)=>{tbSet(e,(tbGet(e)||0)+(q||.6)*1e4/tbSpd(e));efLab(e,'¡RETRASADO!','#a8c8ff')},
- efMark=(e,id)=>{e.mk=2;e.mkb=id;e.mkp=0;efLab(e,'¡MARCADO! +30%','#ffd23f','mk')},
+ efMark=(e,id)=>{e.mk=2+haDu();e.mkb=id;e.mkp=0;efLab(e,'¡MARCADO! +30%','#ffd23f','mk')},
  efPlata=e=>{let q=0;for(const k of['esc','esh','era'])if(e[k]>0){e[k]=0;q=1}if(q)efLab(e,'¡SIN MEJORAS!','#e8f0ff')};
 const EFSK={/* a un enemigo, al terminar la Habilidad */
  kiko:efMark,yuzu:lrFrz,brasa:lrFrz,coral:lrFrz,hogaza:urStun,
@@ -126,6 +126,7 @@ const EFAL={/* al equipo */nori:id=>hb(id,'prov',99),aurelia:id=>hb(id,'prov',99
  moka:()=>efViv().forEach(h=>{hbLab(h,'¡CAFEÍNA!','#ffc890','pri');if(tbGet(h)!=null)TB.av[h]=tbGet(h)*EFN.cafe}),
  curita:()=>efLimpia(['bld','brn'],2),lumina:()=>efLimpia(EFMAL,1),mariposa:()=>{const h=efViv().sort((a,b)=>HH[a]/hhMax(a)-HH[b]/hhMax(b))[0];if(h)hb(h,'esq',3)},mika:()=>{}};
 const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL),'cromo','paleta']);
+/* mio: a quien si le puede fallar el efecto (las que curan o marcan no fallan) */Object.assign(ESH,{mio:(L=>id=>L.has(id))(new Set('yuzu,brasa,coral,hogaza,sora,clic,faro,roxy,tomo,arcana,disco,circa,tama,rin,confeti,reloja'.split(','))),n:efNum,dur:(L=>id=>L.has(id))(new Set('sora,clic,faro,roxy,tomo,estela,kiko,arcana,disco,flecha,chispa,circa,aguja,tama,rin,confeti,flora,girasol'.split(',')))});
 /* tiempos de cada Habilidad (los mismos de antes) */
 {const O={pip:{mid:1,H:[.2]},kiko:{mid:1,H:[.75]},yuzu:{mid:1,H:[.6]},sora:{H:[.8]},roxy:{mid:1,H:[.4]},cronia:{H:[.8]},tomo:{mid:1,H:[.9]},brasa:{mid:1,H:[.8]},vesper:{mid:1,H:[.4]},estela:{mid:1,H:[.9]},faro:{mid:1,H:[.4]},dojo:{mid:1,H:[.4]},disco:{mid:1,fps:12,H:[.58,1.25]},hogaza:{mid:1,H:[.45]},arcana:{mid:1,H:[.8]},anzuelo:{mid:1,H:[.5]},flecha:{mid:1,fps:12,H:[.67,1.42]},reloja:{mid:1,H:[.7]},coral:{mid:1,H:[.6]},clic:{mid:1,H:[.6]},aguja:{mid:1,H:[.35,.9]},chispa:{mid:1,H:[.5]},circa:{mid:1,H:[.45]}};
  for(const id in O)LMX[id].sk=(i,h)=>lrOne(h,Object.assign({},O[id],{fin:e=>EFSK[id](e,id)}));
