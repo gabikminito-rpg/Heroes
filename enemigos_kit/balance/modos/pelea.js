@@ -43,3 +43,6 @@ function evento(g,k){const{E,s}=g;s.evb=null;E('evStart')(k);arr(E);if(E('mode')
 function mazmorra(g,k,l){const{E,s}=g;s.dl={gold:1,cores:1,gems:1,[k]:l};s.dkeys[k]=3;E('mode="farm"');const g0=s.gems,o0=s.gold,c0=s.cores;E('startDungeon')(k);arr(E);if(E('mode')==='farm')return{err:'no empezó'};let q=0;
   const r=corre(g,E('(()=>mode==="farm")'),{max:3000,tick:()=>{const v=E('dunFoe?1-Math.max(0,dunFoe.hp)/dunFoe.max:0');if(v>q)q=v}});return{win:s.dl[k]>l,q,mn:r.mn,n:r.n,gm:s.gems-g0,oro:s.gold-o0,nu:s.cores-c0}}
 module.exports={nuevo,perfil,corre,arr,info,etapa,torre,hard,titan,evento,mazmorra,res};
+/* El Museo: set k, nivel lv */
+function museo(g,k,lv,mul){const{E,s}=g;s.mus=null;E('mzS()');s.mus.v=9;s.mus.b={[k]:lv-1};s.stage=Math.max(s.stage,30);E('mzStart')(k,lv);arr(E);if(E('mode')!=='boss')return{err:E('mode')};const x=E('foes')[0];if(mul){x.hp*=mul[0];x.max*=mul[0];x.atk*=mul[1]}const T=x.max;const r=corre(g,E('(()=>!MUB||MUB.done)'));const win=!!(x.hp<=0||x.dead||x.dgd);const o=res(g,r,{win,T,q:+(1-Math.max(0,x.hp)/x.max).toFixed(3)});for(let i=0;i<4;i++)g.reloj(1000);return o}
+module.exports.museo=museo;

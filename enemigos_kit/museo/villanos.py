@@ -2,8 +2,16 @@
 from museo import *
 SK1=R4('ffe6cc','fbd0a8','dfa47c','b0744f');SK2=R4('f4c896','d89c66','b07444','80502c');SK3=R4('f0e4f0','dccae0','b49cc0','846a94')
 V_={}
+FG=dict(v_arq=0,v_cos=.35,v_mag=.4,v_rock=.55)   # cuanto gira el arma de cada quien
+def giro(n,s):   # hacia atras, golpe hacia adelante (cae en j=0) y regresa
+    if not s.atk:return 0
+    j=s.j;a=.75*io((j+13)/8) if j<-4 else .75-2.1*io((j+4)/4.5) if j<1 else -1.35*(1-io((j-5)/12))
+    return a*FG.get(n,1)*(.7 if s.modo=='a2' else 1)
 def V(n,nom):
-    def d(f):V_[n]=nom;J(n)(f);return f
+    def d(f):
+        V_[n]=nom
+        def g(l,s):GIR[0]=giro(n,s);f(l,s);GIR[0]=0
+        J(n)(g);return f
     return d
 def pel(l,b,P,c):l.p([(CX+x,y+b) for x,y in P],c)
 def cabeza(l,b,sk):
@@ -38,7 +46,8 @@ def hd(l,dy=0):ca(l,66,HY+dy,HK)
 def cue(l,y0,k=.7,y1=97):l.q=(k,CX,y0,CX,y1)   # adornos del cuello, debajo de la barbilla
 def bd(l):cu(l,.56)
 def ma(l,dx=0):cu(l,.66,8+dx)      # mano de atras
-def mf(l,dx=0):cu(l,.68,-10+dx)     # mano de enfrente con su arma
+GIR=[0]
+def mf(l,dx=0):l.q=(.68,CX,125,CX-10+dx,125,GIR[0],CX-38,86)     # mano de enfrente con su arma: gira con GIR
 MI=(CX-38,86);MD=(CX+37,88)
 # ================= 1
 @V('v_apr','El Aprendiz Renegado')

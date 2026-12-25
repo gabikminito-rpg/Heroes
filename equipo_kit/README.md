@@ -12,4 +12,9 @@
 - `EQRES=0`: la Resistencia a efectos ya está hecha, pero no sale hasta que los enemigos del capítulo 20 tengan efectos. Al ponerlos: `EQRES=1`.
 - `EQMT` escalones de la Meta por papel (at, he, ta), `eqMetas/eqTip` y `NUA.tmt` (ventana con todos los números).
 - `eqMig3` sube las tiradas de Crítico viejas a la medida nueva (s.eqv=3).
-- Falta: El Museo (jefes en `enemigos_kit/museo/villanos.py`), pedidos y quitar las piezas de los otros modos.
+
+## El Museo
+- En `index.html` todo está en el bloque `EL MUSEO` (prefijo `mz`, y `mp` para Mandar a hacer). `MZD` jefes, trucos y golpes; `MZE/MZH/MZA` a qué etapa equivale cada dificultad y ajuste de vida y golpe; `MZR` rarezas; `MZW` poder recomendado; `MZV/MZX/MZP/MZN` vueltas por día, tope, vueltas por pedido y piezas por vuelta. Se guarda en `s.mus`.
+- Dibujos: `enemigos_kit/museo/`. `villanos.py` los 10 jefes, `mov.py` sus movimientos (`python3 mov.py exporta` saca `a/mu_*.webp` y `jefes.json`, que va en `MZG`), `salon.py` el fondo, `museo.py` los monstruos que no se usaron.
+- Medir: `museo(g,set,nivel)` en `enemigos_kit/balance/modos/pelea.js`.
+- Falta: quitar las piezas de los otros modos y los efectos de los enemigos (con `EQRES=1`).

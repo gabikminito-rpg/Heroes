@@ -16,7 +16,12 @@ def _tr(n):
     def f(s,*a):
         q=getattr(s,'q',None)
         if not q:return g(s,*a)
-        k,x0,y0,x1,y1=q;X=lambda x:x1+(x-x0)*k;Y=lambda y:y1+(y-y0)*k;a=list(a)
+        k,x0,y0,x1,y1=q[:5];X=lambda x:x1+(x-x0)*k;Y=lambda y:y1+(y-y0)*k;a=list(a)
+        if len(q)>5 and q[5]:      # la mano de enfrente gira con su arma: (angulo, centro x, centro y)
+            A,hx,hy=q[5:];c_,s_=cos(A),sin(A);R=lambda x,y:(hx+(x-hx)*c_-(y-hy)*s_,hy+(x-hx)*s_+(y-hy)*c_)
+            if n in('p','ln'):a[0]=[R(x,y) for x,y in a[0]]
+            elif n=='r':mx,my=(a[0]+a[2])/2,(a[1]+a[3])/2;u,v=R(mx,my);a[0]+=u-mx;a[2]+=u-mx;a[1]+=v-my;a[3]+=v-my
+            else:a[0],a[1]=R(a[0],a[1])
         if n in('p','ln'):a[0]=[(X(x),Y(y)) for x,y in a[0]]
         elif n=='r':a[:4]=X(a[0]),Y(a[1]),X(a[2]),Y(a[3])
         elif n=='e':a[:4]=X(a[0]),Y(a[1]),a[2]*k,a[3]*k
