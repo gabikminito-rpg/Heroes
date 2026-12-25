@@ -37,8 +37,21 @@ CF={
   A=P(R(4,15),R(16,23),R(26,68)),S=P(R(6,19),R(24,34),R(38,68)),U=P(R(3,9),R(11,66)),fin='ASU'),
 'lupa':dict(clip=(2073,2075,2076,2077),s=180/366,x0=516,bx=8,ax=80,I=(27,55),
   A=P(R(2,12),R(15,22),R(24,64)),S=P(R(2,8),R(9,17),R(21,28),R(31,70)),
-  U=P(R(1,25),R(15,25),R(15,25),R(27,42),R(33,42),R(33,70)),fin='ASU')}
-N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue');VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
+  U=P(R(1,25),R(15,25),R(15,25),R(27,42),R(33,42),R(33,70)),fin='ASU'),
+# UR: Isabela, Kiara, Marina, Mei y Melisa
+'estoque':dict(clip=(2104,2105,2106,2107),s=180/368,x0=506,bx=8,ax=69,I=(18,63),
+  A=P(R(4,8),R(10,15),R(16,58)),S=P(R(4,7),R(10,18),R(26,59)),U=P(R(3,15),R(16,28),R(30,72)),fin='ASU'),
+'ola':dict(clip=(2108,2109,2110,2111),s=180/368,x0=468,bx=8,ax=92,I=(5,47),
+  A=P(R(5,16),R(28,32),R(34,66)),S=P(R(8,66)),U=P(R(4,22),R(24,46),R(28,46),R(28,70)),fin='ASU'),
+'ancla':dict(clip=(2112,2113,2115,2114),s=180/376,x0=514,bx=8,ax=71,I=(27,61),
+  A=P(R(3,58)),S=P(R(4,62)),U=P(R(4,24),R(22,17,-1),R(18,24),R(24,50),R(36,50),R(50,62)),fin='ASU'),
+'mei':dict(clip=(2116,2117,2118,2119),s=180/366,x0=474,bx=8,ax=89,I=(5,45),
+  A=P(R(4,13),R(15,60)),S=P(R(5,24),R(30,32),R(34,62)),U=P(R(6,12),R(20,48),R(30,48),R(48,72)),fin='ASU'),
+'zumbi':dict(clip=(2120,2121,2123,2122),s=180/402,x0=478,bx=8,ax=85,I=(8,51),
+  A=P(R(6,13),R(15,24),R(26,58)),S=P(R(4,7),R(9,20),R(23,29),[30],R(34,62)),U=P(R(3,23),R(25,70)),fin='ASU')}
+N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558}
+N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue')+N5;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
+fy=lambda h:FYH.get(h,FY)
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
 def mascara(h,k,i):
@@ -52,6 +65,8 @@ def mascara(h,k,i):
         t=max(0,min(1,(i-33)/7));return rampa(880,1090)*(1-t)+rampa(790,830)*t
     if h=='patina' and k=='A' and i>=49:return rampa(753,759)
     if h=='hoplita':return rampa(1130,1230)
+    if h=='zumbi' and k=='A' and i>=28:return rampa(958,972)      # la gota de miel es su proyectil
+    if h=='ancla' and k=='S' and i>=36:return rampa(1060,1140)*np.clip((X-150)/90,0,1)
     if h=='bigotes' and k=='A' and i>=36:return rampa(880,925) if i<49 else rampa(893,905)      # el gatito sale volando: es su proyectil (gato())
     if h=='chilena':                                                                             # el balon pateado lo pone el juego
         if k=='A' and 31<=i<48:return rampa(792,822)
@@ -76,8 +91,15 @@ def tono(q,h,k=''):
         if k in'SU' and h in('bigotes','merengue'):m=(t>42)&(t<(138 if h=='merengue' else 146))&(s>.05)&((al<250)|(v>.72));t[m]=338;s[m]*=.5
         if h in VE:m=(t>48)&(t<128)&(s>.58)&(v>.6);t[m]=335 if h=='merengue' else 47;s[m]*=.45 if h=='merengue' else .85
         elif h=='sakura':m=(t>14)&(t<80)&(al<225);t[m]=342;s[m]*=.55
+        elif h=='estoque':m=al<250;s[m]*=.25
+        elif h=='ola':m=(t>120)&(t<186)&(al<240);t[m]=190
+        elif h=='ancla':m=(t>90)&(t<200)&(al<245);t[m]=206
+        elif h=='mei':
+            if k=='A':m=(t>46)&(t<140);t[m]=43
+            else:m=((t>49)&(t<150)&(s>.1))|((t>22)&(t<=49)&(al<215));t[m]=11
         else:m=(t>46)&(t<85)&(s>.12);t[m]=44+np.clip(t[m]-46,0,14)*.2
         q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
+        if h in N5:al*=np.clip(al/70,.15,1)          # el resplandor se apaga sin dejar orilla
         q[...,3]*=np.clip((np.arange(720,dtype=np.float32)[:,None]-6)/44,0,1)
         return q
     c[...,1]=np.minimum(g,np.maximum(r,b))
@@ -87,6 +109,20 @@ def tono(q,h,k=''):
         else:m=(t>140)&(t<197)&(s>.06);t[m]=201-np.clip(197-t[m],0,30)*.1;H[...,2][m]=np.minimum(1,H[...,2][m]*1.05)
         q[...,:3]=cv2.cvtColor(H,cv2.COLOR_HSV2RGB)*255
     return q
+def ojos(v,i):
+    """Melisa: a medio reposo el video le cambiaba los ojos de barrita a anime; se le ponen los del cuadro 6 siguiendo la cabeza"""
+    if i<17 or 47<=i<=49:return v[i]
+    a=v[6];x0,y0,x1,y1=520,150,740,250;T=a[y0:y1,x0:x1];m=cv2.matchTemplate(v[i][y0-24:y1+24,x0-16:x1+16],T,cv2.TM_SQDIFF);_,_,(px,py),_=cv2.minMaxLoc(m);dx,dy=px-16,py-24
+    X0,Y0,X1,Y1=OJ;f=v[i].astype(np.float32);w=np.zeros((Y1-Y0,X1-X0,1),np.float32);w[3:-3,3:-3]=1;w=cv2.GaussianBlur(w,(5,5),0)[...,None]
+    d=f[Y0+dy:Y1+dy,X0+dx:X1+dx];d[:]=d*(1-w)+a[Y0:Y1,X0:X1]*w;return f.astype(np.uint8)
+OJ=(556,276,714,334)
+def piernas(q,b):
+    """Marina: el video la ponia a marchar; las piernas se quedan quietas y solo respira de la cintura para arriba"""
+    top=lambda z:int(np.nonzero((z[...,3]>200).any(1))[0][0])
+    dy=top(q)-top(b);o=b.copy();H=468;o[H-30:H]=b[H+4];u=np.zeros((720,1280),bool);u[:H+dy]=1;u[:482+dy,:588]=1
+    z=q[...,:3];g=((z[...,0]>z[...,2]*1.5)&(z[...,0]>70)&(q[...,3]>120)).astype(np.uint8);g[:,:628]=0;g[520:]=0   # catalejo
+    u|=(cv2.dilate(cv2.morphologyEx(g,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)),np.ones((11,11),np.uint8))>0)&(q[...,3]>0)&(np.arange(720)[:,None]<506+dy)
+    o[u]=q[u];o[H-30:H+dy,:][~u[H-30:H+dy,:]]=0 if dy>-30 else 0;return o
 C={}
 def limpia(q):
     """fuera motitas del video: grupitos muy chicos o casi transparentes, y la orilla del cuadro"""
@@ -96,11 +132,13 @@ def limpia(q):
 def cuadro(h,k,i,v):
     n=(h,k,i)
     if n in C:return C[n]
-    q=tono(limpia(llave(v[i],h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k);m=mascara(h,k,i)
+    f=ojos(v,i) if h=='zumbi' and k=='I' else v[i]
+    q=tono(limpia(llave(f,h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k);m=mascara(h,k,i)
     if h=='bigotes' and k=='A' and 36<=i<51:q=gato(q)
     if m is not None:q[...,3]*=m
     if h=='sakura' and k=='I' and i!=45:               # pies fijos: el video la hacia dar pasitos
         y=514;q[y:]=cuadro(h,k,45,v)[y:]
+    if h=='ancla' and k=='I' and i!=8:q=piernas(q,cuadro(h,k,8,v))
     C[n]=q;return q
 def hiedra_u(v,i):
     if i<=20:return cuadro('hiedra','U',i,v)
@@ -126,10 +164,10 @@ def corre(h):
         for k in ks:
             for q in L[k]:u|=cv2.morphologyEx((q[...,3]>(12 if h in N4 else 40)).astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))>0
         ys,xs=np.nonzero(u);x0,y0,x1,y1=xs.min(),ys.min(),xs.max()+1,ys.max()+1
-        ax=round((ax0-x0)*s+3,1);ay=round((FY-y0)*s+3+1,1);W=int(np.ceil((x1-x0)*s))+6;H=int(np.ceil((y1-y0)*s))+7
+        ax=round((ax0-x0)*s+3,1);ay=round((fy(h)-y0)*s+3+1,1);W=int(np.ceil((x1-x0)*s))+6;H=int(np.ceil((y1-y0)*s))+7
         return x0,y0,x1,y1,W,H,ax,ay
     def guarda(k,B,cols):
-        x0,y0,x1,y1,W,H,ax,ay=B;N=len(L[k]);f=(N+cols-1)//cols;o=np.zeros((H*f,W*cols,4),np.uint8);dx=ax-(ax0-x0)*s;dy=ay-1-(FY-y0)*s
+        x0,y0,x1,y1,W,H,ax,ay=B;N=len(L[k]);f=(N+cols-1)//cols;o=np.zeros((H*f,W*cols,4),np.uint8);dx=ax-(ax0-x0)*s;dy=ay-1-(fy(h)-y0)*s
         for j,q in enumerate(L[k]):o[j//cols*H:j//cols*H+H,j%cols*W:j%cols*W+W]=achica(q[y0:y1,x0:x1],s,dx,dy,W,H)
         o[o[...,3]<10]=0
         if SOLO:np.savez_compressed(f'/tmp/s5/{h}_{k.lower()}.npz',np.stack([o[j//cols*H:j//cols*H+H,j%cols*W:j%cols*W+W] for j in range(N)]));return
