@@ -39,5 +39,8 @@ Los tajos y estocadas de llama están en `tajo.py` (`tajo`, `punta`).
 
 En el juego, `lVort` es el jalón que hace girar y traga a los enemigos.
 
+## Ultis grandes de las Limited
+`brisa_u.py`: huracán de Brisa, 260x300, 104 cuadros a 22 por segundo. Mismos tiempos de golpe que antes. Las skins conservan su lámina.
+
 ## Rareza (`rareza.js`)
 Copia del bloque `RZ` de `index.html`. Cada categoría suma un solo escalón al golpe final: SR ulti chica, SSR mediana y chispas, UR completa y una onda, LR columna de luz, Limited grietas, Limited Plus segunda onda y destello. Sin fondos, rayos ni sellos (se probaron y no gustaron).
