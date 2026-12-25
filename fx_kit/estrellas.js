@@ -92,7 +92,7 @@ function esMom(id,a){const r=RD[id],e=esDe(id),x=esExt(id,e),b=[stDmg(id),esVida
 /* ---- habilidades dentro de la ficha ---- */
 let HAS=null;const haCl={b:0,s:1,u:2};
 /* los numeros del texto con el nivel que tiene */
-function haTx(id,i,d){const x=haX(id,i),k=haTipo(id,i),q=haAci(id);if(i===1&&ESH.mio(id)&&q>0)d=d.replace(/(\d+)% de acierto/g,(m,n)=>Math.min(100,Math.round(+n+q*100))+'% de acierto');if(x<=1)return d;
+function haTx(id,i,d){const x=haX(id,i),k=haTipo(id,i),q=haAci(id);if(i===1&&ESH.mio(id)&&q>0)d=d.replace(/(\d+)% de acierto/g,(m,n)=>Math.min(97,Math.round(+n+q*100))+'% de acierto');if(x<=1)return d;
   if(k==='e')return d.replace('40%',Math.round((1-haEsc(id))*100)+'%');if(k==='r'){const n=Math.round((haRal(id)-1)*100);return d.replace('+25% de daño','+'+n+'% de daño').replace('25% más de daño',n+'% más de daño')}
   if(/escuadrón hace 50% más/.test(d))d=d.replace('50% más de daño',Math.round(50+(x-1)*40)+'% más de daño');
   return d.replace(/(^|[^+\d.])(\d+)(% de daño|% a todos)/g,(m,a,n,z)=>a+Math.round(n*x)+z).replace(/([Cc]uran? )(\d+)%( de la vida)/g,(m,a,n,z)=>a+Math.round(n*x)+'%'+z).replace(/(\d+)× de daño/g,(m,n)=>Math.round(n*x*10)/10+'× de daño')}
@@ -122,7 +122,7 @@ function esMig(){if(s.esv)return;for(const id in s.own){const o=s.own[id];if(!RD
   while(o.e<esTop(id)&&r>=esPide(id)){r-=esPide(id);o.e++}
   if(o.e>=esTop(id)){s.ess=(s.ess||0)+Math.min(1500,r*ESSG[esR(id)])}else o.p=r;
   delete o.f;if(c>ESR.c[esR(id)][o.e-esIni(id)])o.c0=c;o.c=esC(id);o.h=[1,1,1]}/* los libros de lo que ya gano en Normal y Dificil */const d=s.dst||{},g=(k,v)=>{let n=0;for(let i=1;i<(d[k]||1);i++)n+=LIBR[v][i%10===0?1:0];return n};s.lib=(s.lib||0)+g(1,'norm')+g(2,'dif');if(s.cru&&s.cru.fr)for(const k in s.cru.fr)s.cru.fr[k]=Math.ceil(s.cru.fr[k]/FRG);s.esv=1}
-{const c=document.createElement('style');c.textContent=`.esi{image-rendering:pixelated;display:block;flex:none}.esfl{display:inline-flex}.espl{position:absolute;z-index:3;display:flex;align-items:center;gap:2px;padding:1px 7px 2px 3px;border-radius:9px;background:#17110a;color:#fff;font:400 15px/1 "Lilita One",Fredoka,sans-serif}
+{const c=document.createElement('style');c.textContent=`body:has(#tut.on) button:disabled{pointer-events:none}/* si no, un boton apagado se come el toque de la guia */.esi{image-rendering:pixelated;display:block;flex:none}.esfl{display:inline-flex}.espl{position:absolute;z-index:3;display:flex;align-items:center;gap:2px;padding:1px 7px 2px 3px;border-radius:9px;background:#17110a;color:#fff;font:400 15px/1 "Lilita One",Fredoka,sans-serif}
 .ncav .espl{left:6px;top:37px;font-size:18px;padding:2px 9px 3px 4px}.ntrg i .espl{left:2px;top:2px}
 .esar{position:relative;z-index:3;flex:none;height:62px;margin:-46px 0 0;padding:0;border:0;background:none;width:100%;pointer-events:none}.esar i{position:absolute;margin-left:-21px;pointer-events:auto}.esar.go i{animation:esgo 1.5s ease-in-out infinite}.esar .li::after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#e8452f;border:2.5px solid #17110a}@keyframes esgo{50%{transform:translateY(-3px)}}
 .nfs{margin-bottom:22px}.nfi.hab .esar,.nfi.hab .nfx,.nfi.hab .nfg,.nfi.hab .nfn p{display:none}.nfi.hab .nfs{margin:118px 34px 8px}.nfn .esfl{display:none;margin-top:8px;padding:4px 8px;border-radius:12px;background:#17110a}.nfi.hab .nfn .esfl{display:inline-flex}

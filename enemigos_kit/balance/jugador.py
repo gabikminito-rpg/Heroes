@@ -17,8 +17,8 @@ BOT="""()=>{const W=__t,E=W.ev,s=W.s;const B=window.BOT={log:{}};
  B.fight=async start=>{E("mode='farm';VIC=0;foes=[];shots=[];fighting=false;TB.on=0;QP=0;ovs=[];ults.length=0;late.length=0;LXQ.length=0;UXA.length=0");E('hp=maxHp()');for(const i of s.team){delete E('HH')[i];E('hs')(i).m=0}start();E('hold=null');const md=E('mode');if(md==='farm')return null;s.auto=true;s.spd=1;let n=0;
   while(n<12000){for(let k=0;k<40&&E('mode')===md;k++){E('if(HSTOP>0)HSTOP=0;if(USM>0)USM=0');up(1/25);n++}if(E('mode')!==md)break;await B.sleep()}
   const b=E('BST'),o={d:b.d,r:E('TB.rnd'),ok:E('mode')==='farm'};if(!o.ok)E("QT=1;try{endMode(false)}finally{QT=0}");E('VIC=0');B.n=(B.n||0)+1;return o};
- B.titan=async k=>{E("mode='farm';VIC=0;foes=[];shots=[];fighting=false;TB.on=0;QP=0;TTN=null");E('hp=maxHp()');for(const i of s.team){delete E('HH')[i];E('hs')(i).m=0}s.auto=true;E('ttStart')(k);let n=0;
-  while(n<16000&&E('TTN&&!TTN.done')){for(let q=0;q<40&&E('TTN&&!TTN.done');q++){E('if(HSTOP>0)HSTOP=0;if(USM>0)USM=0');up(1/25);n++}await B.sleep()}
+ B.titan=async k=>{E("mode='farm';VIC=0;foes=[];shots=[];fighting=false;TB.on=0;QP=0;TTN=null");E('hp=maxHp()');for(const i of s.team){delete E('HH')[i];E('hs')(i).m=0}s.auto=true;E('ttStart')(k);s.auto=true;let n=0;
+  while(n<16000&&E('TTN&&!TTN.done')){s.auto=true;for(let q=0;q<40&&E('TTN&&!TTN.done');q++){E('if(HSTOP>0)HSTOP=0;if(USM>0)USM=0');up(1/25);n++}await B.sleep()}
   if(E('TTN&&!TTN.done'))E("QT=1;try{endMode(false)}finally{QT=0}");for(let q=0;q<60&&E("mode")!=='farm';q++)await new Promise(r=>setTimeout(r,60));E('VIC=0');B.n++};
  const own=()=>Object.keys(s.own).filter(i=>RD[i]&&E('ART')[i]);
  const F={R:.35,SR:.5,SSR:.75,UR:1,LR:1.35,LIM:1.6};

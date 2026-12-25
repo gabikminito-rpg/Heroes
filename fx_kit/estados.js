@@ -44,7 +44,7 @@ let EFQ=0;const efLab=(e,txt,c,k)=>efChip(e.efq||(e.efq='e'+(++EFQ)),e.x+(e.pl||
 const hbLab=(id,txt,c,k)=>{const i=s.team.indexOf(id);if(i<0)return;const f=feet(i);efChip(id,f.x+58,f.y-40,efLim(txt),c||STI[k].c,k)};
 /* ---- poner ---- */
 const efMio=id=>EFK.has(id);
-const efPr=(id,p)=>Math.min(1,p+haAci(id));
+const efPr=(id,p)=>Math.min(.97,p+haAci(id));/* siempre queda algo de fallo */
 const efJefe=e=>!!(e.boss||e.dg);
 function ef(e,k,n,id,o){if(!tbOn()||!e||e.dead||e.dgd||e.vault)return false;if(id&&Math.random()>efPr(id,EFN.deb)){efLab(e,'FALLÓ','#cfd6e6');return false}
   if(k!=='bom')n+=haDu();const E=e.ef||(e.ef={}),a=E[k];E[k]=Object.assign(a||{},{n:Math.max(n,a?a.n:0),id},o||{});if(k==='rot')E[k].m=Math.min(2,((a&&a.m)||0)+1);if(k==='sel')E[k].h=e.hp;if(k==='pes'&&!a){e.tsp0=tbEs(e);e.tsp=e.tsp0*EFN.pes}
