@@ -8,27 +8,20 @@
 
 
 <style>
-#boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 0;background:radial-gradient(120% 70% at 50% 28%,#4a2490 0%,#1d1048 45%,#07051a 100%);color:#fff;font-family:Fredoka,sans-serif;transition:opacity .45s;overflow:hidden}
-#boot::before{content:'';position:absolute;inset:-10%;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 33% 72%,#cfe3ff,transparent),radial-gradient(2px 2px at 88% 58%,#ffe27a,transparent),radial-gradient(1px 1px at 55% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 88%,#ff8ae6,transparent),radial-gradient(1px 1px at 66% 86%,#fff,transparent),radial-gradient(2px 2px at 45% 8%,#7ff3ff,transparent);animation:btw 2.4s ease-in-out infinite alternate}
-#boot::after{content:'';position:absolute;left:50%;top:52%;width:120vw;height:120vw;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,#ffffff0d 0 8deg,transparent 8deg 22deg);animation:btr 40s linear infinite;pointer-events:none}
-@keyframes btw{to{opacity:.35}}
-@keyframes btr{to{transform:translate(-50%,-50%) rotate(360deg)}}
+/* carga: el camino al castillo. --u = 1 unidad del diseño (360x717); --ps = lado de un pixel del fondo (el código lo deja en pixeles enteros de pantalla) */
+#boot{--u:min(calc(100vw / 360),calc(100dvh / 717));--ps:calc(var(--u) * 1.6667);position:fixed;inset:0;z-index:9999;overflow:hidden;color:#17110a;font-family:Fredoka,sans-serif;transition:opacity .45s;image-rendering:pixelated;background:url(a/bgc_59.webp) calc(50% + 0px) calc(57.5dvh - var(--ps) * 170)/calc(var(--ps) * 240) calc(var(--ps) * 427) no-repeat,linear-gradient(#4289e0 calc(57.5dvh - var(--ps) * 170),#a9d4f6 57.5dvh,#a6bfe8 57.5dvh,#b9d0f0)}
 #boot.out{opacity:0;pointer-events:none}
-.bt-logo{position:relative;z-index:1;text-align:center;line-height:.92;animation:btf 3s ease-in-out infinite}
-@keyframes btf{50%{transform:translateY(-6px)}}
-.bt-logo b{display:block;font:400 32px "Lilita One",Fredoka,sans-serif;letter-spacing:3px;color:#fff;-webkit-text-stroke:2px #17110a;paint-order:stroke fill;text-shadow:0 4px 0 #17110a}
-.bt-logo b.m{font-size:66px;letter-spacing:1px;color:#ffd23f;background:linear-gradient(#fff6c2,#ffd23f 50%,#ff8a1f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 0 1.5px #17110a) drop-shadow(0 0 1.5px #17110a) drop-shadow(0 5px 0 #17110a) drop-shadow(0 0 16px #ffb34a99)}
-.bt-logo small{display:inline-block;margin-top:8px;padding:3px 12px;border:2px solid #17110a;border-radius:10px;background:linear-gradient(#7ff3ff,#38a8ff);color:#0b0820;font:700 12px Fredoka,sans-serif;letter-spacing:2px}
-#btcv{position:relative;z-index:1;width:min(92vw,400px);height:30vh;max-height:260px}
-.bt-load{position:relative;z-index:1;width:min(72vw,300px);text-align:center}
-.bt-bar{height:14px;border:3px solid #17110a;border-radius:10px;background:#0b0820;overflow:hidden;box-shadow:0 3px 0 #17110a}
-.bt-bar i{display:block;height:100%;background:linear-gradient(#fff6c2,#ffd23f 60%,#e0a62c);transform-origin:left;transform:scaleX(.04);animation:btl 9s cubic-bezier(.1,.7,.3,1) forwards}
-@keyframes btl{to{transform:scaleX(.92)}}
-#boot.ready .bt-bar i{animation:none;transform:scaleX(1);transition:transform .3s}
-#btslow{margin-top:12px;text-align:center}#btslow p{margin:0 0 8px;color:#fff;font:600 14px/1.25 Fredoka,sans-serif}#btslow button{margin:0 4px;padding:9px 14px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;color:#17110a;font:400 16px/1 "Lilita One",sans-serif}#btslow .b{background:#fff4dc}
-#bttx{display:block;margin-top:6px;font:600 13px Fredoka,sans-serif;color:#cfc8ff}
-#btgo{position:relative;z-index:1;display:none;padding:12px 28px;border:3px solid #17110a;border-radius:16px;background:linear-gradient(#fffefa,#f0dba4);color:#17110a;font:400 22px "Lilita One",Fredoka,sans-serif;box-shadow:0 5px 0 #17110a;animation:btp 1.2s ease-in-out infinite}
-@keyframes btp{50%{transform:scale(1.06)}}
+.bt-logo{position:absolute;left:0;right:0;top:calc(var(--u) * 30);z-index:2;text-align:center;animation:btf 3s ease-in-out infinite}
+@keyframes btf{50%{transform:translateY(-5px)}}
+.bt-logo b{display:block;font:400 calc(var(--u) * 32)/.92 "Lilita One",Fredoka,sans-serif;letter-spacing:1px;color:#fff;-webkit-text-stroke:calc(var(--u) * 7) #17110a;paint-order:stroke fill}
+.bt-logo b.m{font-size:calc(var(--u) * 70);color:#ffc93f}
+#btcv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.bt-load,#btgo{position:absolute;z-index:3;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(calc(100vw - 28px),420px);transform:translateX(-50%);height:54px;border:4px solid #17110a;border-radius:16px;box-shadow:0 4px 0 #17110a}
+.bt-load{display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff4dc}
+#bttx{font:600 15.5px/1.1 Fredoka,sans-serif}#btpc{font:400 29px/1 "Lilita One",Fredoka,sans-serif}
+#btslow{position:absolute;left:0;right:0;bottom:calc(100% + 12px);padding:12px;border:4px solid #17110a;border-radius:16px;background:#fff4dc;text-align:center}#btslow p{margin:0 0 8px;color:#17110a;font:600 14px/1.25 Fredoka,sans-serif}#btslow button{margin:0 4px;padding:9px 14px;border:3px solid #17110a;border-radius:12px;background:#ffc93f;color:#17110a;font:400 16px/1 "Lilita One",sans-serif}#btslow .b{background:#fff}
+#btgo{display:none;background:#ffc93f;color:#17110a;font:400 23px "Lilita One",Fredoka,sans-serif;animation:btp 1.2s ease-in-out infinite}
+@keyframes btp{50%{transform:translateX(-50%) scale(1.03)}}
 #boot.ready #btgo{display:block}
 #boot.ready .bt-load{display:none}
  #mbox:has(.vic){max-width:292px;padding:12px 12px 10px} .vic .rsst{margin:-2px 0 0;gap:3px} .vic .rsst i{font-size:30px;-webkit-text-stroke:2px #17110a} #mbox .vic h2{font-size:17px!important;margin:2px 0} .vic .note{font-size:11.5px;margin:2px 0} .vic .vcr{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px} .vic .vcr span{display:inline-flex;align-items:center;gap:3px;padding:2px 7px 2px 4px;border-radius:999px;background:#fffaf0;border:1.5px solid #c9a24a;font:700 11px "Fredoka",sans-serif;color:#4a3816;box-shadow:0 1.5px 0 #c9a24a} .vic .vcr span.no{opacity:.45;filter:grayscale(1)} .vic .vcr i,.vic .vsg i{font-style:normal;font-size:12px;line-height:1} .vic .vmvp{display:flex;align-items:center;gap:7px;margin:6px auto 2px;padding:3px 12px 3px 3px;border-radius:999px;background:linear-gradient(90deg,#fff3c8,#ffe39a);border:1.5px solid #c9a24a;width:max-content;max-width:100%} .vic img,.vic .vpf{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid var(--c);background:#2a2015;image-rendering:pixelated;flex:none} .vic .vpf{display:inline-flex;align-items:center;justify-content:center;font:800 13px "Fredoka",sans-serif;color:#fbe6a8} .vic .vmvp small{display:block;font:700 9px "Fredoka",sans-serif;color:#9a7015;letter-spacing:.4px;text-align:left} .vic .vmvp b{display:block;font:800 13px "Fredoka",sans-serif;text-align:left} .vic .vmvp em{font:400 16px "Lilita One",sans-serif;font-style:normal;color:#c2410c;margin-left:6px} .vic .obg{gap:5px;margin:6px 0 0} .vic .obc{min-width:56px;padding:4px 4px 3px;font-size:11px;border-radius:9px;box-shadow:0 2px 0 var(--k);border-width:1.5px} #mbox .vic .obi{width:26px;height:26px} #mbox .vic .obi .ico{width:22px!important;height:22px!important} #mbox .vic .obi img{width:26px;height:26px;border:0;border-radius:0;background:none} .vic .vstb{display:inline-flex;align-items:center;gap:4px;margin:8px auto 0;padding:3px 11px;border-radius:999px;border:1.5px solid #a07c34;background:#fff8e6;font:700 11px "Fredoka",sans-serif;color:#5a4520;box-shadow:0 1.5px 0 #a07c34;cursor:pointer} #mbox:has(.vic) .acts .btn{min-height:30px!important;font-size:13px!important;min-width:0} .vic .vsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0} .vic .vsg div{background:#fffaf0;border:1.5px solid #d9bd78;border-radius:9px;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1} .vic .vsg b{font:400 15px "Lilita One",sans-serif;color:#2a1d0a} .vic .vsg small{font:600 9.5px "Fredoka",sans-serif;color:#7a6538} .vic h3{font:400 14px "Lilita One",sans-serif;margin:8px 0 4px;color:#7a5a20} .vic .vhr{display:flex;align-items:center;gap:7px;margin:5px 0;text-align:left} .vic .vhm{flex:1;min-width:0} .vic .vhm p{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:0 0 2px;font:700 12px "Fredoka",sans-serif} .vic .vhm b{font:400 13px "Lilita One",sans-serif;white-space:nowrap} .vic .vhm b small{font:600 10px "Fredoka",sans-serif;color:#8a7448} .vic .vtr{height:5px;border-radius:3px;background:#0000001a;overflow:hidden} .vic .vtr i{display:block;height:100%;border-radius:3px;background:var(--c)} #qbt{position:absolute;left:8px;bottom:131px;z-index:4;display:flex;align-items:center;gap:4px;padding:5px 11px 5px 8px;border-radius:999px;border:2px solid #17110a;background:#2a2140e6;color:#fff;font:700 13px "Fredoka",sans-serif;box-shadow:0 2px 0 #17110a;cursor:pointer} #qbt[hidden]{display:none} #qbt i{font-style:normal;font-size:13px} #sto{position:fixed;inset:0;z-index:9000;background:#1a1410;display:none;flex-direction:column;justify-content:flex-end;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none}
@@ -2705,7 +2698,7 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 </style>
 </head>
 <body>
-<div id="boot"><div id="cgs"><div class="cgl"><b>Clemente</b><span>GAMES</span></div><small>presenta</small><em>Toca para empezar</em></div><div class="bt-logo"><b>WORLD</b><b class="m">PIXEL</b><b>HEROES</b><small>RPG POR TURNOS</small></div><canvas id="btcv"></canvas><div class="bt-load"><div class="bt-bar"><i></i></div><span id="bttx">Cargando a tu escuadrón…</span></div><button id="btgo">Toca para empezar</button></div>
+<div id="boot"><div id="cgs"><div class="cgl"><b>Clemente</b><span>GAMES</span></div><small>presenta</small><em>Toca para empezar</em></div><div class="bt-logo"><b>WORLD</b><b class="m">PIXEL</b><b>HEROES</b></div><canvas id="btcv"></canvas><div class="bt-load"><span id="bttx">Preparando el camino</span><b id="btpc">0%</b></div><button id="btgo">Toca para empezar</button></div>
 <div id="app"><div id="gjd"></div>
   <header>
     <div class="res"><span class="ico"></span><span id="gold">0</span></div>
@@ -8224,13 +8217,12 @@ function preRest(){let sv=false,mov=false;try{const n=navigator.connection;if(n)
   let i=0;const next=()=>{if(i>=Q.length)return;if(typeof fighting!=='undefined'&&fighting){setTimeout(next,3000);return}const u=Q[i++];const go=()=>{try{fetch(u,{priority:'low'}).catch(()=>{PRS.delete(u)}).finally(()=>setTimeout(next,120))}catch(e){setTimeout(next,120)}};
     if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2000});else setTimeout(go,60)};next()}
 setInterval(()=>{if(!bootOn&&prKey&&!fighting)preRest()},20000);
-(function(){const B=document.getElementById('boot');if(!B||!B.classList){bootOn=false;return}
-  {const L=preFirst(),bar=B.querySelector('.bt-bar i'),tx=document.getElementById('bttx'),n=L.length||1;let done=0,fin=false;
-    if(bar){bar.style.animation='none'}
+(function(){const B=document.getElementById('boot');if(!B||!B.classList){bootOn=false;return}let BTF=0;
+  {const L=preFirst(),pc=document.getElementById('btpc'),tx=document.getElementById('bttx'),n=L.length||1;let done=0,fin=false;
     /* solo entra cuando TODO cargó: lo que falla se vuelve a pedir; si de plano no hay señal, el jugador decide */
     let last=performance.now(),bad=[];
-    const show=()=>{const f=Math.min(1,done/n);if(bar)bar.style.transform='scaleX('+(.04+.96*f).toFixed(3)+')';if(tx)tx.textContent='Cargando a tu escuadrón… '+Math.floor(f*100)+'%'};
-    const end=()=>{if(fin)return;fin=true;clearInterval(iv);const q=document.getElementById('btslow');if(q)q.remove();B.classList.add('ready');setTimeout(preRest,1500)};
+    const show=()=>{const f=Math.min(1,done/n);BTF=f;if(pc)pc.textContent=Math.floor(f*100)+'%';if(tx)tx.textContent=f<.3?'Tu escuadrón sale de viaje':f<.6?'Van por buen camino':f<.95?'Ya casi llegan al castillo':'¡Llegaron!'};
+    const end=()=>{if(fin)return;fin=true;BTF=1;clearInterval(iv);const q=document.getElementById('btslow');if(q)q.remove();B.classList.add('ready');setTimeout(preRest,1500)};
     const tick=()=>{done++;last=performance.now();const q=document.getElementById('btslow');if(q)q.remove();show();if(done>=L.length)end()};
     const got=im=>new Promise(r=>{if(im.complete)return r(im.naturalWidth>0);im.addEventListener('load',()=>r(true),{once:true});im.addEventListener('error',()=>r(false),{once:true})});
     const one=async(im,k)=>{const u=im.src;for(let q=0;q<k;q++){if(q){await new Promise(r=>setTimeout(r,600*q));im.src=u}if(await got(im)){try{await(im.decode&&im.decode())}catch(e){}return tick()}}bad.push(im)};
@@ -8241,12 +8233,26 @@ setInterval(()=>{if(!bootOn&&prKey&&!fighting)preRest()},20000);
     show();if(L.length)L.forEach(im=>one(im,4));else end()}
   const c=document.getElementById('btcv'),g=c.getContext('2d'),rk={LIM:6,LR:5,UR:4,SSR:3,SR:2,R:1};
   const pick=Object.keys(s.own).filter(id=>ART[id]&&RD[id]).sort((a,b)=>rk[RD[b].r]-rk[RD[a].r]).slice(0,3);
-  const ord=[1,2,0].filter(i=>i<pick.length),t0=performance.now();
-  function bt(now){if(!bootOn)return;const w=c.clientWidth||300,h=c.clientHeight||200,d=Math.min(2,window.devicePixelRatio||1),cw=Math.round(w*d),ch=Math.round(h*d);
-    if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const t=(now-t0)/1000;
-    for(const i of ord){const id=pick[i],cx=w*(pick.length===1?.5:[.5,.2,.8][i]),by=h*(i?.9:.98);
-      g.globalAlpha=.35;g.fillStyle='#000';g.beginPath();g.ellipse(cx,by-2,i?28:38,7,0,0,7);g.fill();g.globalAlpha=1;
-      drawIdle(g,id,cx,by,i?w*.34:w*.46,i?h*.74:h*.96,t+i*.4)}
+  /* escalones del más cercano al del castillo: [x desde el centro, y bajo el horizonte, ancho], en unidades del diseño */
+  const ST=[[-70,221,80],[10,207,74],[66,181,66],[52,149,58],[-2,132,50],[-54,107,43],[-56,80,37],[-22,59,31],[6,41,26],[0,25,21]],t0=performance.now(),lit=ST.map(()=>0);let fp=0,lt=t0,op=0;
+  const hero=(g,id,x,y,h,t,d)=>{const a=ART[id],b=idleBox(id);if(!b)idleNeed(id);if(!b||!a.imI||!a.imI.complete||!a.imI.naturalWidth)return;const bw=b.x1-b.x0,bh=b.y1-b.y0,k=h/bh,fr=Math.floor(t*(a.fpsI||12))%a.ni,co=a.cI||1e9,q=v=>Math.round(v*d)/d,w=bw*k;
+    g.fillStyle='#17110a4d';g.beginPath();g.ellipse(x,y-1,h*.3,h*.05,0,0,7);g.fill();hiD(g,a.imI,fr%co*a.fw+b.x0,Math.floor(fr/co)*a.fh+b.y0,bw,bh,q(x-w/2),q(y-h),w,h,d)};
+  function bt(now){if(!bootOn)return;const w=c.clientWidth||360,h=c.clientHeight||717,d=Math.min(3,window.devicePixelRatio||1),cw=Math.round(w*d),ch=Math.round(h*d),u=Math.min(w/360,h/717),hy=h*.575,X=w/2;
+    if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch;B.style.setProperty('--ps',Math.max(1,Math.round(u*5/3*d))/d+'px')}
+    const ps=Math.max(1,Math.round(u*5/3*d))/d,dt=Math.min(.1,(now-lt)/1000),t=(now-t0)/1000,fy=Math.max(.8,Math.min(1.5,(h-hy-86*u)/(221*u)));lt=now;fp+=(BTF-fp)*Math.min(1,dt*3.2);if(BTF-fp<.002)fp=BTF;
+    g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+    /* al llegar, la puerta se abre con luz */
+    op+=((fp>.985?1:0)-op)*Math.min(1,dt*4);if(op>.02){const gw=29*ps*op,gh=45*ps,gx=X+.5*ps-gw/2,gy=hy-gh;g.save();g.beginPath();g.rect(X-13.5*ps,gy-3*ps,28*ps,gh+3*ps);g.clip();g.fillStyle='#fff3b8';g.beginPath();g.ellipse(gx+gw/2,gy+12*ps,gw/2,13*ps,0,Math.PI,0);g.lineTo(gx+gw,hy);g.lineTo(gx,hy);g.fill();g.restore();
+      g.globalAlpha=.35*op;const G=g.createRadialGradient(X,hy-20*ps,4,X,hy-20*ps,70*ps);G.addColorStop(0,'#fff3b8');G.addColorStop(1,'#fff3b800');g.fillStyle=G;g.fillRect(0,0,w,h);g.globalAlpha=1}
+    const p=fp*9;
+    for(let i=9;i>=0;i--){const q=ST[i],on=p>=i-.15;lit[i]+=((on?1:0)-lit[i])*Math.min(1,dt*9);const x=X+q[0]*u,W=q[2]*u*(1+.16*Math.sin(Math.min(1,lit[i])*Math.PI)),y=hy+q[1]*u*fy,rh=W*.22,e=Math.max(1.5,W/20),z=W/10;
+      const el=(yy,c1,ex)=>{g.fillStyle=c1;g.beginPath();g.ellipse(x,yy,W/2+ex,rh+ex,0,0,7);g.fill()};
+      el(y+z,'#17110a',e);g.fillStyle='#17110a';g.fillRect(x-W/2-e,y,W+2*e,z);el(y,'#17110a',e);el(y+z,on?'#c98a1c':'#8fa8d8',0);g.fillRect(x-W/2,y,W,z);el(y,on?'#ffc93f':'#ffffff',0);
+      if(on){g.fillStyle='#fff';const s1=Math.max(2,Math.round(2*u)),k=(t*.6+i*.37)%1;g.globalAlpha=1-k;g.fillRect(Math.round(x+Math.sin(i*5.1)*W*.35),Math.round(y-k*26*u-4*u),s1,s1);g.globalAlpha=1}}
+    /* la primera avanza a saltitos por los escalones; las otras dos esperan al frente */
+    if(pick.length){const n=Math.min(8,Math.floor(p)),f=p-n,m=f<.5?0:(f-.5)*2,A=ST[n],Z=ST[n+1],L=(a,b)=>a+(b-a)*m,W=L(A[2],Z[2]);
+      const lead=()=>hero(g,pick[0],X+L(A[0],Z[0])*u,hy+L(A[1],Z[1])*u*fy-Math.sin(m*Math.PI)*W*.55*u,(26+W*1.45)*u,t,d),y0=hy+L(A[1],Z[1])*u*fy,yb=hy+158*u*fy;
+      if(y0<yb)lead();if(pick[1])hero(g,pick[1],X-122*u,yb,140*u,t+.4,d);if(pick[2])hero(g,pick[2],X+126*u,yb+7*u,124*u,t+.8,d);if(y0>=yb)lead()}
     requestAnimationFrame(bt)}
   requestAnimationFrame(bt);
   {const cg=document.getElementById('cgs');if(cg)cg.onclick=e=>{if(e&&e.stopPropagation)e.stopPropagation();cg.classList.add('out')}}
