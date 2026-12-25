@@ -378,13 +378,32 @@ def hiedra_u(v,i):
 def une(a,b,t):
     """mezcla premultiplicada (para volver al reposo sin brinco)"""
     A,B=a[...,3:]/255,b[...,3:]/255;al=A*(1-t)+B*t;c=(a[...,:3]*A*(1-t)+b[...,:3]*B*t)/np.maximum(al,1e-4);return np.dstack([c,al*255])
-def corre(h):
-    d=CF[h];FY=d.get('fy',544);V={k:lee(n) for k,n in zip('IASU',d['clip'])};s=d['s'];r={}
+def reposo(h,d,V):
     a,b=d['I'];rep=[cuadro(h,'I',i,V['I']) for i in R(a,b,d.get('pi',1))]
     if h=='coral':u=cuadro(h,'U',10,V['U']);rep=[sirena(q,u,j,b-a) for j,q in enumerate(rep)];C.update({(h,'I',i):sirena(cuadro(h,'I',i,V['I']),u,i-a,b-a) for i in R(a-4,a)})
     for j in R(4):                                       # el final del ciclo se funde con lo que va antes del inicio
         i=a-4+j
         if i>=0:rep[len(rep)-4+j]=une(rep[len(rep)-4+j],cuadro(h,'I',i,V['I']),(j+1)/5)
+    return rep
+def grande(h):
+    """reposo para la ficha al doble de resolucion (360 px de alto), recortado a su caja: a/hf_<id>.webp y H en ART"""
+    from PIL import Image
+    t=open('../../../index.html',encoding='utf-8').read();i=t.index('const ART=')+10;a=json.JSONDecoder().raw_decode(t[i:])[0][h]
+    d=CF[h];V={k:lee(n) for k,n in zip('IU',(d['clip'][0],d['clip'][3])) if k=='I' or h=='coral'};s=d['s'];rep=reposo(h,d,V);C.clear();ax0=d['x0']+(d['ax']-d['bx'])/s
+    u=np.zeros((720,1280),np.uint8)
+    for q in rep:u|=cv2.morphologyEx((q[...,3]>40).astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
+    ys,xs=np.nonzero(u);X=lambda x:(x-ax0)*s+a['ax'];Y=lambda y:(y-fy(h))*s+a['ay']-1
+    x0=max(0,int(np.floor(X(xs.min())))-1);y0=max(0,int(np.floor(Y(ys.min())))-1);x1=min(a['fw'],int(np.ceil(X(xs.max()+1)))+1);y1=min(a['fh'],int(np.ceil(Y(ys.max()+1)))+1);w,H=x1-x0,y1-y0
+    M=np.float32([[2*s,0,(a['ax']-ax0*s-x0)*2],[0,2*s,(a['ay']-1-fy(h)*s-y0)*2]]);n=len(rep);cols=min(n,16000//(2*w));o=np.zeros((2*H*-(-n//cols),2*w*cols,4),np.uint8);k=1/(2*s)
+    for j,q in enumerate(rep):
+        z=q.copy();z[...,:3]*=z[...,3:]/255
+        if k>1.05:z=cv2.GaussianBlur(z,(0,0),.32*k)
+        z=cv2.warpAffine(z,M,(2*w,2*H),flags=cv2.INTER_CUBIC if k<=1.05 else cv2.INTER_LINEAR);al=np.clip(z[...,3:],0,255);z[...,:3]=np.where(al>0,z[...,:3]*255/np.maximum(al,1e-3),0);z[...,3:]=np.where(al<10,0,al)
+        o[j//cols*2*H:(j//cols+1)*2*H,j%cols*2*w:(j%cols+1)*2*w]=np.clip(z,0,255).astype(np.uint8)
+    f=f'../../../a/hf_{h}.webp';Image.fromarray(o).save(f,quality=82,alpha_quality=90,method=5);r=dict(x=x0,y=y0,w=w,h=H,c=cols);import os;print(h,o.shape,n,a['ni'],os.path.getsize(f)//1024,'KB',flush=True);return r
+def corre(h):
+    d=CF[h];FY=d.get('fy',544);V={k:lee(n) for k,n in zip('IASU',d['clip'])};s=d['s'];r={}
+    rep=reposo(h,d,V)
     L={'I':rep}
     for k in 'ASU':
         L[k]=[hiedra_u(V[k],i) if h=='hiedra' and k=='U' else cuadro(h,k,i,V[k]) for i in d[k]]
@@ -416,6 +435,10 @@ if __name__=='__main__':
     import os
     J=json.load(open('o/m.json')) if os.path.exists('o/m.json') else {}
     if '--cuadros' in sys.argv:SOLO=1;sys.argv.remove('--cuadros')
+    if '--grande' in sys.argv:
+        G=json.load(open('/tmp/hf.json')) if os.path.exists('/tmp/hf.json') else {}
+        for h in sys.argv[2:]:G[h]=grande(h);json.dump(G,open('/tmp/hf.json','w'))
+        sys.exit()
     for h in sys.argv[1:] or CF:
         print(h,flush=True);J[h]=corre(h);json.dump(J,open('o/m.json','w'),indent=1,default=float)
         print('  ',J[h])
