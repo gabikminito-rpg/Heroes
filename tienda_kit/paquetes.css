@@ -1,0 +1,13 @@
+/* ===== Tienda: paquetes (tienda_kit/) ===== */
+.pkch{flex:none;display:flex;gap:7px;padding:10px 12px 8px}.pkch button{flex:1;padding:7px 2px 9px;border:3px solid #17110a;border-radius:11px;background:#fff4dc;color:#7b5a30;font:400 15.5px/1 "Lilita One",sans-serif}.pkch .on{background:#e8452f;color:#fff}
+.pkl{flex:1 1 0;min-height:0;overflow-y:auto;scrollbar-width:none;padding:2px 12px 14px;display:flex;flex-direction:column;gap:10px}.pkl::-webkit-scrollbar{display:none}
+.pkc{position:relative;flex:none;display:flex;align-items:stretch;padding:0;border:4px solid #17110a;border-radius:16px;background:#fff4dc;color:#17110a;text-align:left;overflow:hidden}
+.pkc .pka{flex:none;width:92px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(#ffffff70 2px,transparent 2.5px) 0 0/13px 13px,var(--c);border-right:4px solid #17110a}
+.pkc .pkx{flex:1;min-width:0;padding:8px 9px 9px}.pkx>b{display:block;font:400 18px/1.05 "Lilita One",Fredoka,sans-serif}.pkx>small{display:block;margin-top:2px;font:600 12.5px/1.15 Fredoka,sans-serif;color:#7b5a30}
+.pkr{display:flex;flex-wrap:wrap;gap:3px 9px;margin:6px 0 7px}.pkr span{display:flex;align-items:center;gap:3px;font:600 13px/1.1 Fredoka,sans-serif}
+.pkf{display:flex;align-items:center;justify-content:space-between;gap:8px}.pkf small{font:600 12.5px/1.1 Fredoka,sans-serif;color:#7b5a30}.pkf .nb{min-height:36px;padding:4px 14px 7px;font-size:17px}
+.pkc.dn{filter:saturate(.35);opacity:.75}
+.pkg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.pkg .pkq{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 8px 11px;border:4px solid #17110a;border-radius:16px;background:#fff4dc;color:#17110a}.pkq b{font:400 21px/1 "Lilita One",sans-serif}.pkq small{font:600 12.5px/1.15 Fredoka,sans-serif;color:#1f8a5a}.pkq .nb{width:100%;min-height:38px;margin-top:4px}
+.n-tie.pks .nmos{padding-top:30px}.n-tie.pks .ntbs{margin-top:4px}
+.pkm{text-align:center}.pkm .pkr{justify-content:center;gap:8px 14px;margin:12px 0}
+.n-tie.pks{height:100%;min-height:0}.n-tie.pks .nmos{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#app .pkch button{font-family:"Lilita One",Fredoka,sans-serif}
