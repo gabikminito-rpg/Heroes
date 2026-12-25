@@ -37,6 +37,7 @@ H={
 'perla':D('#f4bc48','#f48ab8','#ffd0e4',at=['onda'],fl='lad',sd=.6,go=['corona'],b='V',sh='#e0609a',de='lazo borde',ci='#7ac8f0',ar=['rosa']),
 'aramis':D('#6a3a28','#2f5a9c','#e8c050',at=['onda'],fl='zz',sd=.6,go=[('mosq','#26407e')],b='b',lg='#6a4a34',sh='#4a3020',mg='#ffffff',de='zip cinto borde',ar=['estoque']),
 'sakura':D(NG,'#f48aa8','#ffe0ea',at=['mono','bob'],fl='rec',sd=.6,go=['palillos'],b='b',lg=S1,sh='#e0322e',de='cruz cinto puntos',ci='#d83a4a',ar=['sombri'],hl='#57506a'),
+'claude':D('#f0b04a','#2c4488','#fff4ec',at=['largo'],fl='sw',sd=.6,go=[('panuelo','#3a62b8')],b='f',o3='#26345e',lg=S1,sh='#6a4028',mg='#2c4488',de='cruz cinto borde',ar=['pistola']),
 'marea':D(NG,'#7a4a34','#fff4ec',at=['onda'],fl='sw',sd=.6,go=[('panuelo','#d8302e')],b='p',lg='#2c3450',sh='#5a3a28',mg='#fff4ec',de='cruz',ar=[('sable',1)],hl='#57506a'),
 'pixie':D('#8ae0b0','#a8e07a','#6ab84a',at=['onda'],fl='zz',sd=.6,es=['hada:#b8f0e0'],go=[('guirnalda','#ffb0d0')],b='V',sh='#6ab84a',de='borde',ar=['estrella']),
 'patina':D('#dcdcec','#b8dcf8','#ffffff',at=['dos'],lz='#7ab8f0',fl='rec',sd=.6,b='V',lg='#ffffff',sh='#ffffff',de='cuello borde',hd='#a8a8c4'),

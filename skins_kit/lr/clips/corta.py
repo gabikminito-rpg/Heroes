@@ -121,19 +121,24 @@ CF={
 'girasol':dict(clip=(2257,2258,2259,2260),s=180/368,x0=643,bx=8,ax=8,I=(7,49),
   A=P(R(7,24),R(26,64)),S=P(R(3,8),R(9,50)),U=P(R(6,13),R(14,43),R(44,66)),fin='ASU'),
 'brasa':dict(clip=(2261,2262,2263,2264),s=180/368,x0=636,bx=8,ax=8,I=(18,60),
-  A=P(R(5,62)),S=P([1,2],R(3,64)),U=P(R(4,66)),fin='ASU')}
-N9=('aguja','clic','flora','confeti','curita','hogaza','moka','anzuelo','mariposa','chispa','girasol','brasa')
-BAJO=('circa','curita','hogaza','confeti','mariposa')      # llegan casi al borde de arriba: ahi solo se difumina la orilla
+  A=P(R(5,62)),S=P([1,2],R(3,64)),U=P(R(4,66)),fin='ASU'),
+# Heroe de temporada: Claude, la pirata del monito. A = apunta (17) + un tiro (el juego regresa a ese cuadro por cada bala) + guarda el arma; U = salto + 6 tiros iguales
+'claude':dict(clip=(2276,2277,2278,2279),s=180/406,x0=645,bx=8,ax=8,I=(4,50),pi=2,I2=(2282,R(6,66,3)),                           # I2 = segundo reposo (muerde el platano), va despues del primero en la misma hoja
+  A=P(R(4,9),R(10,20,2),R(22,29),R(30,64)),S=P(R(6,58)),
+  U=P(R(4,17),R(18,24,2),*[R(37,44)]*6,R(45,70)),fin='ASU')}
+N9=('aguja','clic','flora','confeti','curita','hogaza','moka','anzuelo','mariposa','chispa','girasol','brasa','claude')
+BAJO=('claude','circa','curita','hogaza','confeti','mariposa')      # llegan casi al borde de arriba: ahi solo se difumina la orilla
 VERDE=('aguja','flora','anzuelo','mariposa','girasol')
 N8=('lumina','tomo','cromo','disco','roxy','vesper','reloja')
 N7=('coral','cronia','flecha','estela','paleta')
 N6=('dojo','faro','arcana','aurelia','circa')
-N5=('estoque','ola','ancla','mei','zumbi');FYH={'zumbi':558,'coral':556}
+N5=('estoque','ola','ancla','mei','zumbi');FYH={'claude':574,'zumbi':558,'coral':556}
 N4=('pixie','sakura','solenne','lupa','bigotes','carmin','cosmo','chilena','merengue','melodia','miel','morgana','nova','tala')+N5+N6+N7+N8+N9;VE=('pixie','bigotes','merengue');SOLO=0;FY=544;AYB=187
 fy=lambda h:FYH.get(h,FY)
 X=np.arange(1280,dtype=np.float32)[None]
 rampa=lambda a,b:np.clip((b-X)/(b-a),0,1)            # 1 antes de a, 0 despues de b
 def mascara(h,k,i):
+    if h=='claude' and k!='S':return rampa(1075,1150)                                            # chispas que ya volaron
     if h=='dakota':
         if k=='A':return rampa(1090,1180)
         if k=='U':return rampa(1050,1150)
@@ -289,6 +294,7 @@ def tono(q,h,k=''):
                 else:W((t>46)&(t<130)&(al<250),48)
             elif h=='chispa':W((t>=75)&(t<200)&(al<252),196);W((t>34)&(t<75)&(al<252),30);
             elif h=='girasol':W((t>46)&(t<150)&(al<252),46)
+            elif h=='claude':W((t>46)&(t<150)&(al<252)&(s>.35),40);m=(t>40)&(t<200)&(al<250)&(s<=.35);s[m]*=.15   # fogonazo dorado, humo gris
             elif h=='brasa':W((t>80)&(t<205)&(al<253),200)
         elif h=='tomo':m=(t>70)&(t<230)&(al<250);t[m]=268;s[m]=np.clip(s[m],.15,.45);m=(t>46)&(t<=70);t[m]=44
         elif h=='cromo':
@@ -333,6 +339,12 @@ def ojos(v,i):
     X0,Y0,X1,Y1=OJ;f=v[i].astype(np.float32);w=np.zeros((Y1-Y0,X1-X0,1),np.float32);w[3:-3,3:-3]=1;w=cv2.GaussianBlur(w,(5,5),0)[...,None]
     d=f[Y0+dy:Y1+dy,X0+dx:X1+dx];d[:]=d*(1-w)+a[Y0:Y1,X0:X1]*w;return f.astype(np.uint8)
 OJ=(556,276,714,334)
+def ojosc(v,i):
+    """Claude: el video le cerraba los ojos casi todo el reposo; se le ponen los de barrita del cuadro 4 siguiendo la cabeza (y parpadea una vez)"""
+    if i<11 or 32<=i<=35:return v[i]
+    a=v[4];x0,y0,x1,y1=560,176,720,262;T=a[y0:y1,x0:x1];m=cv2.matchTemplate(v[i][y0-24:y1+24,x0-24:x1+24],T,cv2.TM_SQDIFF);_,_,(px,py),_=cv2.minMaxLoc(m);dx,dy=px-24,py-24
+    X0,Y0,X1,Y1=602,288,716,336;f=v[i].astype(np.float32);w=np.zeros((Y1-Y0,X1-X0,1),np.float32);w[3:-3,3:-3]=1;w=cv2.GaussianBlur(w,(5,5),0)[...,None]
+    d=f[Y0+dy:Y1+dy,X0+dx:X1+dx];d[:]=d*(1-w)+a[Y0:Y1,X0:X1]*w;return f.astype(np.uint8)
 def piernas(q,b):
     """Marina: el video la ponia a marchar; las piernas se quedan quietas y solo respira de la cintura para arriba"""
     top=lambda z:int(np.nonzero((z[...,3]>200).any(1))[0][0])
@@ -349,7 +361,7 @@ def limpia(q):
 def cuadro(h,k,i,v):
     n=(h,k,i)
     if n in C:return C[n]
-    f=ojos(v,i) if h=='zumbi' and k=='I' else v[i]
+    f=ojos(v,i) if h=='zumbi' and k=='I' else ojosc(v,i) if h=='claude' and k=='I' else v[i]
     if h=='chispa' and k=='S' and i>=13:f=np.ascontiguousarray(f[:,::-1])                          # el video la hacia disparar hacia atras
     q=tono(limpia(llave(f,h=='hiedra' or h in VE,.36 if h in VE else .62)),h,k)
     if h in('melodia','reloja'):q=pelo(q,v[i],k)
@@ -384,6 +396,9 @@ def reposo(h,d,V):
     for j in R(4):                                       # el final del ciclo se funde con lo que va antes del inicio
         i=a-4+j
         if i>=0:rep[len(rep)-4+j]=une(rep[len(rep)-4+j],cuadro(h,'I',i,V['I']),(j+1)/5)
+    if 'I2' in d:                                        # se funde con el reposo normal al entrar y al salir
+        n2,l2=d['I2'];w=lee(n2);e=[cuadro(h,'J',i,w) for i in l2]
+        e[0]=une(rep[0],e[0],.5);e[-2]=une(e[-2],rep[0],.33);e[-1]=une(e[-1],rep[0],.67);rep=rep+e
     return rep
 def grande(h):
     """reposo para la ficha al doble de resolucion (360 px de alto), recortado a su caja: a/hf_<id>.webp y H en ART"""
