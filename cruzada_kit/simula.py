@@ -8,7 +8,7 @@ s=open(RAIZ+'/index.html',encoding='utf8').read()
 def pon(a,b):
     global s
     assert s.count(a)==1,a;s=s.replace(a,b)
-pon("buildSkills();togs();setTab('sq');offline();","window.__t={s,ev:x=>eval(x),TB,build:buildSkills};buildSkills();togs();setTab('sq');offline();");pon("function loop(now){","function loop(now){return;")
+pon("buildSkills();togs();setTab('sq');lootTick();save();","window.__t={s,ev:x=>eval(x),TB,build:buildSkills};buildSkills();togs();setTab('sq');lootTick();save();");pon("function loop(now){","function loop(now){return;")
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
     def do_GET(self):

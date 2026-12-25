@@ -8,7 +8,7 @@ let src=null;
 function fuente(parche){
   if(!src)src=fs.readFileSync(path.join(RAIZ,'index.html'),'utf8');let s=src;
   const pon=(a,b)=>{if(s.split(a).length!==2)throw new Error('no encontré una sola vez: '+a.slice(0,80));s=s.replace(a,()=>b)};
-  pon("buildSkills();togs();setTab('sq');offline();save();requestAnimationFrame(loop);","window.__t={s,ev:x=>eval(x),TB,start:startBoss,build:buildSkills};buildSkills();togs();setTab('sq');offline();save();");
+  pon("buildSkills();togs();setTab('sq');lootTick();save();requestAnimationFrame(loop);","window.__t={s,ev:x=>eval(x),TB,start:startBoss,build:buildSkills};buildSkills();togs();setTab('sq');lootTick();save();");
   for(const [a,b] of parche||[])pon(a,b);return s}
 function abre(o={}){
   const vc=new VirtualConsole(),err=[];vc.on('jsdomError',e=>{const m=String((e.detail&&e.detail.stack)||e.message||e);if(!/Not implemented|Could not parse CSS/.test(m))err.push(m.slice(0,600))});
