@@ -1963,6 +1963,20 @@ nav button::before,#lobby .lbb::before,#fmap i{image-rendering:pixelated}
 .pfpv{flex:1;min-width:0;height:62px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#8a6a3a33}
 .pfpv .pfw{transform:scale(.72);pointer-events:none;flex:none}
 
+/* ventana del nombre */
+.ynw{display:flex;flex-direction:column;gap:8px;text-align:left;color:#17110a}.ynt{display:flex;align-items:flex-end;gap:4px;margin:-2px 0 0}.ynp{flex:none;width:106px;height:132px}.ynp canvas{display:block;margin-left:-4px}
+.yng{position:relative;flex:1;align-self:center;padding:8px 12px 10px;border:3px solid #17110a;border-radius:16px 16px 16px 4px;background:#fffdf6}.yng b{font:400 17px/1 "Lilita One",Fredoka,sans-serif;color:#c2281a}#mbox .yng p{margin:3px 0 0;font:600 15px/1.25 Fredoka,sans-serif;color:#17110a}
+.ynf{display:flex;gap:7px}.ynf input{flex:1;min-width:0;height:50px;box-sizing:border-box;padding:0 12px;border:3px solid #17110a;border-radius:13px;background:#fff;color:#17110a;font:400 21px/1 "Lilita One",Fredoka,sans-serif;outline:0}.ynf input:focus{box-shadow:0 0 0 3px #ffc93f}.ynf input::placeholder{color:#b9a67e}
+.ynf button{flex:none;width:52px;height:50px;padding:0 0 4px;display:grid;place-items:center;border:3px solid #17110a;border-radius:13px;background:#ffc93f;box-shadow:inset 0 -5px 0 #d98f1c;cursor:pointer}.ynf button:active{transform:translateY(2px);box-shadow:none}
+.ynf input,.pfnm input{-webkit-user-select:text;user-select:text}.pf .pfb .pfnm input{font-size:16px}
+#mbox #nmEr{margin:-3px 2px 0;font:600 14px/1.2 Fredoka,sans-serif;color:#c2281a}#mbox #nmEr:empty{display:none}
+#mbox .ynn{margin:0;text-align:center;font:600 14px/1.35 Fredoka,sans-serif;color:#6b4d25}.ynn b{font-weight:700;color:#17110a}.yne{white-space:nowrap}.ynn .ux,.pfacts .ux{vertical-align:-4px;margin:0 2px}
+.ynq{padding:10px 8px 12px;border:3px solid #17110a;border-radius:13px;background:#ffe9a8;text-align:center;font:400 27px/1.1 "Lilita One",Fredoka,sans-serif;overflow-wrap:anywhere}
+.ync{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;font:400 20px/1.1 "Lilita One",Fredoka,sans-serif}.ync s{color:#8a6a3c;text-decoration:none}.ync i{border:7px solid transparent;border-left:10px solid #17110a;margin-right:-6px}.ync b{font-weight:400;font-size:24px}.ynw .reo{margin:2px 0 0}
+#mbox .acts.pfacts{flex-wrap:nowrap}#mbox .acts.pfacts .btn{padding:3px 11px!important;white-space:nowrap}
+#mbox .acts .btn:only-child[data-m=nmok]{min-width:150px!important}
+@media(max-width:385px){#mbox .acts.pfacts{gap:6px!important}#mbox .acts.pfacts .btn{padding:3px 6px!important;font-size:13px!important}}
+#modal.kb{padding:6px 12px!important;box-shadow:0 0 0 999px #0f0a04cc}#modal.kb #mbox{max-height:100%!important}#modal.kb .ynt,#modal.kb .pfh,#modal.kb .pfsel{display:none}
 /* perfil compacto */
 .pf .pfb{height:104px}
 .pf .pfav{left:18px!important;top:19px!important;padding:0;cursor:pointer;border:4px solid #17110a!important;box-shadow:0 0 0 3px var(--c),0 0 0 6px #17110a,0 0 14px 6px var(--c)!important;overflow:visible!important}
@@ -8205,7 +8219,7 @@ function lobUI(dt){if(VIC===2&&!modal.classList.contains('show'))VIC=0;{const q=
   {const k=tab+'|'+sheetOpen()+'|'+evSig;evRT+=dt||.016;if(k!==evRK||evRT>=.2){evRK=k;evRT=0;evRail()}}evhTick(dt);if(on)pfBox();pfTick(dt)}
 let evDotN=0;
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function prof(){if(!s.prof||typeof s.prof!=='object')s.prof={};const p=s.prof;if(!p.id)p.id=String(Math.floor(10000000+Math.random()*89999999));if(!p.n)p.n='Comandante';if(!p.since)p.since=Date.now();
+function prof(){if(!s.prof||typeof s.prof!=='object')s.prof={};const p=s.prof;if(!p.id)p.id=String(Math.floor(10000000+Math.random()*89999999));if(!p.n)p.n='Comandante';if(p.nk==null)p.nk=p.n==='Comandante'?0:1;if(!p.since)p.since=Date.now();
   if(!p.a||!ART[p.a]||!s.own[p.a])p.a=(s.team||[]).find(id=>ART[id])||Object.keys(s.own).find(id=>ART[id])||'pip';return p}
 let pfSig='',pfN=0,pfT=0;
 /* marcos del perfil: 10 estilos, el elegido se guarda en prof().fr */
@@ -8321,14 +8335,46 @@ function pfAch(){const tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),to
 function pfPick(){const p=prof(),own=Object.keys(s.own).filter(id=>ART[id]),acts={pfback:()=>profEdit()};
   own.forEach(id=>acts['pa_'+id]=()=>{p.a=id;pfSig='';save();pfBox();profEdit()});
   showModal(`<div class="pf"><h4 class="pfh">Elige tu ícono</h4><div class="pfg">${own.map(id=>{const r=ROSTER.find(q=>q.id===id);return `<button class="pfo${id===p.a?' on':''}" data-m="pa_${id}" style="--c:${r?RCOL[r.r]:'#fff'}" aria-label="${r?r.n:id}"><img src="${ART[id].P}" alt=""></button>`}).join('')}</div></div>`,[['Volver','pfback']],acts)}
-function profEdit(){const p=prof(),h=ROSTER.find(r=>r.id===p.a)||{r:'R'},tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4,days=Math.max(1,Math.floor((Date.now()-p.since)/864e5)+1),
+function profEdit(nv){const p=prof(),h=ROSTER.find(r=>r.id===p.a)||{r:'R'},tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4,days=Math.max(1,Math.floor((Date.now()-p.since)/864e5)+1),
     acts={_keep:['pfsave','pfcopy','frp','frn']};
   const fi=PFL().findIndex(x=>x[0]===pfxId()),fgo=d=>()=>{p.fr=PFL()[(fi+d+PFL().length)%PFL().length][0];pfSig='';save();pfBox();profEdit()};acts.frp=fgo(-1);acts.frn=fgo(1);
   acts.pfpick=()=>pfPick();acts.pfvol=()=>profOpen();acts.pflog=()=>pfAch();
-  acts.pfsave=()=>{const i=document.getElementById('pfIn');let v=i?String(i.value||''):'';v=v.replace(/[<>]/g,'').replace(/\s+/g,' ').trim().slice(0,14);if(!v){toast('Escribe un nombre');return}p.n=v;pfSig='';save();toast('Nombre guardado');profEdit()};
+  acts.pfsave=()=>{const i=document.getElementById('pfIn'),v=nmLimpia(i?i.value:'');if(!v){toast('Escribe un nombre');return}if(v===p.n){toast(p.nk?'Ese ya es tu nombre':'Primero escribe tu nombre nuevo');return}nmCambia(v)};
   acts.pfcopy=()=>{try{navigator.clipboard.writeText(p.id).then(()=>toast('ID copiado'),()=>toast('Tu ID: '+p.id))}catch(e){toast('Tu ID: '+p.id)}};
-  showModal(`<div class="pf" style="--c:${RCOL[h.r]||'#ffd23f'}"><div class="pfb"><canvas id="pfcv"></canvas><button class="pfav" data-m="pfpick" aria-label="Cambiar ícono"><img src="${ART[p.a].P}" alt=""><i class="pfed">✎</i></button><div class="pfid"><span class="pftl">${escH(curTit().n)}</span><small>ID ${p.id}</small><button class="pfc" data-m="pfcopy">Copiar</button></div><div class="pfnm"><input id="pfIn" maxlength="14" value="${escH(p.n)}" aria-label="Tu nombre" autocomplete="off"></div></div>
-  <h4 class="pfh">Tu marco <small style="color:#7a4a10">${PFL().findIndex(x=>x[0]===pfxId())+1}/${PFL().length} · ${PFL().find(x=>x[0]===pfxId())[1]}</small></h4><div class="pfsel"><button class="pfar" data-m="frp" aria-label="Anterior">‹</button><div class="pfpv"><div class="pfprev pfw pfx-${pfxId()}" style="--xp:${s.pass.xp%100}"><span class="pfa"><img src="${ART[p.a].P}" alt=""></span><span class="pft"><b>${escH(p.n)}</b><small>${escH(curTit().n)}</small></span></div></div><button class="pfar" data-m="frn" aria-label="Siguiente">›</button></div></div>`,[['Volver','pfvol'],['Guardar','pfsave']],acts);{const a=mbox.querySelector('.acts');if(a&&a.classList)a.classList.add('pfacts')}}
+  showModal(`<div class="pf" style="--c:${RCOL[h.r]||'#ffd23f'}"><div class="pfb"><canvas id="pfcv"></canvas><button class="pfav" data-m="pfpick" aria-label="Cambiar ícono"><img src="${ART[p.a].P}" alt=""><i class="pfed">✎</i></button><div class="pfid"><span class="pftl">${escH(curTit().n)}</span><small>ID ${p.id}</small><button class="pfc" data-m="pfcopy">Copiar</button></div><div class="pfnm"><input id="pfIn" maxlength="${NML}" value="${escH(nv==null?p.n:nv)}" aria-label="Tu nombre" autocomplete="off" spellcheck="false" enterkeyhint="done"></div></div>
+  <h4 class="pfh">Tu marco <small style="color:#7a4a10">${PFL().findIndex(x=>x[0]===pfxId())+1}/${PFL().length} · ${PFL().find(x=>x[0]===pfxId())[1]}</small></h4><div class="pfsel"><button class="pfar" data-m="frp" aria-label="Anterior">‹</button><div class="pfpv"><div class="pfprev pfw pfx-${pfxId()}" style="--xp:${s.pass.xp%100}"><span class="pfa"><img src="${ART[p.a].P}" alt=""></span><span class="pft"><b>${escH(p.n)}</b><small>${escH(curTit().n)}</small></span></div></div><button class="pfar" data-m="frn" aria-label="Siguiente">›</button></div></div>`,[['Volver','pfvol'],[p.nk?`Cambiar nombre ${ux('s-gem',17)}${fmt0(NMC)}`:'Cambiar nombre gratis','pfsave']],acts);{const a=mbox.querySelector('.acts');if(a&&a.classList)a.classList.add('pfacts')}}
+/* ===== nombre del jugador: el primero es gratis y Pip lo pide al salir de la primera pelea (prof().nk=1 cuando ya eligió). Cambiarlo después cuesta NMC gemas ===== */
+const NMC=1000,NML=14,fmt0=n=>Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,',');
+const nmFalta=()=>!prof().nk;
+/* sin letras invisibles: un nombre que parece vacío no cuenta. El servidor pide de 1 a 14 letras */
+const nmLimpia=v=>Array.from(String(v||'').replace(/[<>\u0000-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u200b-\u200f\u2028-\u202e\u2060-\u206f\u2800\u3164\ud800-\udfff\ufeff\uffa0]/gu,'').replace(/\s+/g,' ').trim()).slice(0,NML).join('').trim();
+const NMA=['Capi','Super','Mega','Ultra','Mini','Pixel'],NMB=['Churro','Taco','Panda','Kiwi','Rayo','Cometa','Trueno','Mango','Tigre','Nube','Ninja','Cactus','Elote','Robot','Pepino','Eclipse'];
+function nmIdea(no){const q=L=>L[Math.floor(Math.random()*L.length)];for(let i=0;i<20;i++){const v=(Math.random()<.7?q(NMA)+' ':'')+q(NMB);if(v!==no&&v.length<=NML)return v}return NMB[0]}
+const NMD='<svg viewBox="0 0 13 13" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#17110a" d="M1 0h11v1h1v11h-1v1H1v-1H0V1h1z"/><path fill="#fff" d="M1 1h11v11H1z"/><path fill="#dcc69a" d="M1 11h11v1H1z"/><path fill="#e8452f" d="M3 3h2v2H3zM8 3h2v2H8zM3 8h2v2H3zM8 8h2v2H8z"/><path fill="#17110a" d="M6 6h1v1H6z"/></svg>';
+const nmPip=t=>`<div class="ynt"><div class="ynp">${uh('pip',132,112)}</div><div class="yng"><b>Pip</b><p>${t}</p></div></div>`;
+function nmPon(v){const p=prof();p.n=v;p.nk=1;pfSig='';if(s.tut&&s.tut.tp)s.tut.tp.c_nom=1;save();hud()}
+/* lz=1: para quien ya iba más adelante, con botón Luego. En la guía no se puede saltar */
+function nmAsk(lz,v){const er=t=>{const e=document.getElementById('nmEr');if(e)e.textContent=t},inp=()=>document.getElementById('nmIn'),acts={_keep:['nmrnd','nmok']};
+  acts.nmrnd=()=>{const i=inp();if(!i)return;i.value=nmIdea(i.value);er('');try{SFX.play('btn')}catch(e){}};
+  acts.nmok=()=>{const i=inp(),n=nmLimpia(i?i.value:'');if(!n){er('Escribe tu nombre o toca el dado.');return}if(i)i.blur();nmSi(n,()=>nmAsk(lz,n),()=>{try{SFX.play('reward')}catch(e){}if(lz)toast('¡Mucho gusto, '+n+'!')})};
+  acts.nmlu=()=>{s.tut.tp.c_nom=1;lecT=Date.now();save();toast('Elígelo cuando quieras en tu perfil. La primera vez es gratis')};
+  showModal(`<div class="ynw">${nmPip((lz?'¡Oye! Todavía no me dices tu nombre.':'¡Ganaste tu primera pelea!')+' ¿Cómo te llamas? Si no se te ocurre, toca el dado.')}
+  <div class="ynf"><input id="nmIn" maxlength="${NML}" value="${escH(v||'')}" placeholder="Tu nombre" aria-label="Tu nombre" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button data-m="nmrnd" aria-label="Dame una idea">${NMD}</button></div><p id="nmEr" role="alert"></p>
+  <p class="ynn">Esta vez es gratis.<br>Cambiarlo después cuesta <b class="yne">${ux('s-gem',17)}${fmt0(NMC)} gemas</b>.</p></div>`,lz?[['Luego','nmlu'],['Listo','nmok']]:[['Listo','nmok']],acts);{const b=mbox.querySelector('[data-m=nmok]');if(b&&b.classList)b.classList.replace('ghost','pk')}}
+/* pregunta antes de dejarlo puesto: corregir un error de dedo después ya cuesta */
+function nmSi(v,no,si){showModal(`<div class="ynw">${nmPip('¿Así te llamo? Revísalo bien.')}<div class="ynq">${escH(v)}</div><p class="ynn">Esta vez es gratis.<br>Cambiarlo después cuesta <b class="yne">${ux('s-gem',17)}${fmt0(NMC)} gemas</b>.</p></div>`,[['Corregir','nmno'],['Sí, así','nmsi']],{nmno:no,nmsi:()=>{nmPon(v);if(si)si()}})}
+/* desde el perfil: gratis si nunca ha elegido; si no, avisa y cobra */
+function nmCambia(v){const p=prof(),vu={nmno:()=>profEdit(v)};if(!p.nk){nmSi(v,vu.nmno,()=>{toast('¡Mucho gusto, '+v+'!');profEdit()});return}
+  if(s.gems<NMC){showModal(`<h2>Te faltan ${fmt0(Math.ceil(NMC-s.gems))} gemas</h2><div class="ynw"><p class="ynn">Cambiar tu nombre cuesta <b class="yne">${ux('s-gem',17)}${fmt0(NMC)} gemas</b> y tienes <b>${fmt0(s.gems)}</b>. Te sigues llamando <b>${escH(p.n)}</b>.</p></div>`,[['Volver','nmno']],vu);return}
+  showModal(`<h2>¿Cambiar tu nombre?</h2><div class="ynw"><div class="ync"><s>${escH(p.n)}</s><i></i><b>${escH(v)}</b></div><div class="reo"><span>Cuesta</span><b>${ux('s-gem',22)}${fmt0(NMC)}</b></div><p class="ynn">Tienes ${fmt0(s.gems)} gemas. Te quedarían ${fmt0(s.gems-NMC)}.</p></div>`,[['Cancelar','nmno'],[`Pagar ${ux('s-gem',17)}${fmt0(NMC)}`,'nmsi']],
+   Object.assign(vu,{nmsi:()=>{if(!(s.gems>=NMC)||v===p.n){profEdit(v);return}s.gems-=NMC;nmPon(v);try{SFX.play('coin')}catch(e){}profEdit();toast('Listo, ahora te llamas '+v)}}))}
+/* sale sola cuando el inicio está quieto */
+let nmQ=0;
+function nmAuto(lz){if(modal.classList.contains('show')||G&&gEl.classList.contains('show')||!inLob()||mode!=='farm'||fighting||sheetOpen()||PRP.on){nmQ=0;return}if(++nmQ>12){nmQ=0;nmAsk(lz)}}
+/* con el teclado del celular abierto, la ventana se acomoda en la parte de pantalla que queda libre */
+if(typeof window!=='undefined'&&window.visualViewport&&mbox&&mbox.addEventListener){const v=window.visualViewport,f=()=>{const a=document.activeElement,k=!!(modal.classList.contains('show')&&a&&a.matches&&a.matches('#nmIn,#pfIn')&&window.innerHeight-v.height*v.scale>120);modal.classList.toggle('kb',k);modal.style.top=k?v.offsetTop+'px':'';modal.style.bottom=k?'auto':'';modal.style.height=k?v.height+'px':''};
+  v.addEventListener('resize',f);v.addEventListener('scroll',f);mbox.addEventListener('focusin',f);mbox.addEventListener('focusout',()=>setTimeout(f,80));
+  mbox.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.matches('#nmIn,#pfIn'))return;e.preventDefault();e.target.blur();if(e.target.id==='nmIn'&&mActs.nmok)mActs.nmok()})}
 /* tarjeta de jugador: la heroína del inicio en su cuarto, su equipo de 6 piezas y el escuadrón */
 let tjId='';
 function profOpen(){const p=prof(),id=lobHid(),r=RD[id],tiers=ACH.reduce((a,x)=>a+Math.min(4,s.ach[x.k]||0),0),tot=ACH.length*4,days=Math.max(1,Math.floor((Date.now()-p.since)/864e5)+1),TH=NLT[id]||NLT._,acts={};tjId=id;
@@ -8586,7 +8632,8 @@ const TUT=[
  {t:()=>(tbFoes().length<2?'¡Lo derrotaste de un golpe! Queda uno. ':'')+'La Habilidad pega mucho más fuerte, pero luego espera unos turnos. Tócala.',at:'#tbmini [data-tb="sk"]',on:()=>heroTurn()&&RD[TB.cur].type!=='heal'&&!((TB.cd||{})[TB.cur]>0),v:()=>tutA('sk'),w:()=>tutA('sk')>tutV,skip:()=>s.stage>=2||!fighting},
  {t:'¡Muy bien! Termina la pelea: elige Atacar o Habilidad en cada turno.',on:()=>fighting&&heroTurn()&&tbFoes().length>0,skip:()=>s.stage>=2},
  {h:1,w:()=>s.stage>=2},
- {t:'¡Ganaste tu primera etapa! Se abrió Reclutar. Te regalo 10 tickets para tu primera tirada.',g:{tn:10},on:inLob},
+ {nm:1,w:()=>!nmFalta()},
+ {t:()=>'¡Mucho gusto, '+prof().n+'! Se abrió Reclutar. Te regalo 10 tickets para tu primera tirada.',g:{tn:10},on:inLob},
  {t:'Toca Reclutar.',at:'nav [data-tab="rec"]',w:()=>sheetOpen()&&tab==='rec'},
  {t:'Toca 10 tickets. Tu primera tirada trae al menos un héroe SSR.',at:'#panel [data-act="pull"][data-n="10"]',w:()=>s.tf&&!G,duro:1},
  {t:()=>'¡Te salió '+nhName()+'! Es más fuerte que tus héroes de inicio. Vamos a ponerlo en tu equipo: abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq',skip:()=>!s.tut.nh},
@@ -8642,7 +8689,9 @@ const TUT=[
  {t:'Ya sabes lo básico, comandante. Toma tu regalo. Si se te olvida algo, abre mi Libreta en Ajustes o toca el ? de cualquier pantalla.',g:{tn:10,tp:2,gm:500},end:1,on:inLob}
 ];
 /* v91: guías guardadas con la lista vieja retoman desde el inicio de su etapa */
-if((s.tut.v||0)<6){if(!s.tut.d&&s.stage>=2){let k=0;TUT.forEach((t,i)=>{try{if(t.h&&t.w&&t.w())k=i}catch(e){}});s.tut.s=k}s.tut.v=6}
+if((s.tut.v||0)<6){if(!s.tut.d&&s.stage>=2){let k=0;TUT.forEach((t,i)=>{try{if(t.h&&t.w&&t.w())k=i}catch(e){}});s.tut.s=k}s.tut.v=7}
+/* v7: se agregó el paso del nombre; quien ya lo había pasado sigue justo donde iba */
+if(s.tut.v<7){if(!s.tut.d&&s.tut.s>TUT.findIndex(t=>t.nm))s.tut.s++;s.tut.v=7}
 /* avisos sueltos que salen una sola vez */
 const TIPS=[
  {k:'ult',on:()=>heroTurn()&&HU(TB.cur)&&(TB.uc[TB.cur]||0)>=TBU,t:()=>'¡La Ultimate de '+RD[TB.cur].n+' está lista! Toca su retrato para lanzarla.',at:ultP,w:()=>tutA('ult')>0||!heroTurn()}
@@ -8694,7 +8743,7 @@ const LEC=[
  {k:'c_lim',on:()=>s.stage>=13&&s.tix.p>0,L:[lIr('Tienes tickets dorados. Solo sirven en Reclutar, en Limitada, donde salen las heroínas más fuertes. Cada 30 tiradas hay una segura.','nav [data-tab="rec"]','rec')]},
  {k:'c_set',on:()=>s.stage>=16&&!!lEq(()=>true),L:[lIr('Hablemos de los sets de equipo.',LSQ,lTal(()=>true)),lVe('m_tal','Aquí ves los 10 sets, qué bono da cada uno y en qué modo sale. A quien pega le van Arquera o Hechicera; a quien cura, Pastelera.','#panel [data-nu="tse"]')]},
  {k:'c_loot',on:()=>s.stage>=4,L:[lIr('Este es tu saco de botín. Se llena solo, aunque no juegues, hasta 8 horas. Tócalo para ver qué llevas y recogerlo.','#lobby #lootb')]},
- {k:'c_perf',on:()=>s.stage>=20,L:[lIr('Este es tu perfil: cambia tu nombre, tu foto y tu marco.','#lbProf'),lIr('Y aquí eliges qué heroína sale en tu inicio.','#lobby .lbb[data-lh]')]},
+ {k:'c_perf',on:()=>s.stage>=20,L:[lIr(()=>'Este es tu perfil: aquí cambias tu foto y tu marco gratis. '+(nmFalta()?'También eliges tu nombre: la primera vez es gratis.':'Cambiar tu nombre cuesta '+fmt0(NMC)+' gemas.'),'#lbProf'),lIr('Y aquí eliges qué heroína sale en tu inicio.','#lobby .lbb[data-lh]')]},
  {k:'c_rel',on:()=>lTeam().some(relCan),L:[lIr(()=>{const id=lTeam().find(relCan);return'¡'+(id?RD[id].n:'Tu heroína')+' puede abrir una Reliquia! Es un bono para siempre. Abre su ficha y toca Reliquias. Hay una al nivel 20, otra al 40 y otra al 60.'},LSQ,'sq')]},
  {k:'c_skn',on:()=>s.stage>=24&&Object.keys(s.own).some(id=>RD[id]&&SKINA[id]),L:[lIr('Tus heroínas tienen skins. Abre una ficha y toca Skins para verlas en el espejo. Se consiguen aparte y cambian cómo se ven y sus efectos, no su fuerza.',LSQ,'sq')]},
  {k:'c_mal',on:()=>s.tower>=8&&unlOk('torre'),L:[lIr('La Torre se puso difícil: hay pisos malditos.',LMO,'m_tower'),lVe('m_tower','Desde el piso 8, uno de cada 5 trae una regla, como que nadie se cura o que no puedes usar la Habilidad. Léela y cambia de equipo si hace falta.'),lVe('m_tower','Cada 50 pisos hay un duelo contra 2 jefes. En el 100, el 200 y el 300 eliges una heroína de premio.')]},
@@ -8713,7 +8762,7 @@ const unlSig=()=>{const K=Object.keys(UNLN).map(Number).sort((a,b)=>a-b),n=K.fin
 let tutLec=null,lecT=0;
 const lecPend=()=>s.tut.d&&(LEC.some(q=>lecHoy(q))||cpPend().some(c=>cpAsk!==c[0]));
 /* en el inicio: primero lo que se acaba de abrir; lo demás, una cosa a la vez y con descanso */
-function lecTry(){if(MIN.on||!inLob()||mode!=='farm'||fighting||PRP.on||sheetOpen())return;const ok=q=>s.tut.d||!q.g&&s.stage>=10;{const c=cpPend()[0];if(c&&cpAsk!==c[0]&&s.tut.d){cpAsk=c[0];cpSel(c[0]);return}}if(Date.now()-lecT<20000)return;let q=LEC.find(q=>lecHoy(q)&&ok(q));
+function lecTry(){if(MIN.on||!inLob()||mode!=='farm'||fighting||PRP.on||sheetOpen())return;const ok=q=>s.tut.d||!q.g&&s.stage>=10;{const c=cpPend()[0];if(c&&cpAsk!==c[0]&&s.tut.d){cpAsk=c[0];cpSel(c[0]);return}}if(s.stage>=2&&!s.tut.tp.c_nom&&nmFalta()){nmAuto(1);return}if(Date.now()-lecT<20000)return;let q=LEC.find(q=>lecHoy(q)&&ok(q));
   if(!q&&s.tut.d&&s.stage%10&&Date.now()-lecT>45000)q=LEC.find(q=>{try{return q.on&&!s.tut.tp[q.k]&&q.on()}catch(e){return false}});if(q)lecStart(q)}
 function lecStart(q){tutLec={q,i:0,z:0};if(q.ini)q.ini();lecSet()}
 function lecSet(){const p=tutLec.q.L[tutLec.i];if(!p){lecEnd();return}tutTip=Object.assign({on:()=>true,lk:1},p);tutTxt='';tutN=0;tutLec.z=0}
@@ -8730,7 +8779,7 @@ function admSet(on){s.adm=on?1:0;TEST=!!on;
   else{s.gems=0;for(const h of XMS)if(s.skn&&s.skn[h]==='navi'&&!xmGot(h)){delete s.skn[h];skinApply(h)}for(const id of Object.keys(s.own))if(!(s.got&&s.got[id])&&!['pip','nori','kiko'].includes(id)){delete s.own[id];if(s.eq)delete s.eq[id]}
     s.team=s.team.filter(id=>s.own[id]);if(!s.team.length)s.team=['pip','nori','kiko'].filter(id=>s.own[id]);toast('Modo administrador apagado')}
   buildSkills();save();hud()}
-function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=6;tutTxt='';closeSheet();save();toast('La guía empieza otra vez')}
+function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=7;tutTxt='';closeSheet();save();toast('La guía empieza otra vez')}
 function tutSkipAsk(){showModal(`<h2>¿Saltar la guía?</h2><p>${s.tut.rp?'Terminas el repaso.':'Te doy los regalos que faltaban. Lo que no se ha abierto se sigue abriendo al avanzar etapas.'} La puedes repetir en Ajustes.</p>`,[['Seguir la guía','close'],['Saltar','tskip']],{tskip:tutSkip})}
 function tutSkip(){if(s.tut.d)return;let tx=[];if(!s.tut.rp)for(let i=s.tut.s;i<TUT.length;i++){const st=TUT[i];if(st.g)tx.push(grant(st.g).replace(/<[^>]+>/g,''))}
   s.tut.d=1;s.tut.rp=0;s.tut.mu=0;for(const q of LEC)if(q.n<=s.stage)s.tut.tp[q.k]=1;tutEl.className='';tutBlock=false;tutUnZ();save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
@@ -8743,6 +8792,7 @@ function tutTick(){if(!tutEl)return;unlUI();/* con una escena de historia encima
   let st=!s.tut.d&&!bootOn&&TUT[s.tut.s];tutBlock=false;tutTo=null;tutNext=false;
   const mdOpen=modal.classList.contains('show'),busy=mdOpen||(G&&gEl.classList.contains('show'));
   if(st){if(st.skip&&st.skip()){tutGo();return}if(st.w&&st.w()){tutGo();return}}
+  if(st&&st.nm){tutEl.className='';tutUnZ();nmAuto(0);return}
   /* avisos de una vez: cuando la guía no pide nada */
   if(!bootOn&&(!st||st.h)&&!busy){if(tutTip&&(!tutTip.on()&&!tutTip.look||tutTip.w&&tutTip.w())){tutTipEnd()}if(!tutTip){const q=TIPS.find(q=>!s.tut.tp[q.k]&&q.on());if(q){tutTip=q;tutV=0}else lecTry()}if(tutTip)st=tutTip}
   else if(tutTip&&busy){}
@@ -11016,7 +11066,7 @@ const LIB=[
  {k:'celestial',n:'Tienda celestial',u:'m_mev',t:['m_mev'],p:['Hasta el 14 de enero. Cada tirada normal da 1 pluma y cada tirada con ticket dorado da 3.','Mary cuesta 300 plumas y solo se consigue en eventos. Las plumas que no uses se guardan para el siguiente evento de este tipo.','El ranking cuenta las plumas que ganas, aunque las gastes. Al terminar hay premios hasta el lugar 100, y con 200 plumas ganas un marco sin importar tu lugar.']},
  {k:'tienda',n:'Tienda',u:'m_shop',t:['m_shop'],p:['Cambia gemas por oro, tickets, llaves, núcleos o piezas. Lo que más rinde: tickets y llaves extra.','Hay gemas gratis 5 veces al día.','En Paquetes están las ofertas. El de Bienvenida es gratis y también llega a tu Correo en la 1-7.']}]],
 ['Tú',[
- {k:'perfil',n:'Perfil y marcos',t:['menu'],p:['Toca tu foto en el inicio para cambiar tu nombre, foto, logros y marco. La Torre da marcos nuevos.','Con el botón Héroe eliges quién sale en tu inicio.']},
+ {k:'perfil',n:'Perfil y marcos',t:['menu'],p:['Toca tu foto en el inicio para cambiar tu nombre, foto, logros y marco. La Torre da marcos nuevos.','Tu primer nombre es gratis. Cambiarlo después cuesta 1,000 gemas.','Con el botón Héroe eliges quién sale en tu inicio.']},
  {k:'amigos',n:'Ranking y Amigos',u:'m_rk',t:['m_rk','m_fr'],l:'l_rk',p:['En Ranking ves quién va más lejos en cada modo y en poder.','En Amigos está tu código. Pásalo o escribe el de alguien para agregarlo.']},
  {k:'correo',n:'Correo',p:['Aparece cuando tienes regalos o avisos. Ábrelo para cobrarlos.']}]]
 ];
