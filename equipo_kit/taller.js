@@ -4,7 +4,7 @@ NU.m_tal={};
 const eqi=(nm,z)=>{const q=EQNM[nm];return q?`<i class="eqi" style="width:${z}px;height:${z}px;background-size:${z*6}px ${z*10}px;background-position:${-q.x*z}px ${-q.y*z}px"></i>`:''};
 const EQTC2=['#5f7382','#2c8345','#1f66b0','#a06400','#c0243e'];
 const TAL={id:'',sl:'w',u:null,nw:null};
-function talOpen(id,sl){if(!s.own[id])return;TAL.id=id;TAL.sl=sl||EQSL.find(q=>!eqIt(id,q)&&s.inv.some(i=>i.sl===q&&!ownerOf(i.u)))||'w';TAL.u=null;TAL.bk=sheetOpen()&&tab!=='m_tal'?tab:sheetOpen()?TAL.bk:'';modal.classList.remove('show');sheet.classList.add('open');setTab('m_tal');$('#panel').scrollTop=0}
+function talOpen(id,sl){if(!s.own[id])return;TAL.id=id;TAL.sl=sl||EQSL.find(q=>!eqIt(id,q)&&s.inv.some(i=>i.sl===q&&!ownerOf(i.u)))||'w';TAL.u=null;/* volver de Mandado a hacer no cuenta como venir de ahí: si no, atrás da vueltas entre las dos */TAL.bk=!sheetOpen()?'':tab==='m_tal'||tab==='m_ped'?TAL.bk:tab;modal.classList.remove('show');sheet.classList.add('open');setTab('m_tal');$('#panel').scrollTop=0}
 const talL=()=>{const L=s.team.filter(id=>s.own[id]&&ART[id]);if(!L.includes(TAL.id))L.unshift(TAL.id);return L};
 const talPz=(it,z)=>`<span class="tkpz" style="--rc:${RAR[it.r].c}">${eqi(it.nm,z||48)}${it.l?`<em>+${it.l}</em>`:''}</span>`;
 /* diferencia de poder y vida si se pusiera esta pieza */
