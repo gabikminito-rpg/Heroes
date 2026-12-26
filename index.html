@@ -8236,7 +8236,7 @@ function lbSrc(p){if(!LBI[p]){const i=new Image();i.src=p;LBI[p]=i}return LBI[p]
 function lbPre(id){const c=LBH[id];if(c){c.bg&&lbSrc(c.bg);lbSrc(c.idle);lbSrc(c.tap);if(c.mid)lbSrc(c.mid);if(c.fg)lbSrc(c.fg)}}
 const lbOk=i=>i&&i.complete&&i.naturalWidth>0;
 if(typeof addEventListener==='function')addEventListener('deviceorientation',e=>{if(e&&e.gamma!=null&&e.beta!=null){LOB.gx=Math.max(-1,Math.min(1,e.gamma/25));LOB.gy=Math.max(-1,Math.min(1,(e.beta-50)/25));LOB.gt=performance.now()}});
-function calPopChk(dt){if(MIN.on)return;LOB.cpt=(LOB.cpt||0)+dt;if(LOB.cpt<1.2)return;if(!s.tut||!s.tut.d||!unlOk('m_cal')||!calCan()||s.calPop===today())return;
+function calPopChk(dt){if(MIN.on||tutLec)return;LOB.cpt=(LOB.cpt||0)+dt;if(LOB.cpt<1.2)return;if(!s.tut||!s.tut.d||!unlOk('m_cal')||!calCan()||s.calPop===today())return;
   if(modal.classList.contains('show')||(typeof gEl!=='undefined'&&gEl.classList.contains('show'))||sheetOpen())return;
   s.calPop=today();save();sheet.classList.add('open');setTab('m_cal');$('#panel').scrollTop=0;toast('¡Tu premio de hoy te espera!');SFX.play('reward')}
 function lobUI(dt){if(VIC===2&&!modal.classList.contains('show'))VIC=0;{const q=$('#qbt');if(q){const v=mode!=='farm'&&!VIC&&!bootOn&&!hold;if(q.hidden!==!v)q.hidden=!v;if(QP&&!modal.classList.contains('show'))QP=0}}const app=$('#app'),on=(mode==='farm'&&!fighting&&!VIC||!!MIN.on)&&!bootOn&&!hold&&!sheetOpen()&&!(typeof ALB!=='undefined'&&ALB.on);
@@ -8781,10 +8781,16 @@ const LEC=[
  {k:'c_hc',on:()=>s.tower>150,L:[lIr('¡Se abrió la Torre Hardcore!',LMO,'m_tower'),lVe('m_tower','Son 30 pisos de puros jefes con mecánicas nuevas. Los primeros 10 ya están abiertos y los demás se abren al pasar el piso 300. El último regala la skin Luna de Lana.')]},
  {k:'c_tom',on:()=>Object.keys(s.tomo||{}).length>0,L:[lIr('¡Ya tienes un tomo! Está en la ficha de su heroína. En la pelea sale como un botón más en su turno: úsalo cuando más te sirva, porque es una vez por pelea.',LSQ,'sq')]}
 ];
-const lecHoy=q=>q.n&&(q.n<=s.stage)&&!s.tut.tp[q.k]&&(!q.si||q.si());
+const lecOk=q=>q.n&&(q.n<=s.stage)&&!s.tut.tp[q.k]&&(!q.si||q.si()),lecHoy=q=>lecOk(q)&&!(s.tut.an&&s.tut.an[q.k]);/* an = ya se avisó en el resumen; se explica al entrar a su pantalla */
 /* quien ya iba más adelante no recibe de golpe las lecciones de lo que ya tenía abierto */
 const LECU={l_shop:'m_shop',l_nov:'m_guide',l_torre:'torre',l_maz:'mazmorra',l_bov:'boveda',l_lab:'m_lab',l_map:'map',l_hist:'m_story',l_dif:'dif',l_fus:'fus',l_hor:'horda',l_fer:'m_fair',l_cru:'cruzada',l_col:'m_col',l_log:'m_ach',l_tit:'titanes',l_evb:'m_evb',l_sem:'m_week',l_ref:'ref',l_tit2:'tit2',l_tit3:'tit3'};
 if(!s.tut.lc){s.tut.lc=1;if(s.tut.d)for(const q of LEC)if(q.n&&(q.n<=s.stage||s.ug[LECU[q.k]]))s.tut.tp[q.k]=1}
+/* v-pip: partidas de antes con avisos atrasados: lo que se abrió hace rato ya no se anuncia (sigue en la Libreta) */
+function lecMig(){s.tut.pn=1;s.tut.tp=s.tut.tp||{};for(const q of LEC)if(q.n&&q.n+2<=s.stage)s.tut.tp[q.k]=1;
+  for(const [k,n] of [['c_loot',8],['c_perf',23],['c_cop',12],['c_mej',14],['c_meta',18],['c_lim',18],['c_set',22],['c_skn',30]])if(s.stage>=n)s.tut.tp[k]=1}
+/* si el jugador ya usó algo por su cuenta, Pip ya no se lo presenta */
+const LECT={c_loot:'#lootb',c_perf:'#lbProf',c_mail:'nav [data-tab="mail"]',c_cop:'#mbox [data-m="cp"]',c_mej:'#panel [data-nu="tup"]',c_meta:'#panel [data-nu="tmt"]',c_set:'#panel [data-nu="tse"]',c_lim:'[data-act="pullL"]',l_fus:'#panel [data-nu="tfu"]',l_ref:'#panel [data-nu="trf"]',l_dif:'#fdif',c_hard:'#fdif'};
+document.addEventListener('click',e=>{if(tutLec||!s.tut||!s.tut.tp||!e.target||!e.target.closest)return;for(const k in LECT)if(!s.tut.tp[k]&&e.target.closest(LECT[k])){const q=LEC.find(x=>x.k===k);let o=false;try{o=q&&(q.n?q.n<=s.stage:q.on())}catch(_){}if(o)s.tut.tp[k]=1}},true);
 /* lo que se abre al llegar a la etapa n, si no lo tenía ya */
 const unlNew=n=>/^Elige/.test(UNLN[n]||'')||Object.keys(UNL).some(k=>UNL[k]===n&&!(s.ug&&s.ug[k]))?UNLN[n]||'':'';
 /* barrita de la victoria: lo que se abre después y cuántas etapas faltan */
@@ -8792,8 +8798,20 @@ const unlSig=()=>{const K=Object.keys(UNLN).map(Number).sort((a,b)=>a-b),n=K.fin
 let tutLec=null,lecT=0;
 const lecPend=()=>s.tut.d&&(LEC.some(q=>lecHoy(q))||cpPend().some(c=>cpAsk!==c[0]));
 /* en el inicio: primero lo que se acaba de abrir; lo demás, una cosa a la vez y con descanso */
-function lecTry(){if(MIN.on||!inLob()||mode!=='farm'||fighting||PRP.on||sheetOpen())return;const ok=q=>s.tut.d||!q.g&&s.stage>=10;{const c=cpPend()[0];if(c&&cpAsk!==c[0]&&s.tut.d){cpAsk=c[0];cpSel(c[0]);return}}if(s.stage>=2&&!s.tut.tp.c_nom&&nmFalta()){nmAuto(1);return}if(Date.now()-lecT<20000)return;let q=LEC.find(q=>lecHoy(q)&&ok(q));
-  if(!q&&s.tut.d&&s.stage%10&&Date.now()-lecT>45000)q=LEC.find(q=>{try{return q.on&&!s.tut.tp[q.k]&&q.on()}catch(e){return false}});if(q)lecStart(q)}
+/* antes=1: la guía va a empezar otra parte; primero se enseña lo que se acaba de abrir */
+const lecSola=q=>q.L[1]&&typeof q.L[0].go==='string'&&q.L[1].tb===q.L[0].go;/* se puede explicar al entrar a su pantalla */
+function lecTry(antes){if(!inLob()||PRP.on||sheetOpen()||!MIN.on&&(mode!=='farm'||fighting))return;
+  if(!antes&&!MIN.on){const c=cpPend()[0];if(c&&cpAsk!==c[0]&&s.tut.d){cpAsk=c[0];cpSel(c[0]);return}if(s.stage>=2&&!s.tut.tp.c_nom&&nmFalta()){nmAuto(1);return}}
+  const dt=Date.now()-lecT,P=LEC.filter(q=>lecHoy(q)&&(s.tut.d||!q.g)&&!(MIN.on&&q.L[0].at==='#fgo')).sort((a,b)=>b.n-a.n);
+  /* si se juntaron varias (Autopasar), un solo aviso; cada una se explica al entrar */
+  if(!antes&&s.tut.d){const V=P.filter(q=>LECU[q.k]&&UNLN[q.n]&&lecSola(q));if(V.length>1&&dt>2500){const an=s.tut.an||(s.tut.an={});V.forEach(q=>an[q.k]=1);const N=V.map(q=>q.k==='l_col'?'Álbum':UNLN[q.n]).reverse();save();lecStart({k:'_res',L:[lIr('Ya tienes abierto: '+N.join(', ')+'. Te explico cada cosa cuando entres.')]});return}}
+  let q=P[0];if(q&&!antes&&dt<(q.n>=s.stage-1?2500:20000))return;
+  if(!q&&!antes&&!MIN.on&&s.tut.d&&s.stage%10&&dt>45000)q=LEC.find(q=>{try{return q.on&&!s.tut.tp[q.k]&&q.on()}catch(e){return false}});if(q)lecStart(q)}
+/* entró por su cuenta a una pantalla que Pip aún no explica: se la explica ahí mismo, sin el 'se abrió' */
+let lecVt='';
+function lecVis(st){if(!sheetOpen()){lecVt='';return}if(lecVt===tab||fighting&&!MIN.on)return;lecVt=tab;if(tutLec)return;
+  const q=LEC.filter(q=>lecOk(q)&&(s.tut.d||!q.g)&&lecSola(q)&&q.L[1].tb===tab).sort((a,b)=>a.n-b.n)[0];if(!q)return;
+  if(!st||st.h){lecStart(q);tutLec.i=1;lecSet()}else if(tab!=='modes'){s.tut.tp[q.k]=1;save()}}
 /* el regalo de cada leccion se da una sola vez, aunque la leccion se repita */
 function lecStart(q){tutLec={q,i:0,z:0};const g=s.tut.gi||(s.tut.gi={});if(q.ini&&!g[q.k]){g[q.k]=1;q.ini();save()}lecSet()}
 /* tocar otra cosa a media leccion: si ya habia llegado a la pantalla, se da por vista; si apenas empezaba, se intenta una vez mas y ya */
@@ -8802,7 +8820,7 @@ function lecSet(){const p=tutLec.q.L[tutLec.i];if(!p){lecEnd();return}tutTip=Obj
 function lecNext(){const p=tutLec.q.L[tutLec.i];if(p.go){if(typeof p.go==='function')p.go();else{sheet.classList.add('open');setTab(p.go);$('#panel').scrollTop=0}}if(!tutLec)return;tutLec.i++;lecSet()}
 function lecEnd(){if(!tutLec)return;s.tut.tp[tutLec.q.k]=1;tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutEl.className='';tutUnZ();save()}
 /* si se sale de la pantalla a media lección, se da por vista */
-function lecOut(){if(!tutLec||!tutTip)return;if(fighting&&!MIN.on){lecCorta();tutEl.className='';tutUnZ();return}if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
+function lecOut(){if(!tutLec||!tutTip)return;/* se abrió otra pantalla antes de que Pip lo llevara: no lo jala */if(tutLec.i===0&&tutTip.on===inLob&&sheetOpen()){lecCorta();tutEl.className='';tutUnZ();return}if(fighting&&!MIN.on){lecCorta();tutEl.className='';tutUnZ();return}if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
 
 function tutLab(){return LAB.reduce((a,l)=>a+s.lab[l.k],0)}
 function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1}}
@@ -8821,13 +8839,15 @@ function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!rp)st.do();if(
   s.tut.s++;tutN=0;tutTxt='';tutWait=0;tutD0=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
   if(!n||(st&&st.end)){s.tut.d=1;lecT=Date.now();for(const q of LEC)if(q.g)s.tut.tp[q.k]=1;s.eqNews=2;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
 function tutTipEnd(){if(tutLec){lecNext();return}if(tutTip){s.tut.tp[tutTip.k]=1;tutTip=null;tutTxt='';save()}}
-function tutTick(){if(!tutEl)return;unlUI();/* con una escena de historia encima, la guia se quita: si no, se come los toques y la escena se atora */if(STOX){tutBlock=false;tutTo=null;if(tutEl.className){tutEl.className='';tutUnZ()}return}lecOut();if(MIN.on){tutBlock=false;tutTo=null;tutEl.className='';tutUnZ();return}
+function tutTick(){if(!tutEl)return;if(!s.tut.pn)lecMig();unlUI();/* con una escena de historia encima, la guia se quita: si no, se come los toques y la escena se atora */if(STOX){tutBlock=false;tutTo=null;if(tutEl.className){tutEl.className='';tutUnZ()}return}lecOut();if(MIN.on&&!s.tut.d){tutBlock=false;tutTo=null;tutEl.className='';tutUnZ();return}
   let st=!s.tut.d&&!bootOn&&TUT[s.tut.s];tutBlock=false;tutTo=null;tutNext=false;
   const mdOpen=modal.classList.contains('show'),busy=mdOpen||(G&&gEl.classList.contains('show'));
   if(st){if(st.skip&&st.skip()){tutGo();return}if(st.w&&st.w()){tutGo();return}}
   if(st&&st.nm){tutEl.className='';tutUnZ();nmAuto(0);return}
   /* avisos de una vez: cuando la guía no pide nada */
-  if(!bootOn&&(!st||st.h)&&!busy){if(tutTip&&(!tutTip.on()&&!tutTip.look||tutTip.w&&tutTip.w())){tutTipEnd()}if(!tutTip){const q=TIPS.find(q=>!s.tut.tp[q.k]&&q.on());if(q){tutTip=q;tutV=0}else lecTry()}if(tutTip)st=tutTip}
+  if(!bootOn&&!busy)lecVis(st);
+  if(st&&!st.h&&!busy&&!tutTip&&!s.tut.rp&&s.tut.s>0&&TUT[s.tut.s-1].h)lecTry(1);
+  if(!bootOn&&(!st||st.h||tutLec)&&!busy){if(tutTip&&(!tutTip.on()&&!tutTip.look||tutTip.w&&tutTip.w())){tutTipEnd()}if(!tutTip){const q=TIPS.find(q=>!s.tut.tp[q.k]&&q.on());if(q){tutTip=q;tutV=0}else lecTry()}if(tutTip)st=tutTip}
   else if(tutTip&&busy){}
   {const sk=$('#tutSk');if(sk&&sk.classList){sk.classList.toggle('on',!busy&&(tutLec?1:!s.tut.d&&!!TUT[s.tut.s]&&st!==tutTip));const w=tutLec?'Saltar ⏭':'Saltar guía ⏭';if(sk.textContent!==w)sk.textContent=w}}
   if(!st){tutEl.className='';tutUnZ();return}
