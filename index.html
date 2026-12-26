@@ -4853,7 +4853,7 @@ function tbTick(dt){const on=tbOn();if(TB.cur&&TB.cur.dk)dgSel(TB.cur);
   if((mode==='dun'||mode==='vcore')&&TB.ph!=='act'&&alive().filter(e=>!e.vault).length<TBQ-1)tbMin(1,enemyHp()*1.2,enemyAtk()*.6);
   if(TTN&&foes[0]&&foes[0].tt&&foes[0].dgd){if(TB.ph!=='act'||TB.t>0){TB.ph='act';TB.t=0;tbUI(1)}return}
   if(WNP.on)return;tbBench();TB.t+=dt;
-  if(TB.ph==='wait'){const a=alive().filter(e=>!e.tw&&!e.vault&&(e.atk||tbSp(e)));if(a.length&&(a.every(tbArr)||TB.t>4))tbStart();return}
+  if(TB.ph==='wait'){if(dgCarga())return;const a=alive().filter(e=>!e.tw&&!e.vault&&(e.atk||tbSp(e)));if(a.length&&(a.every(tbArr)||TB.t>4))tbStart();return}
   if(TB.ph==='hero'){if(!s.team.includes(TB.cur)||!hhAlive(TB.cur))return tbStart();if(!tbFoes().length&&!alive().some(e=>e.vault)){TB.ph='wait';TB.cur=null;tbUI(1);return}if(s.auto&&TB.t>=.35)tbAuto();return}
   if(TB.ph==='act'){if((TB.t>=.45&&!tbBusy(TB.cur))||TB.t>15)tbStart();return}
   if(TB.ph==='foe'){const e=TB.cur;if(!e||e.dead){if(TB.t>.2)tbStart();return}
@@ -5248,7 +5248,7 @@ function update(dt){dcTT(dt);fxTick(dt);cutTick(dt);chestTick(dt);bnTick(dt);bar
   if(!tbOn()){const h0=hp;hp=Math.min(maxHp(),hp+maxHp()*pkSum('reg')/8*dt);if(fighting)BST.hl+=Math.max(0,hp-h0)}/* en tiempo real, repartida en 8 s; por turnos cura en tbReg */
   const fx0=frontX();
   for(const id of s.team){const S=hs(id);if(S.hurt>0)S.hurt-=dt}
-  if(!SLPRE){SLPRE=1;for(const n of APK.concat(CHK,CH2K))for(const st in SLM[n])if(st.length===1)slImg(n,st)}
+  if(!SLPRE){SLPRE=1;for(const n of chEnY())for(const st in SLM[n])if(st.length===1)slImg(n,st)}
   for(const e of foes)if(!e.dead&&e.sl===undefined)slInit(e);foeQueue(fx0,dt);tbTick(dt);const tbF=tbOn();
   for(const e of foes){if(e.dead)continue;if(e.sl===undefined)slInit(e);e.slow=Math.max(0,e.slow-dt);if(e.hitT>0)e.hitT-=dt;if(e.lg>0)e.lg-=dt;if(tbF&&e.tw)continue;if(e.hr){crTick(e,dt);continue}if(e.ln){if(tbF&&TB.cur===e){tbLunge(e,dt);continue}tbLnEnd(e)}if(e.dg){if(e.du)twDu(e);else if(tbF&&!e.tw){const B=tbBigBox();if(e.tt){e.x=ttX();e.y=tbBigY()}else if(B&&B.e===e){e.x=tbBigX(fx0,B);e.y=tbBigY()}}dgTick(e,dt);continue}const stop=tbF&&e.sk!=null?tbStop(e,fx0):tbF&&tbBig(e)&&!e.dg?(()=>{const B=tbBigBox();return B&&B.e===e?tbBigX(fx0,B):fStop(e,fx0)})():e.qx!=null&&!e.kb&&!e.gj&&!e.rs?Math.max(fStop(e,fx0),e.qx):fStop(e,fx0);e.tbi=tbF&&e.x<=stop+1&&!(TB.ph==='foe'&&TB.cur===e)&&!(e.kb&&TBKS[e.ks])?1:0;
     if(tbF&&tbSp(e)&&e.x<=stop+1&&!(TB.ph==='foe'&&TB.cur===e)&&!(e.kb&&TBKS[e.ks]))continue;
@@ -6062,11 +6062,20 @@ let ttRaf=0;function ttAnim(){if(ttRaf)return;const step=tm=>{const L=document.q
 /* turnos extra del tomo: el primero le devuelve el turno que usó para abrirlo */
 function tmNext(){const r=tmNextX();if(r)return r;if(TB.xq&&TB.xq.length){while(TB.xq.length){const id=TB.xq.shift();if(s.team.includes(id)&&hhAlive(id))return id}}return null}
 function tmNextX(){const x=TB.xt;if(!x)return null;if(x.n<=0||!s.team.includes(x.id)||!hhAlive(x.id)){TB.xt=null;TB.cx=1;return null}x.n--;if(TB.xf){TB.xf=0;const k=x.id;if(TB.cd&&TB.cd[k]>0)TB.cd[k]++;if(buffN>0)buffN++;if(porN>0)porN++;if(TB.sg>0)TB.sg++}return x.id}
-function dgLoad(){const pf=DGS[DGK].p;for(const k in DGM)if(!DG[k]){const o=DG[k]={ok:false,m:DGM[k]},im=new Image();im.onload=()=>{o.im=im;o.ok=true};im.src='a/'+(DGM[k].src||pf+'_'+k)+'.webp'}}
+/* si una hoja falla o se tarda, se vuelve a pedir; la primera que llegue es la que se usa */
+function dgPide(o,src){let n=0;const go=()=>{if(o.ok||n>=12)return;n++;let vivo=true;const im=new Image(),otra=ms=>{if(vivo){vivo=false;setTimeout(go,ms)}};im.onload=()=>{vivo=false;if(!o.ok){o.im=im;o.ok=true}};im.onerror=()=>otra(Math.min(4000,400*n));setTimeout(()=>otra(0),15000);im.src=src+(n>1?'?r='+n:'')};go()}
+const dgSrc=(G,k)=>'a/'+(G.M[k].src||G.p+'_'+k)+'.webp';
+function dgLoad(){for(const k in DGM)if(!DG[k]){const o=DG[k]={ok:false,m:DGM[k]};dgPide(o,dgSrc(DGS[DGK],k))}}
+/* la entrada del jefe de esta etapa se baja desde el inicio, para que ya esté al entrar */
+let dgPv=[],dgPk='';setInterval(()=>{if(bootOn||document.hidden)return;const q=DGST[s.stage]||DGEL[s.stage]||'';if(q===dgPk)return;dgPk=q;dgPv=[];const G=DGS[q];if(G&&G.M)for(const x of['idle','in'])if(G.M[x]){const im=new Image();im.src=dgSrc(G,x);dgPv.push(im)}},2500);
+/* ¿ya puede entrar? Sin su entrada, sale directo; sin nada en 15 s, pelea y aparece en cuanto llegue */
+function dgEsp(e,dt){if(DG.in&&DG.in.ok&&DG.idle&&DG.idle.ok){e.esp=0;return 1}e.esp=(e.esp||0)+Math.min(.1,dt/Math.max(1,s.spd||1));if(e.tt)return 0;
+  if(e.esp>(DG.idle&&DG.idle.ok?8:15)){e.esp=0;e.inv=0;e.arr=1;dgGo(e,'idle')}return 0}
+const dgCarga=()=>foes.some(e=>e.dg&&!e.dead&&e.dgs==='in'&&!e.tt&&(e.esp||0)>.4);
 function dgGo(e,st){if(e.tt)return ttGo(e,st);dgSel(e);e.dgs=st;e.rt=0;e.dd=0;e.dh=0;e.evT=null;if(st==='ult'){const L=DGS[DGK].tl;if(L&&L.ult)banner(L.ult,'#ff5a4d',e.lbl||DGS[DGK].name)}}
 function dgPick(e){dgSel(e);e.dn=(e.dn||0)+1;if(DGS[DGK].pick)return DGS[DGK].pick(e);if(!DGM.ult)return Math.random()<.45?'a2':'a1';return e.dn%4===0?'ult':DGM.a2&&Math.random()<.4?'a2':'a1'}
 function dgTick(e,dt){dgSel(e);const st=e.dgs;
-  if(st==='in'){if(!DG.in||!DG.in.ok||!DG.idle||!DG.idle.ok)return;e.rt+=dt;if(e.tt)ttIn(e);if(e.rt>=DGX.dur.in){e.inv=0;e.arr=1;dgGo(e,'idle')}return}
+  if(st==='in'){if(!dgEsp(e,dt))return;e.rt+=dt;if(e.tt)ttIn(e);if(e.rt>=DGX.dur.in){e.inv=0;e.arr=1;dgGo(e,'idle')}return}
   e.rt+=dt;
   if(e.dgd){if(e.rt>=DGX.dd){e.inv=0;e.dgdone=1;e.hp=0;kill(e)}return}
   if(st==='idle'){if(!tbOn()){e.at-=dt;if(e.at<=0){e.at=3.5;dgGo(e,dgPick(e))}}}
@@ -6079,9 +6088,10 @@ let DGC=null;
 function dgTint(o,f,px,py,dw,dh,col,al){const m=o.m;if(!DGC)DGC=document.createElement('canvas');const c=DGC,w=Math.ceil(dw*dpr),h=Math.ceil(dh*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
   const g=c.getContext('2d');g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);g.imageSmoothingEnabled=!DGS[DGK].px;g.imageSmoothingQuality='high';g.drawImage(o.im,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,0,0,w,h);g.globalCompositeOperation='source-atop';g.fillStyle=col;g.fillRect(0,0,w,h);
   const a0=ctx.globalAlpha;ctx.globalAlpha=a0*al;ctx.drawImage(c,px,py,dw,dh);ctx.globalAlpha=a0}
-function dgDraw(e){if(e.tt)return ttDraw(e);if(e.hid)return;dgSel(e);if(HC||e.enf)hcBack(e);let[c,f]=dgFrame(e),fdy=0;{const q=DGFM[DGK]&&DGFM[DGK][c];if(q){f=q[f];if(f<0)return;if(f.length){fdy=f[1];f=f[0]}}}const o=DG[c],G=DGS[DGK],x=e.x+dcSh(e)+(e.kx||0)+(e.pl||0),p=e.dgd?Math.min(1,e.rt/DGX.dd):0,y=e.y+G.fo-p*14+fdy;
+function dgDraw(e){if(e.tt)return ttDraw(e);if(e.hid)return;dgSel(e);if(HC||e.enf)hcBack(e);let[c,f]=dgFrame(e),fdy=0;{const q=DGFM[DGK]&&DGFM[DGK][c];if(q){f=q[f];if(f<0)return;if(f.length){fdy=f[1];f=f[0]}}}let o=DG[c];const G=DGS[DGK],x=e.x+dcSh(e)+(e.kx||0)+(e.pl||0),p=e.dgd?Math.min(1,e.rt/DGX.dd):0,y=e.y+G.fo-p*14+fdy;
   if(e.mu&&!CAPM&&(c!=='in'||e.rt>3.4)){const q=.5+.5*Math.sin(T*3);ctx.strokeStyle='rgba(232,40,60,'+(.55+.3*q)*(1-p)+')';ctx.fillStyle='rgba(180,16,36,'+.42*(1-p)+')';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,e.y+G.sh,62+3*q,12+q,0,0,7);ctx.fill();ctx.stroke()}
   if(c!=='in'&&!(G.px&&c!=='idle')){ctx.fillStyle='#0004';ctx.beginPath();ctx.ellipse(x,e.y+G.sh,34*(1-p*.5),8,0,0,7);ctx.fill()}
+  if((!o||!o.ok)&&c!=='idle'&&DG.idle&&DG.idle.ok){c='idle';f=Math.floor(T*DGS[DGK].ifps)%DGM.idle.n;o=DG.idle;fdy=0}
   if(!o||!o.ok){ctx.fillStyle=DGS[DGK].tl?'#30202855':'#bff3ff55';ctx.beginPath();ctx.ellipse(x,e.y+G.sh,40,11,0,0,7);ctx.fill();return}
   const m=o.m,k=m.k*(e.sc||1),dw=m.fw*k,dh=m.fh*k,px=x-m.ax*k,py=y-m.fy*k,sm=ctx.imageSmoothingEnabled,a0=ctx.globalAlpha;
   ctx.imageSmoothingEnabled=!G.px;ctx.imageSmoothingQuality='high';
@@ -6462,7 +6472,9 @@ function teamSwap(id){let w=0;s.team.forEach((h,j)=>{if(stDmg(h)<stDmg(s.team[w]
 /* textos de la invocacion: la lista de nombres sale sola del ROSTER (las mismas que pueden tocar en pull). RARP = probabilidades de la normal en %; de aqui salen el sorteo (rarR) y los textos, deben sumar 100 */
 const RARP=[['LR',.5],['UR',1],['SSR',5],['SR',38.5],['R',55]],rarR=()=>{let x=Math.random()*100;for(const [k,p] of RARP)if((x-=p)<0)return k;return 'R'},rarTx=()=>RARP.slice().reverse().map(([k,p])=>k+' '+p+'%').join(' · '),yNs=L=>L.map(q=>q.n).join(', ').replace(/, ([^,]*)$/,(m,z)=>(/^h?i(?!e)/i.test(z)?' e ':' y ')+z);
 const rarNs=k=>yNs(ROSTER.filter(q=>q.r===k&&ART[q.id])),limNs=p=>yNs(ROSTER.filter(q=>q.r==='LIM'&&ART[q.id]&&!!LPL[q.id]===!!p));
-function pull(n,L){const cost=L?(n===10?1350:150):n===10?900:100,tk=L?'p':'n';if(s.tix[tk]>=n)s.tix[tk]-=n;else{if(L){toast('Te faltan tickets dorados');return}if(s.gems<cost){toast('Te faltan gemas');return}s.gems-=cost}addStat('pulls',n);const res=[];
+function pull(n,L,si){const cost=L?(n===10?1350:150):n===10?900:100,tk=L?'p':'n';
+  if(!L&&n===10&&!si&&s.tix.n<n&&s.gems>=cost){showModal(`<h2>¿Gastar ${fmt(cost)} gemas?</h2><p>No te alcanzan los tickets, así que estas 10 tiradas se pagan con gemas. Tienes ${fmt(s.gems)} y te quedarían ${fmt(s.gems-cost)}.</p>`,[['Mejor no','close'],[`Gastar ${fmt(cost)}`,'okx']],{okx:()=>pull(n,L,1)});return}
+  if(s.tix[tk]>=n)s.tix[tk]-=n;else{if(L){toast('Te faltan tickets dorados');return}if(s.gems<cost){toast('Te faltan gemas');return}s.gems-=cost}addStat('pulls',n);const res=[];
   for(let k=0;k<n;k++){let r=rarR();if(L){s.pityL=(s.pityL||0)+1;if(Math.random()<.02||s.pityL>=PITYL){r='LIM';s.pityL=0}}if(!s.tf&&!L&&k===n-1&&!res.some(q=>['SSR','UR','LR'].includes(q.r))&&!['SSR','UR','LR'].includes(r))r='SSR';if(n===10&&k===9&&!res.some(q=>q.r!=='R')&&r==='R')r='SR';if(!L){s.pityN=(s.pityN||0)+1;if(r==='UR'||r==='LR')s.pityN=0;else if(s.pityN>=100){r='UR';s.pityN=0}}
     let pool=ROSTER.filter(q=>q.r===r&&ART[q.id]);if(!pool.length)pool=ROSTER.filter(q=>q.r==='SR'&&ART[q.id]);if(r==='LIM'){const P=Math.random()<LPLP,z=pool.filter(q=>!!LPL[q.id]===P);if(z.length)pool=z}const pick=pool[Math.floor(Math.random()*pool.length)];s.ph=s.ph||[];s.ph.unshift({i:pick.id,r:pick.r,L:L?1:0,t:Date.now()});if(s.ph.length>50)s.ph.length=50;let tag='Nuevo',dup=0;const nw=!s.got[pick.id];s.got[pick.id]=1;
     if(s.own[pick.id]){dup=1;tag=cpGain(pick.id).t}else{s.own[pick.id]={l:1,c:0,p:0};if(s.team.length<TMX){s.team.push(pick.id);buildSkills()}}
@@ -8433,13 +8445,16 @@ function lobPick(){const own=ROSTER.filter(r=>s.own[r.id]&&ART[r.id]),cur=lobHid
 /* pantalla de carga */
 /* precarga: lo que ves primero se baja y se deja listo (descomprimido) antes de "Toca para empezar"; lo demás se baja después, poco a poco */
 const PREL=new Set();
+/* enemigos del capítulo c; al final de un capítulo también los del que sigue */
+const chEnm=c=>c<=1?CHK:c===2?CH2K:c===3?CHK.concat(CH2K):c===4?CH4K:c===5?CH5K:c===6?CH6P:chD(c)?chD(c).k:[];
+const chEnY=()=>{const c=Math.ceil(s.stage/10),q=s.stage%10;return[...new Set(chEnm(c).concat(q===0||q>8?chEnm(c+1):[]))]};
 function preFirst(){const L=[],add=x=>{if(!x)return;const im=typeof x==='string'?(()=>{const i=new Image();i.src=x;return i})():x;if(im&&im.src&&!PREL.has(im.src)){PREL.add(im.src);L.push(im)}};
   try{for(const k in LBA)add(lbImg(k));const hid=lobHid();lbPre(hid);const H=LBH[hid];if(H)['bg','idle','tap','mid','fg'].forEach(k=>H[k]&&add(lbSrc(H[k])))}catch(e){}
   try{for(const id of s.team){if(!id||!ART[id])continue;warmHero(id);const a=ART[id];add(a.imI);add(a.imA);if(a.S)add(a.imS);if(a.U)add(a.imU);if(a.P)add(a.P);const z=SLX[PFX[id]||id];if(z)add(z.im);const u=ULT[id];if(u){add(u.imA);add(u.imB);if(u.G)add(u.imG)}}}catch(e){}
   try{for(const id of ['kagura','mika'])if(ART[id]){add(ART[id].imI);add(ART[id].P)}}catch(e){}
   try{if(typeof MU!=='undefined'){add(MU.A);add(MU.B)}if(typeof RU!=='undefined')add(RU.A)}catch(e){}
   try{const BX=bgCh(regIdx());add(BX.f);add(BGX[6].s);add(BGX[6].g)}catch(e){}
-  try{const c=Math.ceil(s.stage/10);for(const n of CHK.concat(CH2K,APK,c===4?CH4K:c===5?CH5K:c===6?CH6P:c>6&&chD(c)?chD(c).k:[]))for(const st in SLM[n])if(st.length===1)add('a/sl_'+n+'_'+st+((SLV[n]||{})[st]||'')+'.webp')}catch(e){}
+  try{for(const n of chEnY())for(const st in SLM[n])if(st.length===1)add('a/sl_'+n+'_'+st+((SLV[n]||{})[st]||'')+'.webp')}catch(e){}
   try{for(const u of ['34e2cc649f.webp','8c8c3e4bee.webp','cba6c41d63.webp','f72c118c08.webp','i_chat.png','i_jefe.png','i_mail.png'])add('a/'+u);for(const id of s.team)if(id&&RD[id]){const m=/a\/[\w.\-]+\.(?:webp|png)/.exec(face(RD[id])||'');if(m)add(m[0])}}catch(e){}
   return L}
 /* después de cargar solo se baja lo que viene pronto: íconos ligeros y el fondo, enemigos y jefes de este capítulo y del siguiente. Lo demás se baja cuando se usa */
@@ -8448,9 +8463,10 @@ const DGF=k=>Object.keys(DGS[k].M).map(m=>'a/'+(DGS[k].M[m].src||DGS[k].p+'_'+m)
 const PRS=new Set();let prKey='';
 function preSoon(){const L=[],c=Math.ceil(s.stage/10);
   for(const k of [c,c+1]){try{const f=bgCh(k-1).f;if(f&&f.src)L.push(f.src)}catch(e){}
-    try{for(const n of (k===4?CH4K:k===5?CH5K:k===6?CH6P:k>6&&chD(k)?chD(k).k:[]))for(const st in SLM[n])if(st.length===1)L.push('a/sl_'+n+'_'+st+((SLV[n]||{})[st]||'')+'.webp')}catch(e){}}
+    try{for(const n of chEnm(k))for(const st in SLM[n])if(st.length===1)L.push('a/sl_'+n+'_'+st+((SLV[n]||{})[st]||'')+'.webp')}catch(e){}}
   for(let n=s.stage;n<=s.stage+10;n++)for(const k of [DGEL[n],DGST[n]])if(k&&DGS[k])DGF(k).forEach(x=>L.push(x));
-  return L}
+  try{for(const n of CHK.concat(CH2K,APK))for(const st in SLM[n])if(st.length===1)L.push('a/sl_'+n+'_'+st+((SLV[n]||{})[st]||'')+'.webp')}catch(e){}
+  return[...new Set(L)]}
 function preRest(){let sv=false,mov=false;try{const n=navigator.connection;if(n){sv=!!n.saveData||/2g|3g/.test(n.effectiveType||'');mov=n.type==='cellular'}}catch(e){}if(sv)return;
   const k=Math.ceil(s.stage/5)+'';if(k===prKey)return;prKey=k;const Q=preSoon().concat(mov||PRS.size?[]:PRUI).map(u=>new URL(u,location.href).href).filter(u=>!PREL.has(u)&&!PRS.has(u)&&PRS.add(u));
   let i=0;const next=()=>{if(i>=Q.length)return;if(typeof fighting!=='undefined'&&fighting){setTimeout(next,3000);return}const u=Q[i++];const go=()=>{try{fetch(u,{priority:'low'}).catch(()=>{PRS.delete(u)}).finally(()=>setTimeout(next,120))}catch(e){setTimeout(next,120)}};
@@ -8564,7 +8580,7 @@ const TUT=[
  {h:1,w:()=>s.stage>=2},
  {t:'¡Ganaste tu primera etapa! Se abrió Reclutar. Te regalo 10 tickets para tu primera tirada.',g:{tn:10},on:inLob},
  {t:'Toca Reclutar.',at:'nav [data-tab="rec"]',w:()=>sheetOpen()&&tab==='rec'},
- {t:'Toca 10 tickets. Tu primera tirada trae al menos un héroe SSR.',at:'#panel [data-act="pull"][data-n="10"]',w:()=>s.tf&&!G},
+ {t:'Toca 10 tickets. Tu primera tirada trae al menos un héroe SSR.',at:'#panel [data-act="pull"][data-n="10"]',w:()=>s.tf&&!G,duro:1},
  {t:()=>'¡Te salió '+nhName()+'! Es más fuerte que tus héroes de inicio. Vamos a ponerlo en tu equipo: abre Escuadrón.',at:'nav [data-tab="sq"]',w:()=>sheetOpen()&&tab==='sq',skip:()=>!s.tut.nh},
  {t:()=>'Toca a '+nhName()+' para abrir su ficha.',at:()=>`#panel [data-act="hero"][data-id="${s.tut.nh}"]`,w:()=>modal.classList.contains('show'),skip:()=>!s.tut.nh},
  {t:()=>'Toca Al equipo. '+nhName()+' entra en lugar de tu héroe más débil.',at:'#mbox .acts [data-m="team"]',md:1,w:()=>s.team.includes(s.tut.nh),skip:()=>!s.tut.nh},
@@ -8710,7 +8726,7 @@ function tutReplay(){s.tut.s=0;s.tut.d=0;s.tut.rp=1;s.tut.mu=1;s.tut.v=6;tutTxt=
 function tutSkipAsk(){showModal(`<h2>¿Saltar la guía?</h2><p>${s.tut.rp?'Terminas el repaso.':'Te doy los regalos que faltaban. Lo que no se ha abierto se sigue abriendo al avanzar etapas.'} La puedes repetir en Ajustes.</p>`,[['Seguir la guía','close'],['Saltar','tskip']],{tskip:tutSkip})}
 function tutSkip(){if(s.tut.d)return;let tx=[];if(!s.tut.rp)for(let i=s.tut.s;i<TUT.length;i++){const st=TUT[i];if(st.g)tx.push(grant(st.g).replace(/<[^>]+>/g,''))}
   s.tut.d=1;s.tut.rp=0;s.tut.mu=0;for(const q of LEC)if(q.n<=s.stage)s.tut.tp[q.k]=1;tutEl.className='';tutBlock=false;tutUnZ();save();hud();setTab(tab);toast(tx.length?'Guía saltada. Regalos: '+tx.join(', '):'Guía saltada')}
-let tutOff=0,tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0,tutTip=null,tutD0=0;
+let tutSn=0,tutSs=-1,tutSc=0,tutOff=0,tutPrev=null,tutTV=0,tutV=0,tutEl=null,tutTo=null,tutNext=false,tutBlock=false,tutTxt='',tutN=0,tutWait=0,tutTip=null,tutD0=0;
 function tutGo(){const st=TUT[s.tut.s],rp=s.tut.rp;if(st&&st.do&&!rp)st.do();if(st&&st.g&&!rp){const tx=grant(st.g);toast('Regalo de Pip: '+tx.replace(/<[^>]+>/g,''))}
   s.tut.s++;tutN=0;tutTxt='';tutWait=0;tutD0=0;const n=TUT[s.tut.s];if(n&&n.v)tutV=n.v();
   if(!n||(st&&st.end)){s.tut.d=1;lecT=Date.now();for(const q of LEC)if(q.g)s.tut.tp[q.k]=1;s.eqNews=2;s.tut.mu=0;tutEl.className='';tutBlock=false;tutUnZ();toast(rp?'Repaso terminado':'¡Guía terminada!');s.tut.rp=0}save();hud()}
@@ -8730,6 +8746,9 @@ function tutTick(){if(!tutEl)return;unlUI();/* con una escena de historia encima
   if(show&&typeof at==='string'&&(at.startsWith('nav ')||at.startsWith('#lobby'))&&!LOB.on&&!st.look){if(sheetOpen()){at='#scrBack';txt+=' Primero regresa al inicio.'}else if(mode==='farm'&&fighting){at='#home';txt+=' Primero toca Casa para volver al inicio.'}}
   if(st.h&&!st.q&&!busy&&mode==='farm'&&!fighting&&!PRP.on){if(sheetOpen()){if(s.bossFail&&tab==='sq'&&document.querySelector('#panel .hcd.on .pbtn')){show=true;tip=true;at='#panel .hcd.on .pbtn';txt='Toca el retrato de un héroe para abrir su ficha y subirlo de nivel. Luego regresa y toca ¡BATALLA!'}else show=false}
     else{show=true;tip=true;at='#fgo';txt=s.bossFail?'Te ganó el jefe. Sube de nivel a tus héroes en Escuadrón y luego toca ¡BATALLA!':'Toca ¡BATALLA! para seguir.'}}
+  /* se hizo a un lado porque el jugador tocó otra cosa: vuelve al rato o al cambiar de paso */
+  if(tutSs!==s.tut.s){tutSs=s.tut.s;tutSn=0;tutSc=0}
+  if(st!==tutTip&&!st.duro&&Date.now()<tutSn)show=false;
   if(!show){tutEl.className='';tutUnZ();return}
   let el=at?document.querySelector(at):null;if(el){const r=el.getBoundingClientRect();if(!r.width||!r.height)el=null}
   const miss=!!(at&&!el);if(miss&&!st.h)at=null;
@@ -8752,6 +8771,15 @@ function tutUnZ(){if(tutPrev&&tutPrev.classList)tutPrev.classList.remove('tutZ')
 document.body.insertAdjacentHTML('beforeend',`<div id="tut"><div class="tring"></div><div class="thand"></div><div class="tbx"><button id="tutSk">Saltar guía ⏭</button><div class="tpf">${face(ROSTER.find(r=>r.id==='pip'))}</div><div class="ttx"><b>Pip</b><p></p><small class="tnx">Toca para seguir</small></div></div></div>`);
 tutEl=$('#tut');$('#tutSk').onclick=()=>{if(tutLec)lecEnd();else if(!s.tut.d)tutSkipAsk()};
 document.addEventListener('click',e=>{if(STOX||e.target&&e.target.closest&&e.target.closest('#tutSk'))return;if(e.target&&e.target.dataset&&e.target.dataset.sys)return;if(!tutBlock&&!tutTo&&fighting&&tutEl.classList.contains('tip')){if(tutN<tutTxt.length)tutN=tutTxt.length;else tutOff=999;return}if(!tutBlock||!tutEl.classList.contains('on'))return;const st=tutTip||TUT[s.tut.s];
+  /* tocar otro botón del juego siempre funciona: la guía se hace a un lado (menos en la primera tirada) */
+  {const q=e.target&&e.target.closest?e.target:null,en=q&&tutTo&&tutTo.contains(q),caja=q&&q.closest('#tut .tbx');
+    if(q&&!en&&!caja&&!(st&&st.duro)){const b=q.closest('button,a,input,select,textarea,[role="button"],[data-act],[data-nu],[data-m],[data-go],[data-tb]')||fighting&&q.closest('#field');
+      if(b&&!b.disabled&&!b.closest('#tut')){if(tutLec){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now()}else if(st&&!st.w)setTimeout(()=>{if(st===tutTip)tutTipEnd();else if(TUT[s.tut.s]===st)tutGo()},0);else{tutSc++;tutSn=Date.now()+Math.min(60000,6000*tutSc)}
+        tutBlock=false;tutEl.className='';tutUnZ();return}}
+    /* tocar a Pip cuando ya terminó de hablar lo quita un rato */
+    if(caja&&st&&st.w&&!st.duro&&st!==tutTip&&!tutNext&&tutN>=tutTxt.length){e.stopPropagation();e.preventDefault();tutSc++;tutSn=Date.now()+Math.min(60000,8000*tutSc);tutBlock=false;tutEl.className='';tutUnZ();return}
+    /* x2 y AUTO: el toque sí los prende */
+    if(en&&st&&st.look&&!st.lk&&/^(tSpd|tAuto)$/.test(tutTo.id)){setTimeout(tutGo,0);return}}
   /* lecciones que te llevan a otra pantalla: solo al tocar lo señalado o a Pip. ¡BATALLA! siempre entra a pelear y la lección queda para después */
   if(tutLec&&tutTip&&tutTip.go&&e.target&&e.target.closest){if(e.target.closest('#fgo')){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutBlock=false;tutEl.className='';tutUnZ();return}
     if(!e.target.closest('#tut .tbx')&&!(tutTo&&tutTo.contains(e.target))){e.stopPropagation();e.preventDefault();return}}
@@ -9437,7 +9465,7 @@ const NUH={};const heroTop=()=>66;
 /* abajo a la derecha: ronda y a quién le toca */
 const nuBr=document.createElement('div');nuBr.id='nubr';nuBr.hidden=true;$('#skills').after(nuBr);let nuBk='';
 function nuBat(){const T=tbOn(),on=!LOB.on&&!sheetOpen()&&(T||mode!=='farm'&&mode!=='lab')&&!(typeof ALB!=='undefined'&&ALB.on);if(nuBr.hidden===on)nuBr.hidden=!on;if(!on)return;
-  if(T){const R=TB.R&&!hold?`Ronda ${Math.min(TB.rnd,TB.R)} de ${TB.R}`:'',h=TB.cur&&TB.ph!=='wait'?(tbIsH(TB.cur)?TB.cur:'e'):'',tx=hold?'Toca ¡BATALLA!':!h?'Prepárate':h==='e'?'Turno enemigo':'Le toca a '+RD[h].n,k=R+tx+h;if(k!==nuBk){nuBk=k;nuBr.className='';nuBr.innerHTML=`<b>${R}</b><span class="${h==='e'?'en':''}">${tx}</span>`}}
+  if(T){const R=TB.R&&!hold?`Ronda ${Math.min(TB.rnd,TB.R)} de ${TB.R}`:'',h=TB.cur&&TB.ph!=='wait'?(tbIsH(TB.cur)?TB.cur:'e'):'',tx=hold?'Toca ¡BATALLA!':!h?(dgCarga()?'Llega el jefe…':'Prepárate'):h==='e'?'Turno enemigo':'Le toca a '+RD[h].n,k=R+tx+h;if(k!==nuBk){nuBk=k;nuBr.className='';nuBr.innerHTML=`<b>${R}</b><span class="${h==='e'?'en':''}">${tx}</span>`}}
   else{const k='rt'+Math.ceil(timer)+!!hold;if(k!==nuBk){nuBk=k;nuBr.className='rt';nuBr.innerHTML=`<b>${Math.max(0,Math.ceil(timer))} s</b><span>${hold?'Toca ¡BATALLA!':'Toca sus retratos'}</span>`}}
   skillsEl.querySelectorAll('.skw').forEach((w,i)=>{const id=s.team[i];if(!id)return;const e=w.querySelector('.eye'),u=T?(HU(id)?Math.min(1,(TB.uc[id]||0)/TBU):0):1-Math.min(1,(cds[id]||0)/RD[id].cd),al=!T||hhAlive(id),fu=T?u>=1&&al:!!(e&&e.classList.contains('on')),li=T&&fu&&TB.cur===id&&TB.ph==='hero'&&!s.auto,q=(u*100).toFixed(0)+(al?'':'x')+(T&&TB.cur===id?'c':'')+(fu?'f':'')+(li?'l':'')+(T?'t':'');if(w.dataset.q===q)return;w.dataset.q=q;w.style.setProperty('--u',(u*100).toFixed(0)+'%');w.classList.toggle('full',fu);w.classList.toggle('lista',li);w.classList.toggle('esp',T&&fu&&!li);w.classList.toggle('dead',!al);w.classList.toggle('cur',T&&TB.cur===id)})}
 
@@ -9500,7 +9528,7 @@ NUA.rcv=d=>{const k=+d.d;if(k){SFX.play('tap');nuCar(k)}};
 function nuPos(){if(!document.querySelector('#panel .ncv'))return;if(performance.now()-NUR.t>7000)nuCar(1)}
 LAY.rec=()=>{let v=s.tut.d?(recV||'n'):'n';if(!['n','l'].includes(v))v='n';const L=v==='l',G=L?PITYL:100,n=L?(s.pityL||0):(s.pityN||0),HL=nuPosL(v),m=HL.length;
   if(NUR.md!==v||!HL.includes(NUR.id)){NUR.md=v;NUR.i=L?0:Math.floor(Math.random()*HL.length);NUR.id=HL[NUR.i];NUR.t=performance.now()}
-  const bo=k=>{const h=pbtn(L?1:0,k),at=(h.match(/^<button class="[^"]*"([^>]*)>/)||[])[1]||'',c=(h.match(/<small>([\s\S]*?)<\/small>/)||[])[1]||'';return `<button class="nbo${k===10?' y':''}"${at}><b>${k===1?'1 ticket':'10 tickets'}</b><small>${k===1?'1 heroína':'SR o mejor segura'}</small><em>${c}</em></button>`};
+  const bo=k=>{const h=pbtn(L?1:0,k),at=(h.match(/^<button class="[^"]*"([^>]*)>/)||[])[1]||'',c=(h.match(/<small>([\s\S]*?)<\/small>/)||[])[1]||'';return `<button class="nbo${k===10?' y':''}"${at}><b>${!L&&s.tix.n<k?(k===1?'1 tirada':'10 tiradas'):k===1?'1 ticket':'10 tickets'}</b><small>${k===1?'1 heroína':'SR o mejor segura'}</small><em>${c}</em></button>`};
   NUR.i=HL.indexOf(NUR.id);const at=o=>HL[(NUR.i+o+m)%m];[0,1,-1].forEach(o=>warmHero(at(o)));setTimeout(nuCarV,0);
   return `<div class="nu n-rec${L?' lim':''}">${ncur(nGm(),[tkIco('n'),fmt(s.tix.n)],[tkIco('p'),fmt(s.tix.p)])}<div class="ncv" data-md="${v}">${[-1,1,0].map(o=>nuCvC(at(o),o)).join('')}<button class="ncva l" data-nu="rcv" data-d="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="#17110a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ncva r" data-nu="rcv" data-d="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9.5 5l7 7-7 7" fill="none" stroke="#17110a" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ncvn">${nuCvN(NUR.id)}</div></div>
   <div class="nrs"><p class="nrg">${L?'Limited':'UR'} segura en ${G-n}<span>${NUR.i+1} de ${m}</span></p><div class="ncvb"><i style="width:${(n/G*100).toFixed(1)}%"></i></div><div class="nbos">${bo(1)}${bo(10)}</div>
