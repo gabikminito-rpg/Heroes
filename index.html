@@ -3882,7 +3882,7 @@ const TIT=[{id:'novata',n:'Novata',d:'Desde el inicio',b:{},ok:()=>true},
 /* ===== volver cada día: guía del novato, historia por capítulos, feria con rueda, títulos de héroe ===== */
 const stN=n=>`${Math.ceil(n/10)}-${(n-1)%10+1}`;
 const gv=k=>k==='stage'?s.stage:k==='tower'?s.tower-1:s.st[k]||0;
-const TKN={kills:g=>`Derrota ${fmt(g)} enemigos`,bosses:g=>`Vence ${g} ${g>1?'jefes':'jefe'}`,pulls:g=>`Recluta ${g} ${g>1?'veces':'vez'}`,ups:g=>`Sube ${g} niveles`,duns:g=>unlOk('mazmorra')?`Juega ${g} ${g>1?'mazmorras':'mazmorra'}`:`Gana ${g} ${g>1?'etapas':'etapa'}`,stage:g=>`Llega a la etapa ${stN(g)}`,tower:g=>`Supera el piso ${g} de la torre`};
+const TKN={kills:g=>`Derrota ${fmt(g)} enemigos en cualquier modo`,bosses:g=>`Vence ${g} ${g>1?'jefes':'jefe'}`,pulls:g=>`Recluta ${g} ${g>1?'veces':'vez'}`,ups:g=>`Sube ${g} niveles a tus heroínas, entre todas`,duns:g=>unlOk('mazmorra')?`Juega ${g} ${g>1?'mazmorras':'mazmorra'}`:`Gana ${g} ${g>1?'etapas':'etapa'}`,stage:g=>`Llega a la etapa ${stN(g)}`,tower:g=>`Supera el piso ${g} de la torre`};
 const tkTxt=([k,g])=>TKN[k](g),tkOk=([k,g])=>gv(k)>=g,tkV=([k,g])=>Math.min(gv(k),g);
 const tkVal=([k,g])=>k==='stage'?`${stN(Math.min(s.stage,g))} / ${stN(g)}`:`${fmt(tkV([k,g]))}/${fmt(g)}`;
 const rTxt=o=>{const t=[];if(o.gm)t.push(o.gm+' gemas');if(o.goldK)t.push('oro x'+o.goldK);if(o.co)t.push(o.co+' núcleos');if(o.sc)t.push(o.sc+' piezas');if(o.tk)t.push(o.tk+' boletos');if(o.es)t.push(o.es+' esencia');if(o.tn)t.push(o.tn+' ticket'+(o.tn>1?'s':''));if(o.tp)t.push(o.tp+' dorado'+(o.tp>1?'s':''));if(o.it!=null)t.push('equipo '+RAR[o.it].n+'+');if(o.tit)t.push('título '+(TIT.find(x=>x.id===o.tit)||{}).n);return t.join(' + ')};
@@ -3909,13 +3909,13 @@ function guideHtml(){const D=nvDay(),sel=Math.min(+(subT.nv||D),7),pct=nvPct();
     return `<div class="row rw ${got?'off':''}"><div class="t"><b>${tkTxt(q)}</b><div class="pbar"><i style="width:${tkV(q)/q[1]*100}%"></i></div><span>${tkVal(q)} · ${rTxt(NVR[j])}</span></div><button class="btn gm" data-act="nvt" data-d="${sel}" data-j="${j}" ${ok&&!got?'':'disabled'}>${got?'Listo':'Reclamar'}</button></div>`}).join('');
   const nb=NVB.find((b,i)=>!s.nv.bx.includes(i));
   return bar+days+rows+`<p class="note">Cada día real se abre uno nuevo. Cada tarea suma ${(100/28).toFixed(1)}%.${nb?` Siguiente cofre (${nb.p}%): ${rTxt(nb.r)}.`:' Guía completa.'}</p>`}
-/* historia por capítulos */
+/* historia por capítulos. Una pelea trae unos 3 enemigos: 700 son como 220 peleas en total */
 const CH=[{n:'Primera noche',t:[['kills',100],['ups',10],['pulls',5],['stage',3]],r:{gm:300,it:1,tn:3}},
  {n:'La niebla del puerto',t:[['bosses',3],['stage',8],['duns',2],['ups',30]],r:{gm:400,co:15,tn:3}},
- {n:'La torre maldita',t:[['tower',3],['kills',1000],['pulls',15],['bosses',8]],r:{gm:500,it:2,tit:'guardiana',tn:3,tp:1}},
+ {n:'La torre maldita',t:[['tower',3],['kills',250],['pulls',15],['bosses',8]],r:{gm:500,it:2,tit:'guardiana',tn:3,tp:1}},
  {n:'Escarcha sin fin',t:[['stage',18],['duns',8],['ups',120],['tower',8]],r:{gm:600,co:30,tn:3}},
- {n:'Torres de cristal',t:[['kills',5000],['bosses',25],['pulls',40],['stage',28]],r:{gm:800,it:3,tn:3}},
- {n:'El eclipse',t:[['stage',40],['tower',15],['duns',20],['kills',15000]],r:{gm:1500,it:4,tit:'leyenda',tn:5,tp:2}}];
+ {n:'Torres de cristal',t:[['kills',400],['bosses',25],['pulls',40],['stage',28]],r:{gm:800,it:3,tn:3}},
+ {n:'El eclipse',t:[['stage',40],['tower',15],['duns',20],['kills',700]],r:{gm:1500,it:4,tit:'leyenda',tn:5,tp:2}}];
 const chCan=j=>s.ch.i<CH.length&&!s.ch.c.includes(j)&&tkOk(CH[s.ch.i].t[j]);
 const chDot=()=>s.ch.i<CH.length&&(CH[s.ch.i].t.some((_,j)=>chCan(j))||s.ch.c.length>=4);
 
