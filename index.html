@@ -4704,12 +4704,12 @@ function mpFoe(n){const c=Math.ceil(n/10);if(DGST[n]){const D=DGS[DGST[n]],M=D.M
   const cd=c>6&&chD(c),k=cd?cd.m:c===1?CHK[(n-1)%3]:c===2?'monitor':c===3?'espejo':c===4?'pan':c===5?'taladro':c===6?(n%2?'pan':'taladro'):'refri';const M=SLM[k]&&SLM[k].i;return M?{src:'a/sl_'+k+'_i'+((SLV[k]||{}).i||'')+'.webp',m:M}:null}
 /* v-cap: la Campaña (Fácil) abre 3 capítulos por día. Los que no se juegan se guardan, hasta 6 por delante. Normal, Difícil, repetir etapas y los demás modos no tienen tope.
    s.cpd = {d: último día contado, g: hasta qué capítulo está abierto, b: etapa desde donde los enemigos empiezan a crecer más (600, o la que ya llevaba quien venía de antes)} */
-const CPD={n:3,g:6,k:1.045};
+const CPD={n:3,g:6,k:1.06};
 const cpDia=t=>{const a=String(t).split('-');return Math.round(Date.UTC(+a[0],a[1]-1,+a[2])/864e5)},cpSt=()=>s.dfz?s.dfz.h:RPL?RPL.st:s.stage;
 function cpG(){const t=today(),n=cpSt(),c=Math.ceil(n/10);let P=s.cpd;if(!P||!(P.g>0))P=s.cpd={d:t,g:c+CPD.n,b:Math.max(600,n)};
   if(P.d!==t){const q=cpDia(t)-cpDia(P.d);if(q>0){P.g=Math.max(P.g,Math.min(P.g+CPD.n*q,c+CPD.g));P.d=t}else if(!(q<=0))P.d=t}return P.g}
 const cpCerr=()=>!!s.tut.d&&!RPL&&!s.dfz&&!(s.dif&&difOk(s.dif)&&!difDone(s.dif))&&s.stage>cpG()*10;
-/* del capítulo 61 en adelante cada capítulo trae 4.5% más de vida que el anterior: si no, la Campaña se volvía un paseo */
+/* del capítulo 61 en adelante cada capítulo trae 6% más de vida que el anterior: si no, la Campaña se volvía un paseo */
 const cpMas=()=>DFV||s.stage<=600?1:CPD.k**Math.max(0,(s.stage-(s.cpd&&s.cpd.b||600))/10);
 function cpAviso(){const c=Math.ceil(s.stage/10),m=unlOk('modes');SFX.play('tap');
   showModal(`<div class="nlst cpv"><h2>El capítulo ${c} se abre mañana</h2><p class="nld">Terminaste los capítulos de hoy. Cada día se abren ${CPD.n} más, y si un día no juegas se guardan.</p>${mnBox()}</div>`,m?[['Volver','close'],['Ver los modos','cpm']]:[['Volver','close']],{cpm:()=>{sheet.classList.add('open');setTab('modes')}})}
@@ -9181,7 +9181,7 @@ let TWA=null,TWS=null,TWX=0;
 const twOn=k=>!!TWA&&mode==='tower'&&TWA.k===k;
 const twVida=f=>{const r=twRule(f);return twHP(f)*TWK[twPos(f)-1]*(r?r.h:1)};
 /* v-rec: la Torre y el Hardcore pedían de menos (se perdía hasta con 1.8 veces lo recomendado). Piden más y se corrigen con las peleas de cada quien, igual que la Campaña */
-const rmS=k=>{const M=s.rqm||(s.rqm={});return M[k]||(M[k]={v:0,st:0,nd:0})},rmB=(k,l)=>k==='h'?twLg(TWPW,HCF[l-1][2]*1.15)*1.2:twLg(TWPW,twHP(l)*TWK[twPos(l)-1])*1.45,
+const rmS=k=>{const M=s.rqm||(s.rqm={});return M[k]||(M[k]={v:0,st:0,nd:0})},rmB=(k,l)=>k==='h'?twLg(TWPW,HCF[Math.min(HCF.length,l)-1][2]*1.15)*1.2:twLg(TWPW,twHP(l)*TWK[twPos(l)-1])*1.45,
  rmR=(k,l)=>{const R=rmS(k);return Math.max(1,Math.round(R.st===l?R.nd:rmB(k,l)*Math.exp(R.v)))};
 function rmFin(k,l,win,f){try{const P=pwr(),R=rmS(k),b=rmB(k,l),lj=!win&&f>4,nd=lj?Math.max(P*f,b*Math.exp(R.v)):P*f,v=Math.max(-.8,Math.min(1.2,Math.log(nd/b)));
   if(win){if(R.st===l)R.st=0;if(v<R.v)R.v+=.3*(v-R.v)}else{R.nd=Math.max(P*1.06,nd*1.05);R.st=l;R.v+=.5*(v-R.v)}}catch(e){}}
@@ -11718,7 +11718,7 @@ function parUI(){const al=foes.filter(e=>!e.dead),R=AP.run,dos=PAR.c&&PAR.t,k=[P
   mnc.innerHTML=r==='w'?`<div class="mkt"><b>¡Ganaste la ${stLabelOf(o.cs)}! ${[0,1,2].map(i=>`<span class="${i<o.st?'':'no'}">${ux('p-rec',17)}</span>`).join('')}</b><small>+${fmt(o.gd)} oro, +${fmt(o.gm)} gemas y ${o.chap?'8 tickets':'1 ticket'}</small></div>${x}`:r==='l'?`<div class="mkt"><b>Perdiste en la ${stLabelOf(o&&o.cs||s.stage)}</b><small>${apSum()||`Tu poder ${fmt(pwr())}. Pide ${fmt(recPow())}`}</small></div>${x}`:PAR.cur==='c'?pel((dos?'Campaña ':'Peleando la ')+stLabelOf(VIC&&o?o.cs:s.stage),n,b):esp('Campaña '+stLabelOf(s.stage),n,PAR.ver==='c',b)}
  if(PAR.t){const r=PAR.t.r,hc=PAR.t.hc,N=(hc?'Hardcore '+hc:'Piso '+s.tower),n=TWAP.n?` · ${TWAP.n} ${TWAP.n===1?'subido':'subidos'}`:'',b=PAR.c?ver:sw+ver;mnt.className='mnk '+(r==='p'?'w':r);
   mnt.innerHTML=r==='p'?`<div class="mkt"><b>¡Piso ${s.tower-1}!</b><small>Elige a tu heroína para seguir subiendo</small></div><button class="mnx" data-a="sig">Elegir</button>`:r==='w'?`<div class="mkt"><b>¡Piso ${hc?hc-1:s.tower-1} superado!</b><small>${apwSum()||'Tus premios ya están guardados'}</small></div><button class="mnx" data-a="sig">Siguiente</button>${x}`:r==='l'?`<div class="mkt"><b>La Torre te ganó: ${N}</b><small>${PAR.t.su||'Sube de nivel o prueba con otro equipo'}</small></div><button class="mnx" data-a="sig">Otra vez</button>${x}`:PAR.cur==='t'?pel('Torre · '+N,n,b):esp('Torre · '+N,n,PAR.ver==='t',b)}
- const q=PAR.c;mnv.className=q&&q.r||'';mnv.innerHTML=!q?`Campaña<small>Sumar la ${stLabelOf(s.stage)}</small>`:q.r==='w'?(apFin()?'Listo':'Siguiente')+`<small>Etapa ${stLabelOf(s.stage)}</small>`:q.r==='l'?`Reintentar<small>Etapa ${stLabelOf(s.stage)}</small>`:'Ver pelea<small>Toca para regresar</small>'}
+ const q=PAR.c;mnv.className=q&&q.r||'';mnv.innerHTML=!q?`Campaña<small>Sumar la ${stLabelOf(s.stage)}</small>`:q.r==='w'?(apFin()?'Listo':'Siguiente')+`<small>${cpCerr()?`Capítulo ${Math.ceil(s.stage/10)}: mañana`:'Etapa '+stLabelOf(s.stage)}</small>`:q.r==='l'?`Reintentar<small>Etapa ${stLabelOf(s.stage)}</small>`:'Ver pelea<small>Toca para regresar</small>'}
 /* Torre (normal y Hardcore): al ganar sigue solo con el piso que viene; se detiene al perder, al elegir heroina o si lo apagas */
 const TWAP={t:0,on:0,n:0,g:0,m:0};
 const apwSum=()=>TWAP.n>1?`Subieron ${TWAP.n} pisos: +${fmt(TWAP.g)} oro y +${fmt(TWAP.m)} gemas`:'',apwNota=()=>{const t=apwSum(),b=t&&mbox.querySelector('.rsw .obg');if(b)b.insertAdjacentHTML('beforebegin',`<p class="apnt">${t}</p>`)};
@@ -13532,7 +13532,7 @@ const c0=vsCards;vsCards=function(){c0.apply(this,arguments);const v=VSW;if(!v)r
 document.head.insertAdjacentHTML('beforeend','<style>canvas.sxi{image-rendering:pixelated;border-radius:50%}.nsk i canvas.sxi{width:100%!important;height:100%!important}</style>');
 /* fin amiguitos.js */
 /* versión a la vista junto a Ajustes, para saber si ya cargó la última. Subir el número en cada publicación */
-const VJUE='V5';{const b=document.querySelector('nav [data-tab=menu]');if(b){const e=document.createElement('i');e.className='vjue';e.textContent=VJUE;b.appendChild(e)}}
+const VJUE='V6';{const b=document.querySelector('nav [data-tab=menu]');if(b){const e=document.createElement('i');e.className='vjue';e.textContent=VJUE;b.appendChild(e)}}
 }
 </script>
 </body>
