@@ -11603,6 +11603,14 @@ function clPaq(){if(!clOn()||pkLeft(CLPK)<=0)return;if(!PKPAY)return clPronto('P
 function clCompra(){if(!clOn()||!skPg('claude','navi')||!ssTu())return;if(!PKPAY)return clPronto('Skin de Claude navideña','Esta skin costará US$4.99 y trae el título Capitana Noel.');
  obtQ=[];skPon('claude','navi');grant({tit:'navclaude'});buildSkills();save();setTab(tab);obtWin('Claude navideña','')}
 NUA.ssnv=()=>clOfer();
+/* enlace de prueba del dueno: #prueba=codigo. Aqui solo vive la huella (SHA-256) del codigo, no el codigo. Da a Claude y su skin, nada mas */
+const CLPR='c1cf9f7a6095968643640fe17030bb0a849a20cd8910a4b8a961c67223217d6f';
+async function clPrueba(){const m=/^#prueba=([\w-]{16,})$/.exec(location.hash);if(!m||!window.crypto||!crypto.subtle)return;history.replaceState(null,'',location.pathname+location.search);
+ const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m[1])))].map(x=>x.toString(16).padStart(2,'0')).join('');if(h!==CLPR)return toast('Ese enlace no sirve');
+ if(CLX)return toast('Termina la prueba y abre el enlace otra vez');
+ if(!s.own.claude){if(!ssHas())s.ssnP=1;s.own.claude={l:1,c:0,p:0}}if(!(s.sknP||[]).includes('claude_navi'))(s.sknP=s.sknP||[]).push('claude_navi');(s.skn=s.skn||{}).claude='navi';skinApply('claude');buildSkills();save();
+ let n=0;const F=()=>{if(bootOn&&n++<60)return setTimeout(F,500);toast('Listo: ya tienes a Claude y su skin navideña')};F()}
+clPrueba();addEventListener('hashchange',clPrueba);
 /* noche nevada de la tarjeta: fondo fijo, luces que prenden y nieve que cae */
 function clOfDib(){const c=document.getElementById('cncv');if(!c)return;const W=120,H=157,y=96,g=c.getContext('2d'),f=document.createElement('canvas');f.width=W;f.height=H;const b=f.getContext('2d'),PI=['#2c8a5a','#1c6646','#124a38','#0c2a30'],nie=(Y,q,a,k)=>{for(let x=0;x<W;x++)vR(b,x,Y+Math.round(a*Math.sin(x*k+Y)),1,H,q)};
  vGrad(b,0,y,W,['#111a4e','#24357e','#4a5fb4','#8d9be0','#e8b8d8']);for(let i=0;i<34;i++){const x=vRnd(i+3)*W,Y=vRnd(i+31)*y*.7;vR(b,x,Y,1,1,i%3?'#cdd6ff':'#fff');if(i%8===0){vR(b,x-1,Y,3,1,'#fff');vR(b,x,Y-1,1,3,'#fff')}}
