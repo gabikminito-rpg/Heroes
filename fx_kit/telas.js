@@ -1,13 +1,14 @@
 /* ===== SASTRERIA Y TELAS (fx_kit/telas.js) =====
    Las 27 skins de animalitos se cosen con telas (s.tela). Hoja a/sas_animales.webp: 9 columnas de 200x252, en el orden de TELO.
-   Telas: cofres diarios de 60 y 100 (4 y 6), cofre semanal de 100 (30), Titanes (1), jefe de capitulo (10), jefe enfurecido (10). */
+   Telas: cofres diarios de 60 y 80 (4 y 6), cofre semanal de 60 (30), Titanes (1), jefe de capitulo (10), jefe enfurecido (10). */
 const TELP={R:60,SR:80,SSR:100,UR:150,LR:220,LIM:300},TELO=['pip','nori','kiko','yuzu','tama','mika','sora','rin','thordis','zenobia','cipria','apolonia','adama','susanoa','centella','atena','lubu','kagura','lienza','rider','astra','ovillo','brigid','mary','brisa','garra','lana'];
 const TELG={dia:[4,6],sem:30,tit:1,cap:10,enf:10},TELZ=[[9,{tn:5},'5 tickets'],[18,{tp:3},'3 tickets dorados'],[27,{tp:10,tit:'animalitos'},'10 dorados y título']];
 const telC=h=>TELP[RD[h].r]||150,telT=h=>!espLk(h,'animal'),telN=()=>TELO.filter(telT).length,telMas=n=>{s.tela=(s.tela||0)+n;return n};
 const telU=(()=>{const P=['...kkkkkkkk...','..kppppppppk..','.kpppwpppwppk.','kwwkppppppppkk','kwkwkpwpppwpdk','kwkwkppppppddk','kwwkpppwpppddk','.kkppppppppddk','.kdpwpppwpddk.','.kddddddddddk.','..kkkkkkkkkk..'],C={k:'#17110a',p:'#ff7ab0',w:'#ffe3ee',d:'#d84a88'},c=document.createElement('canvas');c.width=14*4;c.height=11*4;const g=c.getContext('2d');P.forEach((r,y)=>[...r].forEach((q,x)=>{if(C[q]){g.fillStyle=C[q];g.fillRect(x*4,y*4,4,4)}}));return c.toDataURL()})();
 const telI=w=>`<img class="teli" src="${telU}" alt="telas" style="width:${w}px;height:${Math.round(w*11/14)}px">`,telOb=n=>obC(telI(32),'+'+n+' telas','',n);
 TIT.push({id:'animalitos',n:'Reina de los animalitos',d:'Cose los 27 trajes de animalito en la Sastrería',b:{gold:.1},ok:()=>(s.tits||[]).includes('animalitos')});TCOL.animalitos='#ff9ac4';
-DCH[2].r.tela=TELG.dia[0];DCH[4].r.tela=TELG.dia[1];WCH[4].r.tela=TELG.sem;
+/* no en los de 100: sin anuncio el dia llega a 85 y la semana a 75 */
+DCH[2].r.tela=TELG.dia[0];DCH[3].r.tela=TELG.dia[1];WCH[2].r.tela=TELG.sem;
 {const g0=grant;grant=function(o){const t=g0(o);if(!o.tela)return t;telMas(o.tela);obPush(telI(32),'+'+o.tela+' telas');return(t?t+', ':'')+o.tela+' telas'}}
 /* quien ya jugaba recibe 10 telas por capitulo terminado, en el Correo */
 if(!s.telM){s.telM=1;const c=Math.min(60,Math.floor(((s.dfz?s.dfz.h:s.stage)-1)/10));if(c>0)s.telR=c*TELG.cap}
@@ -40,7 +41,7 @@ function sasPinta(c,dt){const dp=Math.min(3,devicePixelRatio||1),W=c.clientWidth
   const S=SAS;S.z=Math.max(0,S.z-dt*1.6);const b=S.z>0?Math.sin(S.z*18)*S.z*.12:0,z=H>=250?1:.85;g.save();g.translate(x,y);g.scale(1-b,1+b);vsSpr(g,vsAnim(S.o),0,2,z);g.restore();
   for(const p of S.pt){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;g.fillStyle=p.c;g.fillRect(Math.round(x+p.x),Math.round(y+p.y),6,6)}S.pt=S.pt.filter(p=>p.t>0)}
 /* ---- como ganar telas ---- */
-function telasInfo(back){SAS=null;const L=[['Cofres del día','Con 60 y 100 de actividad',`+${TELG.dia[0]} y +${TELG.dia[1]}`,s.day===today()&&s.dqb.includes(4)?'Listo hoy':'cada día','#ff9ab0'],['Cofre semanal','Con 100 de actividad en la semana','+'+TELG.sem,s.wqb.includes(4)?'Lista':'por semana','#ffd23f'],['Titanes','Ganas hasta 3 por día','+'+TELG.tit,'por victoria','#b48af0'],['Jefe de capítulo','La primera vez que le ganas en Fácil','+'+TELG.cap,'por capítulo','#ff9a4a'],['Jefe enfurecido','La primera vez que le ganas','+'+TELG.enf,'por capítulo','#e8604e']];
+function telasInfo(back){SAS=null;const L=[['Cofres del día','Con 60 y 80 de actividad',`+${TELG.dia[0]} y +${TELG.dia[1]}`,s.day===today()&&s.dqb.includes(3)?'Listo hoy':'cada día','#ff9ab0'],['Cofre semanal','Con 60 de actividad en la semana','+'+TELG.sem,s.wqb.includes(2)?'Listo':'por semana','#ffd23f'],['Titanes','Ganas hasta 3 por día','+'+TELG.tit,'por victoria','#b48af0'],['Jefe de capítulo','La primera vez que le ganas en Fácil','+'+TELG.cap,'por capítulo','#ff9a4a'],['Jefe enfurecido','La primera vez que le ganas','+'+TELG.enf,'por capítulo','#e8604e']];
   showModal(`<div class="nu1 nesp nsas tel">${sasCab('Ganar telas','vol')}<div class="tei">${sasF('ovillo',1)}<b>Junta telas y viste a tus heroínas</b></div><div class="tel2">${L.map(m=>`<div><i style="background:${m[4]}">${telI(38)}</i><span><b>${m[0]}</b>${m[1]}</span><em><b>${m[2]}</b>${m[3]}</em></div>`).join('')}</div><button class="sac big" data-m="mis">Ir a misiones</button></div>`,[],{vol:()=>sastreria(SASH,back),mas:()=>{},mis:()=>{if(mode!=='farm'||fighting){toast('Termina la pelea actual primero');return}sheet.classList.add('open');setTab('m_quest')},_keep:['mas']});mbox.dataset.bg='esp';mbox.scrollTop=0}
 NUA.sas=()=>sastreria();
 {const o=LAY.m_shop;LAY.m_shop=()=>o().replace('>Paquetes</button>','>Paquetes</button><button data-nu="sas">'+telI(20)+' Sastrería</button>')}
