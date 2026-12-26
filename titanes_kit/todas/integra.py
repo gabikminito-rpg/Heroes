@@ -8,7 +8,7 @@ A='/* ===== TITANES72'; Z='/* fin titanes72 */\n'
 if A in s: s=s[:s.index(A)]+s[s.index(Z)+len(Z):]
 def e(a,b,n=1,op=0):
     global s
-    if b in s and a not in s: return
+    if b in s: return
     if op and a not in s: print('no estaba:',a[:60]); return
     assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
 e("const ttU=k=>{const i=TTK.indexOf(k);return i<3?","const ttU=k=>{const i=TTK.indexOf(k);return UNL['tt_'+k]?'tt_'+k:i<3?")

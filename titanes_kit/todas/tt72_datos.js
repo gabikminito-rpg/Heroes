@@ -174,7 +174,7 @@ tomo:{c:'#c09aff',c2:'#4a1e7a',p:['#fffbe8','#e0c8a0','#9a5ae0','#2a0e46'],sub:'
  a:[['Plumazo','pr','s','Su pluma gigante'],['Páginas sueltas','en','r','Hojas que persiguen'],['Capítulo final','gr','a','Un libro gigante']],
  t:['Nota al pie',[['sk2',1.7,.2]]]},
 vesper:{c:'#ff5a6a',c2:'#1e0a14',p:['#ffffff','#d8dce8','#c8243a','#240410'],sub:'ESTA NOCHE CAZA ELLA',ult:'¡NOCHE ROJA!',an:['dis','dis3','umag'],
- k:['marca',{ob:'cruz de cacería',Ob:'¡MARCADA!',q:'ult',m:2.5,st:'bld',v:'pr'}],fu:'c',
+ k:['marca',{ob:'cruz de cacería',Ob:'¡MARCADA!',q:'ult',m:2.5,fem:1,st:'bld',v:'pr'}],fu:'c',
  a:[['Virote de plata','pr','s','Un virote'],['Tres estacas','pr','r','3 virotes',{st:'bld',sn:1}],['Noche roja','en','a','Murciélagos sobre todas']],
  t:['Cacería nocturna',[['san',.35,.07,3],['vida',.15,.05,3]]]},
 estela:{c:'#c8b0ff',c2:'#1e1e5a',p:['#ffffff','#fff0a0','#8a7ae8','#181446'],sub:'LAS ESTRELLAS CAEN CUANDO ELLA MIRA',ult:'¡LLUVIA DE COMETAS!',an:['mag','inv','umag'],
