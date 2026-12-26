@@ -1078,6 +1078,7 @@ nav button.lk::after{content:attr(data-lk);position:absolute;top:2px;right:3px;f
 .mnb{margin-top:8px;padding:8px 9px;border:2px solid var(--k);border-radius:10px;background:linear-gradient(#34305e,#231f45);color:#f4f0ff;text-align:left}
 .mnt{display:flex;justify-content:space-between;align-items:baseline;font:400 15px "Lilita One","Fredoka",sans-serif;color:#ffe07a}.mnt i{font:600 12px Fredoka,sans-serif;color:#cfc8ff}
 .mng{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin-top:6px}.mng span{display:flex;align-items:center;gap:6px;min-width:0}.mng .ico,.mng .stki{flex:none}.mng img{flex:none;width:26px;height:26px;image-rendering:pixelated;margin:-3px -2px}.mng em{font:600 13px/1.15 Fredoka,sans-serif;font-style:normal}
+#mbox .cpv .mnb{margin:10px 0 2px;padding:10px 11px;border:3px solid #17110a;border-radius:14px;background:#fff}#mbox .cpv .mnt{color:#17110a}#mbox .cpv .mnt i{color:#7a5a2c}#mbox .cpv .mng em{color:#3a1c05}#mbox .cpv .mnb small{color:#1f7a3a}#mbox .nnt.cpn{margin-top:12px;padding:6px 14px;border:3px solid #17110a;border-radius:12px;background:#ffd23f;font-weight:700;color:#17110a}
 .mnb small{display:block;margin-top:6px;font:600 12px Fredoka,sans-serif;color:#9ff0c0}
 .dfr .btn{flex:none;min-height:36px;font-size:13px;padding:0 10px}
 .pity{margin:2px 0 8px;padding:6px 10px;border-radius:10px;background:#0007;box-shadow:inset 0 0 0 1.5px #ff7a4566;color:#ffd9c4;font:700 13px "Fredoka",sans-serif;display:flex;align-items:center;gap:8px}
@@ -4701,6 +4702,17 @@ function mapStrip(i,ci,big){const done=i<ci,lock=i>ci,can=done&&i===s.reg,c0=i*1
   return `<${big?'div':'button'} class="mps${lock?' lk':''}${i===ci?' on':''}${big?' big':''}" ${big?'':`data-act="mapc" data-i="${i}" ${lock?'disabled':''}`} style="background-image:url(${mpBg(i)})"><b class="mpt">${i+1}. ${escH(regName(i))}</b>${can&&!big?'<span class="btn gm mpr" data-act="reg">Reclamar 100</span>':''}<span class="mpe">${done?'Completado':i===ci?'Etapa '+stLabelOf(s.stage):'Bloqueado'}</span><span class="mpb">${segs}</span>${lock?'<i class="mpk"></i>':''}</${big?'div':'button'}>`}
 function mpFoe(n){const c=Math.ceil(n/10);if(DGST[n]){const D=DGS[DGST[n]],M=D.M.idle;return {src:'a/'+(M.src||D.p+'_idle')+'.webp',m:M,px:D.px,nm:D.name||BOSSN[c-1]||'Jefe'}}
   const cd=c>6&&chD(c),k=cd?cd.m:c===1?CHK[(n-1)%3]:c===2?'monitor':c===3?'espejo':c===4?'pan':c===5?'taladro':c===6?(n%2?'pan':'taladro'):'refri';const M=SLM[k]&&SLM[k].i;return M?{src:'a/sl_'+k+'_i'+((SLV[k]||{}).i||'')+'.webp',m:M}:null}
+/* v-cap: la Campaña (Fácil) abre 3 capítulos por día. Los que no se juegan se guardan, hasta 6 por delante. Normal, Difícil, repetir etapas y los demás modos no tienen tope.
+   s.cpd = {d: último día contado, g: hasta qué capítulo está abierto, b: etapa desde donde los enemigos empiezan a crecer más (600, o la que ya llevaba quien venía de antes)} */
+const CPD={n:3,g:6,k:1.045};
+const cpDia=t=>{const a=String(t).split('-');return Math.round(Date.UTC(+a[0],a[1]-1,+a[2])/864e5)},cpSt=()=>s.dfz?s.dfz.h:RPL?RPL.st:s.stage;
+function cpG(){const t=today(),n=cpSt(),c=Math.ceil(n/10);let P=s.cpd;if(!P||!(P.g>0))P=s.cpd={d:t,g:c+CPD.n,b:Math.max(600,n)};
+  if(P.d!==t){const q=cpDia(t)-cpDia(P.d);if(q>0){P.g=Math.max(P.g,Math.min(P.g+CPD.n*q,c+CPD.g));P.d=t}else if(!(q<=0))P.d=t}return P.g}
+const cpCerr=()=>!!s.tut.d&&!RPL&&!s.dfz&&!(s.dif&&difOk(s.dif)&&!difDone(s.dif))&&s.stage>cpG()*10;
+/* del capítulo 61 en adelante cada capítulo trae 4.5% más de vida que el anterior: si no, la Campaña se volvía un paseo */
+const cpMas=()=>DFV||s.stage<=600?1:CPD.k**Math.max(0,(s.stage-(s.cpd&&s.cpd.b||600))/10);
+function cpAviso(){const c=Math.ceil(s.stage/10),m=unlOk('modes');SFX.play('tap');
+  showModal(`<div class="nlst cpv"><h2>El capítulo ${c} se abre mañana</h2><p class="nld">Terminaste los capítulos de hoy. Cada día se abren ${CPD.n} más, y si un día no juegas se guardan.</p>${mnBox()}</div>`,m?[['Volver','close'],['Ver los modos','cpm']]:[['Volver','close']],{cpm:()=>{sheet.classList.add('open');setTab('modes')}})}
 const mpRec=n=>{const t=s.stage;try{s.stage=n;return recPow()}catch(e){return 0}finally{s.stage=t}};
 let mpIm={},mpRaf=0;
 function mpAnim(){if(mpRaf)return;const step=now=>{const c=document.querySelector('#panel .mpcv');if(!c){mpRaf=0;return}
@@ -4910,14 +4922,16 @@ function scnRescue(){SCN.st='hero';SCN.t=0;const i=Math.min(1,s.team.length-1);S
   s.team[i]=PASS_HERO;try{warmHero(PASS_HERO)}catch(e){}try{buildSkills()}catch(e){}HH[PASS_HERO]=hhMax(PASS_HERO);hp=hhSum();TB.av={};for(const e of foes)e.av=null;
   banner('¡'+(RD[PASS_HERO].n||'').toUpperCase()+' AL RESCATE!','#ffd23f','Heroína del Pase mensual');SFX.play('boss')}
 function scnEnd(){scnBack();SCN.on=0;SCN.st='';if(s.tut)s.tut.sc=2;hhSync();try{buildSkills()}catch(e){}save()}
+/* el jefe 6-10 pedía de golpe 2 a 3 veces más que el 5-10 y casi lo mismo que el 7-10: con menos vida y golpe la subida queda pareja */
+const j610=()=>mode==='boss'&&s.stage===60&&!DFV&&!TTN&&!EVB&&!CRB&&!MUB&&!(RPL&&RPL.enf);
 function stBuild(){if(SCN.sv)scnBack();SCN.on=0;SCN.st='';
   if(!s.tut.d&&!s.tut.rp&&s.stage===1&&!DFV){const h=Math.max(1,Math.min(...s.team.map(id=>stDmg(id)))*.5),a=enemyAtk()*ENE.normal.atk*.15;for(let k=0;k<2;k++)foes.push({x:W+30+k*44,y:H*.5,hp:h,max:h,atk:a,spd:42,slow:0,at:1,r:13,boss:false,ph:Math.random()*6,ng:1,ci:k,tsp:86});
     banner(stLabel().toUpperCase(),'#9ff1ff','Tu primera pelea');SFX.play('boss');return}
   if(!s.tut.d&&s.tut.sc===1&&s.stage===11&&!DFV){const nh=enemyHp()*ENE.normal.hp*1.6*CMP.n*40,na=enemyAtk()*ENE.normal.atk;SCN.on=1;SCN.st='fight';SCN.t=0;
     tbMin(3,nh,na);for(const e of foes)e.tsp=90;banner('¡EMBOSCADA!','#ff6a6a','Enemigos de otro nivel');SFX.play('boss');return}
-const p=stComp(),ch=p[0]==='B',bs=ch||p[0]==='b',nn=(p.match(/n/g)||[]).length,el=p.includes('e'),nh=enemyHp()*ENE.normal.hp*1.6*CMP.n*(1.32-.27*Math.min(1,(s.stage-1)/29)),na=enemyAtk()*ENE.normal.atk;
-  if(bs){const bh=enemyHp()*ENE.boss.hp*(ch?chH():CMP.mb)*CMP.b;foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});
-    if(DGST[s.stage]){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);if(s.tb&&DGM.idle){const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY()}b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp;b.lbl=DGS[DGK].name}}
+const p=stComp(),ch=p[0]==='B',bs=ch||p[0]==='b',nn=(p.match(/n/g)||[]).length,el=p.includes('e'),nh=enemyHp()*cpMas()*ENE.normal.hp*1.6*CMP.n*(1.32-.27*Math.min(1,(s.stage-1)/29)),na=enemyAtk()*ENE.normal.atk;
+  if(bs){const bh=enemyHp()*cpMas()*ENE.boss.hp*(ch?chH():CMP.mb)*CMP.b;foes.push({x:W+30,y:H*.6,hp:bh,max:bh,atk:enemyAtk()*ENE.boss.atk*(ch?ENE.chap.atk:1),spd:ENE.boss.spd,slow:0,at:1.5,r:45,boss:true,lbl:ch?bossName():'',ph:0});
+    if(DGST[s.stage]){const b=foes[0];dgLoad();b.dg=true;b.x=W-Math.min(115,W*.3);if(s.tb&&DGM.idle){const m=DGM.idle;b.x=Math.min(W-(m.fw-m.ax)*m.k-4,frontX()+m.ax*m.k+4);b.y=tbBigY()}b.r=48;b.dgs='in';b.rt=0;b.inv=1;b.arr=0;b.at=3;b.hp=b.max=b.hp*DGX.hp*(j610()?.8:1);b.lbl=DGS[DGK].name}}
   if(el){const h=nh*CMP.el;if(DGEL[s.stage]&&!DGST[s.stage]){dgUse(DGEL[s.stage]);dgLoad();const he=h*DGX.hp*(s.stage>450?.9:1.2);const dm=DGM.idle,dx=dm?Math.min(W-(dm.fw-dm.ax)*dm.k-4,frontX()+dm.ax*dm.k+4):W-Math.min(115,W*.3);foes.push({x:dx,y:dm?tbBigY():H*.6,hp:he,max:he,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:3,r:48,boss:false,elite:true,ng:1,ph:0,dg:true,dgs:'idle',rt:0,inv:0,arr:1,dct:1,lbl:DGS[DGK].name})}else foes.push({x:W+50,y:H*.6,hp:h,max:h,atk:enemyAtk()*ENE.elite.atk,spd:ENE.elite.spd,slow:0,at:1.5,r:22,boss:false,elite:true,hitT:0,ng:1,ph:Math.random()*6})}
   tbMin(nn,nh*(bs?1:CMPL[nn+(el?1:0)]||1),na);
   if(!DGST[s.stage])banner(ch?'¡JEFE DEL CAPÍTULO!':stLabel().toUpperCase(),ch?'#ff9a4d':bs?'#ffd23f':'#9ff1ff',ch?bossName():bs?'¡Jefe de la etapa!':'Gana antes de la última ronda');SFX.play('boss')}
@@ -6182,7 +6196,7 @@ function dgTick(e,dt){dgSel(e);const st=e.dgs;
   e.rt+=dt;
   if(e.dgd){if(e.rt>=DGX.dd){e.inv=0;e.dgdone=1;e.hp=0;kill(e)}return}
   if(st==='idle'){if(!tbOn()){e.at-=dt;if(e.at<=0){e.at=3.5;dgGo(e,dgPick(e))}}}
-  else{const HS=DGX.hits&&DGX.hits[st];if(HS){while((e.dh||0)<HS.length&&e.rt>=DGX.dur[st]*HS[e.dh||0]){barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);(MUB?mzHit:evHitHeroes)(e,st,e.dh||0);e.dh=(e.dh||0)+1}}else if(!e.dd&&e.rt>=DGX.dur[st]*DGX.hit[st]){e.dd=1;barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);squadHit(foeDmg(e)*DGX.mul[st]*DGX.dmg*(st==='ult'?.7:1)*(HC?hcMul(e):e.enf?ENF.m:e.du?TWDU:1));if(HC)hcBlow(e)}if(e.rt>=DGX.dur[st])dgGo(e,st==='ko'&&DGM.up?'up':'idle')}}
+  else{const HS=DGX.hits&&DGX.hits[st];if(HS){while((e.dh||0)<HS.length&&e.rt>=DGX.dur[st]*HS[e.dh||0]){barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);(MUB?mzHit:evHitHeroes)(e,st,e.dh||0);e.dh=(e.dh||0)+1}}else if(!e.dd&&e.rt>=DGX.dur[st]*DGX.hit[st]){e.dd=1;barHit(e.y);shk=Math.max(shk,st==='ult'?1:.5);squadHit(foeDmg(e)*DGX.mul[st]*DGX.dmg*(st==='ult'?.7:1)*(j610()?.85:1)*(HC?hcMul(e):e.enf?ENF.m:e.du?TWDU:1));if(HC)hcBlow(e)}if(e.rt>=DGX.dur[st])dgGo(e,st==='ko'&&DGM.up?'up':'idle')}}
 function dgFrame(e){const st=e.dgs,ci=DGX.cin||DGX.dur.in;if(e.evb&&st==='idle'&&e.stun>0&&DGM.stun)return['stun',Math.floor(T*12)%DGM.stun.n];if(st==='in'){if(e.rt<ci)return['in',Math.min(DGM.in.n-1,Math.floor(e.rt/ci*DGM.in.n))];return['idle',Math.floor((e.rt-ci)*DGS[DGK].ifps)%DGM.idle.n]}
   if(st==='idle'&&!e.dgd){const G=DGS[DGK],Z=G.sit;if(Z&&DG.sit&&DG.sit.ok){const a=Z.k[0],b=Z.k[1],N=DGM.sit.n,nd=a/12,nu=(N-b)/12,P=Z.i+nd+Z.h+nu,u=(T+(e.ph||0)*3)%P-Z.i;
     if(u>=0){if(u<nd)return['sit',Math.floor(u*12)];if(u<nd+Z.h){const L=b-a,q=Math.floor((u-nd)*8)%(2*L);return['sit',a+(q<L?q:2*L-q-1)]}return['sit',Math.min(N-1,b+Math.floor((u-nd-Z.h)*12))]}}}
@@ -7959,11 +7973,11 @@ function stoFull(){const X=STOX;clearInterval(X.tm);X.ty=0;X.el.querySelector('.
 function stoEnd(){const X=STOX;if(!X)return;clearInterval(X.tm);STOX=null;X.el.classList.remove('on');if(!X.noMark){s.story=s.story||{};s.story[X.k]=1;save()}X.done&&X.done()}
 function stoRe(ch){const done=ch*10<s.stage,ks=['a','b','c'].map(x=>ch+x).filter(k=>STO[k]&&(done||stoSeen(k)));let i=0;const nx=()=>{if(i<ks.length)stoPlay(ks[i++],nx,1)};nx()}
 
-function stGo(){if(mode!=='farm')return;if(!s.tut.d&&!s.tut.rp&&s.stage===11&&!s.tut.sc&&!DFV){s.tut.sc=1;s.dif=0}if(stoNeed())return;fwrap.classList.remove('show');if(!RPL)difIn();s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true;else difOut()}
+function stGo(){if(mode!=='farm')return;if(cpCerr()){cpAviso();return}if(!s.tut.d&&!s.tut.rp&&s.stage===11&&!s.tut.sc&&!DFV){s.tut.sc=1;s.dif=0}if(stoNeed())return;fwrap.classList.remove('show');if(!RPL)difIn();s.bossFail=false;s.kills=NEED;wv.live=false;WVK=null;foes=[];startBoss();if(mode==='boss')fighting=true;else difOut()}
 function prepClose(go){PRP.on=false;if(PRP.el){PRP.el.remove();PRP.el=null}if(!go&&RPL&&mode==='farm'&&!fighting){s.stage=RPL.st;s.kills=RPL.k;s.bossFail=RPL.bf;RPL=null}}
 /* quiénes esperan en la etapa: sale de la misma lista con la que se arma la pelea (stComp) y de las dos peleas de la guía */
 const stQuien=()=>{if(!s.tut.d&&!s.tut.rp&&!DFV&&(s.stage===1||s.stage===11&&!(s.tut.sc>1)))return s.stage===1?2:3;const p=stComp(),n=p.length-1;return/[bBe]/.test(p[0])?(p[0]==='e'?'Élite':'Jefe')+(n?' + '+n:''):p.length};
-function prepOpen(){if(PRP.on)return;const P=pwr(),el=document.createElement('div');el.id='prep';
+function prepOpen(){if(PRP.on)return;if(cpCerr()){cpAviso();return}const P=pwr(),el=document.createElement('div');el.id='prep';
   el.innerHTML=difWith(!RPL&&s.dif&&difOk(s.dif)?s.dif:0,()=>{const Rp=recPow();return `<div class="ppc"><div class="pph"><small>${escH(regName(regIdx()))}${DFV?' · '+DIFN[DFV]:''}${RPL?RPL.enf?' · Jefe enfurecido':' · Repetición sin premios':''}</small><b>${stLabel()}</b></div><canvas id="ppcv"></canvas><div class="ppi"><div><small>Tu poder</small><b style="color:${pwCol(P,Rp)}">${fmt(P)}</b></div><div><small>Recomendado</small><b>${fmt(Rp)}</b></div><div><small>Enemigos</small><b>${stQuien()}</b></div></div><div class="ppb"><button class="btn ghost" data-pp="x">Volver</button><button class="ppgo" data-pp="go">¡EMPEZAR!</button></div></div>`});
   el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest&&e.target.closest('[data-pp]');if(!b){if(e.target===el)prepClose();return}if(b.dataset.pp==='go')prepGo();else prepClose()});
   $('#app').appendChild(el);PRP.el=el;PRP.on=true;PRP.t=0;s.team.forEach(id=>{try{warmHero(id)}catch(e){}});
@@ -7975,7 +7989,7 @@ function prepDraw(dt){const c=document.getElementById('ppcv');if(!c||!c.getConte
   const T=s.team.filter(id=>ART[id]),n=Math.max(1,T.length),sw=w/n,by=h-14;
   T.forEach((id,i)=>{const cx=sw*(i+.5);g.save();g.translate(cx,by);g.scale(1,.3);g.globalAlpha=.55;g.fillStyle=RCOL[RD[id].r]||'#ffd23f';g.beginPath();g.arc(0,0,Math.min(sw*.38,34),0,7);g.fill();g.restore();g.globalAlpha=1;drawIdle(g,id,cx,by+2,sw*.95,h-18,PRP.t+i*.37)})}
 function lobbyTick(){{const fm=$('#fmap');if(fm){const v=unlOk('map')&&!hold;if(fm.classList.contains('show')!==v)fm.classList.toggle('show',v);const d=v&&mapCan();if(fm.classList.contains('dot')!==d)fm.classList.toggle('dot',d)}}if(hold&&!bootOn){if(!fwrap.classList.contains('show'))fwrap.classList.add('show');{const w=$('#fdif');if(w&&!w.hidden)w.hidden=true;if(w)w._k=''}const e=$('#fsub');if(e.textContent!==hold.txt)e.textContent=hold.txt;const fr=$('#frec');if(fr&&fr._h!=='h'+hold.txt){fr._h='h'+hold.txt;fr.innerHTML=hold.h||(hold.k?'Gasta 1 llave al empezar':'')}return}const on=mode==='farm'&&!fighting&&!bootOn&&!VIC&&!MIN.on,sh=on||!!MIN.on&&LOB.on;if(fwrap.classList.contains('show')!==sh)fwrap.classList.toggle('show',sh);
-  if(on){difUI();const dd=s.dif&&difOk(s.dif)?s.dif:0,[tx,Rp]=difWith(dd,()=>{const c0=s.tb?stComp()[0]:'';return[(dd?DIFN[dd]+' · ':'')+stLabel()+(difDone(dd)?' · Completado':c0==='B'?' · Gran jefe':c0==='b'?' · Jefe':''),recPow()]});const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),hh=`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b><br>Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
+  if(on){difUI();const dd=s.dif&&difOk(s.dif)?s.dif:0;let [tx,Rp]=difWith(dd,()=>{const c0=s.tb?stComp()[0]:'';return[(dd?DIFN[dd]+' · ':'')+stLabel()+(difDone(dd)?' · Completado':c0==='B'?' · Gran jefe':c0==='b'?' · Jefe':''),recPow()]}),cz=!dd&&cpCerr();if(cz)tx=`Capítulo ${Math.ceil(s.stage/10)}: mañana`;const e=$('#fsub');if(e.textContent!==tx)e.textContent=tx;const P=pwr(),hh=cz?`Hoy ya jugaste todo<br>Abre en <b>${mnHrs()}</b>`:`Tu poder <b style="color:${pwCol(P,Rp)}">${fmt(P)}</b><br>Recomendado <b>${fmt(Rp)}</b>`,fr=$('#frec');if(fr&&fr._h!==hh){fr._h=hh;fr.innerHTML=hh}}}
 
 /* lobby: cuarto con Kiko (reposo / reaccion al tocarla), parallax suave e iconos alrededor */
 const LBA={bg:'a/bgc_01.webp',fr:'a/lobby_frente.webp',idle:'a/kiko_idle2.webp',tap:'a/kiko_tap2.webp'},LBK={w:360,h:498,cols:6,n:36,fps:12},LBI={};
@@ -8968,13 +8982,13 @@ setInterval(tutTick,60);
 var pwr=()=>Math.round(s.team.reduce((a,id)=>a+stDmg(id)*cpSpd(id)/RD[id].rate*haP(id),0)*10);
 /* v-rec: "Tu poder" no dice cuánto pega el equipo en turnos (crítico, rapidez, daño a jefes, laboratorio y si una sola carga con todo). El Recomendado sí lo toma en cuenta:
    rcS = lo que pega por ronda · RCG = qué tan duro es el jefe de cada capítulo, medido con peleas simuladas · s.rq = lo que se aprende de las peleas de este jugador */
-const RCG=[[10,1.21],[20,1.34],[30,1.1],[40,.95],[50,1.4],[60,3.6],[70,1.71],[100,1.52],[200,1.21],[300,1.06],[400,.97],[600,.84]];
+const RCG=[[10,1],[20,.7],[30,1.1],[40,1.15],[50,1.44],[60,1.46],[70,1.55],[80,1.7],[100,1.7],[130,1.5],[200,1.05],[300,1.1],[400,.75],[500,.6],[600,.77]];
 let rcC=null;
 const rcS=()=>{const k=s.team.join()+s.stage,n=performance.now();if(rcC&&rcC.k===k&&n-rcC.t<400)return rcC.v;let S=0;const B=[];
   for(const id of s.team){if(!RD[id])continue;const L=s.lab,cr=Math.min(1,critCh()+.01*cpC(id)+pkSum('crit',id)+haCr(id)),b=stDmg(id)*basM(id);B.push(b);
     S+=b*(1+cr*(1+.05*cpC(id)+pkSum('cdmg',id)))*tbHs(id)/100*(1+.1*(L.boss||0)+pkSum('boss',id))*(haX(id,0)*(1+.08*(L.atk||0))+1.5*haX(id,1)*(1+.06*(L.sk||0))*(1+pkSum('sk',id))+1.5*haX(id,2)*(1+pkSum('ult',id)))*2.5}
   const T=B.reduce((a,b)=>a+b,0)||1,v=[S||1,Math.exp(.85*(Math.max(...B,0)/T-.4))];rcC={k,t:n,v};return v};
-const rcN=()=>{const n=s.stage,p=stComp()[0],ch=n%10===0,g=ch?ajK(RCG,n):p==='b'?.75:p==='e'?(DGEL[n]?1.1:.9):.55,x=RPL&&RPL.enf?enfHp()*2*ENF.m:1;return enemyHp()*ENE.boss.hp*(ch?chH():1)*x/(ENE.boss.t*.6)*10*g};
+const rcN=()=>{const n=s.stage,p=stComp()[0],ch=n%10===0,g=ch?ajK(RCG,n):p==='b'?.95:p==='e'?(DGEL[n]?1.2:1.05):.7,x=RPL&&RPL.enf?enfHp()*2*ENF.m:1;return enemyHp()*cpMas()*ENE.boss.hp*(ch?chH():1)*x/(ENE.boss.t*.6)*10*g};
 /* al ganar o perder se corrige: si perdiste, el número de esa etapa sale de cuánto le faltó a tu equipo */
 function rcFin(n,win,f){try{const h=s.stage;s.stage=n;rcC=null;const [S,q]=rcS(),b=rcN(),R=s.rq||(s.rq={v:0,st:0,dd:0,nd:0}),lj=!win&&f>4,nd=lj?Math.max(S*f/q,b*Math.exp(R.v)):S*f/q,v=Math.max(-1.3,Math.min(1.4,Math.log(nd/b)));s.stage=h;rcC=null;/* lj: ni cerca de ganar, así que solo se sabe que falta mucho */
   if(win){if(R.st===n&&R.dd===DFV)R.st=0;if(n%10===0&&v<R.v)R.v+=.5*(v-R.v)}
@@ -9009,8 +9023,9 @@ const DFMN=3,dfKey=()=>today()+'|'+DFV+'|'+s.stage;
 function dfAdd(){const k=dfKey();s.dfn=s.dfn&&s.dfn.k===k?{k,n:s.dfn.n+1}:{k,n:1}}
 /* lo que llega mañana y lo que todavía queda hoy */
 function mnHrs(){const a=new Date(),b=new Date(a);b.setHours(24,0,0,0);const m=Math.max(1,Math.round((b-a)/6e4));return m<60?m+' min':Math.round(m/60)+' h'}
-function mnList(){const L=[],K=[['mazmorra','gold'],['boveda','cores'],['horda','gems']].filter(k=>unlOk(k[0]));
+function mnList(){const L=[],cz=cpCerr(),K=[['mazmorra','gold'],['boveda','cores'],['horda','gems']].filter(k=>unlOk(k[0]));
   if(K.length)L.push(['<i class="stki sm"></i>',K.length>1?DKD+' llaves por mazmorra':DKD+' llaves','k']);
+  if(cz)L.unshift([ux('p-modes',26),CPD.n+' capítulos nuevos','cp']);
   if(unlOk('m_quest'))L.push([obI('gm'),'Hasta '+(DQ.length*20+100+DCH.reduce((a,c)=>a+(c.r.gm||0),0))+' gemas en Misiones','q']);
   if(s.stage>=4){const g=lootRate()*LOOT.max;L.push([`<img src="${lootPix(2)}" alt="">`,g>=1?fmt(g)+' oro en tu saco':'Tu saco lleno','s'])}
   if(unlOk('m_cal'))L.push([tkIco('n'),'Regalito: '+rTxt(CAL[(s.att.n+(calCan()?1:0))%7]),'c']);return L}
@@ -9165,7 +9180,12 @@ const twRule=f=>f>5&&twPos(f)===3?TWR[(Math.ceil(f/5)*3)%8]:null;
 let TWA=null,TWS=null,TWX=0;
 const twOn=k=>!!TWA&&mode==='tower'&&TWA.k===k;
 const twVida=f=>{const r=twRule(f);return twHP(f)*TWK[twPos(f)-1]*(r?r.h:1)};
-const twPow=f=>Math.round(twLg(TWPW,twHP(f)*TWK[twPos(f)-1]));
+/* v-rec: la Torre y el Hardcore pedían de menos (se perdía hasta con 1.8 veces lo recomendado). Piden más y se corrigen con las peleas de cada quien, igual que la Campaña */
+const rmS=k=>{const M=s.rqm||(s.rqm={});return M[k]||(M[k]={v:0,st:0,nd:0})},rmB=(k,l)=>k==='h'?twLg(TWPW,HCF[l-1][2]*1.15)*1.2:twLg(TWPW,twHP(l)*TWK[twPos(l)-1])*1.45,
+ rmR=(k,l)=>{const R=rmS(k);return Math.max(1,Math.round(R.st===l?R.nd:rmB(k,l)*Math.exp(R.v)))};
+function rmFin(k,l,win,f){try{const P=pwr(),R=rmS(k),b=rmB(k,l),lj=!win&&f>4,nd=lj?Math.max(P*f,b*Math.exp(R.v)):P*f,v=Math.max(-.8,Math.min(1.2,Math.log(nd/b)));
+  if(win){if(R.st===l)R.st=0;if(v<R.v)R.v+=.3*(v-R.v)}else{R.nd=Math.max(P*1.06,nd*1.05);R.st=l;R.v+=.5*(v-R.v)}}catch(e){}}
+const twPow=f=>rmR('t',f);
 const TWOK={1:['ropero',CHK],2:['grapa',CH2K],3:['grapa',CH3P],4:['botella',CH4K],5:['martillo',CH5K],6:['martillo',CH6P]};
 const twFoes=c=>c<7?TWOK[c][1]:chD(c).k,twElite=c=>c<7?TWOK[c][0]:chD(c).e||chD(c).m,twBoss=c=>DGST[c*10];
 /* quién sale en el piso: n normal, e élite, B jefe */
@@ -9295,7 +9315,7 @@ const HCX={fr:5,ct:3,br:[.15,.13,.12],mul:[1,.62,.46],mega:2.3,prot:.1,rv:.35,in
 let HC=0,HCD=[],HCZ=null,HCT=null,HCS={};
 const hcN=()=>s.hc||1,hcOpen=f=>s.tower>(f<=10?150:300),hcHas=k=>!!HC&&HCF[HC-1][1].includes(k),hcOk=e=>!e.dead&&!e.dgd&&!e.hid&&!(e.inv&&e.dgs!=='in');
 const hcChap=k=>{for(const q in DGST)if(DGST[q]===k)return q/10;return 60};
-const hcPow=f=>Math.round(twLg(TWPW,HCF[f-1][2]*1.15));
+const hcPow=f=>rmR('h',f);
 const hcBG=()=>hcChap(HCF[HC-1][0][0])-1;
 /* ---- armar la pelea ---- */
 function hcMk(k,hp,du,sc){dgSel({dk:k});if(DGK!==k)dgUse(k);dgLoad();const e={x:W-90,y:tbBigY(),hp,max:hp,atk:1e30,spd:ENE.boss.spd,slow:0,at:3,r:48,boss:true,lbl:DGS[k].name,ph:0,dg:true,dk:k,dgs:'in',rt:0,inv:1,arr:0,du,sc:sc||1,hm:{},rv:0,cw:0,orb:0};if(du)hcPos(e);return e}
@@ -9665,10 +9685,10 @@ const nuSt=(st,first)=>`<div class="nst">${[0,1,2].map(i=>`<i class="${i<st?'on'
 let nuTeam=(t,h)=>{const L=(t||[]).filter(id=>id&&ART[id]).slice(0,3);return `<div class="ntm">${L.map((id,i)=>`<span style="--n:${i}">${uh(id,h)}</span>`).join('')}</div>`};
 vicWin=function(first,wq){const o=VST;if(!VIC||!o||mode!=='farm')return;wq=wq||0;if(first&&(eyeA&&wq<20||modal.classList.contains('show'))){setTimeout(()=>vicWin(1,wq+1),600);return}VIC=2;if(!o.dd){s.est=s.est||{};s.est[o.cs]=Math.max(s.est[o.cs]||0,o.st)}
   if(first){SFX.play('reward');for(let i=0;i<o.st;i++)setTimeout(()=>SFX.play('star'),350+i*230)}
-  const n=Math.ceil(o.cs/10),L=vicList(o),mv=L.length&&L[0][1]>0&&RD[L[0][0]]?L[0]:null,miss=[o.c[1]?'':'terminar con más de la mitad de la vida',o.c[2]?'':'ganar en '+o.lim+' rondas'].filter(Boolean),tut=!s.tut.d||lecPend()&&!s.ap,un=!o.dd&&s.stage===o.cs+1&&unlNew(o.cs+1)||'',
+  const n=Math.ceil(o.cs/10),L=vicList(o),mv=L.length&&L[0][1]>0&&RD[L[0][0]]?L[0]:null,miss=[o.c[1]?'':'terminar con más de la mitad de la vida',o.c[2]?'':'ganar en '+o.lim+' rondas'].filter(Boolean),tut=!s.tut.d||lecPend()&&!s.ap,un=!o.dd&&s.stage===o.cs+1&&unlNew(o.cs+1)||'',cf=!o.dd&&s.stage===o.cs+1&&cpCerr(),
     sub=o.chap?`¡Capítulo ${n} completo!`:`Etapa ${stLabelOf(o.cs)} en ${o.rr} ${o.rr===1?'ronda':'rondas'}`,
     nt=o.chap&&!o.dd?`Sigue: ${escH(regName(n))}`:miss.length?'Te faltó '+miss.join(' y '):mv?`La mejor fue ${escH(RD[mv[0]].n)}: ${fmt(mv[1])} de daño`:'';
-  showModal(`<div class="rsw nvic">${nuConf(34)}<h2>¡Ganaste!</h2>${nuSt(o.st,first)}${nuTeam(o.tm,170)}<div class="nrb"><b>${sub}${o.dd?' · '+DIFN[o.dd]:''}</b></div>${un?`<p class="nnt vun">${/^Elige/.test(un)?un:'Se abrió: '+un}</p>`:nt?`<p class="nnt">${nt}</p>`:''}<div class="obg">${o.rw}</div>${o.dd?'':unlSig()}<button class="nlk" data-m="vst">Ver daño</button></div>`,tut?[['Seguir','vlb']]:[['Volver a casa','vlb'],['Siguiente etapa','vnx']],
+  showModal(`<div class="rsw nvic">${nuConf(34)}<h2>¡Ganaste!</h2>${nuSt(o.st,first)}${nuTeam(o.tm,170)}<div class="nrb"><b>${sub}${o.dd?' · '+DIFN[o.dd]:''}</b></div>${un?`<p class="nnt vun">${/^Elige/.test(un)?un:'Se abrió: '+un}</p>`:nt?`<p class="nnt">${nt}</p>`:''}<div class="obg">${o.rw}</div>${cf?`<p class="nnt cpn">Mañana se abren ${CPD.n} capítulos</p>`:o.dd?'':unlSig()}<button class="nlk" data-m="vst">Ver daño</button></div>`,tut||cf?[['Seguir','vlb']]:[['Volver a casa','vlb'],['Siguiente etapa','vnx']],
     {vst:()=>vicStats(),vlb:()=>{VIC=0},vnx:()=>{VIC=0;ULK=1;stGo()}})};
 /* mazmorras, Torre, Horda y Titanes usan la misma pantalla; si pierdes, sin confeti */
 resWin=function(title,st,rw,btns,acts,note){obtQ=[];SFX.play('reward');for(let i=0;i<st;i++)setTimeout(()=>SFX.play('star'),350+i*230);
@@ -10286,7 +10306,7 @@ const CRR=15,CRCH=3,CRHEAL=.4,CRHK=5.5,
 const crMp=c=>CRMP[((c.cp||1)-1)%CRMP.length],crMi=c=>((c.cp||1)-1)%CRMP.length+1;
 const crRk=id=>LPL[id]?'PLUS':RD[id].r;
 /* cada nivel pide 25% más de poder; la vida de los clones sale de ese poder */
-const crRec=(lv,st)=>Math.round(3000*1.25**(lv-1)*CRPQ[st-1]),crHV=lv=>CRHK*3000*1.25**(lv-1)*crBon(1,lv);
+const crRec=(lv,st)=>Math.round(3000*1.25**(lv-1)*CRPQ[st-1]),crPide=(lv,st)=>Math.round(crRec(lv,st)*1.7),crHV=lv=>CRHK*3000*1.25**(lv-1)*crBon(1,lv);
 /* lo que el poder no cuenta (críticos, sets, reliquias, laboratorio, tomos), por nivel del capítulo: [nivel, vida, golpe] de los clones */
 const CRBN=[[1,1,1],[17,1.2,1],[24,2.2,1.1],[27,3,1.2],[30,4.2,1.6],[36,5.2,2.6],[39,8,3],[46,12,3.4]],crBon=(k,lv)=>{const L=CRBN.map(r=>[r[0],r[k]]);return twLg(L,Math.min(lv,46))};
 const crEmb=(st,lv)=>Math.round((CREM[st-1]+(CRCF[st]?CRCF[st].em:0))*(1+.04*(lv-1)));
@@ -10343,7 +10363,7 @@ function crStart(){const c=crS();if(mode!=='farm'){toast('Termina la pelea actua
     if(!(c.eh[i]>0))return;const f=crFt(i),cap=cpt&&i===1,m=V*CRV[c.st-1]*(cpt?cap?.42:.29:1/nk);if(cap)f.x-=16;const e={hr:id,ci:i,cap:cap?1:0,X:f.x,fy:f.y,x:W+70,y:f.y-30,hp:m*c.eh[i],max:m,atk:A*(cap?1.3:1),spd:0,slow:0,at:9,r:15,boss:false,ng:1,ph:0,sl:0,apk:1,arr:0,at0:0,lbl:RD[id].n,tsp:Math.max(80,tbHb(id)-(cap?0:4)),ch:cap?1:0,cd:1,S:{m:0,t:0,it:i*.7,D:0,F:.5,j:-1,hurt:0},td:1};
     foes.push(e);CRB.fo[i]=e});
   /* espera el ¡BATALLA!; si sales antes, no pasa nada */
-  const k=c.st,cp=cpt?(k===10?'Jefa':'Capitana')+': clon de '+RD[c.riv[k-1][1]].n:nk+' clones',P=pwr(),R=crRec(c.lv,k);hold={txt:'Cruzada · Etapa '+k,h:`<span class="twhr" style="--c:#c08aff"><b>${escH(cp)}</b>Toca a un clon para pegarle primero.</span>Tu poder <b style="color:${pwCol(P,R)}">${fmt(P)}</b> · Pide <b>${fmt(R)}</b>`,go:()=>{SFX.play('boss');banner('ETAPA '+k,k===10?'#ff8a6a':'#ffd23f',cp)},x:()=>{const B=CRB;s.team=B.bk.t;crOut(B.bk.o);CRB=null;tmReset();for(const id of B.tm)delete HH[id];buildSkills()}};
+  const k=c.st,cp=cpt?(k===10?'Jefa':'Capitana')+': clon de '+RD[c.riv[k-1][1]].n:nk+' clones',P=pwr(),R=crPide(c.lv,k);hold={txt:'Cruzada · Etapa '+k,h:`<span class="twhr" style="--c:#c08aff"><b>${escH(cp)}</b>Toca a un clon para pegarle primero.</span>Tu poder <b style="color:${pwCol(P,R)}">${fmt(P)}</b> · Pide <b>${fmt(R)}</b>`,go:()=>{SFX.play('boss');banner('ETAPA '+k,k===10?'#ff8a6a':'#ffd23f',cp)},x:()=>{const B=CRB;s.team=B.bk.t;crOut(B.bk.o);CRB=null;tmReset();for(const id of B.tm)delete HH[id];buildSkills()}};
   fighting=true;setTab(tab)}
 const crDmg=(e,j,m)=>{if(!CRB||CRB.done||e.dead||j<0)return;const id=s.team[j];if(!id||!hhAlive(id))return;const f=feet(j);fx.push({k:'imp',x:f.x+6,y:f.y-32,t:.3,c:RD[e.hr].c,s:m>.8?5:3});shk=Math.max(shk,m>1?.8:.4);SFX.play(m>1?'crit':'hit');squadHit(e.atk*m*(e.era>0?1.25:1)*(.93+Math.random()*.14),j)};
 const crLab=(j,txt,c,dy)=>{const f=feet(j);nums.push({x:Math.max(f.x+34,84),y:f.y-44-(dy||0),t:1.1,txt,c})};
@@ -10426,7 +10446,7 @@ const crLv=c=>crWith(c.tm.length?c.tm:s.team,()=>pwr());
 function crLoan(){const c=crS();if(!crNeed(c))return;const L=c.op[c.pre.length],l=Math.max(1,...Object.values(s.own).map(o=>o.l||1)),A={};for(const id of L){warmHero(id);A['p_'+id]=()=>{c.pre.push(id);c.hp[id]=1;c.tz=0;/* entra si hay lugar o si pega más que la más débil; si no, se queda en la banca */if(c.tm.length<3)c.tm.push(id);else{const D={};crWith(s.team,()=>{for(const x of[id,...c.tm])D[x]=stDmg(x)});const w=c.tm.reduce((a,b)=>D[b]<D[a]?b:a);if(D[id]>D[w])c.tm[c.tm.indexOf(w)]=id}save();SFX.play('rare');if(tab==='m_cru'&&sheetOpen())setTab('m_cru')}}
   showModal(`<div class="nlst ncrl"><h2>¿A quién te presto?</h2><p class="nld">Se queda contigo hasta el final del capítulo, en nivel ${l}.</p>${L.map(id=>{const d=crDo(id);return`<button data-m="p_${id}" style="--c:${RCOL[RD[id].r]}">${mnE(id,0,1.7)}<span><b>${escH(RD[id].n)}<em>${rkT(id,RD[id].r)}</em></b><small>Habilidad: ${d[0]}</small><small>Ultimate: ${d[1]}</small></span></button>`}).join('')}</div>`,[['Después','close']],A)}
 const crPrz=(c,k)=>{const f=CRCF[k],q=k===10,lb=LIBR.cru[k===10?2:k===5?1:0];return`${crEm(15)}${crEmb(k,c.lv)}${f?`<span class="ico gm"></span>${f.gm}`:''}${esI('lib',16)}${lb}${q?'<span class="fr">1 repetida</span>':''}`};
-function crInf(k){const c=crS(),n=k+1,R=c.riv[k],dn=c.on&&n<c.st;showModal(`<div class="nlst ncrl"><h2>Etapa ${n}</h2><p class="nld">${dn?'Ya la ganaste.':`Pide ${fmt(crRec(c.lv,n))} de poder.${CRCF[n]&&n<10?' Al ganar se abre el cofre y tu equipo recupera 40% de vida.':n===10?' Al ganarle, mañana se abre el siguiente capítulo.':''}`}</p><p class="ncpz"><b>Premio</b>${crPrz(c,n)}</p>${[1,0,2].filter(i=>R[i]).map(i=>{const id=R[i],d=crDo(id),j=CRCPS[n]&&i===1;return`<div class="r" style="--c:${RCOL[RD[id].r]}">${mnE(id,1,1.6)}<span><b>${escH(RD[id].n)}<em>${j?n===10?'Jefa':'Capitana':rkT(id,RD[id].r)}</em></b><small>${nsk(id)?nsk(id).n:RD[id].sk}: ${d[0]}</small><small>Ultimate: ${d[1]}</small></span></div>`}).join('')}</div>`,[['Cerrar','close']])}
+function crInf(k){const c=crS(),n=k+1,R=c.riv[k],dn=c.on&&n<c.st;showModal(`<div class="nlst ncrl"><h2>Etapa ${n}</h2><p class="nld">${dn?'Ya la ganaste.':`Pide ${fmt(crPide(c.lv,n))} de poder.${CRCF[n]&&n<10?' Al ganar se abre el cofre y tu equipo recupera 40% de vida.':n===10?' Al ganarle, mañana se abre el siguiente capítulo.':''}`}</p><p class="ncpz"><b>Premio</b>${crPrz(c,n)}</p>${[1,0,2].filter(i=>R[i]).map(i=>{const id=R[i],d=crDo(id),j=CRCPS[n]&&i===1;return`<div class="r" style="--c:${RCOL[RD[id].r]}">${mnE(id,1,1.6)}<span><b>${escH(RD[id].n)}<em>${j?n===10?'Jefa':'Capitana':rkT(id,RD[id].r)}</em></b><small>${nsk(id)?nsk(id).n:RD[id].sk}: ${d[0]}</small><small>Ultimate: ${d[1]}</small></span></div>`}).join('')}</div>`,[['Cerrar','close']])}
 /* ---- niebla morada: se pinta a tamaño del arte (240x470) y se quita conforme ganas ---- */
 const CRFG={};let CRNZ=null;
 function crFog(c){const M=crMp(c),st=c.on?c.st:1,y0=st>=10?-999:st===9?M.p[9][1]-16:M.p[Math.min(st+2,9)][1]+30,key=crMi(c)+'-'+st;if(CRFG[key])return CRFG[key];const w=240,h=330,cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),D=x.createImageData(w,h),d=D.data;
@@ -10438,7 +10458,7 @@ if(typeof SCRT!=='undefined')SCRT.m_cru='Cruzada';
 NU.m_cru={};
 const crTop=(c,t)=>`${ncur([crEm(15),fmt(c.em)])}${nttl(t)}`;
 const crVi=h=>h>.6?'#5ac87a':h>.3?'#ffc93f':'#e8452f';
-LAY.m_cru=()=>{if(subT.cru==='shop')return crShop();const c=crS(),on=!!c.on,M=crMp(c),st=on?c.st:1,P=on?crFill(c):null,viv=!on||P.some(id=>crHp(c,id)>0),tm=on?c.tm.slice():s.team.filter(id=>ART[id]).slice(0,3),pw=on?crLv(c):pwr(),R=crRec(c.lv,st),nd=crNeed(c),K=($('#panel').clientWidth||433)/240,mv=CRMV;CRMV=null;
+LAY.m_cru=()=>{if(subT.cru==='shop')return crShop();const c=crS(),on=!!c.on,M=crMp(c),st=on?c.st:1,P=on?crFill(c):null,viv=!on||P.some(id=>crHp(c,id)>0),tm=on?c.tm.slice():s.team.filter(id=>ART[id]).slice(0,3),pw=on?crLv(c):pwr(),R=crPide(c.lv,st),nd=crNeed(c),K=($('#panel').clientWidth||433)/240,mv=CRMV;CRMV=null;
   if(c.am){c.am=0;save();setTimeout(()=>toast('Amaneció: tu equipo está curado'),500)}
   const at=(x,y,z)=>`left:${(x*K).toFixed(1)}px;top:${(y*K).toFixed(1)}px${z?';z-index:'+z:''}`,mn=(id,o,x,y,q)=>{const i=(MNI[id]||0)*6;return`<i class="mn${o?' o':''}" style="--z:${K};--x:${i%24};--y:${Math.floor(i/24)};left:${((x-26)*K).toFixed(1)}px;top:${((y-45)*K).toFixed(1)}px${q||''}"></i>`},
     im=(f,x,y,z,k)=>`<img class="${k||''}" src="a/crp_${f}.png" alt="" style="${at(x,y,z)};--k:${K}">`,fy=st>=9?0:M.p[st+1][1]-2;
@@ -10457,7 +10477,7 @@ LAY.m_cru=()=>{if(subT.cru==='shop')return crShop();const c=crS(),on=!!c.on,M=cr
    <div class="ncrr" id="ncrr">${crStrip(c,P).map(id=>{const h=crHp(c,id),o=c.tm.indexOf(id);return`<button class="${o>=0?'on':''}${h<=0?' ko':''}" data-nu="crt" data-k="${id}" aria-label="${escH(RD[id].n)}${h<=0?', cayó':''}">${npt(id,54)}${c.pre.includes(id)?'<em>Prestada</em>':''}<i class="hb"><u style="width:${Math.round(h*100)}%;background:${crVi(h)}"></u></i></button>`}).join('')}</div>
    <div class="ncrb">${nb('Tienda','data-nu="crsh"','c')}${nd?nb('Escoger prestada','data-nu="crl"','big'):nb(viv?'Pelear la etapa '+st:'Mañana amanecen curadas',`data-nu="crgo" ${c.tm.length?'':'disabled'}`,'r big')}</div>`
   :`<p class="ncrp">${c.cp>1?'Los clones huyeron a otro lugar. Síguelos por el camino hasta su castillo.':'Alguien copió a tus heroínas. Sigue el camino, rompe 10 equipos de clones y llega a su castillo. La vida que pierdas no vuelve hasta el cofre o hasta mañana.'}</p>
-   <div class="nrow"><div><b>Capítulo ${c.cp}</b><span class="${pw>=R?'si':'no'}">Pide de ${fmt(R)} a ${fmt(crRec(c.lv,10))} de poder, tienes ${fmt(pw)}</span></div></div>
+   <div class="nrow"><div><b>Capítulo ${c.cp}</b><span class="${pw>=R?'si':'no'}">Pide de ${fmt(R)} a ${fmt(crPide(c.lv,10))} de poder, tienes ${fmt(pw)}</span></div></div>
    <div class="ncrb">${nb('Tienda','data-nu="crsh"','c')}${nb(c.fin===today()?'Se abre mañana':'Empezar el capítulo','data-nu="crini"'+(c.fin===today()?' disabled':''),'r big')}</div>`;
   return`<div class="nu n-cru">${crTop(c,'Cruzada')}<div class="ncrcp">Capítulo ${c.cp}: ${M.n}</div><div class="ncrm" id="ncrm"><div class="ncri" style="height:${Math.round(470*K)}px;background-image:url(a/crm_${crMi(c)}.webp)">${st<10?`<img class="crfg" src="${crFog(c)}" alt="" style="height:${Math.round(330*K)}px">`:''}${h}</div></div><div class="ncrz">${pn}</div></div>`};
 let crScr={};
@@ -11238,6 +11258,7 @@ const LIB=[
  {k:'auto',n:'AUTO y velocidad',u:'x2',p:['AUTO juega por ti y usa habilidades y ultimates en buen momento. Contra jefes difíciles conviene jugar a mano.','La velocidad va de x1 a x3. También se cambia en Ajustes.']},
  {k:'apz',n:'Autopasar y minimizar',u:'apz',l:'l_apz',p:['Autopasar se enciende en la batalla. Al ganar, empieza sola la siguiente etapa, y se detiene cuando pierdes. En la Torre sube piso por piso.','La flechita de arriba minimiza la batalla: sigue peleando mientras subes niveles, reclutas o cobras premios. Al terminar, en el inicio sale si ganaste o perdiste.','La Campaña y la Torre pueden ir minimizadas al mismo tiempo: se turnan, una etapa y un piso.','Tu equipo no se puede cambiar a media pelea. Deja el juego abierto en la pantalla: si lo cierras o cambias de app, la pelea se pausa.']},
  {k:'estados',n:'Estados',p:['Desde el capítulo 20 los enemigos también ponen efectos: veneno, quemadura, lentitud, defensa rota, silencio y más. Los jefes traen los suyos.','Contra eso sirven las heroínas que limpian o dan inmunidad, y el equipo con Resistencia a efectos.','Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
+ {k:'capdia',n:'Capítulos por día',p:['Cada día se abren 3 capítulos nuevos de la Campaña. Si un día no juegas se guardan, hasta 6.','Al terminarlos puedes seguir con la Torre, las mazmorras, Normal y Difícil, o repetir etapas. Autopasar se detiene ahí.','Después del capítulo 60 los enemigos crecen más en cada capítulo.']},
  {k:'jefes',n:'Jefes',p:['Hay jefe en la etapa 5 y en la 10 de cada capítulo. El de la 10 es mucho más fuerte.','Si pierdes, no se gasta nada. Sube de nivel, mejora el equipo o cambia a una heroína y vuelve.','Compara tu poder con el recomendado antes de empezar: en verde vas bien. El recomendado cambia con tu equipo, y si pierdes te dice cuánto te faltó.']},
  {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 a 5 con enemigos mucho más fuertes: en Normal pelean como en el capítulo 5 al 10, y en Difícil como en el 10 al 15.','Dan Libros de habilidad: 4 por etapa en Normal y 8 en Difícil, y más con cada jefe de capítulo. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
  {k:'mapa',n:'Mapa',u:'map',t:['m_map'],l:'l_map',p:['Son 60 capítulos de 10 etapas. Toca una etapa para ver quién te espera.','Al terminar un capítulo cobras un premio aquí. Las etapas ganadas se repiten sin premio, para probar equipos o sacar sus 3 estrellas.','Cada capítulo terminado deja un Jefe enfurecido: pega dos veces por turno y da premio una vez. Se abre con 3 estrellas en las 10 etapas.','Al terminar el capítulo 40 eliges una UR, en el 50 una LR y en el 60 una Limited.']},
@@ -11619,7 +11640,7 @@ NUA.jgfx=()=>{s.jg=s.jg===0?1:0;save();setTab('menu');if(s.jg)jgBum($('#panel [d
    r: '' sigue · 'w' ganó y espera · 'l' perdió · 'p' falta elegir heroína. cur = la que pelea ahorita, ver = la que quieres mirar en cuanto entre.
    Minimizar en Fácil, Normal y Difícil. En Normal y Difícil s.stage cambia durante la pelea: ver DFP, que se la devuelve a los menús. En repeticiones no se puede. */
 const apOk=()=>!!s.tut.d&&unlOk('apz'),apCamp=()=>mode==='boss'&&!TTN&&!MUB&&!CRB&&!EVB&&!APT&&!KBT&&!SCN.on&&!hold,minCan=()=>apOk()&&apCamp()&&!RPL,apTor=()=>mode==='tower',
-  apFin=()=>!!(VST&&VST.dd&&difDone(VST.dd));
+  apFin=()=>!!(VST&&(VST.dd?difDone(VST.dd):cpCerr()));/* también se detiene al terminar los capítulos del día */
 const PAR={c:null,t:null,cur:'',ult:'',ver:'',cd:0,z:0,mut:0,go:0},parAct=()=>['c','t'].filter(k=>PAR[k]&&!PAR[k].r);
 function minNo(){if(!parAct().length)return false;toast(s.ap?'Están peleando. Apaga Autopasar y espera a que terminen':'Espera a que termine la pelea');return true}
 {const c=document.createElement('style');c.textContent=`#app:not(.lob) #tog #tMin{width:35px;padding:0!important}#tMin svg{display:block;margin:auto;width:17px;height:17px}
@@ -11710,6 +11731,7 @@ const apwSum=()=>TWAP.n>1?`Subieron ${TWAP.n} pisos: +${fmt(TWAP.g)} oro y +${fm
   TWAP.t-=Math.min(1.5,(AP.t-(t0||AP.t))/1000);if(TWAP.t>0){const x='Siguiente en '+Math.ceil(TWAP.t);if(b.textContent!==x)b.textContent=x;return}
   TWAP.t=0;b.click();setTimeout(()=>{if(mode==='tower'&&hold&&s.ap){s.auto=true;togs();fgo.onclick()}else TWAP.n=0},350)};
  const q0=endMode;endMode=function(){if(mode==='tower'&&QT)TWAP.n=0;return q0.apply(this,arguments)}}
+{const e0=endMode;endMode=function(win){const T=mode==='tower'&&!QT&&BST.d>0,k=HC?'h':'t',l=HC||s.tower;let f=1;if(T){if(win)f=Math.max(Math.max(1,TB.rnd||1)/(TB.R||TBR.tower),1-Math.max(0,hp)/maxHp());else if(!WNP.on){const re=foes.reduce((a,e)=>a+(e.dead?0:Math.max(0,e.hp)),0);rmFin(k,l,0,1/Math.max(.05,Math.min(.97,BST.d/(BST.d+re||1))))}}const r=e0.apply(this,arguments);if(T&&win&&mode!=='tower')rmFin(k,l,1,f);return r}}
 /* con algo minimizado, entrar a la Torre la suma sin abrir la pelea */
 {const a=startTower,b=startHC;startTower=function(){if(MIN.on&&!PAR.go){parSuma('t');return}return a.apply(this,arguments)};startHC=function(f){if(MIN.on&&!PAR.go){if(hcOpen(f))parSuma('t',f);return}return b.apply(this,arguments)}}
 const lu9=lobUI;lobUI=function(){lu9.apply(this,arguments);apTick()};
