@@ -24,7 +24,7 @@ def marca(F_):
     return M
 if __name__=='__main__':
     for i in sys.argv[1].split(','):
-        ks=sys.argv[2] if len(sys.argv)>2 else KS;V={}
+        ks=sys.argv[2] if len(sys.argv)>2 else kas(i);V={}
         with ProcessPoolExecutor(2) as ex:
             for k in ks:
                 n=meta(i,k)[3];R={}

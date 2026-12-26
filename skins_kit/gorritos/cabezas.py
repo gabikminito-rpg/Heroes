@@ -4,7 +4,7 @@ import disenos as Z
 from disenos import *
 from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0,AQ+'../animalitos/cuadros')
-def entera(i,ab):
+def entera_f(i,ab):
     n,f,at,r=TODOS[i];t=T(260,260,132,140);d=t.el(-.4,-1,15.6,14.4);no=np.zeros_like(d);S=(ojos_,)=(Z.ojos,)
     Z.ojos=lambda *a,**k:None;o2=Z.sonr,Z.chap,Z.cari;Z.sonr=Z.chap=Z.cari=lambda *a,**k:None
     if i=='estela' or i=='confeti':pass
@@ -17,6 +17,15 @@ def entera(i,ab):
         t.p(t.el(k*5.4,y-1,1.7,2.3),OL);t.p(t.el(k*5.4+.6,y-2,.6,.7),'#ffffff');t.p(t.el(k*8.8,y+2.4,1.9,1.1),'#ff8fa8')
     if ab:t.p(t.el(0,y+4.4,4.6,4),OL);t.p(t.el(0,y+4.4,3.6,3),'#8a1a34');t.p(t.el(0,y+6,2.6,1.4),'#ff7a90')
     else:t.p((np.abs(t.X)<2.2)&(np.abs(t.Y-y-2.6)<.5),OL);t.p((np.abs(np.abs(t.X)-2.4)<.6)&(np.abs(t.Y-y-1.8)<.6),OL)
+    n_,l,st,_=cv2.connectedComponentsWithStats((t.a[...,3]>0).astype(np.uint8),connectivity=8);q=1+st[1:,4].argmax();t.a[l!=q]=0
+    return t.a
+SINOJOS=('solenne','melodia','cronia','brasa','arcana')
+def entera(i,ab):
+    if i in FR or i in SINOJOS:return entera_f(i,ab)
+    n,f,at,r=TODOS[i];t=T(260,260,132,140);d=t.el(-.4,-5.4,14.6,12.6);no=np.zeros_like(d);o2=Z.sonr,Z.chap;Z.sonr=Z.chap=lambda *a,**k:None;f(t,d,no);Z.sonr,Z.chap=o2;y=-3.4
+    for k in(-1,1):t.p(t.el(.4+k*8,y-.6,1.9,1.1),'#ff8fa8')
+    if ab:t.p(t.el(.4,y+.8,3.6,3),OL);t.p(t.el(.4,y+.8,2.7,2.1),'#8a1a34');t.p(t.el(.4,y+2,2,1),'#ff7a90')
+    else:t.p((np.abs(t.X-.4)<2.2)&(np.abs(t.Y-y-.6)<.5),OL);t.p((np.abs(np.abs(t.X-.4)-2.4)<.6)&(np.abs(t.Y-y+.2)<.6),OL)
     n_,l,st,_=cv2.connectedComponentsWithStats((t.a[...,3]>0).astype(np.uint8),connectivity=8);q=1+st[1:,4].argmax();t.a[l!=q]=0
     return t.a
 def s2x(a):

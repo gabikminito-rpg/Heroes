@@ -48,10 +48,11 @@ class F_:pass
 def clases(i,k,j):
     M=modelo(i);T=AJ.get(i,{});a0=hoja(i,k)[j];a=np.pad(a0,((G,G),(G,G),(0,0)));a[a[...,3]<14]=0;f=F_();f.i,f.k,f.j=i,k,j;f.o=a;f.H,f.W=a.shape[:2];ex,ey=ojos(i);dx,dy,_=P[i][k][j];z=(T.get('pos') or {}).get((k,j))
     if z:dx,dy=dx+z[0],dy+z[1]
-    f.ex,f.ey=ex+dx+G,ey+dy+G;yy,xx=np.mgrid[0:f.H,0:f.W];f.X=(xx-f.ex).astype(np.float32);f.Y=(yy-f.ey).astype(np.float32);f.al=a[...,3];f.on=f.al>150;f.L=lab(a);f.l=lum(a);f.h,f.s,f.v=hsv(a);S=M['piel']
+    f.ex,f.ey=ex+dx+G,ey+dy+G;yy,xx=np.mgrid[0:f.H,0:f.W];ES=(T.get('esc') or {}).get(k,1);f.X=((xx-f.ex)/ES).astype(np.float32);f.Y=((yy-f.ey)/ES).astype(np.float32);f.al=a[...,3];f.on=f.al>150;f.L=lab(a);f.l=lum(a);f.h,f.s,f.v=hsv(a);S=M['piel']
     f.piel=(f.al>120)&(np.abs(f.h-S[0])<T.get('ph',11))&(f.s>S[1]*.55)&(f.s<S[1]*T.get('ps',2.1))&(f.v>.6)
-    c=M['cp'];x0,y0=f.ex-CX,f.ey-CY
+    c=M['cp'];x0,y0=int(f.ex-CX*ES),int(f.ey-CY*ES)
     def pon(q):
+        if ES!=1:q=q[(np.arange(int(q.shape[0]*ES))/ES).astype(int)][:,(np.arange(int(q.shape[1]*ES))/ES).astype(int)]
         o=np.zeros((f.H,f.W)+q.shape[2:],q.dtype);a_,b_=max(0,y0),max(0,x0);c_,d_=min(f.H,y0+q.shape[0]),min(f.W,x0+q.shape[1])
         if c_>a_ and d_>b_:o[a_:c_,b_:d_]=q[a_-y0:c_-y0,b_-x0:d_-x0]
         return o
@@ -119,7 +120,7 @@ def viste(i,k,j,det=None):
     m=f.gm&~fr;a[m]=f.gor[m]
     if fxg.any() and T.get('fxsobre',1):   # el brillo pasa por encima del gorro
         u=(f.al[fxg].astype(np.float32)/255*np.clip((f.dt[fxg]-10)/16,0,1)*(f.gor[fxg][:,:3].sum(-1)>130))[:,None]*.6;a[fxg,:3]=(o[fxg,:3]*u+a[fxg,:3]*(1-u)).round().astype(np.uint8)
-    n,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>30).astype(np.uint8),connectivity=8);ch=st[:,4]<26;ch[0]=False;q=ch[l]&~fx;a[q]=0
+    n,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>30).astype(np.uint8),connectivity=8);ch=st[:,4]<T.get('sue',26);ch[0]=False;q=ch[l]&~fx;a[q]=0
     if 'fin' in T:T['fin'](f,a)
     if det is not None:det.append(f)
     return a

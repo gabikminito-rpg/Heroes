@@ -113,6 +113,8 @@ def torre(im,j):   # macarrones que se apilan y aplastan
         if j>=t and j<30:u=cl((j-t)/4);M_(im,'macar',W/2+(k%2*2-1)*2+k*6.1%3,b-k*13-(1-u*u)*60,15,0,p)
     [pum(im,W/2,y+6,j-t,26,p,t,'estre') for t in(7,18)]
 S['aguja']['s']=UNO(46,74,torre);UL('aguja',[1.1,1.8,2.7],'lluvia','cae',s=9,n=8)
+# ================= Monstruitos
+exec(open(AQG+'efectos_m.py').read())
 _n={'sakura':(120,136)}
 def rueda(t):
     id,z=t;w,h,n,k,fn,c=S[id][z][:6];ax,ay=(S[id][z]+(None,None))[6:8];size(w,h);fr=[]
@@ -120,7 +122,7 @@ def rueda(t):
     R=resplandor(fr,RES) if (w,h)!=(132,88) else resplandor(fr,(110,40));A=np.zeros((h*-(-n//c),w*c,4),np.uint8)
     for j in range(max(0,n-6),n):R[j][...,3]=(R[j][...,3].astype(float)*(n-j)/7).round().astype(np.uint8)
     for i,q in enumerate(R):A[i//c*h:i//c*h+h,i%c*w:i%c*w+w]=q
-    im=Image.fromarray(A);im=im.resize((im.width*k,im.height*k),0) if k>1 else im;p=SALF+f'px_{id}_{SK}_{z}.webp';im.save(p,lossless=True,quality=80,method=4)
+    im=Image.fromarray(A);im=im.resize((im.width*k,im.height*k),0) if k>1 else im;p=SALF+f'px_{id}_{SKD(id)}_{z}.webp';im.save(p,lossless=True,quality=80,method=4)
     if k==1:json.dump([w,h,w//2 if ax is None else ax,h//2 if ay is None else ay,n,c],open(p[:-4]+'json','w'))
     ks=[int((q+.6)*n/(4 if z!='u' else 7)) for q in range(4 if z!='u' else 7)];o=Image.new('RGB',(w*len(ks),h),(86,92,120))
     for q,j in enumerate(ks):g=Image.fromarray(R[min(n-1,j)]);o.paste(g,(q*w,0),g);ImageDraw.Draw(o).text((q*w+2,1),f'{id} {z}{j}',fill='yellow')

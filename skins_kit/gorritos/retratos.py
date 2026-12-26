@@ -1,8 +1,9 @@
 """retratos go_<id>_p.webp, hoja de la Sastreria a/sas_frutas.webp, peluches y fondos de ficha a/fh_<id>_fruta.webp. Despues de saca.py"""
 from viste import *
 import random
-A_=RAIZ+'a/';PEL=pickle.load(open(DAT+'peluche.pkl','rb'));sys.path.insert(0,AQ+'juego');from textos import FR as TX
-ORD=[i for r in('SR','SSR','UR','LR') for i in json.load(open(DAT+'orden.json'))[r]]
+A_=RAIZ+'a/';PEL=pickle.load(open(DAT+'peluche.pkl','rb'));sys.path.insert(0,AQ+'juego');from textos import FR as TF,MO as TM
+COL=sys.argv[1] if len(sys.argv)>1 else 'fruta';TX=TM if COL=='monstruo' else TF;ORJ='orden_m.json' if COL=='monstruo' else 'orden.json'
+ORD=[i for r in('SR','SSR','UR','LR','LIM') for i in json.load(open(DAT+ORJ)).get(r,[])]
 sas=Image.new('RGBA',(1800,756));P0={}
 B4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5]
 def mezcla(a,b,k):return tuple(int(round(x*(1-k)+y*k)) for x,y in zip(a,b))
@@ -23,5 +24,5 @@ for n,i in enumerate(ORD):
     G_=Image.fromarray(np.repeat(np.repeat(g,2,0),2,1)).convert('RGBA');sp=Image.fromarray(PEL[i]['ch'][1]);sp1=Image.fromarray(PEL[i]['ch'][0])
     for k,(px,py) in enumerate(((22,36),(150,24),(92,58),(30,112),(156,100))):px+=rnd.randint(-8,8);py+=rnd.randint(-7,7);s_=(sp,sp1)[k%2];G_.alpha_composite(s_,(max(0,min(180-s_.width,px-s_.width//2)),max(0,py-s_.height//2)))
     G2=Image.fromarray(PEL[i]['gr'][1]);G_.alpha_composite(G2,(180-G2.width-6,214-G2.height));G_.alpha_composite(sp,(10,220-sp.height))
-    G_.convert('RGB').save(A_+f'fh_{i}_fruta.webp',lossless=True)
-sas.save(A_+'sas_frutas.webp',lossless=True,quality=90,method=6)
+    G_.convert('RGB').save(A_+f'fh_{i}_{COL}.webp',lossless=True)
+sas.save(A_+('sas_monstruos.webp' if COL=='monstruo' else 'sas_frutas.webp'),lossless=True,quality=90,method=6)

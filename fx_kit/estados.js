@@ -140,6 +140,7 @@ const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL
  const n0=nsCast;nsCast=function(i,id){const r=n0(i,id);if(NSN&&EFAL[id]&&tbOn())LX(.35,()=>EFAL[id](id));return r}}
 /* ---- textos de la ficha y del letrero ---- */
 {NSK.flora.hl=.08;NSK.paleta.c=2;const P=q=>'('+efPc(q)+' de acierto)',C=P(EFN.ctl),D=P(EFN.deb);
+ /* SKEF: el efecto extra de cada Habilidad; tambien se agrega a la descripcion de las skins */
  const X={pip:['Prisa: su siguiente turno llega antes.','320% + prisa'],nori:['Provoca: hasta su siguiente turno los enemigos le pegan a ella.','Escudo + provoca'],kiko:['','Marca +30%'],
  yuzu:['Congelar puede fallar '+C+'; a los jefes solo los retrasa.','Daño + congela'],tama:['Electriza 2 turnos '+D+': '+efPc(EFN.ele)+' del daño que recibe salta a otro enemigo.','2 golpes + electriza'],mika:['',''],
  brasa:['Además apaga las quemaduras del equipo. Congelar puede fallar '+C+'; a los jefes solo los retrasa.','Congela + apaga fuego'],flora:['','Cura 8% + regenera'],confeti:['Confunde 1 turno '+D+': puede pegarle a los suyos. No funciona con jefes grandes.','3 pelotas + confunde'],
@@ -153,5 +154,5 @@ const EFK=new Set([...Object.keys(EFSK),...Object.keys(EFMU),...Object.keys(EFAL
  cromo:['Perfora: ignora escudos.','260% + perfora'],arcana:['Le pone además un efecto malo al azar.','Marca + efecto al azar'],flecha:['Lo hace sangrar 2 turnos.','2 flechas + sangra'],reloja:['Le deja una bomba que explota en su segundo turno: '+efPc(EFN.bomba)+' de daño.','Retrasa + bomba'],
  paleta:['Pega '+efPc(EFN.color)+' más por cada efecto que tenga el enemigo.','2 golpes + color'],coral:['Encerrar puede fallar '+C+'; a los jefes solo los retrasa.','Daño + encierra'],circa:['Doma 2 turnos '+D+': pega '+efPc(EFN.dom)+' menos. Aturdir puede fallar '+C+'; a los jefes solo los retrasa.','Aturde + doma']};
  NSK.flora.d='Regadera: cura 8% de la vida del escuadrón y cada heroína se cura '+efPc(EFN.reg)+' de su vida al empezar sus siguientes 3 turnos.';
- for(const id in X){const q=NSK[id];if(!q){console.error('sin NSK',id);continue}if(X[id][0])q.d+=' '+X[id][0];if(X[id][1])q.lb=X[id][1]}}
+ for(const id in X){const q=NSK[id];if(!q){console.error('sin NSK',id);continue}if(X[id][0]){q.d+=' '+X[id][0];SKEF[id]=X[id][0]}if(X[id][1])q.lb=X[id][1]}}
 /* fin estados.js */

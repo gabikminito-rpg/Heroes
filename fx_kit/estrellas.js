@@ -28,7 +28,7 @@ const haPide=(id,i)=>{const n=haNv(id,i);return n>=10?0:Math.ceil(ESR.lib[n-1]*E
 const haPuede=(id,i)=>haNv(id,i)<haTop(id)&&(s.lib||0)>=haPide(id,i);
 function haSube(id,i){if(!haPuede(id,i))return false;s.lib-=haPide(id,i);const o=s.own[id];o.h=(o.h||[1,1,1]).slice();o.h[i]++;return true}
 /* ---- lo que da cada nivel ---- */
-const ESH={mio:()=>false,dur:()=>false,n:()=>0};/* lo llena estados.js: quien pone efectos, a quien le duran mas y cuantos trae el enemigo */
+const SKEF={},ESH={mio:()=>false,dur:()=>false,n:()=>0};/* lo llena estados.js: quien pone efectos, a quien le duran mas y cuantos trae el enemigo */
 const haTipo=(id,i)=>{const q=nsk(id),r=RD[id];if(id==='claude'||i===0)return'd';if(i===1){if(q)return q.t==='heal'?'h':q.t==='shield'?'e':q.t==='rally'?'r':'d';return r.type==='heal'&&!q?'h':'d'}return r.type==='heal'?'h':r.type==='buff'?'b':'d'};
 const tbSc0=id=>nsk(id)?nsk(id).c:RD[id].cd/2>=12?3:2;
 /* premios de algunos niveles: [nivel, clave] */

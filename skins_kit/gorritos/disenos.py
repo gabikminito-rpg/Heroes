@@ -280,7 +280,7 @@ def yeti(t,d,c):
     for y in range(-6,9,3):m|=t.el(-15.6,y,2,1.4)|t.el(15,y,2,1.4)
     t.fig(m,'#e8f2fc','#a8c0dc','#ffffff');t.p(t.el(.4,-9,7.4,3.6),'#8cb4e0');ojos(t,-9.6,w=1.1,h=1.4);[t.p(t.el(.4+k*2.4,-6.6,.7,1.2),'#ffffff') for k in(-1,1)]
 def grem(t,d,c):
-    for k in(-1,1):t.fig((k*t.X>12)&(k*t.X<25)&(abs_(t.Y+4+(k*t.X-12)*.25)<(25-k*t.X)*.42),'#6cb450','#437c30');t.p((k*t.X>14)&(k*t.X<21)&(abs_(t.Y+4+(k*t.X-12)*.25)<(22-k*t.X)*.22),'#e89aa0')
+    for k in(-1,1):t.fig((k*t.X>12)&(k*t.X<22.5)&(abs_(t.Y+4+(k*t.X-12)*.3)<(23.4-k*t.X)*.46),'#6cb450','#437c30');t.p((k*t.X>14)&(k*t.X<20)&(abs_(t.Y+4+(k*t.X-12)*.3)<(20.6-k*t.X)*.26),'#e89aa0')
     t.fig(d,'#7cc45c','#4a8a38','#b0ec8c');ojos(t,-9.8,dx=4.8,w=2.4,h=2,c='#ffe14a');ojos(t,-9.8,dx=4.4,w=.9,h=1.2);sonr(t,-6.8,2.2)
 def krak(t,d,c):
     m=d|t.el(0,-12,12,9);t.fig(m,'#e0567a','#a8345a','#ff94ac');pts(t,m,((-6,-17),(5,-18),(10,-12)),'#ffb8c8',1.2,1);ojos(t,-10,w=1.9,h=1.9,c='#ffffff');ojos(t,-9.8,w=.9,h=1.1)

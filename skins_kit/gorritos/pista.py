@@ -26,5 +26,5 @@ if __name__=='__main__':
     try:R=pickle.load(open(DAT+'pista.pkl','rb'))
     except Exception:R={}
     with ProcessPoolExecutor(2,max_tasks_per_child=2) as ex:
-        for i,k,p in ex.map(uno,[(i,k) for i in ids for k in KS]):R.setdefault(i,{})[k]=p;print(i,k,'max',max(q[2] for q in p),flush=True)
+        for i,k,p in ex.map(uno,[(i,k) for i in ids for k in kas(i)]):R.setdefault(i,{})[k]=p;pickle.dump(R,open(DAT+'pista.pkl','wb'));print(i,k,'max',max(q[2] for q in p),flush=True)
     pickle.dump(R,open(DAT+'pista.pkl','wb'))

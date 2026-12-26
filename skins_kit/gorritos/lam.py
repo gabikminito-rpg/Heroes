@@ -9,7 +9,7 @@ if __name__=='__main__':
     for t in sys.argv[2].split(','):
         q=t.split(':')
         if len(q)>2:a,b=(q[2].split('-')+[q[2]])[:2];L+=[(q[0],q[1],z) for z in range(int(a),int(b)+1)]
-        elif paso:L+=[(q[0],k,j) for k in KS for j in range(0,meta(q[0],k)[3],paso*(4 if k=='I' else 1))]
+        elif paso:L+=[(q[0],k,j) for k in kas(q[0]) for j in range(0,meta(q[0],k)[3],paso*(4 if k=='I' else 1))]
         else:L+=[(q[0],'I',0)]+[(q[0],k,int(meta(q[0],k)[3]*z)) for k in 'ASU' for z in(.25,.42,.6)]
     L.sort(key=lambda t:0)
     with ProcessPoolExecutor(2) as ex:R=list(ex.map(uno,L,chunksize=10))
