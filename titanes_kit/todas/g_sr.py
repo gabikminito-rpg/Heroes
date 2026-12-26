@@ -343,7 +343,7 @@ def llavei(p,x,y,k,rot,pal=AG):
 def _(p,w,g): llavei(p,138,30,1.5,0); s=math.sin(w*3)*2; q=p.taper([(138,120),(138,96)],(17,17)); p.vol(q,NJ,2); [rayo(p,P,2.6) for P in([(124,-26),(112,-34),(116,-44),(104,-52)],[(152,-26),(164,-36),(160,-46),(174,-54-s)])]
 @pieza('chispa','emblema')
 def _(p,w,g):   # engrane gigante con llaves cruzadas y chispas
-    llavei(p,80,20,2.5,-46,AG); llavei(p,80,20,2.5,46,AG); engrane(p,80,20,88,NJ,12,w*4,.5); 
+    llavei(p,80,20,2.5,-46,AG); llavei(p,80,20,2.5,46,AG); engrane(p,80,20,88,NJ,12,w/TAU*30,.5); 
     for i in range(14): t=i*TAU/14+.2; r0=98; r1=116+(i*5%4)*9+math.sin(w*4+i)*4; p.put(p.taper([(80+math.cos(t)*r0,20+math.sin(t)*r0),(80+math.cos(t)*r1,20+math.sin(t)*r1)],(4,1)),'#fff2a0' if i%2 else '#ffb02a')
 # ================= PALOMA, mariposas
 MAR=('#ffd8f8','#e08af0','#a84ac8','#4a1660'); AZM=('#d8f0ff','#6ab4ff','#2f72d8','#0e2a6a')

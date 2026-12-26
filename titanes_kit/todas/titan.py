@@ -41,11 +41,11 @@ def titan(id,parte='cuerpo',lz=None,**Q):
         FA=E.get('brazof') or ([(102,99),(118,106),(131,110)],(138,111)); ex=gt('ex'); P=[FA[0][0],(FA[0][1][0]+ex*.5,FA[0][1][1]),(FA[0][2][0]+ex,FA[0][2][1])]; M=(FA[1][0]+ex,FA[1][1])
         with p.tf((104,100),gt('ra')+E.get('ra0',0),(-gt('ral')*.42,gt('ral'))):
             if callable(E.get('arma')) and not gt('sinarma'):
-                with p.tf(M,gt('hh')+E.get('hh0',0),(M[0]-138,M[1]-111) if 0 else (0,0)):
+                with p.tf(M,gt('hh')+gt('hap')*E.get('ap',80)+E.get('hh0',0),(M[0]-138,M[1]-111) if 0 else (0,0)):
                     with p.tf((0,0),0,(M[0]-138,M[1]-111)): X('arma')
             brazo(p,P,M,E.get('mangaf') or E['manga'],E['piel'])
             if callable(E.get('arma2')) and not gt('sinarma'):
-                with p.tf(M,gt('hh')+E.get('hh0',0)):
+                with p.tf(M,gt('hh')+gt('hap')*E.get('ap',80)+E.get('hh0',0)):
                     with p.tf((0,0),0,(M[0]-138,M[1]-111)): X('arma2')
         X('todo')
     return p

@@ -143,12 +143,12 @@ def esfera(p,cx,cy,r,w=0,pal=GO,fo=CR,h=-60,m_=40):
 @pieza('cronia','torso')
 def _(p,w,g): torso(p,MOR); cuello(p,'v',GO); cinto(p,GO,111,None,3.4); esfera(p,80,102,6)
 @pieza('cronia','tocado')
-def _(p,w,g): engrane(p,104,32,14,GO,8,w*6); q=p.disc(104,32,5); p.vol(q,MOR,1); m=p.taper([(56,38),(68,30),(82,28),(94,30)],(3.4,3.4,3.4,3)); p.vol(m,GO,1); q=p.poly([(77,28,c),(82,20,c),(87,28,c),(82,35,c)]); p.vol(q,MOR,1)
+def _(p,w,g): engrane(p,104,32,14,GO,8,w/TAU*45); q=p.disc(104,32,5); p.vol(q,MOR,1); m=p.taper([(56,38),(68,30),(82,28),(94,30)],(3.4,3.4,3.4,3)); p.vol(m,GO,1); q=p.poly([(77,28,c),(82,20,c),(87,28,c),(82,35,c)]); p.vol(q,MOR,1)
 @pieza('cronia','arma')
 def _(p,w,g):   # baculo de reloj de arena
     m=p.taper([(138,152),(138,46)],(6,6)); p.vol(m,GO,1); [p.vol(p.poly([(116,y,c),(160,y,c),(158,y+8,c),(118,y+8,c)]),GO,1) for y in(-34,40)]
     m=p.poly([(121,-26,c),(155,-26,c),(153,-10),(142,7),(153,24),(155,40,c),(121,40,c),(123,24),(134,7),(123,-10)]); p.vol(m,('#ffffff','#e4f2ff','#a8c4e4','#4a5a8a'),2); q=p.poly([(125,-12,c),(151,-12,c),(140,6),(138,8,c),(136,6)]); p.put(q&ero(m,1),'#ffb83a'); q=p.poly([(124,39,c),(152,39,c),(148,28),(138,20,c),(128,28)]); p.put(q&ero(m,1),'#ffb83a'); p.put(p.line([(138,6),(138,24)]),'#ffb83a'); [p.vol(p.taper([(x,-26),(x,40)],(3.4,3.4)),GO,1) for x in(119,157)]; p.put(p.taper([(127,-20),(130,-10)],(2,2)),'#ffffff')
-pzs('cronia',emblema=lambda p,w,g:([engrane(p,x,y,r,P,n,w*4*s) for x,y,r,P,n,s in((-34,64,34,AG,10,1),(196,58,38,BR,11,-1),(176,-50,28,AG,9,1),(-16,-46,26,BR,9,-1))],esfera(p,80,24,94,w,GO,CR,-48,24)))
+pzs('cronia',emblema=lambda p,w,g:([engrane(p,x,y,r,P,n,w/TAU*360/n*s) for x,y,r,P,n,s in((-34,64,34,AG,10,1),(196,58,38,BR,11,-1),(176,-50,28,AG,9,1),(-16,-46,26,BR,9,-1))],esfera(p,80,24,94,w,GO,CR,-48,24)))
 # ================= MINERVA, el libro
 CAO2=('#c89068','#8a5636','#5c361e','#301a0e'); PUR=('#c89aff','#7a44c0','#4e2888','#241044')
 ficha('tomo',pelo=CAO2,ojos=OJ('#c07aff','#f4e4ff','#3e107a'),fleco='recto',lados='cortos',manga=('ancha',PUR,GO),brazo='lado',boca='sonrisa')
@@ -391,7 +391,7 @@ def _(p,w,g): torso(p,CR); [p.vol(p.poly(g2(f)([(74,92,c),(62,91,c),(60,112,c),(
 def _(p,w,g):   # gafas de laton y engranes
     m=p.taper([(53,40),(66,31),(82,28.6),(98,31),(111,40)],(6,)*5); p.vol(m,BR,1)
     for x in(70,95): q=p.disc(x,26,12.4,11.6); p.vol(q,LAT,2); q=p.disc(x,26,8.4,7.8); p.vol(q,('#e4fbff','#6ad4e8','#2a90b4','#0e3e54'),1); p.put(p.taper([(x-4,25),(x,21)],(2.4,2)),'#ffffff')
-    q=p.taper([(80,27),(85,27)],(5,5)); p.vol(q,LAT,1); engrane(p,108,26,11,LAT,8,w*8); engrane(p,118,38,7,AG,8,-w*8)
+    q=p.taper([(80,27),(85,27)],(5,5)); p.vol(q,LAT,1); engrane(p,108,26,11,LAT,8,w/TAU*45); engrane(p,118,38,7,AG,8,-w/TAU*45)
 @pieza('reloja','mano2')
 def _(p,w,g): s=math.sin(w*2)*8; 
 @pieza('reloja','mano2')
@@ -405,7 +405,7 @@ def _(p,w,g):   # llave de cuerda gigante
     m=p.taper([(138,152),(138,20)],(9,9)); p.vol(m,LAT,3); [p.vol(p.taper([(132,y),(144,y)],(5,5)),BR,1) for y in(146,120,90,56)]
     for f in(-1,1): a=p.disc(138+f*21,-2,21,19)&~p.disc(138+f*21,-2,10,8.6); p.vol(a,LAT,3)
     q=p.disc(138,0,9); p.vol(q,LAT,2); q=p.disc(138,0,4); p.vol(q,TUR,1)
-pzs('reloja',emblema=lambda p,w,g:[engrane(p,x,y,r,P,n,w*k,.34) for x,y,r,P,n,k in((80,10,92,LAT,14,3),(-36,84,48,BR,11,-6),(200,80,52,AG,12,-6),(-26,-54,34,AG,10,8),(190,-50,38,TUR,10,8))])
+pzs('reloja',emblema=lambda p,w,g:[engrane(p,x,y,r,P,n,w/TAU*360/n*(1 if k>0 else -1),.34) for x,y,r,P,n,k in((80,10,92,LAT,14,3),(-36,84,48,BR,11,-6),(200,80,52,AG,12,-6),(-26,-54,34,AG,10,8),(190,-50,38,TUR,10,8))])
 # ================= FRIDA, pintora
 BOI=('#c08af0','#8246c0','#582c8a','#2a1246')
 ficha('paleta',pelo=CAS,ojos=OJ('#3a9aff','#e0f0ff','#0e2e8a'),fleco='recto',atras='ondas',manga=('larga',CR,None),brazo='lado',boca='sonrisa')
