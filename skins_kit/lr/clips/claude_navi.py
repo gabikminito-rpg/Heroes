@@ -64,9 +64,11 @@ v=[cv2.resize(cu('V',i)[...,:3]*(cu('V',i)[...,3:]/255),(320,180),interpolation=
 D=mz('V',R(best[1],best[2]))
 for j in R(2):D[-2+j]=une(D[-2+j],cu('V',best[1]-2+j),(j+1)/3)
 fv,=hoja(('v',),(D,),S0*2)
-# retrato
-q=achica(I[0],.62,0,0,794,447);x=int(X0*.62)-68;Image.fromarray(q[86:222,x-6:x+130]).save(A_+'n_claudenavi_p.webp',quality=92,method=6)
-J=dict(n='Navidad',hf=[round(fI['ax']-fh_['ax']/2,2),round(fI['ay']-fh_['ay']/2,2),fh_['fw']/2,fh_['fh']/2,fh_['c'],fh_['src']],iq=None,I=fI['src'],A=fA['src'],S=fS['src'],U=fU['src'],P='a/n_claudenavi_p.webp',fw=fI['fw'],fh=fI['fh'],ax=fI['ax'],ay=fI['ay'],ni=len(I),na=len(A),cA=fA['c'],ns=len(S),sfw=fS['fw'],sfh=fS['fh'],sax=fS['ax'],say=fS['ay'],cS=fS['c'],nu=len(U),ufw=fU['fw'],ufh=fU['fh'],uax=fU['ax'],uay=fU['ay'],cU=fU['c'],
+# retrato: mismo tamano de cara que los demas (gorro completo y hombros), 136 x 136
+q=achica(I[0],.465,0,0,595,335);x=round(617.5*.465)-68;R0=q[60:196,x:x+136];b=__import__('io').BytesIO();Image.fromarray(R0).save(b,'WEBP',quality=94,method=6);b=b.getvalue()
+for v in glob.glob(A_+'n_claudenavi_p*.webp'):os.remove(v)
+RT='a/n_claudenavi_p_'+hashlib.sha1(b).hexdigest()[:6]+'.webp';open('../../../'+RT,'wb').write(b)
+J=dict(n='Navidad',hf=[round(fI['ax']-fh_['ax']/2,2),round(fI['ay']-fh_['ay']/2,2),fh_['fw']/2,fh_['fh']/2,fh_['c'],fh_['src']],iq=None,I=fI['src'],A=fA['src'],S=fS['src'],U=fU['src'],P=RT,fw=fI['fw'],fh=fI['fh'],ax=fI['ax'],ay=fI['ay'],ni=len(I),na=len(A),cA=fA['c'],ns=len(S),sfw=fS['fw'],sfh=fS['fh'],sax=fS['ax'],say=fS['ay'],cS=fS['c'],nu=len(U),ufw=fU['fw'],ufh=fU['fh'],uax=fU['ax'],uay=fU['ay'],cU=fU['c'],
  dur=round(len(A)/24,2),skDur=round(len(S)/24,2),uDur=round(len(U)/24,2),skFireT=1.1,uFireT=.67,mx=116,my=-112,umx=116,umy=-112,gm=[105,-115],x=dict(b=dict(fb,cu=cu_,mv=mv,rt=round(651*z*S0,1)),e=fe,g=dict(fg,f=fG),v=fv))
 json.dump(J,open('../../../fx_kit/claude_navi.json','w'),default=float)
 def vis(fs,out,ix,z=1):
