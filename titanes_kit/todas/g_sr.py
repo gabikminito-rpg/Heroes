@@ -425,3 +425,5 @@ def _(p,w,g):   # arco con mono gigante
 pzs('kiko',emblema=lambda p,w,g:(moño(p,80,6,10.5,RJ,1),[corazon(p,x,y+math.sin(w+x)*3,k,RP) for x,y,k in((-50,80,1.8),(210,80,1.8),(-30,-92,1.4),(190,-92,1.4))]))
 if __name__=='__main__':
     L=list(H)[SR0:]; hoja_fotos(sys.argv[1].split(',') if len(sys.argv)>1 else L,'/tmp/v/g.png',int(sys.argv[2]) if len(sys.argv)>2 else 4,int(sys.argv[3]) if len(sys.argv)>3 else 1,w=.6)
+# arcos y cañones de brazo: ya apuntan al frente, no giran al disparar
+for _k in('flecha','apolonia','kiko','nova','cromo'): H[_k]['ap']=0
