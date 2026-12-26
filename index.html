@@ -8743,7 +8743,7 @@ const LEC=[
  {k:'l_torre',n:21,L:[lIr('¡Se abrieron los Modos! Ahí consigues recursos extra, y empezamos con la Torre.',LMO,'modes'),lVe('modes','La Torre tiene un jefe cada 5 pisos. No gasta llaves y da gemas, oro, núcleos y equipo. Sube uno cada vez que puedas.',lCar('torre'))]},
  {k:'l_maz',n:26,L:[lIr('¡Se abrió la Mazmorra de oro! Está en Modos.',LMO,'modes'),lVe('modes','Tienes 30 segundos para pegarle al cofre. Mientras más daño, más oro. Son 3 llaves al día.',lCar('mazmorra'))]},
  {k:'l_bov',n:31,ini:()=>{if(s.dkeys.cores<1)s.dkeys.cores=1},L:[lIr('¡Se abrió la Bóveda de núcleos! Está en Modos.',LMO,'modes'),lVe('modes','Tienes 30 segundos para pegarle a la caja fuerte. Da núcleos y piezas del set Cósmica. Son 3 llaves al día.',lCar('boveda'))]},
- {k:'l_lab',n:34,ini:()=>{if(s.cores<5){s.cores=5;toast('Pip te regala núcleos')}},L:[lIr('¡Se abrió el Laboratorio! Está en Escuadrón, en las flechas de abajo. Te llevo.',LSQ,'m_lab'),lVe('m_lab','Aquí usas los núcleos. Cada tubo mejora a todas tus heroínas: daño, vida, crítico, rapidez y más.'),lVe('m_lab','Toca un tubo para ver qué hace y échale núcleos. Empieza por Golpe firme y Escudo.')]},
+ {k:'l_lab',n:34,si:()=>!tutLab(),ini:()=>{if(s.cores<5){s.cores=5;toast('Pip te regala núcleos')}},L:[lIr('¡Se abrió el Laboratorio! Está en Escuadrón, en las flechas de abajo. Te llevo.',LSQ,'m_lab'),lVe('m_lab','Aquí usas los núcleos. Cada tubo mejora a todas tus heroínas: daño, vida, crítico, rapidez y más.'),lVe('m_lab','Toca un tubo para ver qué hace y échale núcleos. Empieza por Golpe firme y Escudo.')]},
  {k:'l_map',n:41,L:[lIr('¡Se abrió el Mapa!','#fmap','m_map'),lVe('m_map','Cada capítulo es una postal. Toca una etapa para ver quién te espera. Las que ya ganaste se repiten sin premio, para probar equipos.'),lVe('m_map','Cada vez que terminas un capítulo, aquí te espera un premio.')]},
  {k:'l_hist',n:46,L:[lIr('¡Se abrió la Historia! Está en Misiones, en las flechas de abajo. Te llevo.',LMI,'m_story'),lVe('m_story','Cada capítulo del libro tiene 4 tareas. Cúmplelas todas para llevarte su premio grande y pasar la página.')]},
  {k:'l_dif',n:51,L:[lIr('¡Se abrió la dificultad Normal! Repites los capítulos 1 a 5 con enemigos mucho más fuertes. Aquí salen los Libros de habilidad. Se elige aquí.','#fdif')]},
@@ -8789,12 +8789,15 @@ const lecPend=()=>s.tut.d&&(LEC.some(q=>lecHoy(q))||cpPend().some(c=>cpAsk!==c[0
 /* en el inicio: primero lo que se acaba de abrir; lo demás, una cosa a la vez y con descanso */
 function lecTry(){if(MIN.on||!inLob()||mode!=='farm'||fighting||PRP.on||sheetOpen())return;const ok=q=>s.tut.d||!q.g&&s.stage>=10;{const c=cpPend()[0];if(c&&cpAsk!==c[0]&&s.tut.d){cpAsk=c[0];cpSel(c[0]);return}}if(s.stage>=2&&!s.tut.tp.c_nom&&nmFalta()){nmAuto(1);return}if(Date.now()-lecT<20000)return;let q=LEC.find(q=>lecHoy(q)&&ok(q));
   if(!q&&s.tut.d&&s.stage%10&&Date.now()-lecT>45000)q=LEC.find(q=>{try{return q.on&&!s.tut.tp[q.k]&&q.on()}catch(e){return false}});if(q)lecStart(q)}
-function lecStart(q){tutLec={q,i:0,z:0};if(q.ini)q.ini();lecSet()}
+/* el regalo de cada leccion se da una sola vez, aunque la leccion se repita */
+function lecStart(q){tutLec={q,i:0,z:0};const g=s.tut.gi||(s.tut.gi={});if(q.ini&&!g[q.k]){g[q.k]=1;q.ini();save()}lecSet()}
+/* tocar otra cosa a media leccion: si ya habia llegado a la pantalla, se da por vista; si apenas empezaba, se intenta una vez mas y ya */
+function lecCorta(){if(!tutLec)return;const k=tutLec.q.k,z=s.tut.lz||(s.tut.lz={});if(tutLec.i>0||(z[k]=(z[k]||0)+1)>1){s.tut.tp[k]=1;delete z[k]}tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();save()}
 function lecSet(){const p=tutLec.q.L[tutLec.i];if(!p){lecEnd();return}tutTip=Object.assign({on:()=>true,lk:1},p);tutTxt='';tutN=0;tutLec.z=0}
 function lecNext(){const p=tutLec.q.L[tutLec.i];if(p.go){if(typeof p.go==='function')p.go();else{sheet.classList.add('open');setTab(p.go);$('#panel').scrollTop=0}}if(!tutLec)return;tutLec.i++;lecSet()}
 function lecEnd(){if(!tutLec)return;s.tut.tp[tutLec.q.k]=1;tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutEl.className='';tutUnZ();save()}
 /* si se sale de la pantalla a media lección, se da por vista */
-function lecOut(){if(!tutLec||!tutTip)return;if(fighting&&!MIN.on){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutEl.className='';tutUnZ();return}if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
+function lecOut(){if(!tutLec||!tutTip)return;if(fighting&&!MIN.on){lecCorta();tutEl.className='';tutUnZ();return}if(tutTip.tb&&!(sheetOpen()&&tab===tutTip.tb)){if(++tutLec.z>12)lecEnd()}else tutLec.z=0}
 
 function tutLab(){return LAB.reduce((a,l)=>a+s.lab[l.k],0)}
 function tutModes(){if(!s.tut.rp&&s.dkeys.cores<1){s.dkeys.cores=1}}
@@ -8857,14 +8860,14 @@ document.addEventListener('click',e=>{if(STOX||e.target&&e.target.closest&&e.tar
   /* tocar otro botón del juego siempre funciona: la guía se hace a un lado (menos en la primera tirada) */
   {const q=e.target&&e.target.closest?e.target:null,en=q&&tutTo&&tutTo.contains(q),caja=q&&q.closest('#tut .tbx');
     if(q&&!en&&!caja&&!(st&&st.duro)){const b=q.closest('button,a,input,select,textarea,[role="button"],[data-act],[data-nu],[data-m],[data-go],[data-tb]')||fighting&&q.closest('#field');
-      if(b&&!b.disabled&&!b.closest('#tut')){if(tutLec){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now()}else if(st&&!st.w)setTimeout(()=>{if(st===tutTip)tutTipEnd();else if(TUT[s.tut.s]===st)tutGo()},0);else{tutSc++;tutSn=Date.now()+Math.min(60000,6000*tutSc)}
+      if(b&&!b.disabled&&!b.closest('#tut')){if(tutLec)lecCorta();else if(st&&!st.w)setTimeout(()=>{if(st===tutTip)tutTipEnd();else if(TUT[s.tut.s]===st)tutGo()},0);else{tutSc++;tutSn=Date.now()+Math.min(60000,6000*tutSc)}
         tutBlock=false;tutEl.className='';tutUnZ();return}}
     /* tocar a Pip cuando ya terminó de hablar lo quita un rato */
     if(caja&&st&&st.w&&!st.duro&&st!==tutTip&&!tutNext&&tutN>=tutTxt.length){e.stopPropagation();e.preventDefault();tutSc++;tutSn=Date.now()+Math.min(60000,8000*tutSc);tutBlock=false;tutEl.className='';tutUnZ();return}
     /* x2 y AUTO: el toque sí los prende */
     if(en&&st&&st.look&&!st.lk&&/^(tSpd|tAuto)$/.test(tutTo.id)){setTimeout(tutGo,0);return}}
   /* lecciones que te llevan a otra pantalla: solo al tocar lo señalado o a Pip. ¡BATALLA! siempre entra a pelear y la lección queda para después */
-  if(tutLec&&tutTip&&tutTip.go&&e.target&&e.target.closest){if(e.target.closest('#fgo')){tutLec=null;tutTip=null;tutTxt='';lecT=Date.now();tutBlock=false;tutEl.className='';tutUnZ();return}
+  if(tutLec&&tutTip&&tutTip.go&&e.target&&e.target.closest){if(e.target.closest('#fgo')){lecCorta();tutBlock=false;tutEl.className='';tutUnZ();return}
     if(!e.target.closest('#tut .tbx')&&!(tutTo&&tutTo.contains(e.target))){e.stopPropagation();e.preventDefault();return}}
   if(tutTxt&&tutN<tutTxt.length){tutN=tutTxt.length;tutEl.querySelector('.ttx p').textContent=tutTxt;if(!(tutTo&&tutTo.contains(e.target))||(st&&(st.look||st.lk))){e.stopPropagation();e.preventDefault()}return}
   const adv=()=>{if(st===tutTip)tutTipEnd();else tutGo()};
@@ -11059,7 +11062,7 @@ const LIB=[
  {k:'turnos',n:'Turnos',p:['Arriba ves en qué orden le toca a cada quien. La rapidez decide quién va primero y quién repite.','Atacar siempre está listo. La Habilidad pega más o ayuda al equipo, y luego espera unos turnos.','La Ultimate se carga con cada turno. Cuando su retrato brilla, tócalo para lanzarla.','Tienes 12 rondas para ganar cada etapa.']},
  {k:'estrellas',n:'Estrellas y premios',p:['Cada victoria da de 1 a 3 estrellas: una por ganar, otra por terminar con la mitad de la vida y otra por ganar en 8 rondas o menos.','Cada etapa da oro y gemas. Hasta el capítulo 4 también dan 1 ticket cada una. Desde el 5, los tickets los dan los jefes: 1 en la x-5, y 6 más 2 dorados en la x-10.']},
  {k:'auto',n:'AUTO y velocidad',u:'x2',p:['AUTO juega por ti y usa habilidades y ultimates en buen momento. Contra jefes difíciles conviene jugar a mano.','La velocidad va de x1 a x3. También se cambia en Ajustes.']},
- {k:'apz',n:'Autopasar y minimizar',u:'apz',l:'l_apz',p:['Autopasar se enciende en la batalla. Al ganar, empieza sola la siguiente etapa, y se detiene cuando pierdes.','La flechita de arriba minimiza la batalla: sigue peleando mientras subes niveles, reclutas o cobras premios. Al terminar, en el inicio sale si ganaste o perdiste.','Tu equipo no se puede cambiar a media pelea. Deja el juego abierto en la pantalla: si lo cierras o cambias de app, la pelea se pausa.']},
+ {k:'apz',n:'Autopasar y minimizar',u:'apz',l:'l_apz',p:['Autopasar se enciende en la batalla. Al ganar, empieza sola la siguiente etapa, y se detiene cuando pierdes. En la Torre sube piso por piso.','La flechita de arriba minimiza la batalla: sigue peleando mientras subes niveles, reclutas o cobras premios. Al terminar, en el inicio sale si ganaste o perdiste.','Tu equipo no se puede cambiar a media pelea. Deja el juego abierto en la pantalla: si lo cierras o cambias de app, la pelea se pausa.']},
  {k:'estados',n:'Estados',p:['Desde el capítulo 20 los enemigos también ponen efectos: veneno, quemadura, lentitud, defensa rota, silencio y más. Los jefes traen los suyos.','Contra eso sirven las heroínas que limpian o dan inmunidad, y el equipo con Resistencia a efectos.','Aturdido, dormido, atrapado o congelado: pierde su turno.','Sangrado y quemadura: pierde vida en cada turno.','Marcado o vulnerable: recibe más daño. Retrasado: su turno llega después.','Escudo: aguanta daño antes de perder vida.','En la pelea, toca los íconos de alguien para ver qué trae.']},
  {k:'jefes',n:'Jefes',p:['Hay jefe en la etapa 5 y en la 10 de cada capítulo. El de la 10 es mucho más fuerte.','Si pierdes, no se gasta nada. Sube de nivel, mejora el equipo o cambia a una heroína y vuelve.','Compara tu poder con el recomendado antes de empezar: en verde vas bien.']},
  {k:'dif',n:'Normal y Difícil',u:'dif',l:'l_dif',p:['Se eligen arriba de ¡BATALLA! Repiten los capítulos 1 a 5 con enemigos mucho más fuertes: en Normal pelean como en el capítulo 5 al 10, y en Difícil como en el 10 al 15.','Dan Libros de habilidad: 4 por etapa en Normal y 8 en Difícil, y más con cada jefe de capítulo. Difícil se abre al terminar el capítulo 2 en Fácil y en Normal.']},
@@ -11436,10 +11439,10 @@ setTimeout(()=>['s-gem','s-gear','s-pot'].forEach(jgIco),400);
 /*KR>*/KRX={bum:jgBum,spk:jgSpk,img:jgImg,ring:jgRing,txt:jgTxt,all:jgAll,a:jgA,JE,c:jgC};/*<KR*/
 NUA.jgfx=()=>{s.jg=s.jg===0?1:0;save();setTab('menu');if(s.jg)jgBum($('#panel [data-nu=jgfx] svg'))};
 }
-/* ===== AUTOPASAR y MINIMIZAR (solo Campaña) =====
+/* ===== AUTOPASAR (Campaña y Torre) y MINIMIZAR (solo Campaña) =====
    s.ap = Autopasar encendido (se guarda). Al ganar empieza sola la siguiente etapa; se detiene al perder.
    Minimizar solo en Fácil: en Normal, Difícil y repeticiones s.stage cambia durante la pelea y los menús leerían otra etapa. */
-const apOk=()=>!!s.tut.d&&unlOk('apz'),apCamp=()=>mode==='boss'&&!TTN&&!MUB&&!CRB&&!EVB&&!APT&&!KBT&&!SCN.on&&!hold,minCan=()=>apOk()&&apCamp()&&!RPL&&!DFV,
+const apOk=()=>!!s.tut.d&&unlOk('apz'),apCamp=()=>mode==='boss'&&!TTN&&!MUB&&!CRB&&!EVB&&!APT&&!KBT&&!SCN.on&&!hold,minCan=()=>apOk()&&apCamp()&&!RPL&&!DFV,apTor=()=>mode==='tower',
   apFin=()=>!!(VST&&VST.dd&&difDone(VST.dd));
 function minNo(){if(!MIN.on||MIN.r)return false;toast(s.ap?'Están peleando. Apaga Autopasar y espera a que termine la etapa':'Espera a que termine la pelea');return true}
 {const c=document.createElement('style');c.textContent=`#app:not(.lob) #tog #tMin{width:35px;padding:0!important}#tMin svg{display:block;margin:auto;width:17px;height:17px}
@@ -11458,7 +11461,7 @@ function minNo(){if(!MIN.on||MIN.r)return false;toast(s.ap?'Están peleando. Apa
 const tMin=document.createElement('button');tMin.id='tMin';tMin.className='tg';tMin.hidden=true;tMin.title=tMin.ariaLabel='Minimizar la batalla';tMin.innerHTML='<svg viewBox="0 0 17 17" fill="none" stroke="#17110a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2v8M4.5 6.5l4 4 4-4M2.5 15h12"/></svg>';$('#tog').appendChild(tMin);
 const tAp=document.createElement('button');tAp.id='tAp';tAp.hidden=true;$('#field').appendChild(tAp);
 const mnc=document.createElement('div');mnc.id='mnc';mnc.setAttribute('role','status');const mnv=document.createElement('button');mnv.id='mnv';$('#app').append(mnc,mnv);
-function apSet(v){s.ap=v?1:0;if(v&&apCamp()){s.auto=true;togs()}if(v&&MIN.r==='w'&&!apFin())AP.cd=2;if(!v)AP.cd=0;MIN.k='';save();toast(v?'Autopasar encendido: siguen hasta que pierdan':'Autopasar apagado: se detienen al terminar esta etapa')}
+function apSet(v){s.ap=v?1:0;if(v&&(apCamp()||apTor())){s.auto=true;togs()}if(v&&MIN.r==='w'&&!apFin())AP.cd=2;if(!v)AP.cd=0;MIN.k='';save();toast(v?'Autopasar encendido: siguen hasta que pierdan':'Autopasar apagado: se detienen al terminar '+(apTor()?'este piso':'esta etapa'))}
 tAp.onclick=e=>{e.stopPropagation();apSet(!s.ap)};
 tMin.onclick=e=>{e.stopPropagation();if(!minCan()||VIC||WNP.on)return;MIN.on=1;MIN.r=null;MIN.k='';s.auto=true;togs();toast('Siguen peleando. Toca Ver pelea para regresar')};
 function minOff(){MIN.on=0;MIN.r=null;MIN.k='';AP.cd=0}
@@ -11488,7 +11491,7 @@ function apTick(){const n=performance.now(),dt=Math.min(1.5,(n-(AP.t||n))/1000);
   if(AP.cd>0){if(MIN.on){if(!s.ap||MIN.r!=='w')AP.cd=0;else if((AP.cd-=dt)<=0)apNext(1)}
     else{const b=VIC===2&&modal.classList.contains('show')&&mbox.querySelector('[data-m=vnx]');if(!b||!s.ap)AP.cd=0;else if((AP.cd-=dt)<=0)b.click();else{const x='Siguiente en '+Math.ceil(AP.cd);if(b.textContent!==x)b.textContent=x}}}
   const A=$('#app'),m=!!MIN.on;if(A.classList.contains('min')!==m)A.classList.toggle('min',m);
-  const ok=minCan()&&!VIC;if(tMin.hidden===ok)tMin.hidden=!ok;const oa=apOk()&&apCamp()&&!RPL&&!VIC;if(tAp.hidden===oa)tAp.hidden=!oa;
+  const ok=minCan()&&!VIC;if(tMin.hidden===ok)tMin.hidden=!ok;const oa=apOk()&&(apCamp()&&!RPL&&!VIC||apTor()&&!WNP.on);if(tAp.hidden===oa)tAp.hidden=!oa;
   if(oa&&tAp._k!==!!s.ap){tAp._k=!!s.ap;tAp.classList.toggle('on',!!s.ap);tAp.innerHTML='Autopasar<i class="apsw"></i>';tAp.setAttribute('aria-pressed',!!s.ap)}
   if(!m||!LOB.on)return;const r=MIN.r,o=VST,R=AP.run,al=foes.filter(e=>!e.dead),k=[r,s.ap,Math.ceil(AP.cd),s.stage,TB.rnd,Math.round(hp/maxHp()*50),Math.round(al.reduce((a,e)=>a+Math.max(0,e.hp)/e.max,0)*25),foes.length,R&&R.n].join('|');if(k===MIN.k)return;MIN.k=k;
   const sw=`<button data-a="ap" class="${s.ap?'on':''}" aria-pressed="${!!s.ap}">Autopasar<i class="apsw"></i></button>`,x='<button class="mnx" data-a="x">Cerrar</button>';let h,v;
@@ -11496,11 +11499,21 @@ function apTick(){const n=performance.now(),dt=Math.min(1.5,(n-(AP.t||n))/1000);
   else if(r==='l'){h=`<div class="mnt"><b>Perdiste en la ${stLabelOf(o&&o.cs||s.stage)}</b><small>${apSum()||`Tu poder ${fmt(pwr())}. Pide ${fmt(recPow())}`}</small></div>${x}`;v=`Reintentar<small>Etapa ${stLabelOf(s.stage)}</small>`}
   else{const f=mode==='boss'&&foes.length?al.reduce((a,e)=>a+Math.max(0,e.hp),0)/Math.max(1,foes.reduce((a,e)=>a+e.max,0)):0;h=`<div class="mnt"><b>Peleando la ${stLabelOf(mode==='boss'||!o?s.stage:o.cs)}</b><div class="mnb"><i><u style="width:${Math.max(0,Math.min(100,hp/maxHp()*100)).toFixed(0)}%"></u></i><i><u style="width:${(f*100).toFixed(0)}%"></u></i></div><small>Ronda ${Math.min(TB.rnd||1,TB.R||12)} de ${TB.R||12}${R&&R.n?` · ${R.n} ${R.n===1?'ganada':'ganadas'}`:''}</small></div>${sw}`;v='Ver pelea<small>Toca para regresar</small>'}
   mnc.className=mnv.className=r||'';mnc.innerHTML=h;mnv.innerHTML=v}
+/* Torre (normal y Hardcore): al ganar sigue solo con el piso que viene; se detiene al perder, al elegir heroina o si lo apagas */
+const TWAP={t:0,on:0,n:0,g:0,m:0};
+const apwSum=()=>TWAP.n>1?`Subieron ${TWAP.n} pisos: +${fmt(TWAP.g)} oro y +${fmt(TWAP.m)} gemas`:'',apwNota=()=>{const t=apwSum(),b=t&&mbox.querySelector('.rsw .obg');if(b)b.insertAdjacentHTML('beforebegin',`<p class="apnt">${t}</p>`)};
+{const gana=f=>function(){const g=s.gold,m=s.gems,r=f.apply(this,arguments);TWAP.t=0;if(!(s.ap&&apOk())){TWAP.n=0;return r}if(!TWAP.n)TWAP.g=TWAP.m=0;TWAP.n++;TWAP.g+=Math.max(0,s.gold-g);TWAP.m+=Math.max(0,s.gems-m);apwNota();if(mbox.querySelector('[data-m=next]'))TWAP.t=4;else TWAP.n=0;return r},
+ pierde=f=>function(){const r=f.apply(this,arguments);TWAP.t=0;apwNota();TWAP.n=0;return r};
+ twWin=gana(twWin);hcWin=gana(hcWin);twLose=pierde(twLose);hcLose=pierde(hcLose);
+ const a9=apTick;apTick=function(){const t0=AP.t;a9.apply(this,arguments);if(!(TWAP.t>0))return;const b=modal.classList.contains('show')&&mbox.querySelector('[data-m=next]');if(!b||!s.ap||mode!=='farm'){TWAP.t=0;if(b)b.textContent='Siguiente piso';return}
+  TWAP.t-=Math.min(1.5,(AP.t-(t0||AP.t))/1000);if(TWAP.t>0){const x='Siguiente en '+Math.ceil(TWAP.t);if(b.textContent!==x)b.textContent=x;return}
+  TWAP.t=0;b.click();setTimeout(()=>{if(mode==='tower'&&hold&&s.ap){s.auto=true;togs();fgo.onclick()}else TWAP.n=0},350)};
+ const q0=endMode;endMode=function(){if(mode==='tower'&&QT)TWAP.n=0;return q0.apply(this,arguments)}}
 const lu9=lobUI;lobUI=function(){lu9.apply(this,arguments);apTick()};
 /* con la pestaña atrás (computadora) la pelea sigue por pasos; el teléfono sí la pausa. Y mientras se autopasa, la pantalla no se apaga sola */
-{let L=0,W=null,bz=0;const run=()=>apOk()&&(s.ap||MIN.on)&&(apCamp()||AP.cd>0);
+{let L=0,W=null,bz=0;const run=()=>apOk()&&(s.ap||MIN.on)&&(apCamp()||apTor()&&s.ap||AP.cd>0||TWAP.t>0);
 setInterval(()=>{const n=Date.now(),el=Math.min(60,(n-L)/1000);L=n;
-  if(document.hidden){if(run()){try{for(let q=el;q>0&&apCamp()&&!QP;q-=.05)update(.05*s.spd);if(mode==='farm')update(.05);/* cierra los turnos de la pelea anterior */apTick()}catch(e){}}return}
+  if(document.hidden){if(run()){try{for(let q=el;q>0&&(apCamp()||apTor()&&!hold)&&!QP;q-=.05)update(.05*s.spd);if(mode==='farm')update(.05);/* cierra los turnos de la pelea anterior */apTick()}catch(e){}}return}
   const w=s.ap&&run();if(w&&!W&&!bz&&navigator.wakeLock){bz=1;navigator.wakeLock.request('screen').then(k=>{W=k;bz=0;k.addEventListener('release',()=>{if(W===k)W=null})},()=>{setTimeout(()=>bz=0,3e4)})}else if(!w&&W&&!(s.ap&&VIC)){const k=W;W=null;k.release().catch(()=>{})}},1000)}
 /* ===== Limited con su chibi de Cruzada: papel rasgado, abre los ojos y ataca (96x54, un pixel del chibi = un pixel de la escena) =====
    CHJ.draw(g,id,t,im,n): im = a/mini_l2.webp, n = lugar en MNI. Al inicio la cámara está cerca (x2) y se aleja al rasgarse */
