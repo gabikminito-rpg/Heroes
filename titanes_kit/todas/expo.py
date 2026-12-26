@@ -26,6 +26,6 @@ def uno(id):
     nm,m,z=embl(id); M['em']=m; Z+=z
     return id,M,Z,time.time()-t
 if __name__=='__main__':
-    ids=sys.argv[1].split(',') if len(sys.argv)>1 and sys.argv[1]!='todas' else list(H); f='/home/claude/titan/todas/meta.json'; J=json.load(open(f)) if os.path.exists(f) else {}
+    ids=sys.argv[1].split(',') if len(sys.argv)>1 and sys.argv[1]!='todas' else list(H); f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'meta.json'); J=json.load(open(f)) if os.path.exists(f) else {}
     with Pool(3) as p:
         for id,M,Z,t in p.imap_unordered(uno,ids): J[id]=M; print(id,Z//1024,'KB',round(t,1),'s',flush=True); json.dump(J,open(f,'w'))

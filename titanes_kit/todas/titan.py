@@ -1,6 +1,6 @@
 # arma un titan a partir de su ficha: H[id]=dict(...). Cada pieza propia es una funcion que dibuja en su lugar.
 from cuerpo import *
-H={}
+H={}; BAJO=40
 LZ=(560,450,210,300)
 def ficha(id,**k): H[id]=dict(dict(piel=SK1,rub='#ff9fa0',fleco='picos',nuca='lacio',atras=None,lados=None,L=84,pest=1,boca='dientes',manga=('larga',BLA),brazo='cadera',ang=1.6),**k); return H[id]
 def pon(id,**k):
@@ -39,6 +39,7 @@ def titan(id,parte='cuerpo',lz=None,**Q):
         X('frente')
         if E.get('brazo_sobre'): atr()
         FA=E.get('brazof') or ([(102,99),(118,106),(131,110)],(138,111)); ex=gt('ex'); P=[FA[0][0],(FA[0][1][0]+ex*.5,FA[0][1][1]),(FA[0][2][0]+ex,FA[0][2][1])]; M=(FA[1][0]+ex,FA[1][1])
+        ap,aa=p.px.copy(),p.a.copy()
         with p.tf((104,100),gt('ra')+E.get('ra0',0),(-gt('ral')*.42,gt('ral'))):
             if callable(E.get('arma')) and not gt('sinarma'):
                 with p.tf(M,gt('hh')+gt('hap')*E.get('ap',80)+E.get('hh0',0),(M[0]-138,M[1]-111) if 0 else (0,0)):
@@ -47,9 +48,11 @@ def titan(id,parte='cuerpo',lz=None,**Q):
             if callable(E.get('arma2')) and not gt('sinarma'):
                 with p.tf(M,gt('hh')+gt('hap')*E.get('ap',80)+E.get('hh0',0)):
                     with p.tf((0,0),0,(M[0]-138,M[1]-111)): X('arma2')
+        p.lib=(p.px!=ap)|(p.a!=aa)   # brazo y arma de adelante: pueden quedar mas aca de los pies, sobre el piso
         X('todo')
     return p
-def corta(p): p.a[p.oy+SU:]=False; return p.img()
+def corta(p):
+    y=p.oy+SU; lib=getattr(p,'lib',None); p.a[y:y+BAJO]=p.a[y:y+BAJO]&lib[y:y+BAJO] if lib is not None else False; p.a[y+BAJO:]=False; return p.img()
 def foto(id,z=2,bg=(70,78,104),emb=1,**Q):
     """emblema + cuerpo en una imagen, mirando a la izquierda como en el juego"""
     a=corta(titan(id,**Q)); o=Image.new('RGBA',a.size)

@@ -18,3 +18,12 @@ En `index.html` todo empieza en `/* ===== TITANES`:
 
 ## Medir la dificultad
 `python3 titanes_kit/mide.py "p='b3,c,f',KS=['lana','garra','astra'],LV=[1,5],modos=(0,1),reps=3"` juega las peleas sin dibujar con los perfiles de `enemigos_kit/balance/medir.py` (modo 0 = AUTO, 1 = usando el truco). `TTML` ajusta vida y ataque de cada titán.
+
+## Las otras 72 heroínas (`todas/`)
+Un solo motor dibuja y mueve a las 72; cada una pone su ficha, su truco, sus ataques, su arena y su tomo.
+- Dibujo: `mot.py` (lienzo), `cuerpo.py` (cara, pelo, brazos), `titan.py` (arma la figura), `g_lr/ur/ssr/sr.py` (ficha y piezas de cada heroína). Ver: `python3 todas/fotos72.py id,id salida.png columnas`.
+- Movimiento: `mov.py` (26 estilos compartidos) y `an.json` (cuáles usa cada una). Exportar hojas: `python3 todas/expo.py id,id` → `juego/a/` y `meta.json`.
+- `piezas.py` (proyectiles, símbolos, gigantes, portadas y caritas), `arenas.py` y `arenas2.py` (72 fondos), `ola.py` (la ola). Lo que salga en `juego/a` se copia a `a/`.
+- Juego: `tt72_datos.js` (textos y números), `tt72_motor.js` (trucos y ataques), `tt72_lista.js` (cuándo despierta cada una, vida y la pantalla con todas), `tt72_tomos.js` (tomos). **No se edita ese bloque en `index.html`**: se cambia aquí y se corre `sh todas/junta.sh`, que lo vuelve a meter sobre el `index.html` de `origin/main` (o `python3 todas/integra.py index.html` para meterlo en el actual).
+- Dificultad: `node todas/mide72.js 0 1 1 su` juega contra cada una con el equipo del capítulo donde despierta; `calibra.js` ajusta y deja los números en `mult.json`.
+- Pruebas: `node todas/prueba_tomos.js 0 1 3` usa los 72 tomos y revisa que hagan lo que dicen. Fotos: `foto.js`, `foto_menu.js`, `foto_tomo.js`.

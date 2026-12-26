@@ -1,0 +1,30 @@
+/* ---- cuándo despierta cada una: del capítulo 11 al 60, primero las R y al final Claude ---- */
+const T7OR=['R','SR','SSR','UR','LR','LIM'];
+T7K.sort((a,b)=>T7OR.indexOf(RD[a].r)-T7OR.indexOf(RD[b].r)||T7N[a]-T7N[b]);
+const T7CH={};T7K.forEach((k,i)=>{const c=T7CH[k]=11+Math.floor(i*49/Math.max(1,T7K.length-1));UNL['tt_'+k]=(c-1)*10+1});
+/* vida y ataque a la altura del capítulo donde despierta; el nivel 5 siempre es del capítulo 60 */
+const T7HP=[1.5e7,4e7,7e7,1.8e8,3.6e8,1e9],T7AT=[500,630,780,1450,1850,3600],t7Cv=(L,c)=>{const x=Math.max(0,Math.min(4.999,c/10-1)),i=Math.floor(x);return L[i]*Math.pow(L[i+1]/L[i],x-i)};
+function t7Hp(lv,k){const c=T7CH[k],q=c+(60-c)*(lv-1)/4,x=1+.07*(lv-1)*(c-10)/50,m=TTML[k]||[1,1];return{hp:t7Cv(T7HP,q)*x*m[0],atk:t7Cv(T7AT,q)*x*m[1]}}
+/* lo que se abre en cada capítulo (ventana de victoria y barrita "Sigue") */
+{const t7Y=L=>L.length>1?L.slice(0,-1).join(', ')+(/^(i|hi)/i.test(L[L.length-1])?' e ':' y ')+L[L.length-1]:L[0],C={};T7K.forEach(k=>(C[T7CH[k]]=C[T7CH[k]]||[]).push(k));
+ UNLN[191]='Titanes Lana, Freya y Astra';UNLN[291]='Titanes Brisa, Aurora y Bridget';
+ for(const c in C){const n=(c-1)*10+1,L=C[c].map(k=>RD[k].n),o=UNLN[n];if(!o)UNLN[n]=(L.length>1?'Titanes ':'Titán ')+t7Y(L);else if(/^Titanes/.test(o))UNLN[n]='Titanes '+t7Y(o.slice(8).split(/, | y /).concat(L));else if(!/^Elige/.test(o))UNLN[n]=o+' y '+(L.length>1?'Titanes ':'Titán ')+t7Y(L)}}
+/* ---- la pantalla con todas: caritas, filtro por rareza y las que faltan por ganar ---- */
+const T7F9=['rider','centella','mary','lana','garra','astra','brisa','ovillo','brigid'],t7Fc=k=>{const i=T72[k]?9+T7N[k]:T7F9.indexOf(k);return `background-position:${-(i%9)*104}px ${-Math.floor(i/9)*104}px`};
+function t7Lista(){const S=ttSt(),f=NUR.ttf||'T',ab=TTK.filter(ttOk).length,tm=TTK.filter(tmHas).length,L=TTK.filter(k=>f==='T'||(f==='N'?ttOk(k)&&!tmHas(k):RD[k].r===f));
+  return `<div class="nu n-t7">${ncur([ux('p-sq',16),fmt(pwr())],[ux('p-ev',16),`${Math.min(TTRY,S.n)} de ${TTRY} hoy`])}<div class="t7h"><b>Titanes</b><span>${ab} de ${TTK.length} despiertas · ${tm} tomos</span></div>
+  <div class="t7f">${[['T','Todas'],['N','Sin tomo'],['LIM','Limited'],['LR','LR'],['UR','UR'],['SSR','SSR'],['SR','SR'],['R','R']].map(([k,t])=>`<button class="${f===k?'on':''}" data-nu="t7f" data-k="${k}">${t}</button>`).join('')}</div>
+  <div class="t7g">${L.length?L.map(k=>{const ok=ttOk(k),t=s.tomo[k],D=TTD[k];return `<button class="t7c${ok?'':' lk'}" data-nu="t7v" data-k="${k}" style="--c:${D.c};--d:${D.c2}" aria-label="Titán ${D.h}"><i style="${t7Fc(k)}"></i><b>${D.h}</b><em class="${t?'on':''}">${!ok?'Se abre en '+stLabelOf(UNL[ttU(k)]):t?'Tomo Nv '+t.l:'Sin tomo'}</em></button>`}).join(''):`<p class="t7n">${f==='N'?'Ya tienes el tomo de todas las que despertaron.':'Nada por aquí.'}</p>`}</div></div>`}
+{const o=LAY.m_tit;LAY.m_tit=()=>NUR.ttv?t7Lista():o().replace(/<button class="nb s c" data-nu="ttx"[^>]*>Detalles<\/button>/,m=>`<span class="t7b"><button class="nb s" data-nu="t7l">Ver todas</button>${m}</span>`);
+ const a=ttOpen;ttOpen=function(k){NUR.ttv=0;a(k)};NUA.t7l=()=>{NUR.ttv=1;setTab('m_tit');const g=document.querySelector('.t7g');if(g)g.scrollTop=NUR.t7y||0};NUA.t7f=d=>{NUR.ttf=d.k;NUR.t7y=0;setTab('m_tit');const b=document.querySelector('.t7f .on');if(b)b.parentNode.scrollLeft=b.offsetLeft-120};
+ NUA.t7v=d=>{const g=document.querySelector('.t7g');NUR.t7y=g?g.scrollTop:0;NUR.ttv=0;TTSEL='';NUR.tt=d.k;setTab('m_tit')}}
+document.head.insertAdjacentHTML('beforeend',`<style>.n-t7{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#241a3a;background-image:radial-gradient(#33264f 22%,transparent 23%);background-size:14px 14px;padding:0}
+.t7h{flex:none;margin:62px 16px 0;color:#fff4dc}.t7h b{display:block;font:400 38px/1 "Lilita One",Fredoka,sans-serif;color:#ffe27a;text-shadow:-2px 0 #17110a,2px 0 #17110a,0 -2px #17110a,0 3px #17110a}.t7h span{font:600 15px/1.3 Fredoka,sans-serif;color:#d8c8f0}
+.t7f{flex:none;display:flex;gap:7px;padding:10px 16px 12px;overflow-x:auto;scrollbar-width:none}.t7f::-webkit-scrollbar{display:none}.n-t7 .t7f button{flex:none;min-height:40px;padding:6px 13px 9px;border:3px solid #17110a;border-radius:11px;background:#5a4390;color:#fff4dc;font:400 15.5px/1 "Lilita One",Fredoka,sans-serif}.n-t7 .t7f button.on{background:#ffc93f;color:#17110a}
+.t7g{flex:1 1 0;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:10px;padding:2px 12px calc(20px + env(safe-area-inset-bottom))}
+.t7c{position:relative;padding:0 0 7px;border:3px solid #17110a;border-radius:13px;overflow:hidden;background:#fff4dc;color:#17110a;text-align:center;display:block;min-width:0}.t7c i{display:block;height:104px;width:104px;margin:0 50%;translate:-50% 0;background:url(a/tt_caras.webp) no-repeat;image-rendering:pixelated;position:relative;z-index:1}.t7c::before{content:"";position:absolute;left:0;right:0;top:0;height:104px;background:linear-gradient(var(--c),var(--d))}
+.t7c b{display:block;border-top:3px solid #17110a;padding:5px 2px 2px;font:400 16px/1 "Lilita One",Fredoka,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}.t7c em{font:600 12.5px/1.1 Fredoka,sans-serif;font-style:normal;color:#7a6a50}.t7c em.on{color:#a8590a}
+.t7c.lk{background:#b8ad9c}.t7c.lk i{filter:brightness(.12)}.t7c.lk::before{background:#6a6080}.t7c.lk em{color:#4a4034}.t7n{grid-column:1/-1;color:#fff4dc;font:600 16px/1.3 Fredoka,sans-serif;text-align:center;margin:30px 10px}.t7b{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none}.n-tit .ntin .nrow .t7b{color:inherit}</style>`);
+/* la guía avisa una vez que hay más */
+LEC.push({k:'l_t72',n:101,L:[lIr('¡Más titanes! Desde aquí despiertan una o dos en cada capítulo, hasta juntar las 81.',LMO,()=>{NUR.ttv=1;try{sheet.classList.add('open')}catch(e){}setTab('m_tit')})]});LECU.l_t72='titanes';
+if(!s.tut.l72){s.tut.l72=1;if(s.tut.d&&s.stage>=101)delete s.tut.tp.l_t72}
