@@ -1,6 +1,7 @@
 """viste y guarda las hojas ya limpias en sal_limpio/. python3 saca.py id[,id] [ks]   (ks: letras de IASUB)"""
 import sys,os,pickle,json,math
-from motor2 import *   # antes: motor.py, que pintaba punto por punto
+from motor2 import *
+from motor3 import viste   # gorrito, colita y ropa tenida
 from hojas_c import *
 os.makedirs(SAL,exist_ok=True)
 def trozo(t):

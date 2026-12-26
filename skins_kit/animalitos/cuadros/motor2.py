@@ -209,6 +209,7 @@ def viste(i,k,j,fx=True,det=None):
         elif o['m']=='fill' or n in g.get('tela',()):m&=Sc&~ring&~inn;Cc[m]=t[m]
         elif n in g.get('enmano',{}):man=e.up(t)
         else:pieles.append(t)
+    f.B_=B_;f.pie_=pieles
     # ---- armado
     a=np.zeros_like(f.a);T=e.up(B_);m=T[...,3]>0;a[m]=T[m]
     ku=e.up(Kc);Kn=kp&~e.up(Sc)|ku&f.on&~fxm&~(A&~fr&~prop);ot=ku&zona&~lin&~kp   # celda completa del original
