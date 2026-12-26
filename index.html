@@ -11566,8 +11566,8 @@ NUA.jgfx=()=>{s.jg=s.jg===0?1:0;save();setTab('menu');if(s.jg)jgBum($('#panel [d
    s.ap = Autopasar encendido (se guarda). Al ganar empieza sola la siguiente etapa; se detiene al perder.
    Campaña (c) y Torre (t) pueden ir minimizadas a la vez: hay un solo motor de pelea, así que se turnan una etapa y un piso, al doble de velocidad. PAR guarda cómo va cada una:
    r: '' sigue · 'w' ganó y espera · 'l' perdió · 'p' falta elegir heroína. cur = la que pelea ahorita, ver = la que quieres mirar en cuanto entre.
-   Minimizar solo en Fácil: en Normal, Difícil y repeticiones s.stage cambia durante la pelea y los menús leerían otra etapa. */
-const apOk=()=>!!s.tut.d&&unlOk('apz'),apCamp=()=>mode==='boss'&&!TTN&&!MUB&&!CRB&&!EVB&&!APT&&!KBT&&!SCN.on&&!hold,minCan=()=>apOk()&&apCamp()&&!RPL&&!DFV,apTor=()=>mode==='tower',
+   Minimizar en Fácil, Normal y Difícil. En Normal y Difícil s.stage cambia durante la pelea: ver DFP, que se la devuelve a los menús. En repeticiones no se puede. */
+const apOk=()=>!!s.tut.d&&unlOk('apz'),apCamp=()=>mode==='boss'&&!TTN&&!MUB&&!CRB&&!EVB&&!APT&&!KBT&&!SCN.on&&!hold,minCan=()=>apOk()&&apCamp()&&!RPL,apTor=()=>mode==='tower',
   apFin=()=>!!(VST&&VST.dd&&difDone(VST.dd));
 const PAR={c:null,t:null,cur:'',ult:'',ver:'',cd:0,z:0,mut:0,go:0},parAct=()=>['c','t'].filter(k=>PAR[k]&&!PAR[k].r);
 function minNo(){if(!parAct().length)return false;toast(s.ap?'Están peleando. Apaga Autopasar y espera a que terminen':'Espera a que termine la pelea');return true}
@@ -11576,7 +11576,7 @@ function minNo(){if(!parAct().length)return false;toast(s.ap?'Están peleando. A
 #tAp::after{content:"";position:absolute;inset:-6px -4px}#app:not(.lob) #tAp.on{background:#ffc93f;box-shadow:inset 0 -3px 0 #d98f1c}
 .apsw{position:relative;box-sizing:border-box;flex:none;display:block;width:27px;height:16px;border:2px solid #17110a;border-radius:9px;background:#b9ab8c}.apsw::after{content:"";position:absolute;box-sizing:border-box;left:0;top:0;width:12px;height:12px;border:2px solid #17110a;border-radius:50%;background:#fff;transition:translate .15s}.on>.apsw{background:#5ac87a}.on>.apsw::after{translate:11px 0}
 #mnw,#mnv{display:none}#app.min.lob #mnw{position:absolute;left:var(--m,10px);right:var(--m,10px);bottom:calc(100% - var(--yb,600px) + 9px);z-index:6;display:flex;flex-direction:column;gap:6px}#mnw .mnk[hidden]{display:none!important}#mnw .mnk .mnp{margin-top:4px;font:600 13px/1.2 Fredoka,sans-serif;color:#7a5a2a}#app.min.lob #mnw .mnk{box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:68px;padding:8px 9px 9px 12px;border:3px solid #17110a;border-radius:14px;background:#fff4dc;box-shadow:inset 0 -4px 0 #dcc69a,0 3px 0 #17110a44;color:#17110a;text-align:left;cursor:pointer}
-#app.min.lob #mnw .mnk.w{background:#cdeeb4;box-shadow:inset 0 -4px 0 #93c472,0 3px 0 #17110a44}#app.min.lob #mnw .mnk.l{background:#ffc9bd;box-shadow:inset 0 -4px 0 #e08a78,0 3px 0 #17110a44}
+#app.min.lob #mnw .mnk.w{background:#cdeeb4;box-shadow:inset 0 -4px 0 #93c472,0 3px 0 #17110a44}#mnw .mnk.w b{font-size:15.5px;white-space:nowrap}#app.min.lob #mnw .mnk.l{background:#ffc9bd;box-shadow:inset 0 -4px 0 #e08a78,0 3px 0 #17110a44}
 #mnw .mnk .mkt{flex:1;min-width:0}#mnw .mnk b{display:block;font:400 18px/1.1 "Lilita One",Fredoka,sans-serif}#mnw .mnk small{display:block;margin-top:3px;font:600 13px/1.2 Fredoka,sans-serif;color:#4a3620}#mnw .mnk b .ux{margin:0 1px;vertical-align:-3px}#mnw .mnk b .no{opacity:.25;filter:grayscale(1)}
 #mnw .mnk .mkb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}#mnw .mnk .mkb i{display:block;height:9px;border:2px solid #17110a;border-radius:6px;background:#4a3520;overflow:hidden}#mnw .mnk .mkb u{display:block;height:100%;background:#5ac87a;transition:width .25s}#mnw .mnk .mkb i+i u{background:#f0634c;margin-left:auto}
 #mnw .mnk button{flex:none;min-height:44px;padding:0 9px 2px;border:2.5px solid #17110a;border-radius:10px;background:#fff;box-shadow:inset 0 -3px 0 #e0d6c0;color:#17110a;font:400 13px/1 "Lilita One",Fredoka,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}#mnw .mnk button.on{background:#ffc93f;box-shadow:inset 0 -3px 0 #d98f1c}#mnw .mnk .mnx{font-size:14px}
@@ -11599,7 +11599,7 @@ function parVer(k){if(!PAR[k])return;MIN.k='';if(PAR.cur===k){PAR[k]=null;PAR.cu
 /* siguiente o reintentar desde su tarjeta */
 function parSig(k){const o=PAR[k];if(!o)return;if(o.r==='p'){const q=twPend()[0];if(q)twSel(q[0]);return}if(o.r==='l')o.nv=1;o.r='';PAR.cd=0;MIN.k=''}
 function parSuma(k,hc){if(PAR[k]&&!PAR[k].r){toast(k==='t'?'La Torre ya está peleando':'La Campaña ya está peleando');return}PAR[k]={r:'',hc:hc||0,nv:1};if(k==='t')TWAP.n=0;MIN.k='';closeSheet();toast(parAct().length>1?(k==='t'?'La Torre se suma':'La Campaña se suma')+': pelean por turnos':'¡A pelear!')}
-mnv.onclick=e=>{e.stopPropagation();const o=PAR.c;if(!o){s.dif=0;parSuma('c')}else if(o.r==='w'&&apFin()){PAR.c=null;MIN.k=''}else if(o.r)parSig('c');else parVer('c')};
+mnv.onclick=e=>{e.stopPropagation();const o=PAR.c;if(!o){if(s.dif&&(!difOk(s.dif)||difDone(s.dif)))s.dif=0;parSuma('c')}else if(o.r==='w'&&apFin()){PAR.c=null;MIN.k=''}else if(o.r)parSig('c');else parVer('c')};
 /* tocar la tarjeta abre la ventana completa de victoria o derrota */
 for(const[el,k]of[[mnc,'c'],[mnt,'t']])el.onclick=e=>{e.stopPropagation();const b=e.target.closest('button'),a=b&&b.dataset.a,o=PAR[k];if(!o)return;if(a==='ap'){apSet(!s.ap);return}if(a==='x'){PAR[k]=null;MIN.k='';return}if(a==='sig'){parSig(k);return}if(!o.r){parVer(k);return}
  /* la ventana completa de victoria o derrota, si la otra ya no pelea */if(k==='c'&&!parAct().length&&mode==='farm'&&VST){const r=o.r;minOff();VIC=1;if(r==='w')vicWin(0);else defeatWin()}};
@@ -13433,8 +13433,21 @@ for(const k of T7K)TMD[k]={n:T72[k].t[0],ic:'bolt',d:l=>t8Tx(k,l),v:()=>0};
 /* fin titanes72 */
 /* cuenta una pelea cada vez que una termina, en cualquier modo; salirse a la mitad no cuenta */
 {let en=0,sal=0;const u=update,f=endMode;endMode=function(){if(QT)sal=1;return f.apply(this,arguments)};update=function(dt){const r=u.apply(this,arguments);if(mode!=='farm'&&mode!=='lab'&&!ALB.on)en=1;else if(en){en=0;if(!sal&&!ALB.on){addStat('pel');save()}sal=0}return r}}
+/* v-dfm: minimizar en Normal y Difícil. Fuera del motor de pelea, los menús ven la etapa real de Fácil; DFP guarda la de la pelea y se pone solo mientras el motor corre */
+{let DFP=null,suf='';const sale=()=>{if(!DFP)return;const p=DFP;DFP=null;s.stage=p.st;s.kills=p.k;DFV=p.d},entra=()=>{if(DFP||!MIN.on||!DFV||!s.dfz||mode!=='boss')return;DFP={d:DFV,st:s.stage,k:s.kills};s.stage=s.dfz.h;s.kills=s.dfz.k;DFV=0};
+ const u=update;update=function(){sale();try{return u.apply(this,arguments)}finally{entra()}};
+ const em=endMode;endMode=function(){sale();return em.apply(this,arguments)};
+ const dO=difOut;difOut=function(){sale();return dO.apply(this,arguments)};
+ const pv=parVer;parVer=function(){const x=pv.apply(this,arguments);if(!MIN.on)sale();return x};
+ const mo=minOff;minOff=function(){sale();return mo.apply(this,arguments)};
+ const pg=parGo;parGo=function(){try{return pg.apply(this,arguments)}finally{entra()}};
+ const sl=stLabelOf;stLabelOf=function(n){return sl(n)+suf};
+ const con=(d,f)=>{const a=suf;suf=d?' · '+DIFN[d]:'';try{return f()}finally{suf=a}};
+ const pu=parUI;parUI=function(){const d=s.dfz?s.dfz.d:s.dif&&difOk(s.dif)?s.dif:0;return con(d,()=>difWith(d,()=>pu()))};
+ const vw=vicWin;vicWin=function(){const A=arguments;return MIN.on&&VST?con(VST.dd,()=>vw.apply(this,A)):vw.apply(this,A)};
+ const df=defeatWin;defeatWin=function(){const A=arguments;return MIN.on&&VST?con(VST.dd,()=>df.apply(this,A)):df.apply(this,A)}}
 /* versión a la vista junto a Ajustes, para saber si ya cargó la última. Subir el número en cada publicación */
-const VJUE='V3';{const b=document.querySelector('nav [data-tab=menu]');if(b){const e=document.createElement('i');e.className='vjue';e.textContent=VJUE;b.appendChild(e)}}
+const VJUE='V4';{const b=document.querySelector('nav [data-tab=menu]');if(b){const e=document.createElement('i');e.className='vjue';e.textContent=VJUE;b.appendChild(e)}}
 }
 </script>
 </body>
