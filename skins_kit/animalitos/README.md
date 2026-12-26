@@ -10,3 +10,8 @@ Clave de la skin en el juego: `animal`. Archivos: `a/an_<id>_*.webp` (cuadros y 
 - `pruebas/`: corre el `index.html` real en Node sin navegador y saca fotos (`node batalla.js kiko`, `node vest.js kiko`, `node humo.js 0 1`). Necesita `jsdom` y `@napi-rs/canvas`.
 
 `cuadros/` corre desde su propia carpeta (`rutas.py`; datos en `cuadros/datos/`). `efectos/` también usa rutas propias (sale a `efectos/sal_fx/`). `pruebas/` y `monta.sh` todavía apuntan a `/home/claude/heroes` y `/home/claude/w`.
+
+## 25 dic 2026: gorrito, colita y ropa tenida (version actual)
+
+Gabriel vio el traje completo muy pixeleado. Ahora el cuerpo es el dibujo ORIGINAL: `cuadros/motor3.py` solo le cambia el color a su ropa (cada punto conserva su luz) y le pone la capucha y la cola de `motor2.py`. Ajustes por heroina en `cuadros/tinte.py`.
+Orden: `./todas.sh`, `python3 ../efectos/peluche.py`, `python3 retratos.py`, `python3 sastreria.py`, `python3 pon.py`. El efecto de caritas sobre el cuerpo se probo y lo descarto.

@@ -1,11 +1,12 @@
 """tira.py id[,id] [todo] : muestra de unos 50 cuadros por heroina (o todos) en fotos/t_<id>.png"""
 import sys
 from v2 import *
+import motor3,os
 from cla import sob
 from concurrent.futures import ProcessPoolExecutor
 def uno(q):
     i,k,j,orig=q
-    try:s=motor2.viste(i,k,j)
+    try:s=(motor3 if os.environ.get("M3","1")=="1" else motor2).viste(i,k,j)
     except Exception as e:
         import traceback;return q,None,traceback.format_exc()[-600:]
     o=np.pad(hoja(i,k)[j],((G,G),(G,G),(0,0)));m=(s[...,3]>40);ys=np.where(m.any(1))[0];xs=np.where(m.any(0))[0]
