@@ -8609,13 +8609,13 @@ function chapClear(cs){const n=Math.ceil(cs/10);setTimeout(()=>{if(mode!=='farm'
 /* ===== v90: desbloqueos por etapa y guía nueva (Pip) ===== */
 /* etapa de Fácil (s.stage) en la que se abre cada cosa */
 const UNL={rec:2,sq:2,lh:2,x2:3,auto:3,m_quest:4,m_rk:5,m_fr:5,eq:7,m_inv:7,m_tal:7,m_cal:9,m_xm:10,m_mev:9,apz:12,/* cap 1: lo básico */
- m_pass:11,m_shop:14,tienda:14,m_guide:17,modes:21,torre:21,mazmorra:26,boveda:31,m_lab:34,map:41,mapa:41,m_story:46,dif:51,fus:56,horda:61,m_fair:66,cruzada:71,m_col:3,m_ach:86,titanes:91,
+ m_pass:11,m_shop:14,tienda:14,m_guide:17,modes:21,torre:21,mazmorra:26,boveda:31,m_lab:34,map:41,mapa:41,m_story:46,dif:51,fus:56,horda:61,m_fair:66,cruzada:71,m_ach:86,titanes:91,
  m_evb:111,m_week:131,ref:136,tit2:191,tit3:291};
 /* lo que ya tenía abierto cada quien con el calendario de antes; no se le vuelve a cerrar */
 const UNL0={rec:2,sq:2,lh:2,x2:3,auto:3,m_quest:4,m_shop:5,modes:6,torre:6,eq:7,m_inv:7,m_tal:7,fus:7,ref:7,mazmorra:8,boveda:11,horda:21,cruzada:31,m_story:11,m_week:21,m_ach:21,m_cal:11,m_guide:11,m_fair:11,m_pass:11,m_evb:11,m_rk:11,m_fr:11,m_col:7,dif:11,map:11,m_lab:11,tienda:5,mapa:11,titanes:91,tit2:91,tit3:91};
 if(!s.ug){s.ug={};const n=s.dfz?s.dfz.h:s.stage;if(n>1)for(const k in UNL0)if(n>=UNL0[k])s.ug[k]=1}
 /* nombre de lo que se abre en cada etapa (ventana de victoria y Libreta) */
-const UNLN={2:'Reclutar y Escuadrón',3:'x2, AUTO y tu Álbum',4:'Misiones',5:'Ranking y Amigos',7:'Equipo: El taller',9:'Regalitos de 7 días',11:'Pase mensual',12:'Autopasar etapas',14:'Tienda',17:'Guía del novato',21:'Modos y la Torre',26:'Mazmorra de oro',31:'Bóveda de núcleos',34:'Laboratorio',41:'Mapa',46:'Historia',51:'Dificultad Normal',56:'Fusionar equipo',61:'Horda de gemas',66:'Feria nocturna',71:'Cruzada',86:'Logros',91:'Titanes',111:'Jefes de la semana',131:'Misiones semanales',136:'Reforjar equipo',191:'3 titanes más',291:'Los últimos 3 titanes',401:'Elige una UR',501:'Elige una LR',601:'Elige una Limited'};
+const UNLN={2:'Reclutar y Escuadrón',3:'x2 y AUTO',4:'Misiones',5:'Ranking y Amigos',7:'Equipo: El taller',9:'Regalitos de 7 días',11:'Pase mensual',12:'Autopasar etapas',14:'Tienda',17:'Guía del novato',21:'Modos y la Torre',26:'Mazmorra de oro',31:'Bóveda de núcleos',34:'Laboratorio',41:'Mapa',46:'Historia',51:'Dificultad Normal',56:'Fusionar equipo',61:'Horda de gemas',66:'Feria nocturna',71:'Cruzada',86:'Logros',91:'Titanes',111:'Jefes de la semana',131:'Misiones semanales',136:'Reforjar equipo',191:'3 titanes más',291:'Los últimos 3 titanes',401:'Elige una UR',501:'Elige una LR',601:'Elige una Limited'};
 const unlSt=()=>s.dfz?s.dfz.h:RPL?RPL.st:s.stage;/* en Normal, Difícil o al repetir una etapa vieja no se vuelve a bloquear lo ya desbloqueado (AUTO, x2...) */
 const unlOk=k=>!UNL[k]||unlSt()>=UNL[k]||!!(s.ug&&s.ug[k]);
 const unlMsg=k=>'Se abre al llegar a la etapa '+stLabelOf(UNL[k]);
@@ -8756,7 +8756,6 @@ const LEC=[
  {k:'l_hor',n:61,ini:()=>{if(s.dkeys.gems<1)s.dkeys.gems=1},L:[lIr('¡Se abrió la Horda de gemas! Está en Modos.',LMO,'modes'),lVe('modes','Aguanta 30 segundos. Cada enemigo te da gemas y salen piezas del set Gata ninja. Son 3 llaves al día.',lCar('horda'))]},
  {k:'l_fer',n:66,L:[lIr('¡Llegó la Feria nocturna! Está en Regalitos. Te llevo.',LRE,'m_fair'),lVe('m_fair','Tienes un dardo gratis al día. Truena un globo, junta boletos y cámbialos por gemas, núcleos y equipo.')]},
  {k:'l_cru',n:71,L:[lIr('¡Empezó la Cruzada! Alguien copió a tus heroínas.',LMO,'m_cru'),lVe('m_cru','Es un mapa de 10 etapas contra clones. La vida que pierden tus heroínas se queda así hasta un cofre o hasta mañana, así que reparte las peleas entre varias.'),lVe('m_cru','En las etapas 1, 4 y 7 te presto una heroína hasta que termines el capítulo.'),lVe('m_cru','Ganas emblemas. En su Tienda compran heroínas UR, LR y Limited, o repetidas de las tuyas. También ganas Libros de habilidad.','#panel [data-nu="crsh"]')]},
- {k:'l_col',n:3,L:[lIr('Tienes un Álbum con todas las heroínas del juego. Está en Escuadrón. Te llevo.',LSQ,'m_col'),lVe('m_col','De las que te faltan solo ves la sombra. Toca cualquiera para verla en grande y saber dónde sale.'),lVe('m_col','Cada heroína que consigues da +2% de ataque a todo tu escuadrón, aunque no la uses.'),lVe('m_col','Aquí también están tus títulos. Cada uno que ganas suma su bono para siempre; el que eliges es el que se ve en tu perfil.')]},
  {k:'l_log',n:86,L:[lIr('¡Se abrieron los Logros! Están en Misiones, en las flechas de abajo. Te llevo.',LMI,'m_ach'),lVe('m_ach','Son metas grandes que no caducan: enemigos, jefes, pisos y más. Cada insignia se cobra 4 veces y da más gemas.')]},
  {k:'l_tit',n:91,L:[lIr('¡Despertaron los Titanes!',LMO,'m_tit'),lVe('m_tit','Son versiones gigantes de tus heroínas y cada una tiene su truco: léelo antes de entrar. Empiezan 3 y puedes ganar 3 veces al día.'),lVe('m_tit','Al vencerla te da su tomo: una habilidad extra para esa heroína. Se pone en su ficha y se usa una vez por pelea.')]},
  {k:'l_evb',n:111,L:[lIr('¡Llegaron los Jefes de la semana!','#lobby .lbb[data-go="m_evb"]','m_evb'),lVe('m_evb','Einstein, Zeus y Newton no se mueren: hazles todo el daño que puedas en 12 rondas. Son 3 intentos al día con cada uno.'),lVe('m_evb','Mientras más daño, más esencia. La esencia compra repetidas de tus heroínas. El jefe estrella paga doble y suelta el set Rockera.')]},
@@ -8783,7 +8782,7 @@ const LEC=[
 ];
 const lecOk=q=>q.n&&(q.n<=s.stage)&&!s.tut.tp[q.k]&&(!q.si||q.si()),lecHoy=q=>lecOk(q)&&!(s.tut.an&&s.tut.an[q.k]);/* an = ya se avisó en el resumen; se explica al entrar a su pantalla */
 /* quien ya iba más adelante no recibe de golpe las lecciones de lo que ya tenía abierto */
-const LECU={l_shop:'m_shop',l_nov:'m_guide',l_torre:'torre',l_maz:'mazmorra',l_bov:'boveda',l_lab:'m_lab',l_map:'map',l_hist:'m_story',l_dif:'dif',l_fus:'fus',l_hor:'horda',l_fer:'m_fair',l_cru:'cruzada',l_col:'m_col',l_log:'m_ach',l_tit:'titanes',l_evb:'m_evb',l_sem:'m_week',l_ref:'ref',l_tit2:'tit2',l_tit3:'tit3'};
+const LECU={l_shop:'m_shop',l_nov:'m_guide',l_torre:'torre',l_maz:'mazmorra',l_bov:'boveda',l_lab:'m_lab',l_map:'map',l_hist:'m_story',l_dif:'dif',l_fus:'fus',l_hor:'horda',l_fer:'m_fair',l_cru:'cruzada',l_log:'m_ach',l_tit:'titanes',l_evb:'m_evb',l_sem:'m_week',l_ref:'ref',l_tit2:'tit2',l_tit3:'tit3'};
 if(!s.tut.lc){s.tut.lc=1;if(s.tut.d)for(const q of LEC)if(q.n&&(q.n<=s.stage||s.ug[LECU[q.k]]))s.tut.tp[q.k]=1}
 /* v-pip: partidas de antes con avisos atrasados: lo que se abrió hace rato ya no se anuncia (sigue en la Libreta) */
 function lecMig(){s.tut.pn=1;s.tut.tp=s.tut.tp||{};for(const q of LEC)if(q.n&&q.n+2<=s.stage)s.tut.tp[q.k]=1;
@@ -8804,7 +8803,7 @@ function lecTry(antes){if(!inLob()||PRP.on||sheetOpen()||!MIN.on&&(mode!=='farm'
   if(!antes&&!MIN.on){const c=cpPend()[0];if(c&&cpAsk!==c[0]&&s.tut.d){cpAsk=c[0];cpSel(c[0]);return}if(s.stage>=2&&!s.tut.tp.c_nom&&nmFalta()){nmAuto(1);return}}
   const dt=Date.now()-lecT,P=LEC.filter(q=>lecHoy(q)&&(s.tut.d||!q.g)&&!(MIN.on&&q.L[0].at==='#fgo')).sort((a,b)=>b.n-a.n);
   /* si se juntaron varias (Autopasar), un solo aviso; cada una se explica al entrar */
-  if(!antes&&s.tut.d){const V=P.filter(q=>LECU[q.k]&&UNLN[q.n]&&lecSola(q));if(V.length>1&&dt>2500){const an=s.tut.an||(s.tut.an={});V.forEach(q=>an[q.k]=1);const N=V.map(q=>q.k==='l_col'?'Álbum':UNLN[q.n]).reverse();save();lecStart({k:'_res',L:[lIr('Ya tienes abierto: '+N.join(', ')+'. Te explico cada cosa cuando entres.')]});return}}
+  if(!antes&&s.tut.d){const V=P.filter(q=>LECU[q.k]&&UNLN[q.n]&&lecSola(q));if(V.length>1&&dt>2500){const an=s.tut.an||(s.tut.an={});V.forEach(q=>an[q.k]=1);const N=V.map(q=>UNLN[q.n]).reverse();save();lecStart({k:'_res',L:[lIr('Ya tienes abierto: '+N.join(', ')+'. Te explico cada cosa cuando entres.')]});return}}
   let q=P[0];if(q&&!antes&&dt<(q.n>=s.stage-1?2500:20000))return;
   if(!q&&!antes&&!MIN.on&&s.tut.d&&s.stage%10&&dt>45000)q=LEC.find(q=>{try{return q.on&&!s.tut.tp[q.k]&&q.on()}catch(e){return false}});if(q)lecStart(q)}
 /* entró por su cuenta a una pantalla que Pip aún no explica: se la explica ahí mismo, sin el 'se abrió' */
