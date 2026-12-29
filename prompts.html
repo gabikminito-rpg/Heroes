@@ -1770,7 +1770,7 @@ Object.assign(X,CX4);
 if(!GL['¿'])GL['¿']=[...GL['?']].reverse().join('');
 const cps=(u,a,b)=>{const[X,Y]=pos(u),[ox,oy]=hof(u),P=H[u.i].px;return[X+ox+(a-P[0])*KS,Y+oy+(b-P[1])*KS]};
 // letrero un poco mas arriba, para no encimarse con el del efecto
-const sayS=(u,t,c)=>{const n=B.tags.length;say2(u,t,c);if(B.tags.length>n)B.tags[n].y-=11};
+const sayS=(u,t,c)=>{const n=B.tags.length;say2(u,t,c);if(B.tags.length>n)B.tags[n].y-=u.act&&u.act.skl?26:11};
 const fuerteS=()=>[...fo()].sort((p,q)=>q.hp-p.hp)[0],fondoS=()=>[...fo()].sort((p,q)=>pos(q)[0]-pos(p)[0])[0];
 const curaS=(u,v)=>{const w=low(B.heroes);if(w&&w.hp<w.max)heal(w,v,u);return w};
 const arcoS=(A,E,q,h)=>[lerp(A[0],E[0],q),lerp(A[1],E[1],q)-Math.sin(q*3.14)*h];
