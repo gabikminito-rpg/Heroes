@@ -893,17 +893,17 @@ function tutOverlay(){
   }else if(t==6){
     if(scr!='heroes'){sel=0;go('heroes');return}
     if(sel!=0)sel=0;
-    boxR=[3,V-57,174,17];
+    boxR=[132,2,46,15];
     title='Subir Nivel con Oro';
-    msg='Aquí ves tus recursos en vivo. Para SUBIR DE NIVEL solo necesitas ORO, ya NO te pide fichas.';
+    msg='Aquí arriba ves tu Oro. Para SUBIR DE NIVEL solo necesitas ORO, ya NO te pide fichas.';
     ics=['coin'];
     btnTxt='Siguiente';
     act=()=>{S.tut=7;save();snd('pip')};
   }else if(t==7){
     if(scr!='heroes'){sel=0;go('heroes');return}
-    boxR=[47,V-57,86,17];
+    boxR=[54,27,72,16];
     title='Fichas, Almas y Relicarios';
-    msg='FICHAS y ALMAS suben las ESTRELLAS del héroe para +10% poder. RELICARIOS rompen el tope cada 10 Nv.';
+    msg='FICHAS y ALMAS suben estas ESTRELLAS para +10% poder. RELICARIOS rompen el tope cada 10 Nv.';
     ics=['i_soul','i_rel'];
     btnTxt='Siguiente';
     act=()=>{S.tut=8;save();snd('pip')};
@@ -916,18 +916,17 @@ function tutOverlay(){
     act=()=>{up(0);if(S.lv[0]>=2){S.tut=9;save()}};
   }else if(t==9){
     if(scr!='heroes'){S.tut=10;go('lobby');return}
-    const st=V<350?36:38;
-    boxR=[3,93+st-17,34,40];
+    boxR=[30,V-75,28,35];
     title='Polvo Mágico y Skills';
-    msg='El POLVO MÁGICO sube el poder del Básico, Ulti y Skill hasta Nv 15. Toca Ulti para verlo.';
+    msg='El POLVO MÁGICO sube el poder del Básico, Ulti y Skill hasta Nv 15. Toca Poderes para verlo.';
     ics=['i_dust'];
-    act=()=>{fgl=2;S.tut=10;save();snd('pip')};
+    act=()=>{fAb=2;fgl=2;S.tut=10;save();snd('pip')};
   }else if(t==10){
     if(scr!='heroes'){S.tut=11;go('lobby');return}
     boxR=[2,2,26,20];
     title='Volvamos al Lobby';
     msg='Ahí en Ver puedes gastar Polvo para mejorar cada poder. Toca atrás para conocer tu Bolsa.';
-    act=()=>{fgl=0;S.tut=11;save();go('lobby')};
+    act=()=>{fAb=0;fgl=0;S.tut=11;save();go('lobby')};
   }else if(t==11){
     if(scr!='lobby'){go('lobby');return}
     boxR=[82,3,48,18];
@@ -993,7 +992,7 @@ function tutOverlay(){
 
   // 5. Globo más grande y detallado de Caldolores
   const lines=parte(msg,122).slice(0,5),bh=Math.max(54,24+lines.length*9+(btnTxt?24:6));
-  const by=above?Math.max(26,cy-bh-22):Math.min(V-bh-6,cy+ch1+22);
+  const by=t==10?142:above?Math.max(26,cy-bh-22):Math.min(V-bh-6,cy+ch1+22);
   box(6,by,168,bh,NAV);
   box(10,by+4,160,14,YEL);
   T(14,by+11,'Paso '+Math.min(14,t)+'/14 · '+title,'#fff','l');
@@ -2565,44 +2564,49 @@ function escena(n,h){if(!BAJOS.has(n)||h<=206)return FICHA.dibuja(n,h);const g=h
 function redondo(a,b,c,fn,t,on){if(on)disc(a,b,17,'#fff');disc(a,b,15,INK);disc(a,b,14,c);disc(a,b,11,'#fff4e0');fn();T(a,b+20,t,'#fff')}
 function globo(a,b,w,h,c,t){box(a,b,w,h,CRE);R(a+1,b+1,w-2,14,c[0]);R(a+2,b+1,w-4,1,c[1]);R(a+1,b+14,w-2,1,INK);T(a+w/2,b+8,t,'#fff');zone(a,b,w,h,()=>0)}
 function flecha(a,b,t,f){disc(a,b,11,INK);disc(a,b,10,'#4fe0e8');disc(a,b,7,'#fff0d8');T(a+1,b,t,'#fff','m',2);zone(a-14,b-18,28,36,f)}
-function heroes(){const i=sel,Q=H[i],q=Q.q,f=V-58,y=f-9,r=RO(i),l=S.lv[i],G=bonus(i),QQ=QM[q],m=mul(l),xx=X[Q.n],rs=RSK[Q.n],[cc,cs]=cost(l);czInit();if(fgs!=i){fgs=i;fgl=0}
-let c;if(FICHA.hay(Q.n))c=escena(Q.n,f-24);else{bg(2);night(.25);c=['#5ae0e8','#8ad4ec','#b8ffff','#ffd8c4']}BGR.push([0,0,180,V,false]);
-const o=q>2?['#e0a040',q==6?TRJ[ntr(Q,tum()[0])][2]:q==3?'#ffb0d8':q==4?'#ffd23f':q==5?'#b6f04a':q==7?'#6cb4ff':q==8?'#ff6474':Q.c,'#fff8d8']:[c[1],c[0],c[2]];
+// ==== FICHA LIMPIA: heroe grande en su tapete, estrellas y nombre arriba, y poder con 4 medallones abajo.
+// fAb: 1 = piezas a los lados, 2 = poderes; fgl: globo abierto (1 a 3 poder, 7 estrellas, 8 raza, 9 stats) ====
+let fAb=0,fNoC=null;
+const fPzZ=()=>Math.max(1,Math.round(.75*U))/U;
+const fNo=()=>{if(fNoC)return fNoC;const m=IC.star,g=document.createElement('canvas');g.width=m.width;g.height=m.height;const q=g.getContext('2d');q.drawImage(m,0,0);try{const D=q.getImageData(0,0,g.width,g.height),d=D.data;for(let i=0;i<d.length;i+=4)if(d[i+3]){const c=d[i]+d[i+1]+d[i+2]>330?[236,216,200]:[74,44,40];d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2]}q.putImageData(D,0,0)}catch(_){}return fNoC=g};
+const fMed=(a,b,r,c,fn,t,on,f)=>{if(on)disc(a,b,r+2,'#fff');disc(a,b+1,r,INK);disc(a,b,r,INK);disc(a,b,r-1,c);disc(a,b,r-4,'#fff4e0');fn(a,b);T(a,b+r+5,t,'#fff');zone(a-r-3,b-r-3,2*r+6,2*r+15,f)};
+const fPz=(i,s,a,b)=>{const e=eqOf(i),ok=uOn('gear')&&hOwn(i),g=ok&&e[s]&&inv(e[s]),z=fPzZ(),w=29,o=Math.round((w-34*z)/2*U)/U;R(a+1,b+w,w-2,1,'#00000030');box(a,b,w,w,g?RK[g.r]:CRE);flat(a,b,w,w,1);
+if(!ok)ico('lock',a+8,b+5);else if(g){pic2(g,a+o,b+o-1/U,z);if(g.l)T(a+w-2,b+w-6,'+'+g.l,'#fff','r')}else{x.globalAlpha=.25;pic2({f:H[i].f,s,r:0},a+o,b+o-1/U,z);x.globalAlpha=1;disc(a+14,b+14,6,INK);disc(a+14,b+14,5,'#fff4e0');R(a+12,b+14,5,1,'#c0501c');R(a+14,b+12,1,5,'#c0501c')}
+zone(a-2,b-1,w+4,w+3,()=>{if(!hOwn(i))return say('Consíguelo en Cofres');if(!uOn('gear'))return say(U_MSG.gear);gs=s;gp=0;go('gear')})};
+const fTap=(cx,y,h,w0,w1,c)=>{const P=(j,k)=>Math.round((w0+(w1-w0)*j/h)*k),L=(j,w,k)=>R(cx-w,y+j,2*w,1,k);for(let j=0;j<h;j++){const w=P(j,1);L(j,w+1,INK);L(j,w,'#fff4dc');if(j%3==1){R(cx-w-4,y+j,3,1,'#fff4dc');R(cx+w+1,y+j,3,1,'#fff4dc')}if(j<2||j>h-3)continue;L(j,P(j,.93),c);if(j<5||j>h-6)continue;L(j,P(j,.84),'#fff0d0');const d=P(j,.8),t=1-Math.abs(j-h/2)/(h/2-5);L(j,d,'#ffe2b8');if(t>0)L(j,Math.round(d*t*.96),c);if(t>.22)L(j,Math.round(d*(t-.22)*.96),'#fff4dc')}L(h,w1+1,INK);L(h+1,w1,'#00000028')};
+const fPod=(i,cx,y)=>{const t=fmt(pw(i)),w=60,a=cx-30,z=tw(t)*2+15<w?2:1,L=tw(t)*z+12;for(const s of[-1,1]){disc(cx+s*30,y,5,INK);disc(cx+s*30,y,4,'#ffb8a0')}rr(a,y-9,w,18,7,INK);rr(a+1,y-8,w-2,16,6,'#ffd86a');rr(a+2,y-8,w-4,5,4,'#fff2b0');R(a+5,y+6,w-10,1,'#e8a848');flat(a,y-9,w,18,1);ico('s_atk',Math.round(cx-L/2),y-4);T(cx+L/2,y+1,t,'#fff','r',z)};
+function heroes(){const i=sel,Q=H[i],q=Q.q,f=V-64,y=f-22,r=RO(i),l=S.lv[i],G=bonus(i),QQ=QM[q],m=mul(l),xx=X[Q.n],rs=RSK[Q.n],[cc,cs]=cost(l),alto=V>350;czInit();if(fgs!=i){fgs=i;fgl=0}if(fgl>0&&fgl<4)fAb=2;
+if(FICHA.hay(Q.n))escena(Q.n,f-24);else{bg(2);night(.25)}BGR.push([0,0,180,V,false]);
+const ct=q==6?TRJ[ntr(Q,tum()[0])][2]:['#c8a8f0','#ff9aa4','#ffc050','#8adcc0','#ffd850','#a8e070','','#7aa8f8','#ff8090','#e8c080'][q];
 if(q==6&&tum()[1]<.4){const u=tum()[1];x.save();x.beginPath();x.rect(0,24,180,f-26);x.clip();x.globalAlpha=.9*(1-u/.4);for(let k=0;k<3;k++)ringp(90,y,40+u*150-k*7,'#fff',70);x.restore()}
-oval(90,y+2,54,10,o[0]);oval(90,y,52,8,o[1]);oval(90,y-1,40,5,o[2]);if(q==9)CIEN.criF(i,150,f-2);
-{const w=q==9?112:132,h=Math.min(130,y-162);big(i,90,y,nzoom(i,w,h),lvfx>0||grt>0||skt>0?'win':'idle',w+1,h+1)}
-if(skt>0&&skDe(i))for(let k=0;k<12;k++){const g=k*.524,d=24+60*(1-skt/.8);x.globalAlpha=skt/.8;skP(SKN[i],90+Math.cos(g)*d,y-46+Math.sin(g)*d*.75,2);x.globalAlpha=1}
+fTap(90,f-45,36,54,80,ct);if(q==9)CIEN.criF(i,150,y+7);
+// con piezas o poderes abiertos el heroe se acomoda para que nada quede encima
+const p0=alto?86:70,dp=alto?33:30,my=116,b9=bb(i),bw=b9.r-b9.l+1,bh=b9.b-b9.t+1,zz=(w,h)=>Math.max(.5,Math.floor(Math.min(w/bw,h/bh,3)*U)/U),wm=q==9?112:130,sk=SKN[i],son=!!skDe(i);
+const z=fAb==1?Math.max(zz(q==9?100:108,y-68),zz(wm,y-p0-3*dp)):fAb==2?zz(wm,y-my-24):fgl>6?zz(wm,y-(alto?152:109)):Math.max(1,zz(wm,y-(son?80:68)));
+big(i,90,y,z,lvfx>0||grt>0||skt>0?'win':'idle',999,999);
+if(skt>0&&son)for(let k=0;k<12;k++){const g=k*.524,d=24+60*(1-skt/.8);x.globalAlpha=skt/.8;skP(SKN[i],90+Math.cos(g)*d,y-46+Math.sin(g)*d*.75,2);x.globalAlpha=1}
 if(lvfx>0)T(90,y-60-(1-lvfx)*20,'¡Nivel '+l+'!','#ffd23f','m',2);
-zone(0,26,180,f-26,()=>{fgl=0});zone(26,y-126,128,130,()=>{gsel=-1;fgl=fgl==9?0:9});
-head('Héroes',heroFrom=='album'?'album':'gal',q);T(90,34,Q.dn,'#fff','m',tw(Q.dn)*2<106?2:1);T(90,47,ROLE[r]+' · Nv '+l+'/'+hCap(i)+(rkOf(i)?' · +'+rkOf(i)*10+'%':''),'#fff');const sk=SKN[i],son=!!skDe(i);if(son)T(90,57,sk.n,'#ffd23f');
-const pon=k=>()=>{fgl=fgl==k?0:k},bt=(a,b,k)=>zone(a-17,b-17,34,42,k);
-redondo(20,46,'#d8a878',()=>{const e=rzIm(raza(i),17,1);if(e)x.drawImage(e,12,38,e.width/U,e.width/U)},'Raza',fgl==8);bt(20,46,pon(8));
-const gOk=uOn('gear')&&hOwn(i);redondo(160,46,gOk?'#8ac8ff':'#c8b8c0',()=>{if(gOk){const g=IC['f'+Q.f];ico('f'+Q.f,160-(g.width>>1),46-(g.height>>1))}else ico('lock',154,38)},'Piezas');bt(160,46,()=>{if(!hOwn(i))return say('Consíguelo en Cofres');if(!uOn('gear'))return say(U_MSG.gear);gs=0;gp=0;go('gear')});
-{const rkk=rkOf(i),rkOk=canRk(i);redondo(160,93,rkOk?'#ffd23f':'#d8c0a8',()=>ico('star',154,87),'Est '+rkk+'/5',fgl==7);if(rkOk){disc(171,82,4,INK);disc(171,82,3,'#7aff7a')}bt(160,93,pon(7))}
-if(sk){redondo(160,131,son?'#7ae08a':'#ffb0c8',()=>skP(sk,160,131,2),son?'Quitar':'Skin');bt(160,131,()=>skCambia(i))}
-const st=V<350?36:38,inf=info(i),L=fxList(i),PD=[[q==9?'Carga':'Básico','#4fe0e8',CY,xx?xx.b.n:Q.b.name],['Ulti','#ffc83a',YEL,xx?xx.un:Q.u.name],['Skill','#7ae08a',GRN,rs.n]];
-PD.forEach((p,k)=>{const b=93+k*st;redondo(20,b,p[1],()=>{const e=L[k].find(e=>IC['s_'+e[1]]);if(e)ico('s_'+e[1],12,b-8,2);else ico(k?'i_dust':'i_soul',15,b-5)},p[0],fgl==k+1);bt(20,b,pon(k+1))});
-flecha(12,y-52,'<',()=>turn(-1));flecha(168,y-52,'>',()=>turn(1));
-R(0,f,180,V-f,'#ffd8c4');R(0,f,180,1,INK);zone(0,f,180,V-f,()=>0);
-// Barra en vivo de monedas del héroe: Fichas, Almas, Relicarios, Polvo
-{const cy=f+3;
-  const cells=[
-    [4,42,()=>face({i},10,9,7,cy+3),S.sh[i]||0,'Fichas de '+Q.sn+': suben Estrellas','#fff8e4'],
-    [48,41,()=>ico('i_soul',50,cy+2),kn(S.souls||0),'Almas: comodín para Estrellas','#e4f8ff'],
-    [91,41,()=>ico('i_rel',93,cy+2),kn(S.rel||0),'Relicarios: rompen tope cada 10 Nv','#e8fff0'],
-    [134,42,()=>ico('i_dust',136,cy+2),kn(S.dust||0),'Polvo: mejora Básico, Ulti y Skill','#f4e8ff']
-  ];
-  cells.forEach(([ax,aw,drawI,val,tip,bgc])=>{
-    R(ax,cy,aw,14,INK);R(ax+1,cy+1,aw-2,12,bgc);flat(ax,cy,aw,14,1);
-    drawI();T(ax+aw-3,cy+7,''+val,'#5a3630','r');
-    zone(ax,cy-1,aw,16,()=>say(tip));
-  });
-}
-lvBtn(i,f+20,l,cc,cs,can(i));zone(4,f+20,172,32,()=>up(i));
-if(fgl>0&&fgl<4){const k=fgl-1,p=PD[k],sl=k||q!=9?skLv(i,k):1,D=parte(inf[k],116).slice(0,3),h=(k||q!=9?42:26)+D.length*9,b=76,py=93+k*st,nn=p[3]+(sl>1?' +'+(sl-1):'');globo(42,b,134,h,p[2],nn);if(py<b+h-8)for(let j=0;j<6;j++){R(37+j,py-j,2,2*j+1,INK);if(j)R(38+j,py-j+1,2,2*j-1,py<b+15?p[2][0]:CRE[0])}D.forEach((t,n)=>T(109,b+23+n*9,t,'#c8c0f0'));if(k||q!=9)btn(82,b+h-20,54,15,p[2],()=>{fxp=k+1}),T(109,b+h-14,'Ver','#fff')}
-else if(fgl==9){globo(42,76,134,78,GRN,'Stats');const hp=STAT[r][0]*QQ*rkMul(i)*G.hp*QV(i),at=STAT[r][1]*QQ*rkMul(i)*G.at,ra=+(STAT[r][2]*G.ra).toFixed(2);[['Vida',hp,'#4ade60',hp/621],['Ataque',at,'#ffc090',at/49],['Rapidez',ra,'#4fe0e8',1.4/ra]].forEach(([t,v,c,w],k)=>{const b=99+k*12;T(48,b,t,'#b8b0e8','l');R(80,b-2,40,5,INK);R(81,b-1,38,3,'#ecd8c4');R(81,b-1,Math.round(38*Math.min(1,w)),3,c);T(148,b,k<2?Math.round(v*m):v+' S','#fff','r');if(k<2&&l<MAXLV)T(172,b,'+'+(Math.round(v*mul(l+1))-Math.round(v*m)),'#7aff7a','r')});R(46,132,126,1,'#ecd0a8');[['i_dust',S.dust||0],['i_rel',S.rel||0],['i_soul',S.souls||0]].forEach(([e,v],k)=>{ico(e,49+k*42,137);T(63+k*42,143,kn(v),'#fff','l')})}
-else if(fgl==7){const k=rkOf(i),mxR=k>=5,need=rkCost(k),sh=S.sh[i]||0,so=S.souls||0,okR=canRk(i);globo(42,76,104,76,YEL,'Estrellas '+k+'/5');T(94,100,'Bono actual: +'+(k*10)+'%','#ffd23f');if(mxR){T(94,114,'¡Poder al máximo!','#7aff7a')}else{T(94,111,'Siguiente: +'+((k+1)*10)+'%','#fff');T(94,121,'Fichas '+sh+' + Almas '+kn(so)+' / '+need,okR?'#7aff7a':'#ff9a9a');btn(54,129,80,18,okR?GRN:GRY,()=>upRk(i));T(94,138,'Subir Est.','#fff')}}
-else if(fgl==8){const z=raza(i);globo(42,76,134,46,PUR,RZN[z]);const n=[...RZH].filter(k=>parseInt(k,16)==z).length;T(109,102,n+' héroes de esta raza','#c8c0f0')}}
+const pon=k=>()=>{if(k>3)fAb=0;fgl=fgl==k?0:k},abre=k=>()=>{fAb=fAb==k?0:k;fgl=0;snd('plop')},vuelve=heroFrom=='album'?'album':'gal';
+zone(0,26,180,f-26,()=>{fgl=0;fAb=0});zone(30,y-110,120,114,()=>{gsel=-1;pon(9)()});
+head('Héroes',vuelve,q);zone(0,0,34,26,()=>{fAb=0;fgl=0;go(vuelve)});
+{const k=rkOf(i);for(let j=0;j<5;j++)x.drawImage(j<k?IC.star:fNo(),58+j*13,30+[2,0,-1,0,2][j]);if(canRk(i)){disc(130,34,4,INK);disc(130,34,3,'#7aff7a')}zone(50,26,88,17,pon(7))}
+T(90,51,Q.dn,'#fff','m',tw(Q.dn)*2<130?2:1);T(90,64,ROLE[r]+' · '+RZN[raza(i)],'#fff');if(son)T(90,74,sk.n,'#ffd23f');
+const fa=!fAb&&bw*z>130?Math.max(alto?86:84,Math.round(y-bh*z-13)):y-60;flecha(12,fa,'<',()=>turn(-1));flecha(168,fa,'>',()=>turn(1));
+if(fAb==1)for(let s=0;s<6;s++)fPz(i,s,s<3?4:147,p0+s%3*dp);
+const L=fxList(i),pi=(k,z)=>(a,b)=>{const e=L[k].find(e=>IC['s_'+e[1]]);if(e){const g=IC['s_'+e[1]];ico('s_'+e[1],Math.round(a+.5-g.width*z/2),Math.round(b+.5-g.height*z/2),z)}else ico(k?'i_dust':'i_soul',a-5,b-5)},PD=[[q==9?'Carga':'Básico','#4fe0e8',CY,xx?xx.b.n:Q.b.name],['Ulti','#ffc83a',YEL,xx?xx.un:Q.u.name],['Skill','#7ae08a',GRN,rs.n]];
+if(fAb==2)PD.forEach((p,k)=>fMed(34+k*56,my,15,p[1],pi(k,2),p[0],fgl==k+1,pon(k+1)));
+R(0,f,180,V-f,'#ffd8c4');R(0,f,180,1,INK);R(0,f+1,180,2,'#fff0e4');zone(0,f,180,V-f,()=>0);
+fPod(i,90,f+3);const gi=IC['f'+Q.f],gOk=uOn('gear')&&hOwn(i);
+fMed(14,f+3,12,gOk?'#8ac8ff':'#c8b8c0',(a,b)=>ico('f'+Q.f,a-(gi.width>>1),b-(gi.height>>1)),'Piezas',fAb==1,abre(1));fMed(44,f+3,12,'#ffc83a',pi(1,1),'Poderes',fAb==2,abre(2));zone(58,f-9,64,24,pon(9));
+if(sk)fMed(136,f+3,12,son?'#7ae08a':'#ffb0c8',(a,b)=>skP(sk,a,b,1),son?'Quitar':'Skin',0,()=>skCambia(i));
+fMed(sk?166:151,f+3,12,'#d8a878',(a,b)=>{const e=rzIm(raza(i),15,1);if(e){const w=e.width/U;x.drawImage(e,Math.round((a+.5-w/2)*U)/U,Math.round((b+.5-w/2)*U)/U,w,w)}},'Raza',fgl==8,pon(8));
+lvBtn(i,V-38,l,cc,cs,can(i));zone(4,V-38,172,32,()=>up(i));
+// globos: los de poder salen sobre el nombre y los demas en el cielo, para no taparlo
+const a=23,b=fgl<4?27:alto?70:27;
+if(fgl>0&&fgl<4){const k=fgl-1,p=PD[k],inf=info(i),sl=k||q!=9?skLv(i,k):1,D=parte(inf[k],122).slice(0,3),h=(k||q!=9?42:26)+D.length*9,px=34+k*56;globo(a,b,134,h,p[2],p[3]+(sl>1?' +'+(sl-1):''));for(let j=0;j<4;j++){const v=Math.max(a+6,Math.min(a+128,px));R(v-3+j,b+h+j-1,7-2*j,1,INK);if(j<3)R(v-2+j,b+h+j-1,5-2*j,1,CRE[0])}D.forEach((t,n)=>T(90,b+23+n*9,t,'#c8c0f0'));if(k||q!=9)btn(63,b+h-20,54,15,p[2],()=>{fxp=k+1}),T(90,b+h-14,'Ver','#fff')}
+else if(fgl==9){globo(a,b,134,78,GRN,'Nivel '+l+' de '+hCap(i));const hp=STAT[r][0]*QQ*rkMul(i)*G.hp*QV(i),at=STAT[r][1]*QQ*rkMul(i)*G.at,ra=+(STAT[r][2]*G.ra).toFixed(2);[['Vida',hp,'#4ade60',hp/621],['Ataque',at,'#ffc090',at/49],['Rapidez',ra,'#4fe0e8',1.4/ra]].forEach(([t,v,c,w],k)=>{const e=b+23+k*12;T(a+6,e,t,'#b8b0e8','l');R(a+38,e-2,40,5,INK);R(a+39,e-1,38,3,'#ecd8c4');R(a+39,e-1,Math.round(38*Math.min(1,w)),3,c);T(a+106,e,k<2?Math.round(v*m):v+' S','#fff','r');if(k<2&&l<MAXLV)T(a+130,e,'+'+(Math.round(v*mul(l+1))-Math.round(v*m)),'#7aff7a','r')});R(a+4,b+56,126,1,'#ecd0a8');[['i_dust',S.dust||0,'Polvo: mejora Básico, Ulti y Skill'],['i_rel',S.rel||0,'Relicarios: rompen tope cada 10 Nv'],['i_soul',S.souls||0,'Almas: comodín para Estrellas']].forEach(([e,v,t],k)=>{ico(e,a+7+k*42,b+61);T(a+21+k*42,b+67,kn(v),'#fff','l');zone(a+4+k*42,b+57,41,19,()=>say(t))})}
+else if(fgl==7){const k=rkOf(i),mxR=k>=5,need=rkCost(k),sh=S.sh[i]||0,so=S.souls||0,okR=canRk(i);globo(a,b,134,76,YEL,'Estrellas '+k+'/5');T(90,b+24,'Bono actual: +'+(k*10)+'%','#ffd23f');if(mxR)T(90,b+42,'¡Poder al máximo!','#7aff7a');else{T(90,b+34,'Siguiente: +'+((k+1)*10)+'% · Pide '+need,'#fff');face({i},10,9,a+14,b+40);T(a+27,b+45,'Fichas '+sh,okR?'#7aff7a':'#ff9a9a','l');ico('i_soul',a+72,b+40);T(a+86,b+45,'Almas '+kn(so),okR?'#7aff7a':'#ff9a9a','l');btn(50,b+53,80,18,okR?GRN:GRY,()=>upRk(i));T(90,b+62,'Subir Est.','#fff')}}
+else if(fgl==8){const z=raza(i),n=[...RZH].filter(k=>parseInt(k,16)==z).length;globo(a,b,134,36,PUR,RZN[z]);T(90,b+25,n+' héroes de esta raza','#c8c0f0')}}
 // ==== GALERIA: las 10 rarezas en renglones, sin deslizar; al tocar una se ven todos sus heroes en una pantalla (gaR = rareza abierta, -1 = lista) ====
 let gaR=-1;
 const gaP=i=>can(i)||canRk(i),gaI=k=>{sel=k;gsel=-1;go('heroes')};
