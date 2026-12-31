@@ -455,7 +455,9 @@ const COF=[{n:'Cofre normal',k:'h',q:0,d:'Héroes base · +6 frag.',w:[72,23,5],
 const cofW=C=>C.k=='h'&&!C.lim&&!C.wk?C.w.map((v,r)=>LQO(r).length?v:0):C.w;
 const cofPq=C=>{if(C.k!='h'||C.lim||C.wk)return C.pq;const ew=cofW(C);let best=0;ew.forEach((v,r)=>{if(v>0)best=r});return Math.min(C.pq,best)};
 let cofi=10,op=null;
-function pull(i,n){const C=COF[i],cost=window._tutFree?0:cofPrice(i)*(n==10?9:1);if(S.coins<cost)return say('Faltan monedas');S.coins-=cost;const o=[],ew=cofW(C),pq=cofPq(C);for(let k=0;k<n;k++){if(C.wk){const nw0=weekNewHeroes(),nw=window._tutNew?nw0.filter(z=>!hOwn(z)):nw0,pool=nw.length?nw:nw0.length?nw0:ORO(),h=pool[rnd(pool.length)],r=H[h].q,sc=curSeason()>=2?12:10,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH});continue}let r=wpick(ew);if(C.lim)S.pity[i]=((S.pity[i]||0)+1)%C.p;else if(C.p){S.pity[i]=(S.pity[i]||0)+1;if(S.pity[i]>=C.p)r=Math.max(r,pq);if(r>=pq)S.pity[i]=0}if(C.lim){const F=featL(),pk=S.pity[i]||0;r=3;const L3=LQO(3),Lz=L3.filter(z=>z!=F);let h=Lz.length?Lz[rnd(Lz.length)]:F;if(pk==0||Math.random()<.5)h=F;S.pity[i]=h==F?0:pk;const sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH})}else if(C.k=='h'){const pool=LQO(r).length?LQO(r):ORO(),h=pool[rnd(pool.length)],sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r:H[h].q,cnt:sc,nwH})}else o.push({g:newG(rnd(6),rnd(6),r),r})}msTrack('cof',n);save();op={i,n,o,t:0,top:Math.max(...o.map(v=>v.r))}}
+// el cofre gratis del tutorial regala un héroe completo (SSR o UR que no tengas)
+const tutPool=L=>{const f=l=>l.filter(z=>!hOwn(z)&&H[z].q<2),a=f(L);return a.length?a:f(ORO())};
+function pull(i,n){const C=COF[i],cost=window._tutFree?0:cofPrice(i)*(n==10?9:1);if(S.coins<cost)return say('Faltan monedas');S.coins-=cost;const o=[],ew=cofW(C),pq=cofPq(C);for(let k=0;k<n;k++){if(C.wk){const nw0=weekNewHeroes(),nw=window._tutNew?tutPool(nw0):nw0,pool=nw.length?nw:nw0.length?nw0:ORO(),h=pool[rnd(pool.length)],r=H[h].q,sc=curSeason()>=2?12:10,nwH=window._tutNew?unlockHero(h):addSh(h,sc);o.push({h,r,cnt:sc,nwH});continue}let r=wpick(ew);if(C.lim)S.pity[i]=((S.pity[i]||0)+1)%C.p;else if(C.p){S.pity[i]=(S.pity[i]||0)+1;if(S.pity[i]>=C.p)r=Math.max(r,pq);if(r>=pq)S.pity[i]=0}if(C.lim){const F=featL(),pk=S.pity[i]||0;r=3;const L3=LQO(3),Lz=L3.filter(z=>z!=F);let h=Lz.length?Lz[rnd(Lz.length)]:F;if(pk==0||Math.random()<.5)h=F;S.pity[i]=h==F?0:pk;const sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH})}else if(C.k=='h'){const pool=LQO(r).length?LQO(r):ORO(),h=pool[rnd(pool.length)],sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r:H[h].q,cnt:sc,nwH})}else o.push({g:newG(rnd(6),rnd(6),r),r})}msTrack('cof',n);save();op={i,n,o,t:0,top:Math.max(...o.map(v=>v.r))}}
 const QH=['#c8b4f0','#ff9aa4','#ffcc70','#8ae8f0','#ffe08a','#c4f08a','#ff9ae4','#8ab8ff','#ff8a94','#fff0d0'],rc=(C,r)=>C.k=='h'?[QH[r],'#fff0c0','#fff8ea']:RK[r];
 const CCOL=[['#b8703a','#e8a05a'],['#c82a48','#ff7a8a'],['#ffb52e','#fff0a0'],['#3a8ad8','#a0d8ff'],['#7a3ac8','#ff9ad0'],['#2ab8d8','#a0f4ff'],['#2a1c44','#ff4cb0'],['#1c4a9c','#5ab8ff'],['#c8283c','#ffd23f'],['#3a3246','#fff0d0'],['#6e32d8','#ffd23f']];
 function chestD(cx,y,z,k,lift=0){const[a,b]=CCOL[k],X=cx-13*z,Y=y-22*z,q=(p,r,w,h,c)=>R(X+p*z,Y+r*z,w*z,h*z,c);
@@ -484,7 +486,7 @@ if(C.wk){
   const qs=[...new Set(nw.map(i=>H[i].q))].sort((a,b)=>a-b);
   R(12,V-101,156,6,'#ffd23f');R(12,V-101,156,1,'#ffffff80');
   T(90,V-87,'100% héroes estrenados esta semana','#ffe45a');
-  T(90,V-76,'Rarezas: '+qs.map(q=>QN[q]).join(' · ')+' · +'+(curSeason()>=2?15:12)+' fichas','#fff');
+  T(90,V-76,'Rarezas: '+qs.map(q=>QN[q]).join(' · ')+' · +'+(curSeason()>=2?12:10)+' frag.','#fff');
 }else{
   let a=12;const tot=Math.max(1,ew.reduce((p,q)=>p+q,0));ew.forEach((w,r)=>{if(!w)return;const W=Math.max(4,Math.round(156*w/tot));const e=Math.min(W,168-a);R(a,V-101,e,6,rc(C,r)[0]);R(a,V-101,e,1,'#ffffff80');a+=e});
   const L=ew.map((w,r)=>[Math.round(w*100/tot),r]).filter(q=>q[0]),ab=['Nor','Épi','Leg','Mít','Ext','God','Her'];L.forEach(([w,r],i)=>{const per=L.length>4?4:L.length,rw=i/per|0,cx=6+168*((i%per)+.5)/per;T(cx,V-86+rw*9,C.lim?(r==3?H[featL()].sn:'Los otros '+Math.max(1,LQO(3).length-1))+' 50%':(C.k=='h'?QN[r]:ab[r])+' '+w+'%',C.lim?'#fff':rc(C,r)[1]=='#fff0c0'?(['#a880e0','#ff6a7a','#ffd23f','#5ad8c0'][r]||(r==9?'#ffe9c0':r==8?'#e23450':r==7?'#4f9cff':'#e83aa0')):RK[r][1])});
@@ -1029,7 +1031,7 @@ function tutOverlay(){
     if(cofi!=10)cofi=10;
     boxR=[6,V-64,82,34];
     title='1er Cofre Gratis';
-    msg='¡Tu primer Cofre Semanal es GRATIS! Junta fragmentos de rompecabezas hasta completar un héroe nuevo.';
+    msg='¡Tu primer Cofre es GRATIS y trae un HÉROE COMPLETO! Los demás cofres dan fragmentos para armar más.';
     act=()=>{S.tut=15;window._tutNew=1;window._tutFree=1;save();pull(10,1);window._tutNew=0;window._tutFree=0};
   }else return;
 
