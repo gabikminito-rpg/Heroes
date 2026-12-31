@@ -153,7 +153,18 @@ const LQOwn=q=>LQO(q).filter(hOwn);
 const ownQs=()=>openQs().filter(q=>LQOwn(q).length>0);
 const OROwn=()=>ownQs().flatMap(q=>LQOwn(q));
 let albR=-1,heroFrom='gal';
+const SH_NEED=[30,40,50,60,60,80,80,80,80,100];
+const needSh=i=>SH_NEED[H[i]?.q||0]||30;
 function unlockHero(i){ownInit();if(!S.own[i]){S.own[i]=1;return true}return false}
+function addSh(i,cnt){
+  ownInit();
+  S.sh[i]=(S.sh[i]||0)+cnt;
+  if(!S.own[i]){
+    const nd=needSh(i);
+    if(S.sh[i]>=nd){S.sh[i]-=nd;S.own[i]=1;return true}
+  }
+  return false;
+}
 const topLv=()=>Math.max(1,...ORO().filter(hOwn).map(i=>S.lv[i]||1));
 const hasSt=g=>!!(S.stars&&S.stars[g]);
 const devAll=()=>!!(S.devProg);
@@ -439,11 +450,11 @@ const wpick=w=>{let k=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.lengt
 const DROP=[[72,28,0,0,0,0],[55,35,10,0,0,0],[40,40,17,3,0,0],[25,40,27,8,0,0],[15,35,36,14,0,0],[10,30,40,20,0,0],[7,26,42,25,0,0],[5,22,42,29,2,0],[3,18,40,34,5,0],[2,14,38,38,8,0],[0,12,35,41,12,0],[0,8,32,44,16,0],[0,5,28,45,20,2],[0,2,24,46,24,4],[0,0,20,46,28,6],[0,0,15,45,32,8],[0,0,10,43,36,11],[0,0,6,40,40,14],[0,0,6,39,40,15],[0,0,5,38,41,16],[0,0,5,37,41,17],[0,0,4,36,42,18],[0,0,4,35,42,19],[0,0,3,34,43,20],[0,0,3,33,43,21],[0,0,2,32,44,22],[0,0,2,31,44,23],[0,0,1,30,45,24],[0,0,1,29,45,25],[0,0,0,28,46,26],[0,0,0,27,46,27],[0,0,0,26,47,27],[0,0,0,25,47,28],[0,0,0,24,48,28],[0,0,0,23,48,29],[0,0,0,22,49,29]],CHF=[[2,4],[0],[5],[3],[1],[2],[1,2],[0],[5],[4,2],[1],[0],[4],[3],[4,3],[5],[3,5],[1,0],[2,3],[4],[1],[0,5],[3],[2],[5,1],[0],[4,3],[1],[2,5],[0,4],[3],[5],[1,2],[4],[0,3],[5,2]];
 const dropG=c=>newG(CHF[c][rnd(CHF[c].length)],rnd(6),wpick(DROP[c]));
 // cofres
-const COF=[{n:'Cofre normal',k:'h',q:0,d:'Héroes base · +10 fichas',w:[72,23,5],c:350,p:40,pq:2,sh:10},{n:'Cofre UR',k:'h',q:1,d:'UR y superiores · +12 fichas',w:[0,82,15,3],c:1100,p:15,pq:2,sh:12},{n:'Cofre LR',k:'h',q:2,d:'LR y Limited · +14 fichas',w:[0,0,85,15],c:2800,p:12,pq:3,sh:14},{n:'Caja de piezas',k:'g',q:3,d:'Piezas de todas las facciones',w:[38,32,18,8,3,.8,.2],c:300,p:35,pq:4},{n:'Caja suprema',k:'g',q:4,d:'De Mítico a Heroic',w:[0,0,0,52,30,13,5],c:2400,p:25,pq:6},{n:'Cofre Limited',k:'h',q:3,d:'Solo Limited · +15 fichas',w:[0,0,0,50,50],c:4200,p:6,pq:3,lim:1,sh:15},{n:'Cofre NeonGun',k:'h',q:6,d:'NeonGun · +15 fichas',w:[0,0,0,0,0,0,100],c:6500,sh:15},{n:'Cofre Comand',k:'h',q:7,d:'Comand · +15 fichas',w:[0,0,0,0,0,0,0,100],c:6500,sh:15},{n:'Cofre Scuad',k:'h',q:8,d:'Scuad · +15 fichas',w:[0,0,0,0,0,0,0,0,100],c:6500,sh:15},{n:'Cofre Simples',k:'h',q:9,d:'Simples · +15 fichas',w:[0,0,0,0,0,0,0,0,0,100],c:8500,sh:15},{n:'Cofre semanal',k:'h',q:0,wk:1,d:'Estrenos de esta semana · +14 fichas',w:[100],c:750,sh:14}];
+const COF=[{n:'Cofre normal',k:'h',q:0,d:'Héroes base · +6 frag.',w:[72,23,5],c:350,p:40,pq:2,sh:6},{n:'Cofre UR',k:'h',q:1,d:'UR y superiores · +8 frag.',w:[0,82,15,3],c:1100,p:15,pq:2,sh:8},{n:'Cofre LR',k:'h',q:2,d:'LR y Limited · +10 frag.',w:[0,0,85,15],c:2800,p:12,pq:3,sh:10},{n:'Caja de piezas',k:'g',q:3,d:'Piezas de todas las facciones',w:[38,32,18,8,3,.8,.2],c:300,p:35,pq:4},{n:'Caja suprema',k:'g',q:4,d:'De Mítico a Heroic',w:[0,0,0,52,30,13,5],c:2400,p:25,pq:6},{n:'Cofre Limited',k:'h',q:3,d:'Solo Limited · +12 frag.',w:[0,0,0,50,50],c:4200,p:6,pq:3,lim:1,sh:12},{n:'Cofre NeonGun',k:'h',q:6,d:'NeonGun · +15 frag.',w:[0,0,0,0,0,0,100],c:6500,sh:15},{n:'Cofre Comand',k:'h',q:7,d:'Comand · +15 frag.',w:[0,0,0,0,0,0,0,100],c:6500,sh:15},{n:'Cofre Scuad',k:'h',q:8,d:'Scuad · +15 frag.',w:[0,0,0,0,0,0,0,0,100],c:6500,sh:15},{n:'Cofre Simples',k:'h',q:9,d:'Simples · +15 frag.',w:[0,0,0,0,0,0,0,0,0,100],c:8500,sh:15},{n:'Cofre semanal',k:'h',q:0,wk:1,d:'Estrenos de esta semana · +10 frag.',w:[100],c:750,sh:10}];
 const cofW=C=>C.k=='h'&&!C.lim&&!C.wk?C.w.map((v,r)=>LQO(r).length?v:0):C.w;
 const cofPq=C=>{if(C.k!='h'||C.lim||C.wk)return C.pq;const ew=cofW(C);let best=0;ew.forEach((v,r)=>{if(v>0)best=r});return Math.min(C.pq,best)};
 let cofi=10,op=null;
-function pull(i,n){const C=COF[i],cost=window._tutFree?0:cofPrice(i)*(n==10?9:1);if(S.coins<cost)return say('Faltan monedas');S.coins-=cost;const o=[],ew=cofW(C),pq=cofPq(C);for(let k=0;k<n;k++){if(C.wk){const nw0=weekNewHeroes(),nw=window._tutNew?nw0.filter(z=>!hOwn(z)):nw0,pool=nw.length?nw:nw0.length?nw0:ORO(),h=pool[rnd(pool.length)],r=H[h].q,sc=curSeason()>=2?15:12,nwH=unlockHero(h);S.sh[h]+=sc;o.push({h,r,cnt:sc,nwH});continue}let r=wpick(ew);if(C.lim)S.pity[i]=((S.pity[i]||0)+1)%C.p;else if(C.p){S.pity[i]=(S.pity[i]||0)+1;if(S.pity[i]>=C.p)r=Math.max(r,pq);if(r>=pq)S.pity[i]=0}if(C.lim){const F=featL(),pk=S.pity[i]||0;r=3;const L3=LQO(3),Lz=L3.filter(z=>z!=F);let h=Lz.length?Lz[rnd(Lz.length)]:F;if(pk==0||Math.random()<.5)h=F;S.pity[i]=h==F?0:pk;const sc=C.sh||10,nwH=unlockHero(h);S.sh[h]+=sc;o.push({h,r,cnt:sc,nwH})}else if(C.k=='h'){const pool=LQO(r).length?LQO(r):ORO(),h=pool[rnd(pool.length)],sc=C.sh||10,nwH=unlockHero(h);S.sh[h]+=sc;o.push({h,r:H[h].q,cnt:sc,nwH})}else o.push({g:newG(rnd(6),rnd(6),r),r})}msTrack('cof',n);save();op={i,n,o,t:0,top:Math.max(...o.map(v=>v.r))}}
+function pull(i,n){const C=COF[i],cost=window._tutFree?0:cofPrice(i)*(n==10?9:1);if(S.coins<cost)return say('Faltan monedas');S.coins-=cost;const o=[],ew=cofW(C),pq=cofPq(C);for(let k=0;k<n;k++){if(C.wk){const nw0=weekNewHeroes(),nw=window._tutNew?nw0.filter(z=>!hOwn(z)):nw0,pool=nw.length?nw:nw0.length?nw0:ORO(),h=pool[rnd(pool.length)],r=H[h].q,sc=curSeason()>=2?12:10,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH});continue}let r=wpick(ew);if(C.lim)S.pity[i]=((S.pity[i]||0)+1)%C.p;else if(C.p){S.pity[i]=(S.pity[i]||0)+1;if(S.pity[i]>=C.p)r=Math.max(r,pq);if(r>=pq)S.pity[i]=0}if(C.lim){const F=featL(),pk=S.pity[i]||0;r=3;const L3=LQO(3),Lz=L3.filter(z=>z!=F);let h=Lz.length?Lz[rnd(Lz.length)]:F;if(pk==0||Math.random()<.5)h=F;S.pity[i]=h==F?0:pk;const sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH})}else if(C.k=='h'){const pool=LQO(r).length?LQO(r):ORO(),h=pool[rnd(pool.length)],sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r:H[h].q,cnt:sc,nwH})}else o.push({g:newG(rnd(6),rnd(6),r),r})}msTrack('cof',n);save();op={i,n,o,t:0,top:Math.max(...o.map(v=>v.r))}}
 const QH=['#c8b4f0','#ff9aa4','#ffcc70','#8ae8f0','#ffe08a','#c4f08a','#ff9ae4','#8ab8ff','#ff8a94','#fff0d0'],rc=(C,r)=>C.k=='h'?[QH[r],'#fff0c0','#fff8ea']:RK[r];
 const CCOL=[['#b8703a','#e8a05a'],['#c82a48','#ff7a8a'],['#ffb52e','#fff0a0'],['#3a8ad8','#a0d8ff'],['#7a3ac8','#ff9ad0'],['#2ab8d8','#a0f4ff'],['#2a1c44','#ff4cb0'],['#1c4a9c','#5ab8ff'],['#c8283c','#ffd23f'],['#3a3246','#fff0d0'],['#6e32d8','#ffd23f']];
 function chestD(cx,y,z,k,lift=0){const[a,b]=CCOL[k],X=cx-13*z,Y=y-22*z,q=(p,r,w,h,c)=>R(X+p*z,Y+r*z,w*z,h*z,c);
@@ -482,8 +493,8 @@ for(const[a,t,m,c]of[[6,'Abrir 1',1,GRN],[92,'Abrir 10',9,YEL]]){const fr=m==1&&
 box(6,V-26,168,23,NAV);if(C.p){const k=S.pity[cofi]||0;T(90,V-19,(C.lim?H[featL()].sn:C.k=='h'?QN[pq]:RN[pq])+' seguro en '+(C.p-k),'#ffe45a');R(19,V-13,142,6,INK);R(20,V-12,140,4,'#ecd8c4');R(20,V-12,Math.round(140*k/C.p),4,'#ffd23f')}else T(90,V-15,C.wk?'Solo héroes nuevos de T'+curSeason()+' Sem '+curSubWeek():C.q>5?'Un '+QN[C.q]+' seguro en cada tiro':'','#ffe45a')}
 function opening(d){Z=[];const t0=op.t;op.t+=d;{const w=(q,k)=>{if(t0<q&&op.t>=q)snd(k)};if(!t0)snd('clic');[.15,.35,.55,.72,.86].forEach(q=>w(q,'bonk'));w(.95,'boing');w(1.1,op.top>2?'magia':'fiu');w(1.32,op.top>1?'tada':'bling');if(op.n>1)op.o.forEach((v,k)=>w(1.42+k*.09,v.r>=2?'ding':'pop'));else w(1.5,op.o[0].h!=null?(HS[H[op.o[0].h].n]||['pop','pop'])[0]:'ding')}const C=COF[op.i],c=rc(C,op.top),t=op.t;night(.8);if(t<1.3){raysD(90,V/2+10,c[0]+(t>.8?'a0':'40'),2);chestD(90+(t<.95?Math.round(Math.sin(t*46)*3*t):0),V/2+44|0,3,op.i,t>.95?Math.min(1.4,(t-.95)*6):0);if(t>.95)parts(90,V/2-10,(t-.95)/.4,[c[0],'#fff','#ffe45a'],30,90);if(t>1.15)R(0,0,180,V,`rgba(255,255,255,${(t-1.15)*6})`);zone(0,0,180,V,()=>op.t=1.3);return}
 raysD(90,V/2-10,c[0]+'70',.4);T(90,16,op.n>1?'¡Te tocó!':C.k=='h'?'':RN[op.o[0].r]+'!','#ffd23f','m',3);
-if(op.n==1){const v=op.o[0],y=V/2+30|0,q=Math.min(1,(t-1.3)*4);if(v.h!=null){plate(v.r,90,26,2);big(v.h,90,y,3,'win',160,V-(H[v.h].q==6?178:150));T(90,y+18,H[v.h].dn,'#fff','m',2);ico('f'+H[v.h].f,58,y+27);T(72,y+33,(v.nwH?'¡NUEVO! +':'+')+(v.cnt||10)+' fichas',v.nwH?'#7aff7a':'#ffe45a','l')}else{box(40,y-94,100,96,RK[v.r]);pic2(v.g,39,y-98,3);T(90,y+14,pname(v.g),'#fff','m',2);ico('f'+v.g.f,52,y+23);T(66,y+29,FN[v.g.f]+' · '+STN[v.g.s]+' +'+pval(v.g).toFixed(1)+'%','#ffe45a','l')}if(q<1)R(0,0,180,V,`rgba(255,255,255,${1-q})`)}
-else op.o.forEach((v,k)=>{const q=(t-1.3-k*.09)*6;if(q<0)return;const w=34,a=3+k%5*35,h=Math.min(66,(V-110)/2|0),b=40+(k/5|0)*(h+4)+Math.round(Math.max(0,1-q)*20);box(a,b,w,h,rc(C,v.r));if(v.h!=null){R(a+3,b+3,28,h-20,'#fff8ea');small(v.h,a+3,b+3,28,h-20);T(a+17,b+h-12,H[v.h].sn.slice(0,8),'#fff');T(a+17,b+h-5,'+'+(v.cnt||10),'#ffe45a')}else{pic2(v.g,a,b+4);ico('f'+v.g.f,a+2,b+h-14);T(a+22,b+h-8,STN[v.g.s].slice(0,4),'#fff')}if(v.r>=(C.k=='h'?2:4))parts(a+17,b+h/2,(q*.12)%1,['#fff','#ffe45a'],6,24,k)});
+if(op.n==1){const v=op.o[0],y=V/2+30|0,q=Math.min(1,(t-1.3)*4);if(v.h!=null){plate(v.r,90,26,2);if(v.nwH){big(v.h,90,y,3,'win',160,V-(H[v.h].q==6?178:150));T(90,y+18,H[v.h].dn,'#fff','m',2);T(90,y+33,'¡HÉROE DESBLOQUEADO!','#7aff7a')}else{puzzleShard(v.h,56,y-86,68);T(90,y-4,H[v.h].dn,'#fff','m',2);T(90,y+11,'+'+(v.cnt||6)+' fragmentos','#ffe45a');const ow=hOwn(v.h),nd=needSh(v.h),cur=S.sh[v.h]||0;if(!ow){R(36,y+20,108,12,INK);R(37,y+21,106,10,'#3a2844');R(37,y+21,Math.min(106,Math.round(106*cur/nd)),10,'#f0a828');BGR.push([36,y+20,108,12,false]);T(90,y+26,cur+'/'+nd+' para armar','#fff')}else{T(90,y+25,'Tienes '+cur+' frag. · Estrellas','#9ad8ff')}}}else{box(40,y-94,100,96,RK[v.r]);pic2(v.g,39,y-98,3);T(90,y+14,pname(v.g),'#fff','m',2);ico('f'+v.g.f,52,y+23);T(66,y+29,FN[v.g.f]+' · '+STN[v.g.s]+' +'+pval(v.g).toFixed(1)+'%','#ffe45a','l')}if(q<1)R(0,0,180,V,`rgba(255,255,255,${1-q})`)}
+else op.o.forEach((v,k)=>{const q=(t-1.3-k*.09)*6;if(q<0)return;const w=34,a=3+k%5*35,h=Math.min(66,(V-110)/2|0),b=40+(k/5|0)*(h+4)+Math.round(Math.max(0,1-q)*20);box(a,b,w,h,rc(C,v.r));if(v.h!=null){if(v.nwH){R(a+3,b+3,28,h-20,'#e8ffe4');small(v.h,a+3,b+3,28,h-20);T(a+17,b+h-12,H[v.h].sn.slice(0,7),'#fff');T(a+17,b+h-5,'¡NUEVO!','#7aff7a')}else{const pz=Math.min(30,h-20);puzzleShard(v.h,a+((w-pz)>>1),b+3+((h-20-pz)>>1),pz);T(a+17,b+h-12,H[v.h].sn.slice(0,7),'#fff');const ow=hOwn(v.h),nd=needSh(v.h),cur=S.sh[v.h]||0;T(a+17,b+h-5,ow?'+'+(v.cnt||6):'+'+(v.cnt||6)+' '+cur+'/'+nd,ow?'#ffe45a':'#ffd890')}}else{pic2(v.g,a,b+4);ico('f'+v.g.f,a+2,b+h-14);T(a+22,b+h-8,STN[v.g.s].slice(0,4),'#fff')}if(v.r>=(C.k=='h'?2:4))parts(a+17,b+h/2,(q*.12)%1,['#fff','#ffe45a'],6,24,k)});
 const cs=C.c*(op.n==10?9:1);btn(8,V-40,80,32,PUR,()=>op=null);T(48,V-25,'Vale','#fff','m',2);if(op.mag){btn(92,V-40,80,32,(S.mtk||0)>=op.n?YEL:GRY,()=>magicPull(op.n));T(132,V-29,'Otra vez','#fff','m',2);ico('i_mtk',107,V-19);T(123,V-15,op.n+(op.n>1?' Tickets':' Ticket'),'#fff','l')}else{btn(92,V-40,80,32,S.coins>=cs?YEL:GRY,()=>pull(op.i,op.n));T(132,V-29,'Otra vez','#fff','m',2);ico('coin',114,V-20);T(126,V-15,fmt(cs),'#fff','l')}}
 // ---- PIEZAS (empaque de figura)
 let gs=0,gp=0,gd=null;
@@ -508,7 +519,7 @@ btn(92,y+153,74,40,RED,()=>{if(own(g)>=0)return say('Está en uso');if(!gd.sure)
 function raysC(a,b,r){x.save();x.beginPath();x.rect(14,b-36,72,72);x.clip();raysD(a,b,RK[r][0]+'b0');x.restore()}
 
 H.forEach(h=>{if(X[h.n])h.sn=X[h.n].s});
-function up(i){czInit();ownInit();if(!hOwn(i))return say('Consíguelo en Cofres');const l=S.lv[i],cp=hCap(i),sm=seaMaxLv();if(l>=sm)return say(sm<MAXLV?'Tope T'+curSeason()+' Nv '+sm:'Nivel máximo');if(l>=cp){const rc=relCost(cp);if((S.rel||0)<rc)return say('Faltan relicarios');S.rel-=rc;S.cap[i]=Math.min(sm,cp+10);lvfx=1;snd('magia');snd('tada',.18);say('¡Tope Nv '+S.cap[i]+'!');save();return}const c=cost(l)[0];if(S.coins<c)return say('Falta oro');S.coins-=c;S.lv[i]++;msTrack('lv',1);lvfx=1;snd('sube');snd('bling',.22);chkUnlocks();save()}
+function up(i){czInit();ownInit();if(!hOwn(i)){if((S.sh[i]||0)>=needSh(i)){addSh(i,0);lvfx=1;snd('tada');say('¡'+H[i].sn+' armado!');chkUnlocks();save();return}return say('Faltan frag. '+(S.sh[i]||0)+'/'+needSh(i))}const l=S.lv[i],cp=hCap(i),sm=seaMaxLv();if(l>=sm)return say(sm<MAXLV?'Tope T'+curSeason()+' Nv '+sm:'Nivel máximo');if(l>=cp){const rc=relCost(cp);if((S.rel||0)<rc)return say('Faltan relicarios');S.rel-=rc;S.cap[i]=Math.min(sm,cp+10);lvfx=1;snd('magia');snd('tada',.18);say('¡Tope Nv '+S.cap[i]+'!');save();return}const c=cost(l)[0];if(S.coins<c)return say('Falta oro');S.coins-=c;S.lv[i]++;msTrack('lv',1);lvfx=1;snd('sube');snd('bling',.22);chkUnlocks();save()}
 let lvfx=0;const say=t=>{toast={t,l:1.6};snd(/Falta|primero|cerrada|Solo|máximo|Elige|Llega|Gana/.test(t)?'baja':'plop')},rnd=k=>Math.random()*k|0;
 // ---- lienzo y toques
 let O=0,V=390,Z=[];
@@ -602,7 +613,81 @@ const fmt=v=>(''+v).replace(/\B(?=(\d{3})+$)/g,',');
 function money(a,b){box(a,b,44,13,NAV);ico('coin',a+3,b+2);T(a+40,b+6,fmt(S.coins),'#fff','r')}
 function head(t,to='lobby',pl=-1){R(0,0,180,24,INK);R(0,0,180,20,'#ffd8c4');for(let j=0;j<4;j++)R(60+j,20+j,60-2*j,1,'#ffd8c4');if(pl<0)T(78,11,t,'#ffd23f','m',2);else plate(pl,79,pl>4?12:11);box(3,2,22,18,RED);T(14,10,'<','#fff');zone(0,0,34,26,()=>go(to));money(133,3)}
 function btn(a,b,w,h,c,f){box(a,b,w,h,c);if(f)zone(a,b,w,h,f)}
-function shard(i,a,b,w=30){box(a,b,w,w,[RC[RO(i)],'#fff','#b89888']);face({i},w-4,w-5,a+2,b+2)}
+const PUZ_C={};
+function puzPath(c,x0,y0,s,r){
+  const mx=x0+s/2,my=y0+s/2,d=r*.64,nk=r*.768,a0=.695;
+  c.beginPath();
+  c.moveTo(x0,y0);
+  c.lineTo(mx-nk,y0);
+  c.arc(mx,y0-d,r,Math.PI-a0,Math.PI*2+a0,false);
+  c.lineTo(x0+s,y0);
+  c.lineTo(x0+s,my-nk);
+  c.arc(x0+s+d,my,r,Math.PI+a0,Math.PI*3-a0,false);
+  c.lineTo(x0+s,y0+s);
+  c.lineTo(mx+nk,y0+s);
+  c.arc(mx,y0+s-d,r,a0,Math.PI-a0,true);
+  c.lineTo(x0,y0+s);
+  c.lineTo(x0,my+nk);
+  c.arc(x0+d,my,r,Math.PI-a0,Math.PI+a0,true);
+  c.closePath();
+}
+function puzzleShard(i,a,b,w=30){
+  w=Math.round(w);
+  const key=i+'_'+w,Q=H[i];
+  if(!Q||!Q.img)return;
+  let cv2=PUZ_C[key];
+  if(!cv2){
+    cv2=document.createElement('canvas');
+    cv2.width=w;cv2.height=w;
+    const g=cv2.getContext('2d');
+    g.imageSmoothingEnabled=false;
+    const s=Math.max(10,Math.round(w*.74));
+    const r=Math.max(2.2,s*.185);
+    const x0=Math.round((w-s-r*1.35)/2)+1;
+    const y0=Math.round((w-s+r*1.35)/2)-1;
+    const col=QC[Q.q]||RC[RO(i)]||'#c8a8f0';
+    // 1) Borde exterior INK del rompecabezas
+    puzPath(g,x0,y0,s,r);
+    g.fillStyle=col;g.fill();
+    g.lineWidth=Math.max(2,Math.round(w/14));g.strokeStyle=INK;g.stroke();
+    // 2) Relleno interior crema + cara del héroe recortada en forma de rompecabezas
+    g.save();
+    puzPath(g,x0,y0,s,r);
+    g.clip();
+    g.fillStyle='#fff6e2';
+    g.fillRect(0,0,w,w);
+    // Dibujar CARA del héroe en primer plano recortada en forma de rompecabezas
+    if(Q.q==9&&Q.hd){
+      g.drawImage(Q.img,Q.hd[0]-16,Math.max(0,Q.hd[1]-6),32,32,x0,y0,s,s);
+    }else{
+      const sw=22,sh=22;
+      let q=FC[i];
+      if(Q.q||i>51)q=FC[i]=[Q.cx-11+(Q.ax||0),Math.max(0,Q.fy-25+(Q.fd||0))];
+      if(!q){
+        const c2=document.createElement('canvas');c2.width=42;c2.height=44;
+        const k2=c2.getContext('2d');k2.drawImage(Q.img,0,0);
+        const d2=k2.getImageData(0,0,42,44).data;
+        let l=42,t=44;for(let j=0;j<42*44;j++)if(d2[j*4+3]){l=Math.min(l,j%42);t=Math.min(t,j/42|0)}
+        q=FC[i]=[l,t];
+      }
+      const sx=Math.max(0,Math.min((Q.w||42)-sw,q[0]-1)),sy=Math.max(0,q[1]);
+      g.drawImage(Q.img,sx,sy,sw,sh,x0-1,y0-1,s+2,s+2);
+    }
+    // Borde interior de rareza (marco de la pieza)
+    puzPath(g,x0,y0,s,r);
+    g.lineWidth=Math.max(2,Math.round(w/11));g.strokeStyle=col;g.stroke();
+    // Brillo superior sutil
+    g.strokeStyle='rgba(255,255,255,0.45)';g.lineWidth=1;
+    g.beginPath();g.moveTo(x0+2,y0+1.5);g.lineTo(x0+s-2,y0+1.5);g.stroke();
+    g.restore();
+    // 3) Contorno INK nítido final para que la silueta de rompecabezas se note siempre
+    puzPath(g,x0,y0,s,r);
+    g.lineWidth=Math.max(1.2,Math.round(w/22));g.strokeStyle=INK;g.stroke();
+    PUZ_C[key]=cv2;
+  }
+  x.drawImage(cv2,Math.round(a),Math.round(b),w,w);
+}
+function shard(i,a,b,w=30){puzzleShard(i,a,b,w)}
 const night=a=>{R(0,0,180,V,a>.62?`rgba(92,54,48,${a*.85})`:`rgba(255,240,218,${a*1.15})`);BGR.push([0,0,180,V,false])};
 const bg=i=>{x.drawImage(BGS[i],0,O);BGR.push([0,0,180,V,false])};
 // ---- LOBBY 3
@@ -678,11 +763,12 @@ function bolsa(){
   if(invPg>=pages)invPg=0;
   const sub=shL.slice(invPg*per,(invPg+1)*per),rh=Math.min(62,Math.floor((V-102)/3));
   sub.forEach((hi,j)=>{
-    const cx=27+(j%cols)*42,cy=80+(j/cols|0)*rh;
-    medal(hi,cx,cy,13,hOwn(hi));
-    box(cx-14,cy+11,28,11,YEL);T(cx,cy+16,'x'+S.sh[hi],'#fff');
-    T(cx,cy+27,H[hi].sn.slice(0,7),'#5a3630');
-    zone(cx-20,cy-15,40,rh,()=>{sel=hi;gsel=-1;go('heroes')});
+    const cx=27+(j%cols)*42,cy=80+(j/cols|0)*rh,ow=hOwn(hi),nd=needSh(hi),cur=S.sh[hi]||0,rdy=!ow&&cur>=nd;
+    puzzleShard(hi,cx-15,cy-15,30);
+    box(cx-17,cy+12,34,11,rdy?GRN:ow?YEL:PUR);
+    T(cx,cy+17,rdy?'¡Armar!':ow?'x'+cur:cur+'/'+nd,'#fff');
+    T(cx,cy+28,H[hi].sn.slice(0,7),'#5a3630');
+    zone(cx-20,cy-15,40,rh,()=>{if(rdy){addSh(hi,0);save();snd('tada');say('¡'+H[hi].sn+' desbloqueado!')}else{sel=hi;gsel=-1;go('heroes')}});
   });
   const py=V-26;
   for(const[a,t,d]of[[8,'<',-1],[144,'>',1]]){btn(a,py,28,20,PUR,()=>{invPg=(invPg+d+pages)%pages;snd('pip')});T(a+14,py+10,t,'#fff','m',2)}
@@ -953,7 +1039,7 @@ function tutOverlay(){
     if(cofi!=10)cofi=10;
     boxR=[6,V-64,82,34];
     title='1er Cofre Gratis';
-    msg='¡Tu primer Cofre Semanal es GRATIS! Toca Abrir 1 para reclutar a tu 4to héroe nuevo.';
+    msg='¡Tu primer Cofre Semanal es GRATIS! Junta fragmentos de rompecabezas hasta completar un héroe nuevo.';
     act=()=>{S.tut=15;window._tutNew=1;window._tutFree=1;save();pull(10,1);window._tutNew=0;window._tutFree=0};
   }else return;
 
@@ -1137,8 +1223,8 @@ function msGive(rw){
   if(rw.g!=null){newG(rnd(6),rnd(6),rw.g);parts.push('Pieza '+RN[rw.g].slice(0,5))}
   if(rw.sh){
     const L=ORO(),hi=L.length?L[(day()*7+rw.sh*3)%L.length]:0;
-    const nw=unlockHero(hi);S.sh[hi]+=rw.sh;
-    parts.push((nw?'¡'+H[hi].sn+'! ':'+'+rw.sh+' '+H[hi].sn));
+    const nw=addSh(hi,rw.sh);
+    parts.push((nw?'¡'+H[hi].sn+'! ':'+'+rw.sh+' frag. '+H[hi].sn));
   }
   return parts.join(' · ');
 }
@@ -3003,7 +3089,7 @@ gaF(0,24,180,V-24,QC[albR]);plate(albR,44,39);T(174,39,oCnt+'/'+L.length+' en Á
 L.forEach((i,j)=>{
   const a=Math.round(2+w*(j%C+.5)),t=Math.round(y0+h*(j/C|0)),b=t+r+3,ow=hOwn(i);
   x.save();if(!ow)x.globalAlpha=.48;medal(i,a,b,r,i==sel);x.restore();
-  if(!ow){disc(a+r-2,b+r-2,5,INK);disc(a+r-2,b+r-2,4,'#8a7898');T(a+r-1,b+r-2,'?','#fff')}
+  if(!ow){const sh0=S.sh[i]||0,nd0=needSh(i);if(sh0>0){box(a-14,b+r-4,28,10,sh0>=nd0?GRN:PUR);T(a,b+r+1,sh0+'/'+nd0,'#fff')}else{disc(a+r-2,b+r-2,5,INK);disc(a+r-2,b+r-2,4,'#8a7898');T(a+r-1,b+r-2,'?','#fff')}}
   else if(hNew(i)){disc(a+r-1,b-r+1,4,INK);disc(a+r-1,b-r+1,3,'#ffd23f');T(a+r,b-r+1,'N','#c0501c')}
   if(ow&&!G&&S.lv[i]>1)T(a-r+2,b+r-3,S.lv[i],'#ffd23f');
   T(a,b+r+7,G?(ow?'Nv '+S.lv[i]:'Bloq'):gaN(H[i].dn,w-2),ow?'#fff':'#d8cce0');
@@ -3012,14 +3098,14 @@ L.forEach((i,j)=>{
 head('Álbum','gal');zone(0,0,34,26,()=>{albR=-1})}
 // ---- TIENDA 1
 const day=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
-function items(){const d=day(),L3=LQO(0).concat(LQO(1),LQO(2)),a=L3[(d*5)%L3.length],b=L3[(d*5+13)%L3.length],pa=[180,280,420][H[a].q]||220,pb=[180,280,420][H[b].q]||220;return[['20 Polvo',220,()=>{czInit();S.dust=(S.dust||0)+20;say('+20 Polvo')},'i_dust'],['2 Almas',260,()=>{czInit();S.souls=(S.souls||0)+2;say('+2 Almas')},'i_soul'],['Cofres',0,()=>{cofi=openCofs()[0];go('cof')},'chest'],['5 fichas',pa,()=>{const nw=unlockHero(a);S.sh[a]+=5;say(nw?'¡Nuevo: '+H[a].sn+'!':'+5 de '+H[a].sn)},a],['5 fichas',pb,()=>{const nw=unlockHero(b);S.sh[b]+=5;say(nw?'¡Nuevo: '+H[b].sn+'!':'+5 de '+H[b].sn)},b],['Cajas',0,()=>{cofi=3;go('cof')},'rare']]}
+function items(){const d=day(),L3=LQO(0).concat(LQO(1),LQO(2)),a=L3[(d*5)%L3.length],b=L3[(d*5+13)%L3.length],pa=[180,280,420][H[a].q]||220,pb=[180,280,420][H[b].q]||220;return[['20 Polvo',220,()=>{czInit();S.dust=(S.dust||0)+20;say('+20 Polvo')},'i_dust'],['2 Almas',260,()=>{czInit();S.souls=(S.souls||0)+2;say('+2 Almas')},'i_soul'],['Cofres',0,()=>{cofi=openCofs()[0];go('cof')},'chest'],['5 frag.',pa,()=>{const nw=addSh(a,5);say(nw?'¡Armado: '+H[a].sn+'!':'+5 frag. '+H[a].sn)},a],['5 frag.',pb,()=>{const nw=addSh(b,5);say(nw?'¡Armado: '+H[b].sn+'!':'+5 frag. '+H[b].sn)},b],['Cajas',0,()=>{cofi=3;go('cof')},'rare']]}
 function shop(){bg(0);const big_=V>=360,ck=big_?86:80,y0=V-(big_?26:2)-2*ck,ct=y0-16;head('Tienda');R(8,60,4,V,INK);R(168,60,4,V,INK);R(12,44,156,V,'#fbe2bc');for(let y=70;y<V;y+=12)R(12,y,156,1,'#f0cc9c');
 const ah=big_?36:26;for(let i=0;i<9;i++){const c=i%2?'#fff':'#e8404a',a=i*20;oval(a+10,30+ah,10,6,INK);oval(a+10,28+ah,9,6,c);R(a,28,20,ah,c);R(a,28,20,3,i%2?'#fff':'#ff9a8a')}R(0,26,180,2,INK);
 x.save();x.beginPath();x.rect(12,28+ah,156,ct-28-ah);x.clip();{const q=bb(6);x.drawImage(H[6].img,fr(6)*42,0,42,44,22-q.l,ct-52-q.t*2,84,88)}x.restore();
 const by=ct-42;box(92,by,72,28,['#fff','#fff','#d0d0e0']);R(88,by+15,5,3,'#fff');T(128,by+9,'¡Pásale!','#fff');T(128,by+19,'Todo fresco','#fff');
 R(4,ct,172,14,INK);R(5,ct+1,170,12,'#d89a5a');R(5,ct+1,170,2,'#ffd8a0');
 items().forEach(([t,v,f,k],i)=>{const cx=34+i%3*56,y=y0+(i/3|0)*ck,ok=S.coins>=v;box(cx-26,y,52,ck-4,CRE);R(cx-22,y+4,44,ck-46,'#fffaf0');if(typeof k=='number')shard(k,cx-15,y+4+((ck-46-30)/2|0));else{const m=IC[k],sc=m.width<14?2:1,w=m.width*sc,h=m.height*sc;x.drawImage(m,Math.round(cx-w/2),sc>1?Math.round(y+4+(ck-46-h)/2):y+ck-44-h,w,h)}
-T(cx,y+ck-34,typeof k=='number'?H[k].sn:t,'#fff');T(cx,y+ck-26,typeof k=='number'?'5 fichas':k=='i_dust'?'Tienes '+kn(S.dust||0):k=='i_soul'?'Tienes '+kn(S.souls||0):k=='rare'?'De piezas':'De héroes','#ffe45a');box(cx-19,y+ck-21,38,14,ok?GRN:GRY);if(v){ico('coin',cx-15,y+ck-19);T(cx+6,y+ck-15,v,ok?'#fff':'#ff8a8a')}else T(cx,y+ck-15,'Ver','#fff');zone(cx-26,y,52,ck-4,()=>{if(S.coins<v)return say('Faltan monedas');S.coins-=v;if(v>0)msTrack('shop',1);f();save()})});
+T(cx,y+ck-34,typeof k=='number'?H[k].sn:t,'#fff');T(cx,y+ck-26,typeof k=='number'?'5 frag.':k=='i_dust'?'Tienes '+kn(S.dust||0):k=='i_soul'?'Tienes '+kn(S.souls||0):k=='rare'?'De piezas':'De héroes','#ffe45a');box(cx-19,y+ck-21,38,14,ok?GRN:GRY);if(v){ico('coin',cx-15,y+ck-19);T(cx+6,y+ck-15,v,ok?'#fff':'#ff8a8a')}else T(cx,y+ck-15,'Ver','#fff');zone(cx-26,y,52,ck-4,()=>{if(S.coins<v)return say('Faltan monedas');S.coins-=v;if(v>0)msTrack('shop',1);f();save()})});
 if(big_){box(8,V-24,164,20,WOO);const d=new Date,s=86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()),p=v=>(''+(v|0)).padStart(2,0);T(90,V-15,'Ofertas nuevas en '+p(s/3600)+':'+p(s/60%60)+':'+p(s%60),'#ffd23f')}}
 // ---- CAMPAÑA 3
 function camp(){bg(ch);night(.5);head('Campaña');const o=open(),lockC=ch*10+1>o,h=V-248,y=30;box(20,y,140,h+10,lockC?PUR:YEL);
@@ -5097,7 +5183,7 @@ const pkey=()=>{const d=new Date;return d.getFullYear()*12+d.getMonth()},pdays=(
 const PF=[['coin',450],['i_dust',15],['sh',8],['i_soul',3],['box',2],['coin',900],['i_dust',25],['sh',10],['i_soul',5],['hs',8],['coin',1500],['i_dust',35],['sh',12],['i_soul',6],['box',3],['coin',2400],['i_dust',50],['sh',15],['i_soul',8],['hs',15]];
 const PG=[['coin',1200],['sh',12],['i_dust',45],['box',3],['hs',8],['coin',2400],['sh',15],['i_soul',8],['box',4],['hs',12],['coin',4000],['sh',18],['i_dust',75],['box',5],['hs',15],['coin',6500],['sh',25],['i_soul',12],['box',6],['hero',35]];
 const K0=2026*12+11,phero=k=>{const oq=openQs(),topQ=oq[oq.length-1]??0,L=LQO(topQ);return L.length?L[(k+curSeason()*3)%L.length]:0},psh=(k,z)=>{const L=ORO();return L.length?L[(z*13+k*5)%L.length]:0},plv=()=>Math.min(PMX,Math.floor(S.pase.p/PPL));
-function pgive(r,n,k){const[t,v]=(r?PG:PF)[n-1];if(t=='coin')S.coins+=v;else if(t=='i_dust'){czInit();S.dust=(S.dust||0)+v}else if(t=='i_soul'){czInit();S.souls=(S.souls||0)+v}else if(t=='box')newG(rnd(6),rnd(6),v);else if(t=='sh'){const hi=psh(k,k*7+n*5+r*11);unlockHero(hi);S.sh[hi]+=v}else{const hi=phero(k);unlockHero(hi);S.sh[hi]+=v}(r?S.pase.g:S.pase.f)[n]=1;snd(t=='hero'?'tada':t=='coin'?'coin':'bling')}
+function pgive(r,n,k){const[t,v]=(r?PG:PF)[n-1];if(t=='coin')S.coins+=v;else if(t=='i_dust'){czInit();S.dust=(S.dust||0)+v}else if(t=='i_soul'){czInit();S.souls=(S.souls||0)+v}else if(t=='box')newG(rnd(6),rnd(6),v);else if(t=='sh'){const hi=psh(k,k*7+n*5+r*11);addSh(hi,v)}else if(t=='hs'){const hi=phero(k);addSh(hi,v)}else{const hi=phero(k);addSh(hi,hOwn(hi)?v:Math.max(v,needSh(hi)))}(r?S.pase.g:S.pase.f)[n]=1;snd(t=='hero'?'tada':t=='coin'?'coin':'bling')}
 const pcan=(r,n)=>n<=plv()&&!(r?S.pase.g:S.pase.f)[n]&&(!r||S.pase.gold);
 const pany=()=>{pchk();for(let n=1;n<=PMX;n++)if(pcan(0,n)||pcan(1,n))return true;return false};
 function pall(k){let c=0;for(let n=1;n<=PMX;n++)for(const r of[0,1])if(pcan(r,n)){pgive(r,n,k);c++}return c}
@@ -5105,7 +5191,7 @@ function pall(k){let c=0;for(let n=1;n<=PMX;n++)for(const r of[0,1])if(pcan(r,n)
 function pchk(){const k=pkey();if(!S.pase||S.pase.k!=k){if(S.pase)pall(S.pase.k);S.pase={k,p:0,f:{},g:{},gold:0};save()}}
 const ppts=n=>n==10?60:n==5?40:20;
 let ppg=-1,pgo=null,pfx=0;
-function ppic(r,n,a,b){const[t,v]=(r?PG:PF)[n-1],k=S.pase.k;if(t=='hero'||t=='hs')face({i:phero(k)},22,20,a-11,b-10);else if(t=='sh')face({i:psh(k,k*7+n*5+r*11)},20,18,a-10,b-9);else if(t=='box')pic2({f:(n+r)%6,s:n%6,r:v},a-17,b-18);else{const m=IC[t],sc=(t=='i_dust'||t=='i_soul')?2:1,w=m.width*sc,h=m.height*sc;x.drawImage(m,Math.round(a-w/2),Math.round(b-h/2),w,h)}}
+function ppic(r,n,a,b){const[t,v]=(r?PG:PF)[n-1],k=S.pase.k;if(t=='hero')face({i:phero(k)},22,20,a-11,b-10);else if(t=='hs')puzzleShard(phero(k),a-12,b-12,24);else if(t=='sh')puzzleShard(psh(k,k*7+n*5+r*11),a-12,b-12,24);else if(t=='box')pic2({f:(n+r)%6,s:n%6,r:v},a-17,b-18);else{const m=IC[t],sc=(t=='i_dust'||t=='i_soul')?2:1,w=m.width*sc,h=m.height*sc;x.drawImage(m,Math.round(a-w/2),Math.round(b-h/2),w,h)}}
 const ptx=(r,n)=>{const[t,v]=(r?PG:PF)[n-1];return t=='box'?RN[v].slice(0,7):t=='hero'?'¡Héroe!':(t=='coin'?'':'+')+v};
 function pase(){pchk();const P=S.pase,lv=plv(),h=phero(P.k);if(ppg<0)ppg=Math.min(3,Math.max(0,lv-(lv%5==0&&lv?1:0))/5|0);bg(1);night(.25);head('Pase');T(90,33,'Pase T'+curSeason()+' · '+SEASONS[curSeason()-1].n,'#ffd23f','m',2);
 const sm=V<350,y=43,hh=sm?100:126;R(4,y,172,hh,INK);R(5,y+1,170,hh-2,'#ffe08a');R(5,y+1,170,3,'#fff6c8');R(5,y+hh-5,170,4,'#e0a030');for(let j=y+6;j<y+hh-4;j+=8){disc(4,j,3,'#f4d8b8');disc(176,j,3,'#f4d8b8')}for(let j=y+5;j<y+hh-6;j+=6)R(118,j,1,3,'#b87820');x.save();x.beginPath();x.rect(10,y+5,106,hh-11);x.clip();raysD(62,y+60,'#ffffff90');big(h,62,y+hh-10,1,lv>=PMX?'win':'idle',110,112);x.restore();zone(8,y,108,hh,()=>{sel=h;go('heroes')});
@@ -5298,7 +5384,7 @@ function drawSetPop(){
 // ==== BOTON DE SUBIR DE NIVEL: se llena con las fichas ====
 const rr=(a,b,w,h,r,c)=>{x.fillStyle=c;for(let j=0;j<h;j++){const k=j<r?r-j:j>=h-r?r-(h-1-j):0,d=k?Math.round(r-Math.sqrt(Math.max(0,r*r-(k-.5)*(k-.5)))):0;x.fillRect(a+d,b+j,w-2*d,1)}};
 const flat=(a,b,w,h,l=0)=>BGR.push([a,b,w,h,!!l]);
-const lvBtn=(i,b,l,cc,cs,ok)=>{czInit();ownInit();if(!hOwn(i)){rr(6,b+2,168,29,8,INK);rr(7,b+3,166,27,7,'#c8b8d8');flat(6,b,168,32);ico('lock',15,b+7);T(100,b+16,'Consíguelo en Cofres','#fff');return}const sm=seaMaxLv(),mx=l>=sm,cp=hCap(i),isCap=!mx&&l>=cp,rc=relCost(cp),q=mx?1:isCap?Math.min(1,(S.rel||0)/rc):Math.min(1,S.coins/Math.max(1,cc));ok=ok||mx;rr(6,b+2,168,29,8,INK);rr(7,b+3,166,27,7,'#f4dcc4');x.save();x.beginPath();x.rect(7,b+3,Math.round(166*q),27);x.clip();rr(7,b+3,166,27,7,mx?'#c8b4f0':isCap?(q>=1?'#7ae0d8':'#b898e8'):q>=1?'#ffc83a':'#ff9ac0');rr(7,b+3,166,8,7,mx?'#ece0ff':isCap?'#e0ffff':q>=1?'#fff0a0':'#ffd0e0');for(let k=-2;k<14;k++)for(let j=0;j<27;j++)R(Math.round(7+k*16+j*.5+(tick*10)%16),b+3+j,5,1,'#ffffff38');x.restore();if(q<1)R(7+Math.round(166*q),b+3,1,27,INK);flat(6,b,168,32);if(ok&&!mx)for(let k=0;k<6;k++){const g=(tick*.8+k*.17)%1;R(18+k*28,Math.round(b+28-g*26),2,2,'#fff')}disc(23,b+16,11,INK);disc(23,b+16,10,'#fff8e4');flat(12,b+5,22,22,1);T(23,b+17,l,'#fff','m',2);if(mx){T(102,b+17,sm<MAXLV?'Tope T'+curSeason()+' · Nv '+sm:'Nivel máximo','#fff','m',sm<MAXLV?1:2);return}if(isCap){T(88,b+11,ok?'Romper tope':'Tope Nv '+cp,'#fff','m',2);ico('i_rel',52,b+18);T(66,b+24,(S.rel||0)+' / '+rc+' relicarios','#fff','l');rr(138,b+7,32,19,5,INK);rr(139,b+8,30,17,4,ok?'#e8fff8':'#ffd4d0');flat(138,b+7,32,19,1);T(154,b+17,'Nv '+(cp+10),ok?'#6ee878':'#ff8a8a');return}T(86,b+11,ok?'Subir nivel':'Falta oro','#fff','m',2);ico('coin',50,b+19);T(62,b+24,kn(S.coins)+' / '+kn(cc)+' oro',ok?'#fff':'#ffe4e4','l');rr(138,b+7,32,19,5,INK);rr(139,b+8,30,17,4,ok?'#fff8e4':'#ffd4d0');flat(138,b+7,32,19,1);ico('coin',149,b+8);T(154,b+21,kn(cc),ok?'#fff':'#ff8a8a')};
+const lvBtn=(i,b,l,cc,cs,ok)=>{czInit();ownInit();if(!hOwn(i)){const cur=S.sh[i]||0,nd=needSh(i),q=Math.min(1,cur/nd);rr(6,b+2,168,29,8,INK);rr(7,b+3,166,27,7,'#d8cce4');if(q>0){x.save();x.beginPath();x.rect(7,b+3,Math.round(166*q),27);x.clip();rr(7,b+3,166,27,7,q>=1?'#48c878':'#ffc83a');x.restore()}flat(6,b,168,32);puzzleShard(i,12,b+4,24);T(102,b+16,q>=1?'¡TOCA PARA ARMAR!':'Fragmentos: '+cur+'/'+nd,'#fff');return}const sm=seaMaxLv(),mx=l>=sm,cp=hCap(i),isCap=!mx&&l>=cp,rc=relCost(cp),q=mx?1:isCap?Math.min(1,(S.rel||0)/rc):Math.min(1,S.coins/Math.max(1,cc));ok=ok||mx;rr(6,b+2,168,29,8,INK);rr(7,b+3,166,27,7,'#f4dcc4');x.save();x.beginPath();x.rect(7,b+3,Math.round(166*q),27);x.clip();rr(7,b+3,166,27,7,mx?'#c8b4f0':isCap?(q>=1?'#7ae0d8':'#b898e8'):q>=1?'#ffc83a':'#ff9ac0');rr(7,b+3,166,8,7,mx?'#ece0ff':isCap?'#e0ffff':q>=1?'#fff0a0':'#ffd0e0');for(let k=-2;k<14;k++)for(let j=0;j<27;j++)R(Math.round(7+k*16+j*.5+(tick*10)%16),b+3+j,5,1,'#ffffff38');x.restore();if(q<1)R(7+Math.round(166*q),b+3,1,27,INK);flat(6,b,168,32);if(ok&&!mx)for(let k=0;k<6;k++){const g=(tick*.8+k*.17)%1;R(18+k*28,Math.round(b+28-g*26),2,2,'#fff')}disc(23,b+16,11,INK);disc(23,b+16,10,'#fff8e4');flat(12,b+5,22,22,1);T(23,b+17,l,'#fff','m',2);if(mx){T(102,b+17,sm<MAXLV?'Tope T'+curSeason()+' · Nv '+sm:'Nivel máximo','#fff','m',sm<MAXLV?1:2);return}if(isCap){T(88,b+11,ok?'Romper tope':'Tope Nv '+cp,'#fff','m',2);ico('i_rel',52,b+18);T(66,b+24,(S.rel||0)+' / '+rc+' relicarios','#fff','l');rr(138,b+7,32,19,5,INK);rr(139,b+8,30,17,4,ok?'#e8fff8':'#ffd4d0');flat(138,b+7,32,19,1);T(154,b+17,'Nv '+(cp+10),ok?'#6ee878':'#ff8a8a');return}T(86,b+11,ok?'Subir nivel':'Falta oro','#fff','m',2);ico('coin',50,b+19);T(62,b+24,kn(S.coins)+' / '+kn(cc)+' oro',ok?'#fff':'#ffe4e4','l');rr(138,b+7,32,19,5,INK);rr(139,b+8,30,17,4,ok?'#fff8e4':'#ffd4d0');flat(138,b+7,32,19,1);ico('coin',149,b+8);T(154,b+21,kn(cc),ok?'#fff':'#ff8a8a')};
 // ==== SALUDO AL TOCAR LA FICHA ====
 // vocecita sin palabras: f tono, n silabas, m modo (h normal, r robot, g grave rasposa, s susurro, c cantado)
 const VOC=[[800,1200],[500,1900],[320,2400],[500,900],[350,750]];
@@ -6144,18 +6230,18 @@ function cruz(){
       const cx=33+idx%3*57,y=68+(idx/3|0)*(yh+4),sold=S.cz.bought[idx],ok=!sold&&S.czc>=cost;
       box(cx-27,y,54,yh,sold?GRY:CRE);
       R(cx-23,y+4,46,yh-36,'#fffaf0');
-      medal(hi,cx,y+7+((yh-38)>>1),Math.min(11,((yh-40)>>1)),false);
+      const pz=Math.min(28,yh-36);puzzleShard(hi,cx-(pz>>1),y+4+((yh-36-pz)>>1),pz);
       T(cx-21,y+9,QT[H[hi].q],QC[H[hi].q],'l');
       ico('f'+H[hi].f,cx+11,y+4);
       T(cx,y+yh-26,H[hi].sn.slice(0,8),'#fff');
-      T(cx,y+yh-18,'+'+cnt+' fichas','#ffe45a');
+      T(cx,y+yh-18,'+'+cnt+' frag.','#ffe45a');
       box(cx-22,y+yh-14,44,11,sold?GRY:ok?GRN:GRY);
       if(sold)T(cx,y+yh-9,'Comprado','#fff');
       else{ico('i_cz',cx-18,y+yh-14);T(cx+18,y+yh-9,cost,ok?'#fff':'#ff8a8a','r')}
       zone(cx-27,y,54,yh,()=>{
         if(sold)return say('Ya lo compraste');
         if(S.czc<cost)return say('Faltan medallas');
-        const nw=unlockHero(hi);S.czc-=cost;S.sh[hi]+=cnt;S.cz.bought[idx]=1;snd('coin');snd('bling',.15);say(nw?'¡Nuevo: '+H[hi].sn+'!':'+'+cnt+' de '+H[hi].sn);save();
+        const nw=addSh(hi,cnt);S.czc-=cost;S.cz.bought[idx]=1;snd('coin');snd('bling',.15);say(nw?'¡Armado: '+H[hi].sn+'!':'+'+cnt+' frag. '+H[hi].sn);save();
       });
     });
     return;
@@ -6460,8 +6546,8 @@ function magicPull(cnt){
   S.mtk-=cnt;const o=[],w0=[14,20,18,14,10,7,6,6,5];
   const w=w0.map((v,idx)=>LQO(idx+1).length?v:0);
   for(let k=0;k<cnt;k++){
-    const r=w.some(v=>v>0)?1+wpick(w):0,pool=LQO(r).length?LQO(r):ORO(),hi=pool[rnd(pool.length)],shCnt=r>=4?15:18;
-    const nwH=unlockHero(hi);S.sh[hi]+=shCnt;o.push({h:hi,r:H[hi].q,cnt:shCnt,nwH});
+    const r=w.some(v=>v>0)?1+wpick(w):0,pool=LQO(r).length?LQO(r):ORO(),hi=pool[rnd(pool.length)],shCnt=r>=4?12:10;
+    const nwH=addSh(hi,shCnt);o.push({h:hi,r:H[hi].q,cnt:shCnt,nwH});
   }
   S.souls=(S.souls||0)+cnt*3;
   msTrack('cof',cnt);gPop=0;save();
@@ -6561,7 +6647,7 @@ function modeFin(){if(B.over>0){msTrack('win',1);if(B.mode=='rec'||B.mode=='god'
     snd('coin',1.5);S.cz.fhp=null;
     const F=czStage(B.czd,B.czs),chB=B.czs==3||B.czs==6||B.czs==10;
     let med=F.med,co=F.gold,shHero=-1,shCnt=0;
-    if(chB){med+=Math.round(30*CZDM[B.czd]);const oq=openQs(),tq=oq[Math.min(oq.length-1,1+(B.czs>5?1:0)+B.czd)],pool=LQO(tq).length?LQO(tq):ORO();shHero=pool[rnd(pool.length)];shCnt=5+B.czd*3;unlockHero(shHero);S.sh[shHero]+=shCnt}
+    if(chB){med+=Math.round(30*CZDM[B.czd]);const oq=openQs(),tq=oq[Math.min(oq.length-1,1+(B.czs>5?1:0)+B.czd)],pool=LQO(tq).length?LQO(tq):ORO();shHero=pool[rnd(pool.length)];shCnt=5+B.czd*3;addSh(shHero,shCnt)}
     S.czc+=med;S.coins+=co;pchk();S.pase.p+=30;S.cz.st=B.czs+1;
     const chips=[[()=>ico('i_cz',0,2),'+'+med],[()=>ico('coin',0,2),'+'+kn(co)]];
     if(shHero>=0)chips.push([()=>medal(shHero,5,6,5,0),'+'+shCnt]);
