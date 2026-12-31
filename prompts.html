@@ -159,6 +159,7 @@ function unlockHero(i){ownInit();if(!S.own[i]){S.own[i]=1;return true}return fal
 function addSh(i,cnt){
   ownInit();
   S.sh[i]=(S.sh[i]||0)+cnt;
+  if(cnt>0)msTrack('fr',cnt);
   if(!S.own[i]){
     const nd=needSh(i);
     if(S.sh[i]>=nd){S.sh[i]-=nd;S.own[i]=1;return true}
@@ -1184,6 +1185,7 @@ function msInit(){
   if(!M.tot)M.tot={cof:0,upg:0,shop:0,sk:0,boss:0};
   if(!M.a)M.a={lv:{},p:0};
   if(!M.a.lv){M.a.lv={};if(M.a.cl){let cnt=0;for(const k in M.a.cl)if(M.a.cl[k]){M.a.lv[k]=1;cnt++}M.a.p=cnt}}
+  if(M.tot.fr==null)M.tot.fr=(S.sh||[]).reduce((a,b)=>a+(b||0),0);
   if(!M.n||!M.n.k)M.n={k:d,cl:{},ml:{},p:0};
   if(!M.n.end&&d-M.n.k>=NVD)nvFin(M);
   if(!M.d||M.d.k!=d)M.d={k:d,st:{login:1},cl:{},ml:{},p:0};
@@ -1194,7 +1196,8 @@ function msInit(){
 }
 function msTrack(ev,cnt=1){
   const M=msInit();
-  if(ev=='win'){M.d.st.win=(M.d.st.win||0)+cnt;M.w.st.win=(M.w.st.win||0)+cnt;}
+  if(ev=='fr')M.tot.fr=(M.tot.fr||0)+cnt; // fragmentos juntados en total (misiones de Novato)
+  else if(ev=='win'){M.d.st.win=(M.d.st.win||0)+cnt;M.w.st.win=(M.w.st.win||0)+cnt;}
   else if(ev=='boss'){M.d.st.boss=(M.d.st.boss||0)+cnt;M.w.st.boss=(M.w.st.boss||0)+cnt;M.tot.boss=(M.tot.boss||0)+cnt;}
   else if(ev=='lv'){M.d.st.lv=(M.d.st.lv||0)+cnt;M.w.st.lv=(M.w.st.lv||0)+cnt;}
   else if(ev=='cof'){M.d.st.cof=(M.d.st.cof||0)+cnt;M.w.st.cof=(M.w.st.cof||0)+cnt;M.tot.cof=(M.tot.cof||0)+cnt;}
@@ -1284,7 +1287,7 @@ const MS_TABS=[
       [1,'n3','Abre tu primer Cofre',1,M=>M.tot.cof||0,{c:180,so:2},'cof'],
       [2,'n4','Vence al Mini-jefe 1-5',1,()=>S.stars[5]?1:0,{c:250,du:15},'camp'],
       [2,'n8','Compra 1 vez en Tienda',1,M=>M.tot.shop||0,{c:250,so:3},'shop'],
-      [2,'n9','Reúne 5 Héroes',5,msOwnedCnt,{c:350,re:1},'cof'],
+      [2,'n9','Junta 30 fragmentos',30,M=>M.tot.fr||0,{c:350,re:1},'cof'],
       [3,'n5','Equipa 3 Piezas',3,msEqCnt,{c:200,du:15},'gal'],
       [3,'n6','Mejora 1 Pieza',1,M=>M.tot.upg||0,{c:220,so:2},'gal'],
       [3,'n11','Gana 15 batallas',15,()=>S.wn||0,{c:300,du:15},'camp'],
@@ -1293,7 +1296,7 @@ const MS_TABS=[
       [4,'n12','Sube 1 héroe a Nv 6',6,msMaxLv,{c:300,du:15},'gal'],
       [5,'n13','Gana 25 batallas',25,()=>S.wn||0,{c:400,so:3},'camp'],
       [5,'n14','Abre 6 Cofres',6,M=>M.tot.cof||0,{c:400,du:20},'cof'],
-      [5,'n15','Reúne 7 Héroes',7,msOwnedCnt,{c:450,re:1},'cof'],
+      [5,'n15','Junta 60 fragmentos',60,M=>M.tot.fr||0,{c:450,re:1},'cof'],
       [6,'n16','Vence la Etapa 2-5',1,()=>S.stars[15]?1:0,{c:500,so:4},'camp'],
       [6,'n17','Mejora 5 Piezas',5,M=>M.tot.upg||0,{c:400,du:25},'gal'],
       [6,'n18','Compra 4 veces en Tienda',4,M=>M.tot.shop||0,{c:400,so:4},'shop'],
@@ -1390,7 +1393,7 @@ function misBtn(){
 // Diseño "La fiesta": piñata (diarias), pastel (semanal), copa (logros) y viaje a 7 planetas (novato)
 const mis=(()=>{
 const MIC={d1:'y_cafe',d2:'sw',d3:'s_atk',d4:'cbox',d5:'v_tuerca',d6:'cow',w1:'y_cafe',w2:'sw',w3:'s_atk',w4:'cbox',w5:'cow',w6:'bag',a1:'sw',a2:'cow',a3:'v_foto',a4:'s_atk',a5:'y_estre',a6:'y_sheri',a7:'cbox',a8:'v_tuerca',a9:'y_frasco',a10:'fstar',n1:'sw',n2:'s_atk',n3:'cbox',n4:'cow',n5:'sock',n6:'v_tuerca',n7:'y_frasco',n8:'bag',n9:'v_foto',n10:'y_sheri',n11:'sw',n12:'s_atk',n13:'fist',n14:'cbox',n15:'v_foto',n16:'y_sheri',n17:'v_tuerca',n18:'bag',n19:'s_atk',n20:'fist',n21:'cow'};
-const MSH={d1:'Entra hoy',d2:'Gana 3 batallas',d3:'Sube 1 nivel',d4:'Abre 1 cofre',d5:'Mejora 1 pieza',d6:'Vence 1 jefe',w1:'Entra 3 días',w2:'Gana 15 batallas',w3:'Sube 5 niveles',w4:'Abre 5 cofres',w5:'Vence 5 jefes',w6:'Compra 2 veces',a1:'10 batallas',a2:'50 batallas',a3:'6 héroes',a4:'12 héroes',a5:'Nivel 10',a6:'Nivel 20',a7:'30 estrellas',a8:'Capítulo 2',a9:'10 cofres',a10:'Sube 3 estr.',n1:'Primera batalla',n2:'Héroe a nivel 3',n3:'Primer cofre',n4:'Mini jefe 1-5',n5:'Equipa 3 piezas',n6:'Mejora 1 pieza',n7:'Sube 1 skill',n8:'Compra 1 vez',n9:'Reúne 5 héroes',n10:'Jefe 1-10',n11:'Gana 15 batallas',n12:'Héroe a nivel 6',n13:'Gana 25 batallas',n14:'Abre 6 cofres',n15:'Reúne 7 héroes',n16:'Etapa 2-5',n17:'Mejora 5 piezas',n18:'Compra 4 veces',n19:'Héroe a nivel 10',n20:'Gana 45 batallas',n21:'Jefe 2-10'};
+const MSH={d1:'Entra hoy',d2:'Gana 3 batallas',d3:'Sube 1 nivel',d4:'Abre 1 cofre',d5:'Mejora 1 pieza',d6:'Vence 1 jefe',w1:'Entra 3 días',w2:'Gana 15 batallas',w3:'Sube 5 niveles',w4:'Abre 5 cofres',w5:'Vence 5 jefes',w6:'Compra 2 veces',a1:'10 batallas',a2:'50 batallas',a3:'6 héroes',a4:'12 héroes',a5:'Nivel 10',a6:'Nivel 20',a7:'30 estrellas',a8:'Capítulo 2',a9:'10 cofres',a10:'Sube 3 estr.',n1:'Primera batalla',n2:'Héroe a nivel 3',n3:'Primer cofre',n4:'Mini jefe 1-5',n5:'Equipa 3 piezas',n6:'Mejora 1 pieza',n7:'Sube 1 skill',n8:'Compra 1 vez',n9:'30 fragmentos',n10:'Jefe 1-10',n11:'Gana 15 batallas',n12:'Héroe a nivel 6',n13:'Gana 25 batallas',n14:'Abre 6 cofres',n15:'60 fragmentos',n16:'Etapa 2-5',n17:'Mejora 5 piezas',n18:'Compra 4 veces',n19:'Héroe a nivel 10',n20:'Gana 45 batallas',n21:'Jefe 2-10'};
 const mst=(M,T0,q)=>{const st=M[T0.k];if(T0.inf){const lv=(st.lv&&st.lv[q.id])||0,req=q.reqF(lv),cur=Math.min(req,q.val(M));return{cur,req,rw:q.rwF(lv),lv,tit:q.tit(req),done:false,rdy:cur>=req}}const cur=Math.min(q.req,q.val(M));return{cur,req:q.req,rw:q.rw,lv:0,tit:MSH[q.id],done:!!st.cl[q.id],rdy:!st.cl[q.id]&&msOpen(q)&&cur>=q.req}};
 const pin=(k,a,b)=>{const m=IC[k],z=k=='s_atk'?2:1;x.drawImage(m,Math.round(a-m.width*z/2),Math.round(b-m.height*z/2),m.width*z,m.height*z)}; // icono centrado
 const wid=t=>{let w=0;for(let q of(''+t).toUpperCase()){if(q==' '){w+=3;continue}if(AC[q])q=AC[q];w+=(GL[q]||GL['·']).length/5+1}return w-1};
