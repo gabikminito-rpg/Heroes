@@ -194,8 +194,8 @@ const PROG=[
   {id:0,w:1,u:'camp',t:'Brigada del Fogón',sub:'Tu trío inicial está listo',req:'Entra a tu primera aventura',ok:()=>true,rw:'250 Oro',give:()=>{S.coins+=250},go:'camp'},
   {id:1,w:1,u:'heroes',t:'Abre Héroes',sub:'Mejora a tus peleadores',req:'Vence la Etapa 1-1',ok:()=>uOn('heroes'),rw:'350 Oro · +8 Sartenio',give:()=>{S.coins+=350;S.sh[0]+=8},go:'camp'},
   {id:2,w:1,u:'cof',t:'Abre Cofres',sub:'Recluta nuevos héroes',req:'Vence 1-2 o sube 1 héroe a Nv 2',ok:()=>uOn('cof'),rw:'750 Oro · Cofre Semanal',give:()=>{S.coins+=750},go:'heroes'},
-  {id:12,w:1,u:'spd2',t:'Velocidad x2',sub:'Batallas al doble de rápido',req:'Vence la Etapa 1-3',ok:()=>uOn('spd2'),rw:'300 Oro · +1 Energía',give:()=>{S.coins+=300;S.ene=(S.ene||0)+1},go:'camp'},
-  {id:3,w:1,u:'shop',t:'Abre la Tienda',sub:'Ofertas diarias y pociones',req:'Vence 1-4 o reúne 4 héroes',ok:()=>uOn('shop'),rw:'400 Oro · +1 Poción',give:()=>{S.coins+=400;S.pot=(S.pot||0)+1},go:'cof'},
+  {id:12,w:1,u:'spd2',t:'Velocidad x2',sub:'Batallas al doble de rápido',req:'Vence la Etapa 1-3',ok:()=>uOn('spd2'),rw:'300 Oro · +15 Polvo',give:()=>{czInit();S.coins+=300;S.dust=(S.dust||0)+15},go:'camp'},
+  {id:3,w:1,u:'shop',t:'Abre la Tienda',sub:'Ofertas diarias y recursos',req:'Vence 1-4 o reúne 4 héroes',ok:()=>uOn('shop'),rw:'400 Oro · +3 Almas',give:()=>{czInit();S.coins+=400;S.souls=(S.souls||0)+3},go:'cof'},
   {id:4,w:1,u:'gear',t:'Abre Piezas',sub:'Equipa a tu escuadrón',req:'Vence al Mini-jefe 1-5',ok:()=>uOn('gear'),rw:'Pieza Épica · 300 Oro',give:()=>{S.coins+=300;newG(rnd(6),rnd(6),1)},go:'camp'},
   {id:5,w:1,u:'pase',t:'Abre el Pase',sub:'Recompensas de temporada',req:'Vence la Etapa 1-7',ok:()=>uOn('pase'),rw:'+120 Pase · 400 Oro',give:()=>{pchk();S.pase.p+=120;S.coins+=400},go:'camp'},
   {id:6,w:1,u:'rec',t:'Abre Recursos',sub:'Jefes de Oro y Polvo',req:'Vence a Toro Gym en 1-10',ok:()=>uOn('rec'),rw:'+25 Polvo · 500 Oro',give:()=>{S.dust=(S.dust||0)+25;S.coins+=500},go:'camp'},
@@ -322,8 +322,8 @@ const cv=document.getElementById('cv'),x=cv.getContext('2d'),INK='#5a3630',ULT=[
 const CHN=['El Valle','La Playa','La Cueva','La Nieve','El Volcán','La Selva','El Desierto','El Pantano','La Ciudad','La Granja','La Sabana','El Abismo','El Circo','La Escuela','Bosque Encantado','El Panteón','El Espacio','El Palacio','El Mercado','El Gimnasio','La Cocina','El Hospital','La Oficina','El Cine','La Obra','La Discoteca','El Aeropuerto','El Barco Pirata','El Viejo Oeste','El Dojo','La Pirámide','La Prehistoria','El Laboratorio','Dulcelandia','El Inframundo','El Cielo'],NC=CHN.length,ROLE=['Tanque','Mago','Curador','Asesino'],RC=['#a4ccf6','#d8b8f6','#ace4b4','#ffb0a8'];
 const PUR=['#e2cdf6','#fbf2ff','#b896d8'],YEL=['#ffdc88','#fff8d8','#e8a848'],RED=['#ffaaa0','#ffe4dc','#dc7068'],GRN=['#b8e6a8','#f0ffe4','#7cba70'],NAV=['#fff4dc','#ffffff','#ecd0a8'],CRE=['#fff0d0','#ffffff','#e4bc88'],WOO=['#f0cc9c','#fff0d4','#c89460'],CY=['#b0e2f0','#f0fcff','#70b4cc'],GRY=['#e0d6cc','#f8f2ec','#b8aa9c'];
 // ---- partida guardada
-const MAXLV=60;let S={coins:100,lv:Array(NH).fill(1),sh:Array(NH).fill(0),stars:[],team:[],speed:1,pot:2,ene:2};
-try{const s=JSON.parse(localStorage.getItem('h3v'));if(s)S={...S,...s};else{const o=JSON.parse(localStorage.getItem('h3i'));if(o&&o.team)S.team=o.team}}catch(e){}
+const MAXLV=60;let S={coins:100,lv:Array(NH).fill(1),sh:Array(NH).fill(0),stars:[],team:[],speed:1};
+try{const s=JSON.parse(localStorage.getItem('h3v'));if(s){S={...S,...s};delete S.pot;delete S.ene;}else{const o=JSON.parse(localStorage.getItem('h3i'));if(o&&o.team)S.team=o.team}}catch(e){}
 while(S.lv.length<NH)S.lv.push(1);while(S.sh.length<NH)S.sh.push(0);
 const save=()=>{try{localStorage.setItem('h3v',JSON.stringify(S))}catch(e){}};
 const cost=l=>[Math.round(55+36*l+2.2*l*l),Math.round(2+l*.75)];
@@ -559,8 +559,7 @@ if(B.tc)tcHud();else if(B.god){const u=B.foes[0];box(106,19,71,23,YEL);R(108,21,
 const s=B.tc?Math.ceil(Math.max(0,TCT-B.time)):B.time|0;T(90,33,(s/60|0)+':'+(''+s%60).padStart(2,0),'#fff');const cu=B.heroes.find(u=>u.act&&u.act.ult&&u.hp>0);if(cu){const h=H[cu.i],t=X[h.n]?X[h.n].un:h.u.name,q=cl(cu.act.t*6),W2=Math.min(176,t.length*8+22);slant(Math.round(90-W2/2-(1-q)*180),92,W2,16,[RC[cu.r],'#ff9aa4','#ffcc70','#ff9ad0','#ffd23f','#b6f04a','#5ad8ff','#4f9cff','#ff5a6c',h.c][h.q],'#fff0a0',6);T(Math.round(90-(1-q)*180),100,t,'#fff','m',t.length*8>160?1:2)}const fu=B.foes.find(u=>u.act&&u.act.ult&&u.hp>0);if(fu&&!cu){const t=fu.act.w.un,q=cl(fu.act.t*6),W2=Math.min(176,t.length*8+22);slant(Math.round(90-W2/2+(1-q)*180),92,W2,16,'#ff8a80','#ffe0d8',6);T(Math.round(90+(1-q)*180),100,t,'#fff','m',t.length*8>160?1:2)}T(90,64,B.title||((B.tw?'Torre · Piso '+B.tw:'Etapa '+(B.ch+1)+'-'+B.n)+(B.n==5?' · Mini jefe':B.n==10?' · Jefe':'')),B.title?'#ffe45a':B.n%5?'#fff':'#ff9ae0');
 x.save();x.translate(0,O);for(const u of B.heroes){const[a,b]=ULT[u.lane],rd=u.en>=100&&u.hp>0,f=u.en/100,on=rd&&(B.time*4|0)%2;disc(a,b,26,INK);for(const[i,j,g]of RING)R(a+i,b+j,1,1,g<=f?rd?'#ffd23f':'#4fe0e8':'#ecd8c4');disc(a,b,20,u.hp<=0?'#d8c8bc':rd?on?'#ffc090':'#ff9878':'#fff0d8');
 x.globalAlpha=u.hp>0?1:.3;face(u,30,28,a-15,b-15);x.globalAlpha=1;if(rd&&!u.want)for(let k=0;k<8;k++){const q=k*Math.PI/4+B.time;R(Math.round(a+29*Math.cos(q))-1,Math.round(b+29*Math.sin(q))-1,2,2,'#ffd23f')}
-T(a,b+22,u.hp<=0?'KO':u.want?'...':rd?'¡Ya!':(u.en|0)+'%',rd?'#ffd23f':'#fff',"m",rd&&!u.want?2:1);zone(a-28,b-28+O,56,56,()=>{if(u.en>=100&&u.hp>0&&!B.over)u.want=true})}
-[['pot',S.pot,4,()=>{if(S.pot&&!B.over){S.pot--;B.used=1;alive(B.heroes).forEach(u=>heal(u,100+20*(u.lv-1)));snd('glup');snd('cura',.2);save()}}],['ene',S.ene,152,()=>{if(S.ene&&!B.over){S.ene--;alive(B.heroes).forEach(u=>u.en=Math.min(100,u.en+50));snd('glup');snd('sube',.2);save()}}]].forEach(([n,q,px,f])=>{const y=58-O;box(px,y,24,30,q?PUR:NAV);x.globalAlpha=q?1:.35;ico(n,px+5,y+3);x.globalAlpha=1;T(px+18,y+24,q,'#fff');zone(px-3,55,30,36,f)});
+T(a,b+22,u.hp<=0?'KO':u.want?'...':rd?'¡Ya!':(u.en|0)+'%',rd?'#ffd23f':'#fff',"m",rd&&!u.want?2:1);zone(a-28,b-28+O,56,56,()=>{if(u.en>=100&&u.hp>0&&!B.over)u.want=true})};
 zone(0,366+O,52,24,()=>go(B.back||(B.tw?'torre':'camp')));
 spk(76,374);T(6,382,'Salir','#fff','l');spdBar(104,373,O,1);x.restore()}
 
@@ -615,9 +614,7 @@ function invCurList(){
     {k:'coins',n:'Oro',sn:'Oro',ic:'coin',v:S.coins||0,c:YEL,uso:'Sube nivel de héroes, abre Cofres, mejora Piezas y compra en Tienda.',donde:'Campaña, Torre Infinita, Recursos Oro, Cruzada y Guía.'},
     {k:'souls',n:'Almas',sn:'Almas',ic:'i_soul',v:S.souls||0,c:CY,uso:'Comodín universal: junto con Fichas sube las Estrellas de tus héroes para +10% poder.',donde:'Jefes etapa 10, Torre cada 10 pisos, Recursos Almas y Portal Mágico.'},
     {k:'rel',n:'Relicarios',sn:'Relicario',ic:'i_rel',v:S.rel||0,c:GRN,uso:'Rompen el tope de nivel de tus héroes cada 10 niveles: 10, 20, 30, 40 y 50.',donde:'Jefes etapa 10, Torre cada 10 pisos, Recursos Relicarios y Dioses.'},
-    {k:'dust',n:'Polvo Mágico',sn:'Polvo',ic:'i_dust',v:S.dust||0,c:PUR,uso:'Potencia el daño y curación del Básico, Ulti y Skill hasta Nv 15.',donde:'Mini-jefes etapa 5, Torre cada 5 pisos, Recursos Polvo y Dioses.'},
-    {k:'pot',n:'Poción Vida',sn:'P. Vida',ic:'pot',v:S.pot||0,c:RED,uso:'Cura a todo tu equipo al instante durante peleas difíciles.',donde:'Tienda diaria, Pase de Temporada y misiones de la Guía.'},
-    {k:'ene',n:'Poción Energía',sn:'P. Energía',ic:'ene',v:S.ene||0,c:CY,uso:'Recarga la barra de energía de tus 3 héroes para lanzar Ultis rápido.',donde:'Tienda diaria, Pase de Temporada y misiones de la Guía.'}
+    {k:'dust',n:'Polvo Mágico',sn:'Polvo',ic:'i_dust',v:S.dust||0,c:PUR,uso:'Potencia el daño y curación del Básico, Ulti y Skill hasta Nv 15.',donde:'Mini-jefes etapa 5, Torre cada 5 pisos, Recursos Polvo y Dioses.'}
   ];
   if(isCruzOpen())L.push({k:'czc',n:'Medallas Cruzada',sn:'Medallas',ic:'i_cz',v:S.czc||0,c:GRN,uso:'Compra fichas de héroes específicos en la Tienda de Cruzada.',donde:'Completando etapas y cofres en el modo Cruzada.'});
   if(isDiosOpen())L.push({k:'mtk',n:'Tickets Mágicos',sn:'Tickets',ic:'i_mtk',v:S.mtk||0,c:PUR,uso:'Invoca héroes élite sin SSR y gana Almas extra en el Portal Mágico.',donde:'Derrotando a Zeus, Apolo y Afrodita en Batalla contra Dioses.'});
@@ -880,9 +877,9 @@ function tutOverlay(){
   }else if(t==4){
     if(scr!='battle'||!B){S.tut=2;go('camp');return}
     boxR=[92,V-24,84,22];
-    title='Pociones y Velocidad';
-    msg='Usa Poción de Vida y Energía arriba en peleas duras. Velocidad x2 se abre en 1-3 y x3 en 2-5.';
-    ics=['pot','ene'];
+    title='Auto y Velocidad';
+    msg='Activa Auto para lanzar Ultis solas. Velocidad x2 se abre en 1-3 y x3 en 2-5.';
+    ics=null;
     btnTxt='¡A pelear!';
     act=()=>{S.tut=5;save();snd('silb')};
   }else if(t==5){
@@ -942,7 +939,7 @@ function tutOverlay(){
     if(scr!='bolsa'){invTab=0;go('bolsa');return}
     boxR=[2,2,26,20];
     title='Inventario Completo';
-    msg='Aquí ves Oro, Almas, Relicarios, Polvo, Pociones y Fichas. Toca atrás para abrir tu primer Cofre.';
+    msg='Aquí ves Oro, Almas, Relicarios, Polvo y Fichas. Toca atrás para abrir tu primer Cofre.';
     act=()=>{S.tut=13;save();go('lobby')};
   }else if(t==13){
     if(scr!='lobby'){go('lobby');return}
@@ -2689,14 +2686,14 @@ L.forEach((i,j)=>{
 head('Álbum','gal');zone(0,0,34,26,()=>{albR=-1})}
 // ---- TIENDA 1
 const day=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
-function items(){const d=day(),L3=LQO(0).concat(LQO(1),LQO(2)),a=L3[(d*5)%L3.length],b=L3[(d*5+13)%L3.length],pa=[180,280,420][H[a].q]||220,pb=[180,280,420][H[b].q]||220;return[['Poción',120,()=>{S.pot++;say('+1 poción')},'pot'],['Energía',180,()=>{S.ene++;say('+1 energía')},'ene'],['Cofres',0,()=>{cofi=openCofs()[0];go('cof')},'chest'],['5 fichas',pa,()=>{const nw=unlockHero(a);S.sh[a]+=5;say(nw?'¡Nuevo: '+H[a].sn+'!':'+5 de '+H[a].sn)},a],['5 fichas',pb,()=>{const nw=unlockHero(b);S.sh[b]+=5;say(nw?'¡Nuevo: '+H[b].sn+'!':'+5 de '+H[b].sn)},b],['Cajas',0,()=>{cofi=3;go('cof')},'rare']]}
+function items(){const d=day(),L3=LQO(0).concat(LQO(1),LQO(2)),a=L3[(d*5)%L3.length],b=L3[(d*5+13)%L3.length],pa=[180,280,420][H[a].q]||220,pb=[180,280,420][H[b].q]||220;return[['20 Polvo',220,()=>{czInit();S.dust=(S.dust||0)+20;say('+20 Polvo')},'i_dust'],['2 Almas',260,()=>{czInit();S.souls=(S.souls||0)+2;say('+2 Almas')},'i_soul'],['Cofres',0,()=>{cofi=openCofs()[0];go('cof')},'chest'],['5 fichas',pa,()=>{const nw=unlockHero(a);S.sh[a]+=5;say(nw?'¡Nuevo: '+H[a].sn+'!':'+5 de '+H[a].sn)},a],['5 fichas',pb,()=>{const nw=unlockHero(b);S.sh[b]+=5;say(nw?'¡Nuevo: '+H[b].sn+'!':'+5 de '+H[b].sn)},b],['Cajas',0,()=>{cofi=3;go('cof')},'rare']]}
 function shop(){bg(0);const big_=V>=360,ck=big_?86:80,y0=V-(big_?26:2)-2*ck,ct=y0-16;head('Tienda');R(8,60,4,V,INK);R(168,60,4,V,INK);R(12,44,156,V,'#fbe2bc');for(let y=70;y<V;y+=12)R(12,y,156,1,'#f0cc9c');
 const ah=big_?36:26;for(let i=0;i<9;i++){const c=i%2?'#fff':'#e8404a',a=i*20;oval(a+10,30+ah,10,6,INK);oval(a+10,28+ah,9,6,c);R(a,28,20,ah,c);R(a,28,20,3,i%2?'#fff':'#ff9a8a')}R(0,26,180,2,INK);
 x.save();x.beginPath();x.rect(12,28+ah,156,ct-28-ah);x.clip();{const q=bb(6);x.drawImage(H[6].img,fr(6)*42,0,42,44,22-q.l,ct-52-q.t*2,84,88)}x.restore();
 const by=ct-42;box(92,by,72,28,['#fff','#fff','#d0d0e0']);R(88,by+15,5,3,'#fff');T(128,by+9,'¡Pásale!','#fff');T(128,by+19,'Todo fresco','#fff');
 R(4,ct,172,14,INK);R(5,ct+1,170,12,'#d89a5a');R(5,ct+1,170,2,'#ffd8a0');
-items().forEach(([t,v,f,k],i)=>{const cx=34+i%3*56,y=y0+(i/3|0)*ck,ok=S.coins>=v;box(cx-26,y,52,ck-4,CRE);R(cx-22,y+4,44,ck-46,'#fffaf0');if(typeof k=='number')shard(k,cx-15,y+4+((ck-46-30)/2|0));else{const m=IC[k];ico(k,cx-(m.width>>1),y+ck-44-m.height)}
-T(cx,y+ck-34,typeof k=='number'?H[k].sn:t,'#fff');T(cx,y+ck-26,typeof k=='number'?'5 fichas':k=='pot'?'Tienes '+S.pot:k=='ene'?'Tienes '+S.ene:k=='rare'?'De piezas':'De héroes','#ffe45a');box(cx-19,y+ck-21,38,14,ok?GRN:GRY);if(v){ico('coin',cx-15,y+ck-19);T(cx+6,y+ck-15,v,ok?'#fff':'#ff8a8a')}else T(cx,y+ck-15,'Ver','#fff');zone(cx-26,y,52,ck-4,()=>{if(S.coins<v)return say('Faltan monedas');S.coins-=v;f();save()})});
+items().forEach(([t,v,f,k],i)=>{const cx=34+i%3*56,y=y0+(i/3|0)*ck,ok=S.coins>=v;box(cx-26,y,52,ck-4,CRE);R(cx-22,y+4,44,ck-46,'#fffaf0');if(typeof k=='number')shard(k,cx-15,y+4+((ck-46-30)/2|0));else{const m=IC[k],sc=m.width<14?2:1,w=m.width*sc,h=m.height*sc;x.drawImage(m,Math.round(cx-w/2),sc>1?Math.round(y+4+(ck-46-h)/2):y+ck-44-h,w,h)}
+T(cx,y+ck-34,typeof k=='number'?H[k].sn:t,'#fff');T(cx,y+ck-26,typeof k=='number'?'5 fichas':k=='i_dust'?'Tienes '+kn(S.dust||0):k=='i_soul'?'Tienes '+kn(S.souls||0):k=='rare'?'De piezas':'De héroes','#ffe45a');box(cx-19,y+ck-21,38,14,ok?GRN:GRY);if(v){ico('coin',cx-15,y+ck-19);T(cx+6,y+ck-15,v,ok?'#fff':'#ff8a8a')}else T(cx,y+ck-15,'Ver','#fff');zone(cx-26,y,52,ck-4,()=>{if(S.coins<v)return say('Faltan monedas');S.coins-=v;f();save()})});
 if(big_){box(8,V-24,164,20,WOO);const d=new Date,s=86400-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds()),p=v=>(''+(v|0)).padStart(2,0);T(90,V-15,'Ofertas nuevas en '+p(s/3600)+':'+p(s/60%60)+':'+p(s%60),'#ffd23f')}}
 // ---- CAMPAÑA 3
 function camp(){bg(ch);night(.5);head('Campaña');const o=open(),lockC=ch*10+1>o,h=V-248,y=30;box(20,y,140,h+10,lockC?PUR:YEL);
@@ -4717,10 +4714,10 @@ const monthH=()=>{const d=new Date;return phero(d.getFullYear()*12+d.getMonth())
 const PMX=20,PPL=200,MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const pkey=()=>{const d=new Date;return d.getFullYear()*12+d.getMonth()},pdays=()=>{const d=new Date;return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1};
 // premios [tipo, cantidad]: coin, pot, ene, box (pieza), sh (fichas de cualquiera), hs (fichas del Heroes del mes), hero
-const PF=[['coin',450],['pot',1],['sh',8],['ene',1],['box',2],['coin',900],['pot',2],['sh',10],['ene',2],['hs',8],['coin',1500],['pot',2],['sh',12],['ene',2],['box',3],['coin',2400],['pot',3],['sh',15],['ene',3],['hs',15]];
-const PG=[['coin',1200],['sh',12],['pot',3],['box',3],['hs',8],['coin',2400],['sh',15],['ene',3],['box',4],['hs',12],['coin',4000],['sh',18],['pot',5],['box',5],['hs',15],['coin',6500],['sh',25],['ene',5],['box',6],['hero',35]];
+const PF=[['coin',450],['i_dust',15],['sh',8],['i_soul',3],['box',2],['coin',900],['i_dust',25],['sh',10],['i_soul',5],['hs',8],['coin',1500],['i_dust',35],['sh',12],['i_soul',6],['box',3],['coin',2400],['i_dust',50],['sh',15],['i_soul',8],['hs',15]];
+const PG=[['coin',1200],['sh',12],['i_dust',45],['box',3],['hs',8],['coin',2400],['sh',15],['i_soul',8],['box',4],['hs',12],['coin',4000],['sh',18],['i_dust',75],['box',5],['hs',15],['coin',6500],['sh',25],['i_soul',12],['box',6],['hero',35]];
 const K0=2026*12+11,phero=k=>{const oq=openQs(),topQ=oq[oq.length-1]??0,L=LQO(topQ);return L.length?L[(k+curSeason()*3)%L.length]:0},psh=(k,z)=>{const L=ORO();return L.length?L[(z*13+k*5)%L.length]:0},plv=()=>Math.min(PMX,Math.floor(S.pase.p/PPL));
-function pgive(r,n,k){const[t,v]=(r?PG:PF)[n-1];if(t=='coin')S.coins+=v;else if(t=='pot')S.pot+=v;else if(t=='ene')S.ene+=v;else if(t=='box')newG(rnd(6),rnd(6),v);else if(t=='sh'){const hi=psh(k,k*7+n*5+r*11);unlockHero(hi);S.sh[hi]+=v}else{const hi=phero(k);unlockHero(hi);S.sh[hi]+=v}(r?S.pase.g:S.pase.f)[n]=1;snd(t=='hero'?'tada':t=='coin'?'coin':'bling')}
+function pgive(r,n,k){const[t,v]=(r?PG:PF)[n-1];if(t=='coin')S.coins+=v;else if(t=='i_dust'){czInit();S.dust=(S.dust||0)+v}else if(t=='i_soul'){czInit();S.souls=(S.souls||0)+v}else if(t=='box')newG(rnd(6),rnd(6),v);else if(t=='sh'){const hi=psh(k,k*7+n*5+r*11);unlockHero(hi);S.sh[hi]+=v}else{const hi=phero(k);unlockHero(hi);S.sh[hi]+=v}(r?S.pase.g:S.pase.f)[n]=1;snd(t=='hero'?'tada':t=='coin'?'coin':'bling')}
 const pcan=(r,n)=>n<=plv()&&!(r?S.pase.g:S.pase.f)[n]&&(!r||S.pase.gold);
 const pany=()=>{pchk();for(let n=1;n<=PMX;n++)if(pcan(0,n)||pcan(1,n))return true;return false};
 function pall(k){let c=0;for(let n=1;n<=PMX;n++)for(const r of[0,1])if(pcan(r,n)){pgive(r,n,k);c++}return c}
@@ -4728,7 +4725,7 @@ function pall(k){let c=0;for(let n=1;n<=PMX;n++)for(const r of[0,1])if(pcan(r,n)
 function pchk(){const k=pkey();if(!S.pase||S.pase.k!=k){if(S.pase)pall(S.pase.k);S.pase={k,p:0,f:{},g:{},gold:0};save()}}
 const ppts=n=>n==10?60:n==5?40:20;
 let ppg=-1,pgo=null,pfx=0;
-function ppic(r,n,a,b){const[t,v]=(r?PG:PF)[n-1],k=S.pase.k;if(t=='hero'||t=='hs')face({i:phero(k)},22,20,a-11,b-10);else if(t=='sh')face({i:psh(k,k*7+n*5+r*11)},20,18,a-10,b-9);else if(t=='box')pic2({f:(n+r)%6,s:n%6,r:v},a-17,b-18);else{const m=IC[t];x.drawImage(m,Math.round(a-m.width/2),Math.round(b-m.height/2))}}
+function ppic(r,n,a,b){const[t,v]=(r?PG:PF)[n-1],k=S.pase.k;if(t=='hero'||t=='hs')face({i:phero(k)},22,20,a-11,b-10);else if(t=='sh')face({i:psh(k,k*7+n*5+r*11)},20,18,a-10,b-9);else if(t=='box')pic2({f:(n+r)%6,s:n%6,r:v},a-17,b-18);else{const m=IC[t],sc=(t=='i_dust'||t=='i_soul')?2:1,w=m.width*sc,h=m.height*sc;x.drawImage(m,Math.round(a-w/2),Math.round(b-h/2),w,h)}}
 const ptx=(r,n)=>{const[t,v]=(r?PG:PF)[n-1];return t=='box'?RN[v].slice(0,7):t=='hero'?'¡Héroe!':(t=='coin'?'':'+')+v};
 function pase(){pchk();const P=S.pase,lv=plv(),h=phero(P.k);if(ppg<0)ppg=Math.min(3,Math.max(0,lv-(lv%5==0&&lv?1:0))/5|0);bg(1);night(.25);head('Pase');T(90,33,'Pase T'+curSeason()+' · '+SEASONS[curSeason()-1].n,'#ffd23f','m',2);
 const sm=V<350,y=43,hh=sm?100:126;R(4,y,172,hh,INK);R(5,y+1,170,hh-2,'#ffe08a');R(5,y+1,170,3,'#fff6c8');R(5,y+hh-5,170,4,'#e0a030');for(let j=y+6;j<y+hh-4;j+=8){disc(4,j,3,'#f4d8b8');disc(176,j,3,'#f4d8b8')}for(let j=y+5;j<y+hh-6;j+=6)R(118,j,1,3,'#b87820');x.save();x.beginPath();x.rect(10,y+5,106,hh-11);x.clip();raysD(62,y+60,'#ffffff90');big(h,62,y+hh-10,1,lv>=PMX?'win':'idle',110,112);x.restore();zone(8,y,108,hh,()=>{sel=h;go('heroes')});
@@ -4949,7 +4946,7 @@ function ending(){
     it.forEach(([f,n,bgc],k)=>{const a=Math.round(X+4+s*k);R(a+1,t,Math.round(s)-2,16,bgc||(!w.chips&&k==3?RK[w.g.r][0]:'#ffe8c8'));flat(a+1,t,Math.round(s)-2,16,1);x.save();x.translate(a+3,t+2);f();x.restore();T(a+Math.round(s)-3,t+8,n,'#fff','r')});
     t+=20;
   } else {
-    T(90,t+5,B.tc?tcPorQue():B.mode=='cruz'?'El daño hecho a rivales se guardó':'Sube de nivel o usa pociones','#fff');t+=13;
+    T(90,t+5,B.tc?tcPorQue():B.mode=='cruz'?'El daño hecho a rivales se guardó':'Sube de nivel, Estrellas o piezas','#fff');t+=13;
   }
   const cl3=[['Daño','d','#ff8a7a'],['Cura','h','#7ad88a'],['Aguante','r','#7ab8f0']],L=B.heroes,mx=k=>Math.max(1,...L.map(u=>u.st[k])),sc=u=>u.st.d/mx('d')+u.st.h/mx('h')*.9+u.st.r/mx('r')*.7,best_=[...L].sort((a,b)=>sc(b)-sc(a))[0];
   if(!B.stOpen&&p<.05){
