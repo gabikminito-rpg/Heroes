@@ -142,7 +142,7 @@ function upRk(i){
   czInit();ownInit();if(!hOwn(i))return say('Consíguelo en Cofres');
   const k=rkOf(i);if(k>=5)return say('Estrellas al máximo');
   const need=rkCost(k),sh=S.sh[i]||0,so=S.souls||0;
-  if(sh+so<need)return say('Faltan fichas o almas');
+  if(sh+so<need)return say('Faltan frag. o almas');
   const uSh=Math.min(sh,need),uSo=need-uSh;
   S.sh[i]-=uSh;S.souls=so-uSo;
   S.rk=S.rk||{};S.rk[i]=k+1;
@@ -215,7 +215,7 @@ const PROG=[
   {id:6,w:1,u:'rec',t:'Abre Recursos',sub:'Jefes de Oro y Polvo',req:'Vence a Toro Gym en 1-10',ok:()=>uOn('rec'),rw:'+25 Polvo · 500 Oro',give:()=>{S.dust=(S.dust||0)+25;S.coins+=500},go:'camp'},
   {id:7,w:1,u:'rec2',t:'Vel. x3 y Relicarios',sub:'Velocidad x3, Relicarios y Almas',req:'Vence Etapa 2-5',ok:()=>uOn('spd3')||uOn('rec2'),rw:'+3 Relicarios · +10 Almas',give:()=>{S.rel=(S.rel||0)+3;S.souls=(S.souls||0)+10},go:'camp'},
   {id:8,w:2,u:'torre',t:'Abre Torre Infinita',sub:'Pisos con Polvo y Almas',req:'Vence 2-10 o sube a Nv 10',ok:()=>uOn('torre'),rw:'800 Oro · +20 Polvo',give:()=>{S.coins+=800;S.dust=(S.dust||0)+20},go:'camp'},
-  {id:9,w:3,u:'cruz',t:'Abre Cruzada',sub:'10 etapas y tienda de fichas',req:'Vence 3-10 o sube a Nv 12',ok:()=>uOn('cruz'),rw:'+100 Medallas · 600 Oro',give:()=>{S.czc=(S.czc||0)+100;S.coins+=600},go:'camp'},
+  {id:9,w:3,u:'cruz',t:'Abre Cruzada',sub:'10 etapas y tienda de fragmentos',req:'Vence 3-10 o sube a Nv 12',ok:()=>uOn('cruz'),rw:'+100 Medallas · 600 Oro',give:()=>{S.czc=(S.czc||0)+100;S.coins+=600},go:'camp'},
   {id:10,w:5,u:'dios',t:'Abre Dioses y Portal',sub:'Gana Tickets Mágicos',req:'Vence 5-10 o sube a Nv 20',ok:()=>uOn('dios'),rw:'+2 Tickets · +15 Almas',give:()=>{S.mtk=(S.mtk||0)+2;S.souls=(S.souls||0)+15},go:'camp'},
   {id:11,w:9,u:'tc',t:'Abre Tryhard Camp',sub:'100 jefes con acertijos',req:'Vence 8-10 o sube a Nv 25',ok:()=>uOn('tc'),rw:'+30 Gemas · 1500 Oro',give:()=>{tcInit();S.gb=(S.gb||0)+30;S.coins+=1500},go:'camp'}
 ];
@@ -296,9 +296,10 @@ const MANUAL=[
   ]},
   {t:'Héroes, Topes y Mejoras',lines:[
     '· Empiezas con 3 héroes: Sartenio, Dolores y Expresio.',
-    '· Consigue más héroes en Cofres, Tienda y Cruzada.',
-    '· Las batallas normales dan Oro y recursos, NO fichas.',
-    '· Sube de nivel SOLO con Oro. Fichas y Almas suben Estrellas.',
+    '· Junta fragmentos en Cofres, Tienda y Cruzada.',
+    '· Los cofres repiten al héroe que ya estás armando.',
+    '· Las batallas normales dan Oro, NO fragmentos.',
+    '· Sube de nivel SOLO con Oro. Frag. y Almas suben Estrellas.',
     '· Cada 10 niveles rompe el tope usando Relicarios.',
     '· Usa Polvo para potenciar Básico, Ulti y Skill.'
   ]},
@@ -313,7 +314,7 @@ const MANUAL=[
   {t:'Modos de Aventura',lines:()=>{
     const L=['· Campaña: 36 capítulos con historia, Oro y Piezas.','· Recursos: 4 jefes de Oro, Polvo, Relicario y Almas.'];
     if(isTorreOpen())L.push('· Torre Infinita: pisos crecientes con Polvo y Almas.');
-    if(isCruzOpen())L.push('· Cruzada: 10 etapas, mercenarios y tienda de fichas.');
+    if(isCruzOpen())L.push('· Cruzada: 10 etapas, mercenarios y tienda de frag.');
     if(isDiosOpen())L.push('· Dioses: vence al Olimpo para ganar Tickets Mágicos.');
     if(isTryhardOpen())L.push('· Tryhard Camp: 100 jefes con acertijo y Gemas.');
     L.push('· Cada modo se abre con tu progreso y la Temporada.');
@@ -457,7 +458,9 @@ const cofPq=C=>{if(C.k!='h'||C.lim||C.wk)return C.pq;const ew=cofW(C);let best=0
 let cofi=10,op=null;
 // el cofre gratis del tutorial regala un héroe completo (SSR o UR que no tengas)
 const tutPool=L=>{const f=l=>l.filter(z=>!hOwn(z)&&H[z].q<2),a=f(L);return a.length?a:f(ORO())};
-function pull(i,n){const C=COF[i],cost=window._tutFree?0:cofPrice(i)*(n==10?9:1);if(S.coins<cost)return say('Faltan monedas');S.coins-=cost;const o=[],ew=cofW(C),pq=cofPq(C);for(let k=0;k<n;k++){if(C.wk){const nw0=weekNewHeroes(),nw=window._tutNew?tutPool(nw0):nw0,pool=nw.length?nw:nw0.length?nw0:ORO(),h=pool[rnd(pool.length)],r=H[h].q,sc=curSeason()>=2?12:10,nwH=window._tutNew?unlockHero(h):addSh(h,sc);o.push({h,r,cnt:sc,nwH});continue}let r=wpick(ew);if(C.lim)S.pity[i]=((S.pity[i]||0)+1)%C.p;else if(C.p){S.pity[i]=(S.pity[i]||0)+1;if(S.pity[i]>=C.p)r=Math.max(r,pq);if(r>=pq)S.pity[i]=0}if(C.lim){const F=featL(),pk=S.pity[i]||0;r=3;const L3=LQO(3),Lz=L3.filter(z=>z!=F);let h=Lz.length?Lz[rnd(Lz.length)]:F;if(pk==0||Math.random()<.5)h=F;S.pity[i]=h==F?0:pk;const sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH})}else if(C.k=='h'){const pool=LQO(r).length?LQO(r):ORO(),h=pool[rnd(pool.length)],sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r:H[h].q,cnt:sc,nwH})}else o.push({g:newG(rnd(6),rnd(6),r),r})}msTrack('cof',n);save();op={i,n,o,t:0,top:Math.max(...o.map(v=>v.r))}}
+// la mitad de las veces el cofre repite al héroe que llevas más avanzado de esa rareza
+const faltaSh=i=>needSh(i)-(S.sh[i]||0),enArmado=L=>L.filter(z=>!hOwn(z)&&(S.sh[z]||0)>0).sort((a,b)=>faltaSh(a)-faltaSh(b)),elige=L=>{const f=enArmado(L);return f.length&&Math.random()<.5?f[0]:L[rnd(L.length)]};
+function pull(i,n){const C=COF[i],cost=window._tutFree?0:cofPrice(i)*(n==10?9:1);if(S.coins<cost)return say('Faltan monedas');S.coins-=cost;const o=[],ew=cofW(C),pq=cofPq(C);for(let k=0;k<n;k++){if(C.wk){const nw0=weekNewHeroes(),nw=window._tutNew?tutPool(nw0):nw0,pool=nw.length?nw:nw0.length?nw0:ORO(),h=window._tutNew?pool[rnd(pool.length)]:elige(pool),r=H[h].q,sc=curSeason()>=2?12:10,nwH=window._tutNew?unlockHero(h):addSh(h,sc);o.push({h,r,cnt:sc,nwH});continue}let r=wpick(ew);if(C.lim)S.pity[i]=((S.pity[i]||0)+1)%C.p;else if(C.p){S.pity[i]=(S.pity[i]||0)+1;if(S.pity[i]>=C.p)r=Math.max(r,pq);if(r>=pq)S.pity[i]=0}if(C.lim){const F=featL(),pk=S.pity[i]||0;r=3;const L3=LQO(3),Lz=L3.filter(z=>z!=F);let h=Lz.length?Lz[rnd(Lz.length)]:F;if(pk==0||Math.random()<.5)h=F;S.pity[i]=h==F?0:pk;const sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r,cnt:sc,nwH})}else if(C.k=='h'){const pool=LQO(r).length?LQO(r):ORO(),h=elige(pool),sc=C.sh||6,nwH=addSh(h,sc);o.push({h,r:H[h].q,cnt:sc,nwH})}else o.push({g:newG(rnd(6),rnd(6),r),r})}msTrack('cof',n);save();op={i,n,o,t:0,top:Math.max(...o.map(v=>v.r))}}
 const QH=['#c8b4f0','#ff9aa4','#ffcc70','#8ae8f0','#ffe08a','#c4f08a','#ff9ae4','#8ab8ff','#ff8a94','#fff0d0'],rc=(C,r)=>C.k=='h'?[QH[r],'#fff0c0','#fff8ea']:RK[r];
 const CCOL=[['#b8703a','#e8a05a'],['#c82a48','#ff7a8a'],['#ffb52e','#fff0a0'],['#3a8ad8','#a0d8ff'],['#7a3ac8','#ff9ad0'],['#2ab8d8','#a0f4ff'],['#2a1c44','#ff4cb0'],['#1c4a9c','#5ab8ff'],['#c8283c','#ffd23f'],['#3a3246','#fff0d0'],['#6e32d8','#ffd23f']];
 function chestD(cx,y,z,k,lift=0){const[a,b]=CCOL[k],X=cx-13*z,Y=y-22*z,q=(p,r,w,h,c)=>R(X+p*z,Y+r*z,w*z,h*z,c);
@@ -470,7 +473,7 @@ function raysD(cx,cy,c,sp=.25){x.fillStyle=c;for(let i=0;i<12;i++){const a=i*Mat
 function cof(){const oc=openCofs();if(!oc.includes(cofi))cofi=oc[0];const C=COF[cofi],K=V-318,ew=cofW(C),pq=cofPq(C),nw=weekNewHeroes();bg([1,4,2,0,2,1,2,4,1,0,2][cofi]);night(.55);raysD(90,V-166,(C.wk?'#ffd23f':rc(C,C.k=='h'?C.q:C.q==3?1:5)[0])+'50');head('Cofres');
 if(C.wk){T(90,36,'Cofre Semanal · T'+curSeason()+' S'+curSubWeek(),'#ffd23f','m',2);T(90,48,nw.length+' estrenos · Cambia en '+nextWeekTxt(),'#fff')}
 else if(C.lim){plate(3,90,38);T(90,53,'Cambia en '+featT(),'#fff')}
-else if(C.q>5){plate(C.q,90,38);T(90,54,LQO(C.q).length+' disponibles · +15 fichas','#fff')}
+else if(C.q>5){plate(C.q,90,38);T(90,54,LQO(C.q).length+' disponibles · +15 frag.','#fff')}
 else{T(90,37,C.n,'#ffd23f','m',2);T(90,49,C.d,'#fff')}
 const y=V-128,zc=K>36?3:2,ty=y-22*zc-(K>36?12:8);
 if(C.wk){const pool=nw.length?nw:ORO(),F=pool[(tick/3|0)%pool.length];T(90,62,H[F].dn+' · NUEVO','#ffe45a','m',2);big(F,90,ty-8,2,'idle',170,ty-78)}
@@ -691,11 +694,11 @@ function invCurList(){
   czInit();ownInit();
   const L=[
     {k:'coins',n:'Oro',sn:'Oro',ic:'coin',v:S.coins||0,c:YEL,uso:'Sube nivel de héroes, abre Cofres, mejora Piezas y compra en Tienda.',donde:'Campaña, Torre Infinita, Recursos Oro, Cruzada y Guía.'},
-    {k:'souls',n:'Almas',sn:'Almas',ic:'i_soul',v:S.souls||0,c:CY,uso:'Comodín universal: junto con Fichas sube las Estrellas de tus héroes para +10% poder.',donde:'Jefes etapa 10, Torre cada 10 pisos, Recursos Almas y Portal Mágico.'},
+    {k:'souls',n:'Almas',sn:'Almas',ic:'i_soul',v:S.souls||0,c:CY,uso:'Comodín universal: junto con Fragmentos sube las Estrellas de tus héroes para +10% poder.',donde:'Jefes etapa 10, Torre cada 10 pisos, Recursos Almas y Portal Mágico.'},
     {k:'rel',n:'Relicarios',sn:'Relicario',ic:'i_rel',v:S.rel||0,c:GRN,uso:'Rompen el tope de nivel de tus héroes cada 10 niveles: 10, 20, 30, 40 y 50.',donde:'Jefes etapa 10, Torre cada 10 pisos, Recursos Relicarios y Dioses.'},
     {k:'dust',n:'Polvo Mágico',sn:'Polvo',ic:'i_dust',v:S.dust||0,c:PUR,uso:'Potencia el daño y curación del Básico, Ulti y Skill hasta Nv 15.',donde:'Mini-jefes etapa 5, Torre cada 5 pisos, Recursos Polvo y Dioses.'}
   ];
-  if(isCruzOpen())L.push({k:'czc',n:'Medallas Cruzada',sn:'Medallas',ic:'i_cz',v:S.czc||0,c:GRN,uso:'Compra fichas de héroes específicos en la Tienda de Cruzada.',donde:'Completando etapas y cofres en el modo Cruzada.'});
+  if(isCruzOpen())L.push({k:'czc',n:'Medallas Cruzada',sn:'Medallas',ic:'i_cz',v:S.czc||0,c:GRN,uso:'Compra fragmentos de héroes específicos en la Tienda de Cruzada.',donde:'Completando etapas y cofres en el modo Cruzada.'});
   if(isDiosOpen())L.push({k:'mtk',n:'Tickets Mágicos',sn:'Tickets',ic:'i_mtk',v:S.mtk||0,c:PUR,uso:'Invoca héroes élite sin SSR y gana Almas extra en el Portal Mágico.',donde:'Derrotando a Zeus, Apolo y Afrodita en Batalla contra Dioses.'});
   if(isTryhardOpen()){tcInit();L.push({k:'gb',n:'Gemas Binarias',sn:'Gemas',ic:'i_gb',v:S.gb||0,c:CY,uso:'Trofeo especial de maestría obtenido al resolver acertijos Tryhard.',donde:'Venciendo a los jefes con acertijo de Tryhard Camp.'})}
   return L;
@@ -704,7 +707,7 @@ function bolsa(){
   czInit();ownInit();
   bg(0);night(.5);head('Bolsa','lobby');
   // 2 Pestañas: Monedas / Fichas de Héroes
-  [['Monedas',0,YEL],['Fichas',1,PUR]].forEach(([lb,idx,pl])=>{
+  [['Monedas',0,YEL],['Fragmentos',1,PUR]].forEach(([lb,idx,pl])=>{
     const a=4+idx*88,on=invTab==idx;
     btn(a,26,84,16,on?pl:NAV,()=>{invTab=idx;snd('pip')});
     T(a+42,34,lb,on?'#fff':'#5a3630');
@@ -743,10 +746,10 @@ function bolsa(){
   // Tab 1: Fichas de Héroes
   const shL=ORO().filter(i=>(S.sh[i]||0)>0).sort((a,b)=>(S.sh[b]||0)-(S.sh[a]||0));
   box(4,46,172,V-76,NAV);
-  T(90,54,'Fichas de héroes · '+shL.length+' con fichas','#c0501c');
+  T(90,54,'Fragmentos · '+shL.length+(shL.length==1?' héroe':' héroes'),'#c0501c');
   if(!shL.length){
     let ty=110;
-    parte('Aún no tienes fichas guardadas. Abre Cofres, el Cofre Semanal o compra en Tienda y Cruzada para juntar fichas.',150).forEach(ln=>{T(90,ty,ln,'#5a3630');ty+=10});
+    parte('Aún no tienes fragmentos guardados. Abre Cofres, el Cofre Semanal o compra en Tienda y Cruzada para juntarlos.',150).forEach(ln=>{T(90,ty,ln,'#5a3630');ty+=10});
     btn(34,165,112,24,uOn('cof')?YEL:GRY,()=>{if(!uOn('cof'))return say(U_MSG.cof);cofi=openCofs()[0];go('cof')});
     T(90,177,'Ir a Cofres','#fff');
     return;
@@ -967,7 +970,7 @@ function tutOverlay(){
       if(S.sh[0]<5){S.sh[0]+=5;save()}
       boxR=[11+158-77,tutEndY,73,18];
       title='¡Primera victoria!';
-      msg='Las batallas dan Oro y Pase, NO fichas. Acabas de abrir Héroes. ¡Toca Héroes!';
+      msg='Las batallas dan Oro y Pase, NO fragmentos. Acabas de abrir Héroes. ¡Toca Héroes!';
       act=()=>{sel=0;S.tut=6;save();go('heroes')};
     }else return;
   }else if(t==6){
@@ -975,15 +978,15 @@ function tutOverlay(){
     if(sel!=0)sel=0;
     boxR=[132,2,46,15];
     title='Subir Nivel con Oro';
-    msg='Aquí arriba ves tu Oro. Para SUBIR DE NIVEL solo necesitas ORO, ya NO te pide fichas.';
+    msg='Aquí arriba ves tu Oro. Para SUBIR DE NIVEL solo necesitas ORO.';
     ics=['coin'];
     btnTxt='Siguiente';
     act=()=>{S.tut=7;save();snd('pip')};
   }else if(t==7){
     if(scr!='heroes'){sel=0;go('heroes');return}
     boxR=[54,27,72,16];
-    title='Fichas, Almas y Relicarios';
-    msg='FICHAS y ALMAS suben estas ESTRELLAS para +10% poder. RELICARIOS rompen el tope cada 10 Nv.';
+    title='Fragmentos y Almas';
+    msg='FRAGMENTOS y ALMAS suben estas ESTRELLAS para +10% poder. RELICARIOS rompen el tope cada 10 Nv.';
     ics=['i_soul','i_rel'];
     btnTxt='Siguiente';
     act=()=>{S.tut=8;save();snd('pip')};
@@ -1011,14 +1014,14 @@ function tutOverlay(){
     if(scr!='lobby'){go('lobby');return}
     boxR=[4,(V<350?127:137)-14,32,36];
     title='Tu Bolsa de Monedas';
-    msg='Toca Bolsa para ver TODAS tus monedas, fichas guardadas y dónde ganar cada una.';
+    msg='Toca Bolsa para ver TODAS tus monedas, fragmentos y dónde ganar cada una.';
     ics=['bag'];
     act=()=>{invTab=0;invSel=0;S.tut=12;save();go('bolsa')};
   }else if(t==12){
     if(scr!='bolsa'){invTab=0;go('bolsa');return}
     boxR=[2,2,26,20];
     title='Inventario Completo';
-    msg='Aquí ves Oro, Almas, Relicarios, Polvo y Fichas. Toca atrás para abrir tu primer Cofre.';
+    msg='Aquí ves Oro, Almas, Relicarios, Polvo y Fragmentos. Toca atrás para abrir tu primer Cofre.';
     act=()=>{S.tut=13;save();go('lobby')};
   }else if(t==13){
     if(scr!='lobby'){go('lobby');return}
@@ -1214,7 +1217,7 @@ function msGive(rw){
   if(rw.du){S.dust=(S.dust||0)+rw.du;parts.push('+'+rw.du+' Polvo')}
   if(rw.so){S.souls=(S.souls||0)+rw.so;parts.push('+'+rw.so+' Almas')}
   if(rw.re){S.rel=(S.rel||0)+rw.re;parts.push('+'+rw.re+' Rel.')}
-  if(rw.h!=null){if(unlockHero(rw.h))parts.push('¡'+H[rw.h].dn+' es tuyo!');else{S.sh[rw.h]+=40;parts.push('+40 fichas de '+H[rw.h].dn)}}
+  if(rw.h!=null){if(unlockHero(rw.h))parts.push('¡'+H[rw.h].dn+' es tuyo!');else{addSh(rw.h,40);parts.push('+40 frag. '+H[rw.h].dn)}}
   if(rw.g!=null){newG(rnd(6),rnd(6),rw.g);parts.push('Pieza '+RN[rw.g].slice(0,5))}
   if(rw.sh){
     const L=ORO(),hi=L.length?L[(day()*7+rw.sh*3)%L.length]:0;
@@ -1303,14 +1306,14 @@ const MS_TABS=[
       [6,'n17','Mejora 5 Piezas',5,M=>M.tot.upg||0,{c:400,du:25},'gal'],
       [6,'n18','Compra 4 veces en Tienda',4,M=>M.tot.shop||0,{c:400,so:4},'shop'],
       [7,'n19','Sube 1 héroe a Nv 10',10,msMaxLv,{c:500,re:2},'gal'],
-      [7,'n20','Gana 45 batallas',45,()=>S.wn||0,{c:600,du:30},'camp'],
+      [7,'n20','Gana 30 batallas',30,()=>S.wn||0,{c:600,du:30},'camp'],
       [7,'n21','Vence al Jefe 2-10',1,()=>S.stars[20]?1:0,{c:800,so:6},'camp']
     ].map(([d,id,t,req,val,rw,go])=>({d,id,t,req,val,rw,go,pts:1})),
     mil:[ // un planeta cada 3 misiones cobradas
       {p:3,rw:{c:400,du:20},tx:'+400 Oro · +20 Polvo'},
       {p:6,rw:{g:1,so:4},tx:'Pieza Épica · +4 Almas'},
       {p:9,rw:{c:800,re:2},tx:'+800 Oro · +2 Rel.'},
-      {p:12,rw:{sh:10,du:30},tx:'+10 Fichas · +30 Polvo'},
+      {p:12,rw:{sh:10,du:30},tx:'+10 Frag. · +30 Polvo'},
       {p:15,rw:{g:2,du:40},tx:'Pieza Leg. · +40 Polvo'},
       {p:18,rw:{c:1500,so:10},tx:'+1500 Oro · +10 Almas'},
       {p:21,rw:{h:NVH},tx:'¡Héroe Óscar!'}
@@ -1395,7 +1398,7 @@ function misBtn(){
 // Diseño "La fiesta": piñata (diarias), pastel (semanal), copa (logros) y viaje a 7 planetas (novato)
 const mis=(()=>{
 const MIC={d1:'y_cafe',d2:'sw',d3:'s_atk',d4:'cbox',d5:'v_tuerca',d6:'cow',w1:'y_cafe',w2:'sw',w3:'s_atk',w4:'cbox',w5:'cow',w6:'bag',a1:'sw',a2:'cow',a3:'v_foto',a4:'s_atk',a5:'y_estre',a6:'y_sheri',a7:'cbox',a8:'v_tuerca',a9:'y_frasco',a10:'fstar',n1:'sw',n2:'s_atk',n3:'cbox',n4:'cow',n5:'sock',n6:'v_tuerca',n7:'y_frasco',n8:'bag',n9:'v_foto',n10:'y_sheri',n11:'sw',n12:'s_atk',n13:'fist',n14:'cbox',n15:'v_foto',n16:'y_sheri',n17:'v_tuerca',n18:'bag',n19:'s_atk',n20:'fist',n21:'cow'};
-const MSH={d1:'Entra hoy',d2:'Gana 3 batallas',d3:'Sube 1 nivel',d4:'Abre 1 cofre',d5:'Mejora 1 pieza',d6:'Vence 1 jefe',w1:'Entra 3 días',w2:'Gana 15 batallas',w3:'Sube 5 niveles',w4:'Abre 5 cofres',w5:'Vence 5 jefes',w6:'Compra 2 veces',a1:'10 batallas',a2:'50 batallas',a3:'6 héroes',a4:'12 héroes',a5:'Nivel 10',a6:'Nivel 20',a7:'30 estrellas',a8:'Capítulo 2',a9:'10 cofres',a10:'Sube 3 estr.',n1:'Primera batalla',n2:'Héroe a nivel 3',n3:'Primer cofre',n4:'Mini jefe 1-5',n5:'Equipa 3 piezas',n6:'Mejora 1 pieza',n7:'Sube 1 skill',n8:'Compra 1 vez',n9:'30 fragmentos',n10:'Jefe 1-10',n11:'Gana 15 batallas',n12:'Héroe a nivel 6',n13:'Gana 25 batallas',n14:'Abre 6 cofres',n15:'60 fragmentos',n16:'Etapa 2-5',n17:'Mejora 5 piezas',n18:'Compra 4 veces',n19:'Héroe a nivel 10',n20:'Gana 45 batallas',n21:'Jefe 2-10'};
+const MSH={d1:'Entra hoy',d2:'Gana 3 batallas',d3:'Sube 1 nivel',d4:'Abre 1 cofre',d5:'Mejora 1 pieza',d6:'Vence 1 jefe',w1:'Entra 3 días',w2:'Gana 15 batallas',w3:'Sube 5 niveles',w4:'Abre 5 cofres',w5:'Vence 5 jefes',w6:'Compra 2 veces',a1:'10 batallas',a2:'50 batallas',a3:'6 héroes',a4:'12 héroes',a5:'Nivel 10',a6:'Nivel 20',a7:'30 estrellas',a8:'Capítulo 2',a9:'10 cofres',a10:'Sube 3 estr.',n1:'Primera batalla',n2:'Héroe a nivel 3',n3:'Primer cofre',n4:'Mini jefe 1-5',n5:'Equipa 3 piezas',n6:'Mejora 1 pieza',n7:'Sube 1 skill',n8:'Compra 1 vez',n9:'30 fragmentos',n10:'Jefe 1-10',n11:'Gana 15 batallas',n12:'Héroe a nivel 6',n13:'Gana 25 batallas',n14:'Abre 6 cofres',n15:'60 fragmentos',n16:'Etapa 2-5',n17:'Mejora 5 piezas',n18:'Compra 4 veces',n19:'Héroe a nivel 10',n20:'Gana 30 batallas',n21:'Jefe 2-10'};
 const mst=(M,T0,q)=>{const st=M[T0.k];if(T0.inf){const lv=(st.lv&&st.lv[q.id])||0,req=q.reqF(lv),cur=Math.min(req,q.val(M));return{cur,req,rw:q.rwF(lv),lv,tit:q.tit(req),done:false,rdy:cur>=req}}const cur=Math.min(q.req,q.val(M));return{cur,req:q.req,rw:q.rw,lv:0,tit:MSH[q.id],done:!!st.cl[q.id],rdy:!st.cl[q.id]&&msOpen(q)&&cur>=q.req}};
 const pin=(k,a,b)=>{const m=IC[k],z=k=='s_atk'?2:1;x.drawImage(m,Math.round(a-m.width*z/2),Math.round(b-m.height*z/2),m.width*z,m.height*z)}; // icono centrado
 const wid=t=>{let w=0;for(let q of(''+t).toUpperCase()){if(q==' '){w+=3;continue}if(AC[q])q=AC[q];w+=(GL[q]||GL['·']).length/5+1}return w-1};
@@ -3068,7 +3071,7 @@ lvBtn(i,V-38,l,cc,cs,can(i));zone(4,V-38,172,32,()=>up(i));
 const a=23,b=fgl<4?27:alto?70:27;
 if(fgl>0&&fgl<4){const k=fgl-1,p=PD[k],inf=info(i),sl=k||q!=9?skLv(i,k):1,D=parte(inf[k],122).slice(0,3),h=(k||q!=9?42:26)+D.length*9,px=34+k*56;globo(a,b,134,h,p[2],p[3]+(sl>1?' +'+(sl-1):''));for(let j=0;j<4;j++){const v=Math.max(a+6,Math.min(a+128,px));R(v-3+j,b+h+j-1,7-2*j,1,INK);if(j<3)R(v-2+j,b+h+j-1,5-2*j,1,CRE[0])}D.forEach((t,n)=>T(90,b+23+n*9,t,'#c8c0f0'));if(k||q!=9)btn(63,b+h-20,54,15,p[2],()=>{fxp=k+1}),T(90,b+h-14,'Ver','#fff')}
 else if(fgl==9){globo(a,b,134,78,GRN,'Nivel '+l+' de '+hCap(i));const hp=STAT[r][0]*QQ*rkMul(i)*G.hp*QV(i),at=STAT[r][1]*QQ*rkMul(i)*G.at,ra=+(STAT[r][2]*G.ra).toFixed(2);[['Vida',hp,'#4ade60',hp/621],['Ataque',at,'#ffc090',at/49],['Rapidez',ra,'#4fe0e8',1.4/ra]].forEach(([t,v,c,w],k)=>{const e=b+23+k*12;T(a+6,e,t,'#b8b0e8','l');R(a+38,e-2,40,5,INK);R(a+39,e-1,38,3,'#ecd8c4');R(a+39,e-1,Math.round(38*Math.min(1,w)),3,c);T(a+106,e,k<2?Math.round(v*m):v+' S','#fff','r');if(k<2&&l<MAXLV)T(a+130,e,'+'+(Math.round(v*mul(l+1))-Math.round(v*m)),'#7aff7a','r')});R(a+4,b+56,126,1,'#ecd0a8');[['i_dust',S.dust||0,'Polvo: mejora Básico, Ulti y Skill'],['i_rel',S.rel||0,'Relicarios: rompen tope cada 10 Nv'],['i_soul',S.souls||0,'Almas: comodín para Estrellas']].forEach(([e,v,t],k)=>{ico(e,a+7+k*42,b+61);T(a+21+k*42,b+67,kn(v),'#fff','l');zone(a+4+k*42,b+57,41,19,()=>say(t))})}
-else if(fgl==7){const k=rkOf(i),mxR=k>=5,need=rkCost(k),sh=S.sh[i]||0,so=S.souls||0,okR=canRk(i);globo(a,b,134,76,YEL,'Estrellas '+k+'/5');T(90,b+24,'Bono actual: +'+(k*10)+'%','#ffd23f');if(mxR)T(90,b+42,'¡Poder al máximo!','#7aff7a');else{T(90,b+34,'Siguiente: +'+((k+1)*10)+'% · Pide '+need,'#fff');face({i},10,9,a+14,b+40);T(a+27,b+45,'Fichas '+sh,okR?'#7aff7a':'#ff9a9a','l');ico('i_soul',a+72,b+40);T(a+86,b+45,'Almas '+kn(so),okR?'#7aff7a':'#ff9a9a','l');btn(50,b+53,80,18,okR?GRN:GRY,()=>upRk(i));T(90,b+62,'Subir Est.','#fff')}}
+else if(fgl==7){const k=rkOf(i),mxR=k>=5,need=rkCost(k),sh=S.sh[i]||0,so=S.souls||0,okR=canRk(i);globo(a,b,134,76,YEL,'Estrellas '+k+'/5');T(90,b+24,'Bono actual: +'+(k*10)+'%','#ffd23f');if(mxR)T(90,b+42,'¡Poder al máximo!','#7aff7a');else{T(90,b+34,'Siguiente: +'+((k+1)*10)+'% · Pide '+need,'#fff');face({i},10,9,a+14,b+40);T(a+27,b+45,'Frag. '+sh,okR?'#7aff7a':'#ff9a9a','l');ico('i_soul',a+72,b+40);T(a+86,b+45,'Almas '+kn(so),okR?'#7aff7a':'#ff9a9a','l');btn(50,b+53,80,18,okR?GRN:GRY,()=>upRk(i));T(90,b+62,'Subir Est.','#fff')}}
 else if(fgl==8){const z=raza(i),D=parte(RZF[i]||RZN[z],65);globo(a,b,134,74,PUR,RZN[z]);for(let j=0;j<4;j++){R(87+j,b+73+j,7-2*j,1,INK);if(j<3)R(88+j,b+73+j,5-2*j,1,CRE[0])}rzPin(z,a+31,b+44,2);D.forEach((t,n)=>T(a+96,b+45-(D.length-1)*4.5+n*9|0,t,'#fff'))}}
 // ==== GALERIA: las 10 rarezas en renglones, sin deslizar; al tocar una se ven todos sus heroes en una pantalla (gaR = rareza abierta, -1 = lista) ====
 let gaR=-1;
@@ -3153,7 +3156,7 @@ L.forEach((i,j)=>{
 head('Álbum','gal');zone(0,0,34,26,()=>{albR=-1})}
 // ---- TIENDA 1
 const day=()=>{const d=new Date;return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
-function items(){const d=day(),L3=LQO(0).concat(LQO(1),LQO(2)),a=L3[(d*5)%L3.length],b=L3[(d*5+13)%L3.length],pa=[180,280,420][H[a].q]||220,pb=[180,280,420][H[b].q]||220;return[['20 Polvo',220,()=>{czInit();S.dust=(S.dust||0)+20;say('+20 Polvo')},'i_dust'],['2 Almas',260,()=>{czInit();S.souls=(S.souls||0)+2;say('+2 Almas')},'i_soul'],['Cofres',0,()=>{cofi=openCofs()[0];go('cof')},'chest'],['5 frag.',pa,()=>{const nw=addSh(a,5);say(nw?'¡Armado: '+H[a].sn+'!':'+5 frag. '+H[a].sn)},a],['5 frag.',pb,()=>{const nw=addSh(b,5);say(nw?'¡Armado: '+H[b].sn+'!':'+5 frag. '+H[b].sn)},b],['Cajas',0,()=>{cofi=3;go('cof')},'rare']]}
+function items(){const d=day(),L3=LQO(0).concat(LQO(1),LQO(2)),ea=enArmado(L3)[0],a=ea??L3[(d*5)%L3.length],b=[13,14].map(k=>L3[(d*5+k)%L3.length]).find(z=>z!=a),pa=[180,280,420][H[a].q]||220,pb=[180,280,420][H[b].q]||220;return[['20 Polvo',220,()=>{czInit();S.dust=(S.dust||0)+20;say('+20 Polvo')},'i_dust'],['2 Almas',260,()=>{czInit();S.souls=(S.souls||0)+2;say('+2 Almas')},'i_soul'],['Cofres',0,()=>{cofi=openCofs()[0];go('cof')},'chest'],['5 frag.',pa,()=>{const nw=addSh(a,5);say(nw?'¡Armado: '+H[a].sn+'!':'+5 frag. '+H[a].sn)},a],['5 frag.',pb,()=>{const nw=addSh(b,5);say(nw?'¡Armado: '+H[b].sn+'!':'+5 frag. '+H[b].sn)},b],['Cajas',0,()=>{cofi=3;go('cof')},'rare']]}
 function shop(){bg(0);const big_=V>=360,ck=big_?86:80,y0=V-(big_?26:2)-2*ck,ct=y0-16;head('Tienda');R(8,60,4,V,INK);R(168,60,4,V,INK);R(12,44,156,V,'#fbe2bc');for(let y=70;y<V;y+=12)R(12,y,156,1,'#f0cc9c');
 const ah=big_?36:26;for(let i=0;i<9;i++){const c=i%2?'#fff':'#e8404a',a=i*20;oval(a+10,30+ah,10,6,INK);oval(a+10,28+ah,9,6,c);R(a,28,20,ah,c);R(a,28,20,3,i%2?'#fff':'#ff9a8a')}R(0,26,180,2,INK);
 x.save();x.beginPath();x.rect(12,28+ah,156,ct-28-ah);x.clip();{const q=bb(6);x.drawImage(H[6].img,fr(6)*42,0,42,44,22-q.l,ct-52-q.t*2,84,88)}x.restore();
@@ -6382,7 +6385,7 @@ const REC=[
   {n:'Templo Relicario',sn:'Relicarios',ic:'i_rel',key:'rel',bg:4,boss:19,m1:74,m2:16,base:2,
    use:'Rompe el tope de nivel del héroe'},
   {n:'Cripta de Almas',sn:'Almas',ic:'i_soul',key:'souls',bg:15,boss:68,m1:8,m2:65,base:5,
-   use:'Úsalas en vez de fichas de héroe'}
+   use:'Úsalas en vez de fragmentos'}
 ];
 const rReward=(ri,t)=>{const b=REC[ri].base;
   if(ri==2)return Math.round(b+1.1*(t-1)+.22*(t-1)*(t-1));
@@ -6676,7 +6679,7 @@ function gods(){
     show3.forEach((hi,k)=>medal(hi,Math.round(90+(k-(show3.length-1)/2)*48),py+48,14,true));
     x.restore();
     T(90,py+88,'Héroes de T1 a T'+curSeason()+' · Sin SSR','#6ee878');
-    T(90,py+98,'15 a 18 fichas por ticket +3 Almas','#fff');
+    T(90,py+98,'10 a 12 frag. por ticket +3 Almas','#fff');
     ico('i_mtk',52,py+107);T(68,py+111,'Tienes: '+S.mtk+' tickets','#ffe45a','l');
     btn(14,py+124,72,32,S.mtk>=1?GRN:GRY,()=>magicPull(1));
     T(50,py+134,'Invocar x1','#fff');ico('i_mtk',23,py+143);T(39,py+147,'1 Ticket','#ffe45a','l');
