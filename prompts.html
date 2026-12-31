@@ -1179,10 +1179,11 @@ function nvFin(M){ // al acabar los 7 días entrega solo lo que quedó sin cobra
 function msInit(){
   czInit();ownInit();
   const d=day(),w=curWkId();
-  if(!S.ms)S.ms={d:{k:d,st:{login:1},cl:{},ml:{},p:0},w:{k:w,ld:d,st:{login:1},cl:{},ml:{},p:0},a:{cl:{},ml:{},p:0},n:{k:d,cl:{},ml:{},p:0},tot:{cof:0,upg:0,shop:0,sk:0}};
+  if(!S.ms)S.ms={d:{k:d,st:{login:1},cl:{},ml:{},p:0},w:{k:w,ld:d,st:{login:1},cl:{},ml:{},p:0},a:{lv:{},p:0},n:{k:d,cl:{},ml:{},p:0},tot:{cof:0,upg:0,shop:0,sk:0,boss:0}};
   const M=S.ms;
-  if(!M.tot)M.tot={cof:0,upg:0,shop:0,sk:0};
-  if(!M.a)M.a={cl:{},ml:{},p:0};
+  if(!M.tot)M.tot={cof:0,upg:0,shop:0,sk:0,boss:0};
+  if(!M.a)M.a={lv:{},p:0};
+  if(!M.a.lv){M.a.lv={};if(M.a.cl){let cnt=0;for(const k in M.a.cl)if(M.a.cl[k]){M.a.lv[k]=1;cnt++}M.a.p=cnt}}
   if(!M.n||!M.n.k)M.n={k:d,cl:{},ml:{},p:0};
   if(!M.n.end&&d-M.n.k>=NVD)nvFin(M);
   if(!M.d||M.d.k!=d)M.d={k:d,st:{login:1},cl:{},ml:{},p:0};
@@ -1194,7 +1195,7 @@ function msInit(){
 function msTrack(ev,cnt=1){
   const M=msInit();
   if(ev=='win'){M.d.st.win=(M.d.st.win||0)+cnt;M.w.st.win=(M.w.st.win||0)+cnt;}
-  else if(ev=='boss'){M.d.st.boss=(M.d.st.boss||0)+cnt;M.w.st.boss=(M.w.st.boss||0)+cnt;}
+  else if(ev=='boss'){M.d.st.boss=(M.d.st.boss||0)+cnt;M.w.st.boss=(M.w.st.boss||0)+cnt;M.tot.boss=(M.tot.boss||0)+cnt;}
   else if(ev=='lv'){M.d.st.lv=(M.d.st.lv||0)+cnt;M.w.st.lv=(M.w.st.lv||0)+cnt;}
   else if(ev=='cof'){M.d.st.cof=(M.d.st.cof||0)+cnt;M.w.st.cof=(M.w.st.cof||0)+cnt;M.tot.cof=(M.tot.cof||0)+cnt;}
   else if(ev=='upg'){M.d.st.upg=(M.d.st.upg||0)+cnt;M.w.st.upg=(M.w.st.upg||0)+cnt;M.tot.upg=(M.tot.upg||0)+cnt;}
@@ -1223,6 +1224,8 @@ const msStarsSum=()=>S.stars.reduce((a,b)=>a+(b||0),0);
 const msEqCnt=()=>{let c=0;if(S.eq)for(const k in S.eq)for(const id of S.eq[k]||[])if(id)c++;return c};
 const msSkUps=()=>{let c=0;if(S.skl)for(const k in S.skl)for(const v of S.skl[k]||[])if(v>1)c+=v-1;return Math.max(c,(S.ms&&S.ms.tot&&S.ms.tot.sk)||0)};
 const msRkSum=()=>{let c=0;if(S.rk)for(const k in S.rk)c+=(S.rk[k]||0);return c};
+const msChDone=()=>{let c=0;for(let k=10;k<=360;k+=10)if(S.stars[k])c++;return c};
+const msBossTot=M=>{let c=0;for(let k=5;k<=360;k+=5)if(S.stars[k])c++;return Math.max(c,(M.tot&&M.tot.boss)||0)};
 
 const MS_TABS=[
   {k:'d',lb:'Diarias',col:GRN,title:'Misiones Diarias',
@@ -1259,26 +1262,20 @@ const MS_TABS=[
       {p:100,rw:{c:1500,so:8,sh:10},tx:'+1500 Oro · +8 Almas · +10 Fic.'}
     ]
   },
-  {k:'a',lb:'Logros',col:PUR,title:'Logros de Cuenta',
+  {k:'a',lb:'Logros',col:PUR,title:'Logros Infinitos',inf:1,
     tasks:[
-      {id:'a1',t:'Gana 10 batallas',req:10,pts:10,val:()=>S.wn||0,rw:{c:250,du:15},rwT:'250 Oro · +15 Polvo',go:'camp'},
-      {id:'a2',t:'Gana 50 batallas',req:50,pts:10,val:()=>S.wn||0,rw:{c:600,so:4},rwT:'600 Oro · +4 Almas',go:'camp'},
-      {id:'a3',t:'Reúne 6 héroes',req:6,pts:10,val:msOwnedCnt,rw:{c:300,du:20},rwT:'300 Oro · +20 Polvo',go:'cof'},
-      {id:'a4',t:'Reúne 12 héroes',req:12,pts:10,val:msOwnedCnt,rw:{c:700,so:5},rwT:'700 Oro · +5 Almas',go:'cof'},
-      {id:'a5',t:'Sube un héroe a Nv 10',req:10,pts:10,val:msMaxLv,rw:{c:400,re:2},rwT:'400 Oro · +2 Relicarios',go:'gal'},
-      {id:'a6',t:'Sube un héroe a Nv 20',req:20,pts:10,val:msMaxLv,rw:{c:900,re:3},rwT:'900 Oro · +3 Relicarios',go:'gal'},
-      {id:'a7',t:'Consigue 30 Estrellas',req:30,pts:10,val:msStarsSum,rw:{c:500,du:25},rwT:'500 Oro · +25 Polvo',go:'camp'},
-      {id:'a8',t:'Completa el Capítulo 2',req:1,pts:10,val:()=>S.stars[20]?1:0,rw:{c:700,so:5},rwT:'700 Oro · +5 Almas',go:'camp'},
-      {id:'a9',t:'Abre 10 Cofres',req:10,pts:10,val:M=>M.tot.cof||0,rw:{c:450,du:30},rwT:'450 Oro · +30 Polvo',go:'cof'},
-      {id:'a10',t:'Sube 3 Estrellas de héroe',req:3,pts:10,val:msRkSum,rw:{c:600,so:6},rwT:'600 Oro · +6 Almas',go:'gal'}
+      {id:'a1',val:()=>S.wn||0,reqF:l=>[5,15,30,50,80][l]||80+(l-4)*40,rwF:l=>({c:200+l*120,du:10+l*5}),tit:r=>'Gana '+r+' batallas',go:'camp'},
+      {id:'a2',val:msBossTot,reqF:l=>[2,5,10,20,35][l]||35+(l-4)*20,rwF:l=>({c:250+l*150,so:2+l}),tit:r=>'Vence '+r+' jefes',go:'camp'},
+      {id:'a3',val:msOwnedCnt,reqF:l=>4+l*3,rwF:l=>({c:260+l*140,so:2+l}),tit:r=>'Reúne '+r+' héroes',go:'cof'},
+      {id:'a4',val:msMaxLv,reqF:l=>5+l*5,rwF:l=>({c:300+l*160,re:1+(l>>1)}),tit:r=>'Héroe a Nv '+r,go:'gal'},
+      {id:'a5',val:msStarsSum,reqF:l=>[10,25,45,70,100][l]||100+(l-4)*35,rwF:l=>({c:260+l*130,du:12+l*6}),tit:r=>r+' estrellas',go:'camp'},
+      {id:'a6',val:msChDone,reqF:l=>l+1,rwF:l=>({c:400+l*220,so:3+l}),tit:r=>'Completa Cap '+r,go:'camp'},
+      {id:'a7',val:M=>M.tot.cof||0,reqF:l=>[3,10,20,35,55][l]||55+(l-4)*25,rwF:l=>({c:240+l*120,du:12+l*6}),tit:r=>'Abre '+r+' cofres',go:'cof'},
+      {id:'a8',val:M=>M.tot.upg||0,reqF:l=>[3,10,20,35,55][l]||55+(l-4)*25,rwF:l=>({c:220+l*110,du:12+l*5}),tit:r=>'Mejora '+r+' piezas',go:'gal'},
+      {id:'a9',val:msSkUps,reqF:l=>[2,6,12,20,30][l]||30+(l-4)*15,rwF:l=>({c:240+l*130,so:2+l}),tit:r=>'Sube '+r+' skills',go:'gal'},
+      {id:'a10',val:msRkSum,reqF:l=>[1,3,6,10,15][l]||15+(l-4)*6,rwF:l=>({c:320+l*180,re:1+(l>>1)}),tit:r=>'Asciende '+r+' estr.',go:'gal'}
     ],
-    mil:[
-      {p:20,rw:{c:500,du:30},tx:'+500 Oro · +30 Polvo'},
-      {p:40,rw:{so:6,g:1},tx:'+6 Almas · Pieza Épica'},
-      {p:60,rw:{c:1000,re:3},tx:'+1000 Oro · +3 Rel.'},
-      {p:80,rw:{g:2,du:60},tx:'Pieza Leg. · +60 Polvo'},
-      {p:100,rw:{c:2500,so:12,sh:15},tx:'+2500 Oro · +12 Almas · +15 Fic.'}
-    ]
+    mil:[]
   },
   {k:'n',lb:'Novato',col:YEL,title:'Novato · 7 días',
     tasks:[
@@ -1320,6 +1317,7 @@ function msTabReady(idx){
   const M=msInit(),T0=MS_TABS[idx],st=M[T0.k],pct=Math.min(100,st.p||0);
   if(st.end)return 0;
   let c=0;
+  if(T0.inf){for(const q of T0.tasks){const lv=(st.lv&&st.lv[q.id])||0;if(q.val(M)>=q.reqF(lv))c++}return c}
   for(const q of T0.tasks)if(!st.cl[q.id]&&msOpen(q)&&q.val(M)>=q.req)c++;
   for(const m of T0.mil)if(!st.ml[m.p]&&pct>=m.p)c++;
   return c;
@@ -1327,7 +1325,16 @@ function msTabReady(idx){
 function msAnyReady(){for(let i=0;i<MS_TABS.length;i++)if(msTabReady(i))return 1;return 0}
 function msClaimTask(idx,q){
   const M=msInit(),T0=MS_TABS[idx],st=M[T0.k];
-  if(st.end||st.cl[q.id]||!msOpen(q)||q.val(M)<q.req)return;
+  if(st.end)return;
+  if(T0.inf){
+    st.lv=st.lv||{};const lv=st.lv[q.id]||0,req=q.reqF(lv);
+    if(q.val(M)<req)return;
+    const txt=msGive(q.rwF(lv));
+    st.lv[q.id]=lv+1;st.p=(st.p||0)+1;
+    snd('bling');save();say(txt);
+    return;
+  }
+  if(st.cl[q.id]||!msOpen(q)||q.val(M)<q.req)return;
   st.cl[q.id]=1;
   st.p=Math.min(100,(st.p||0)+q.pts);
   const txt=msGive(q.rw);
@@ -1344,6 +1351,16 @@ function msClaimAll(idx){
   const M=msInit(),T0=MS_TABS[idx],st=M[T0.k];
   let n=0;
   if(st.end)return;
+  if(T0.inf){
+    st.lv=st.lv||{};
+    for(const q of T0.tasks){
+      let guard=0,lv=st.lv[q.id]||0;
+      while(guard<50&&q.val(M)>=q.reqF(lv)){msGive(q.rwF(lv));lv++;st.lv[q.id]=lv;st.p=(st.p||0)+1;n++;guard++}
+    }
+    if(!n)return say('Nada pendiente aún');
+    snd('tada');save();say('¡'+n+' logros cobrados!');
+    return;
+  }
   for(const q of T0.tasks)if(!st.cl[q.id]&&msOpen(q)&&q.val(M)>=q.req){st.cl[q.id]=1;st.p=Math.min(100,(st.p||0)+q.pts);msGive(q.rw);n++}
   for(const m of T0.mil)if(!st.ml[m.p]&&(st.p||0)>=m.p){st.ml[m.p]=1;msGive(m.rw);n++}
   if(!n)return say('Nada pendiente aún');
@@ -1372,9 +1389,9 @@ function misBtn(){
 }
 // Diseño "La fiesta": piñata (diarias), pastel (semanal), copa (logros) y viaje a 7 planetas (novato)
 const mis=(()=>{
-const MIC={d1:'y_cafe',d2:'sw',d3:'s_atk',d4:'cbox',d5:'v_tuerca',d6:'cow',w1:'y_cafe',w2:'sw',w3:'s_atk',w4:'cbox',w5:'cow',w6:'bag',a1:'sw',a2:'fist',a3:'y_disco',a4:'v_foto',a5:'s_atk',a6:'s_atk',a7:'y_estre',a8:'y_sheri',a9:'cbox',a10:'fstar',n1:'sw',n2:'s_atk',n3:'cbox',n4:'cow',n5:'sock',n6:'v_tuerca',n7:'y_frasco',n8:'bag',n9:'v_foto',n10:'y_sheri',n11:'sw',n12:'s_atk',n13:'fist',n14:'cbox',n15:'v_foto',n16:'y_sheri',n17:'v_tuerca',n18:'bag',n19:'s_atk',n20:'fist',n21:'cow'};
+const MIC={d1:'y_cafe',d2:'sw',d3:'s_atk',d4:'cbox',d5:'v_tuerca',d6:'cow',w1:'y_cafe',w2:'sw',w3:'s_atk',w4:'cbox',w5:'cow',w6:'bag',a1:'sw',a2:'cow',a3:'v_foto',a4:'s_atk',a5:'y_estre',a6:'y_sheri',a7:'cbox',a8:'v_tuerca',a9:'y_frasco',a10:'fstar',n1:'sw',n2:'s_atk',n3:'cbox',n4:'cow',n5:'sock',n6:'v_tuerca',n7:'y_frasco',n8:'bag',n9:'v_foto',n10:'y_sheri',n11:'sw',n12:'s_atk',n13:'fist',n14:'cbox',n15:'v_foto',n16:'y_sheri',n17:'v_tuerca',n18:'bag',n19:'s_atk',n20:'fist',n21:'cow'};
 const MSH={d1:'Entra hoy',d2:'Gana 3 batallas',d3:'Sube 1 nivel',d4:'Abre 1 cofre',d5:'Mejora 1 pieza',d6:'Vence 1 jefe',w1:'Entra 3 días',w2:'Gana 15 batallas',w3:'Sube 5 niveles',w4:'Abre 5 cofres',w5:'Vence 5 jefes',w6:'Compra 2 veces',a1:'10 batallas',a2:'50 batallas',a3:'6 héroes',a4:'12 héroes',a5:'Nivel 10',a6:'Nivel 20',a7:'30 estrellas',a8:'Capítulo 2',a9:'10 cofres',a10:'Sube 3 estr.',n1:'Primera batalla',n2:'Héroe a nivel 3',n3:'Primer cofre',n4:'Mini jefe 1-5',n5:'Equipa 3 piezas',n6:'Mejora 1 pieza',n7:'Sube 1 skill',n8:'Compra 1 vez',n9:'Reúne 5 héroes',n10:'Jefe 1-10',n11:'Gana 15 batallas',n12:'Héroe a nivel 6',n13:'Gana 25 batallas',n14:'Abre 6 cofres',n15:'Reúne 7 héroes',n16:'Etapa 2-5',n17:'Mejora 5 piezas',n18:'Compra 4 veces',n19:'Héroe a nivel 10',n20:'Gana 45 batallas',n21:'Jefe 2-10'};
-const mst=(M,T0,q)=>{const st=M[T0.k],cur=Math.min(q.req,q.val(M));return{cur,done:!!st.cl[q.id],rdy:!st.cl[q.id]&&msOpen(q)&&cur>=q.req}};
+const mst=(M,T0,q)=>{const st=M[T0.k];if(T0.inf){const lv=(st.lv&&st.lv[q.id])||0,req=q.reqF(lv),cur=Math.min(req,q.val(M));return{cur,req,rw:q.rwF(lv),lv,tit:q.tit(req),done:false,rdy:cur>=req}}const cur=Math.min(q.req,q.val(M));return{cur,req:q.req,rw:q.rw,lv:0,tit:MSH[q.id],done:!!st.cl[q.id],rdy:!st.cl[q.id]&&msOpen(q)&&cur>=q.req}};
 const pin=(k,a,b)=>{const m=IC[k],z=k=='s_atk'?2:1;x.drawImage(m,Math.round(a-m.width*z/2),Math.round(b-m.height*z/2),m.width*z,m.height*z)}; // icono centrado
 const wid=t=>{let w=0;for(let q of(''+t).toUpperCase()){if(q==' '){w+=3;continue}if(AC[q])q=AC[q];w+=(GL[q]||GL['·']).length/5+1}return w-1};
 const palo=(a,b,c='#5ad86a')=>{disc(a,b,6,INK);disc(a,b,5,c);R(a-3,b,2,2,'#fff');R(a-2,b+1,2,2,'#fff');R(a,b,2,2,'#fff');R(a+1,b-2,2,2,'#fff');R(a+2,b-3,1,2,'#fff')};
@@ -1398,8 +1415,9 @@ function f1(M,T0,G,pct,gy){conf(30,12,54,gy-4);const F=gy<150?12:15,C=[['#ff9ac4
 function f2(M,T0,G,pct,gy){conf(60,12,54,gy-4);// copa gigante que se llena
  const sm=gy<150,cy=sm?gy-70:62,W=j=>j<44?28-Math.max(0,j-18)**2*.028|0:0,R2=(a,b,w,h,c)=>R(90+a,cy+b,w,h,c);
  [[-1],[1]].forEach(([s])=>{for(let k=0;k<26;k++){const g=k/25*Math.PI,a=Math.round(s*(26+Math.sin(g)*13)),b=Math.round(17-Math.cos(g)*13);disc(90+a,cy+b,3,INK)}for(let k=0;k<26;k++){const g=k/25*Math.PI,a=Math.round(s*(26+Math.sin(g)*13)),b=Math.round(17-Math.cos(g)*13);disc(90+a,cy+b,1,'#ffb52e')}});
- for(let j=-1;j<45;j++){const w=W(Math.max(0,Math.min(43,j)));R2(-w-1,j,2*w+2,1,INK)}for(let j=0;j<44;j++){const w=W(j)-1,ll=44-j<=44*pct/100;R2(-w,j,2*w,1,ll?'#ffc83a':'#fff0d0');if(ll)R2(w-5,j,5,1,'#e89a28');R2(-w+2,j,4,1,'#fff')}R2(-31,-4,62,5,INK);R2(-30,-3,60,3,'#ffdc70');
- R2(-5,44,10,16,INK);R2(-4,44,8,16,'#ffb52e');R2(-4,44,2,16,'#ffe490');R2(-20,58,40,12,INK);R2(-19,59,38,10,'#ffc83a');R2(-19,59,38,2,'#fff0b0');if(!sm){R2(-28,70,56,23,INK);R2(-27,71,54,22,'#c87a5a');R2(-27,71,54,3,'#f0a888');T(90,cy+83,'Campeón','#fff')}BGR=BGR.filter(r=>r[4]);T(90,cy+20,pct+'%','#fff','m',2);
+ for(let j=-1;j<45;j++){const w=W(Math.max(0,Math.min(43,j)));R2(-w-1,j,2*w+2,1,INK)}const totA=M.a.p||0,fillQ=totA?(totA%10||10)/10:.15;
+ for(let j=0;j<44;j++){const w=W(j)-1,ll=44-j<=44*fillQ;R2(-w,j,2*w,1,ll?'#ffc83a':'#fff0d0');if(ll)R2(w-5,j,5,1,'#e89a28');R2(-w+2,j,4,1,'#fff')}R2(-31,-4,62,5,INK);R2(-30,-3,60,3,'#ffdc70');
+ R2(-5,44,10,16,INK);R2(-4,44,8,16,'#ffb52e');R2(-4,44,2,16,'#ffe490');R2(-20,58,40,12,INK);R2(-19,59,38,10,'#ffc83a');R2(-19,59,38,2,'#fff0b0');if(!sm){R2(-28,70,56,23,INK);R2(-27,71,54,22,'#c87a5a');R2(-27,71,54,3,'#f0a888');T(90,cy+83,'Logros','#fff')}BGR=BGR.filter(r=>r[4]);T(90,cy+20,totA,'#fff','m',2);
  hero(65,30,gy,'win');hero(57,154,gy,'win')}
 
 let fx=-9,nd=0;
@@ -1429,9 +1447,9 @@ function novato(M,T0,gy){const st=M.n,hoy=nvDay(),n=st.p,sm=gy<150;if(!nd||nd>NV
   const z=y+h-(h>60?20:14);if(r>1){btn(94,z-6,74,18,GRN,()=>{fx=tick;msClaimAll(3)});T(c,z+2,'Cobrar todo','#fff')}else{pbar(94,z-2,74,11,n/21,'#5ac878','#b0f0c0');T(c,z+3,n+' / 21','#fff')}}
 }
 function filas(M,T0,L,y0,rh,cerr){L.forEach((q,i)=>{const s=mst(M,T0,q),b=y0+i*rh,h=rh-2,m=b+(h>>1),c=cerr?GRY:s.rdy?YEL:s.done?['#e4f4d4','#fff','#b0cc98']:CRE,g=rh<28?5:6;box(5,b,170,h,c);for(let k=b+4;k<b+h-3;k+=5){disc(5,k,1,'#e8b07c');disc(175,k,1,'#e8b07c')}for(let k=b+3;k<b+h-3;k+=4)R(122,k,1,2,'#c89460');
-  x.save();x.beginPath();x.rect(8,b+1,28,h-3);x.clip();pin(MIC[q.id],22,m-1);x.restore();T(39,m-g-(rh<28?1:0),MSH[q.id],s.done?'#a08a78':'#5a3630','l');rwD(q.rw,39,m+g-(rh<28?1:0));
+  x.save();x.beginPath();x.rect(8,b+1,28,h-3);x.clip();pin(MIC[q.id],22,m-1);x.restore();T(39,m-g-(rh<28?1:0),s.tit+(T0.inf?' · '+(s.lv+1):''),s.done?'#a08a78':'#5a3630','l');rwD(s.rw,39,m+g-(rh<28?1:0));
   if(cerr){ico('lock',142,m-10);zone(5,b,170,h,()=>say('Se abre el día '+q.d))}
-  else if(s.done)palo(148,m-1);else if(s.rdy){btn(126,m-8,46,15,RED,()=>{fx=tick;msClaimTask(misTab,q)});T(149,m-1,'¡Dámelo!','#fff')}else{T(148,m-6,s.cur+'/'+q.req,'#5a3630');pbar(128,m+1,40,6,s.cur/q.req,'#ff7aa8','#ffc0d8');zone(5,b,170,h,()=>misGo(q.go))}})}
+  else if(s.done)palo(148,m-1);else if(s.rdy){btn(126,m-8,46,15,RED,()=>{fx=tick;msClaimTask(misTab,q)});T(149,m-1,'¡Dámelo!','#fff')}else{T(148,m-6,s.cur+'/'+s.req,'#5a3630');pbar(128,m+1,40,6,s.cur/s.req,'#ff7aa8','#ffc0d8');zone(5,b,170,h,()=>misGo(q.go))}})}
 
 return()=>{const M=msInit();if(M.n.end&&misTab==3)misTab=0;const T0=MS_TABS[misTab],st=M[T0.k],P=FI[misTab],pct=Math.min(100,st.p||0),G=Math.min(5,pct/20|0),gy=V<360?128:154;
  R(0,0,180,V,P[0]);x.save();x.beginPath();x.rect(0,24,180,gy-24);x.clip();raysD(90,100,P[1],.12);x.restore();
@@ -1440,8 +1458,9 @@ return()=>{const M=msInit();if(M.n.end&&misTab==3)misTab=0;const T0=MS_TABS[misT
  MS_TABS.slice(0,nt).forEach((tb,i)=>{const a=3+i*tw,on=i==misTab,c=['#ff7aa8','#ffb03a','#a878f0','#3ac0d8'][i],h=on?21:16;R(a,29,w,h,INK);R(a+1,30,w-2,h-1,c);for(let k=0;k<cd+(nt==4?1:0);k++){const u=a+1+k*6;if(u+5>a+w)break;R(u,29+h,5,2,INK);R(u+1,29+h,3,1,c)}R(a+1,30,w-2,1,'#ffffff90');BGR=BGR.filter(r=>r[1]!=30);T(a+(w>>1),on?39:37,tb.lb,'#fff');if(on)for(let k=0;k<3;k++)R(a+(w>>1)-10+k*9,45,3,2,'#fff');if(msTabReady(i))dot(a+w-2,31);zone(a,26,tw,26,()=>{misTab=i;misPg=0;nd=0;snd('pip')})});
  if(misTab==3)novato(M,T0,gy);else{[f0,f1,f2][misTab](M,T0,G,pct,gy);
   if(misTab<2){T(28,58,'Quedan','#fff');T(28,68,msTimerTxt(T0.k).replace('En ',''),'#c05a14')}
-  const y=gy+6;T0.mil.forEach((m,i)=>{const a=5+i*34,dn=st.ml[m.p],rd=!dn&&pct>=m.p;btn(a,y-2,34,35,dn?GRN:rd?YEL:CRE);premio(M,T0,m,a+17,y+11);if(!dn)T(a+17,y+25,m.p+'%','#5a3630')});
-  const L=[...T0.tasks].sort((a,b)=>{const k=q=>{const s=mst(M,T0,q);return s.done?2:s.rdy?0:1};return k(a)-k(b)}),n=6,mp=Math.ceil(L.length/n),y0=y+35,rc=msTabReady(misTab),pg=mp>1||rc>1?19:3,rh=(V-y0-pg)/n|0;if(misPg>=mp)misPg=0;
+  const y=gy+6;
+  if(!T0.inf)T0.mil.forEach((m,i)=>{const a=5+i*34,dn=st.ml[m.p],rd=!dn&&pct>=m.p;btn(a,y-2,34,35,dn?GRN:rd?YEL:CRE);premio(M,T0,m,a+17,y+11);if(!dn)T(a+17,y+25,m.p+'%','#5a3630')});
+  const L=[...T0.tasks].sort((a,b)=>{const k=q=>{const s=mst(M,T0,q);return s.done?2:s.rdy?0:1};return k(a)-k(b)}),n=T0.inf?5:6,mp=Math.ceil(L.length/n),y0=T0.inf?gy+5:y+35,rc=msTabReady(misTab),pg=mp>1||rc>1?19:3,rh=(V-y0-pg)/n|0;if(misPg>=mp)misPg=0;
   filas(M,T0,L.slice(misPg*n,misPg*n+n),y0,rh);
   const ca=rc>1,pa=mp>1;if(pa){const a=ca?5:49;btn(a,V-18,ca?84:82,16,PUR,()=>{misPg=(misPg+1)%mp;snd('pip')});T(a+41,V-11,'Más '+(misPg+1)+'/'+mp,'#fff')}
   if(ca){const a=pa?91:49;btn(a,V-18,pa?84:82,16,GRN,()=>{fx=tick;msClaimAll(misTab)});T(a+41,V-11,'Cobrar todo','#fff')}}
